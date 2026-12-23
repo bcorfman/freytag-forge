@@ -62,6 +62,12 @@ def test_the_note_recovery_does_not_fire_before_the_name_is_chosen() -> None:
         "Write one word on the note.",
         "Answer the runner.",
         "Write Josie on the note.",
+        # Full-run replay: the player wrote her first name and was told there was no note.
+        "Write Josephine on the folded note.",
+        "Write Josephine on the note.",
+        "Write a word on the note.",
+        "Write on the folded note.",
+        "Write her name on the folded note.",
     ],
 )
 def test_writing_back_on_the_note_is_delivered_even_if_the_model_denies_the_note(command: str) -> None:

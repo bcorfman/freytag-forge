@@ -63,6 +63,16 @@ claims:
       - $friend.nickname on folded note
       - word on back of note
       - back of note
+      - $friend.first on note
+      - $friend.first on folded note
+      - word on note
+      - word on folded note
+      - name on note
+      - name on folded note
+      - her name on note
+      - her name on folded note
+      - on note
+      - on folded note
     must_convey:
     - - $friend
       - $friend.nickname
@@ -281,9 +291,11 @@ deliveries:
     - - $theorist admits
       - $theorist's confession
       - $theorist says
+      - $theorist whispers
     - - helped write $secret_system
       - helped build $secret_system
       - helped develop the AI
+      - I helped write $secret_system
   theorist_claimed_reform_motive:
     must_convey:
     - - $theorist says
