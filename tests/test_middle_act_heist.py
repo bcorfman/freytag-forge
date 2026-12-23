@@ -300,7 +300,10 @@ def test_2c_hand_over_moves_case_to_executive_only() -> None:
     swapped_moves = [
         operation for operation in facts.get("case_swapped", {}).get("on_assert", []) if operation.get("move")
     ]
-    assert [(operation["move"], operation["parent"]) for operation in swapped_moves] == [("decoy_case", "executive")]
+    assert [(operation["move"], operation["parent"]) for operation in swapped_moves] == [
+        ("decoy_case", "executive"),
+        ("evidence_case", "player"),
+    ]
 
 
 def test_2c_decision_case_beat_names_hand_swap_refuse_and_latch() -> None:

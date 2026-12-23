@@ -538,6 +538,7 @@ items:
   gate_status_panel:
     name: gate-status panel
     fixed: true
+    description: It only reads out. Every emergency surface gate on it shows sealed, and it has no slot for anything.
   player_watch:
     name: $player's watch
     hidden: false

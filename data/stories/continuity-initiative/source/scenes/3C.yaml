@@ -235,6 +235,9 @@ placements:
     parent: maintenance_network
   corridor_guards:
     parent: executive_office
+  override_codes:
+    parent: player
+    text: folded in $player's pocket
 beats:
 - id: antagonist_cuts_in_3c
   at_turn: 1
@@ -375,6 +378,7 @@ beats:
     evacuation_window_missed: true
     evacuation_surge_building: true
     evacuation_recovery_ready: true
+    evacuation_complete: false
   delivers:
   - k_sl_3c_h_route_effects
 - id: evacuation_nudge_3c

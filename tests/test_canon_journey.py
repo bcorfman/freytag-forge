@@ -200,7 +200,10 @@ def test_clocked_canon_journey_reaches_the_resolution_scene() -> None:
         "patrol_returns_1a",
     } <= state.fired_event_ids
     assert {"purge_window_2c", "SL-2C-D"} & state.fired_event_ids
-    assert "override_deadline_3a" in state.fired_event_ids
+    # The deadline line waits for a player who has not already learned the deadline from the find itself.
+    assert "override_deadline_3a" in state.fired_event_ids or (
+        Fact(predicate="override_codes_deadline_known", subject="story", value="true") in state.facts.asserted
+    )
     assert "relay_cost_3b" in state.fired_event_ids
     assert state.story_complete is True
     assert Fact(predicate="evacuation_complete", subject="story", value="true") in state.facts.asserted
