@@ -420,14 +420,14 @@ reveals:
         case_kept: false
         case_handed_over: false
         case_swapped: false
-      text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist looks at $player, then says, "Yes." The guards stand down, and $executive turns back to $player. $lines.theorist_choice_2c
+      text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c "Yes," $theorist says to her offer, and only then does he glance at $player. The guards stand down, and $executive turns back to $player. $lines.theorist_choice_2c
       text_when:
       - when:
         - theorist_name_kept
-        text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist says, "Yes." He says it coldly and avoids $player's eyes. The guards stand down, and $executive turns back to $player. $lines.theorist_choice_2c
+        text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c "Yes," $theorist says to her offer. He says it coldly and avoids $player's eyes. The guards stand down, and $executive turns back to $player. $lines.theorist_choice_2c
       - when:
         - theorist_name_erased
-        text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist says, "Yes." He glances at $player as he says it. The guards stand down, and $executive turns back to $player. $lines.theorist_choice_2c
+        text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c "Yes," $theorist says to her offer, glancing at $player as he says it. The guards stand down, and $executive turns back to $player. $lines.theorist_choice_2c
       earn_when: 'speaks to $executive in any way: answers her offer, demands something, bargains, bluffs, threatens, refuses, or stays silent'
 - id: sl_2c_d
   storylet_id: SL-2C-D
