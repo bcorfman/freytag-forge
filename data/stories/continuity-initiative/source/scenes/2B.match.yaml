@@ -73,6 +73,11 @@ claims:
       - her name on folded note
       - on note
       - on folded note
+      - my answer on note
+      - my answer on folded note
+      - answer on note
+      - answer on folded note
+      - a word on folded note
     must_convey:
     - - $friend
       - $friend.nickname

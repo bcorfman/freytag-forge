@@ -260,6 +260,15 @@ claims:
       - drawer for it
       - KMS workstation drawer
       - KMS workstation
+      - drawer for white corner
+      - workstation drawer for white corner
+      - KMS drawer for white corner
+      - KMS workstation drawer for white corner
+      - drawer for corner
+      - workstation drawer for corner
+      - drawer for white edge
+      - drawer for white paper
+      - drawer for white thing
     must_convey:
     - - $key_evidence.noun
       - card
@@ -343,6 +352,15 @@ claims:
       - drawer for it
       - KMS workstation drawer
       - KMS workstation
+      - drawer for white corner
+      - workstation drawer for white corner
+      - KMS drawer for white corner
+      - KMS workstation drawer for white corner
+      - drawer for corner
+      - workstation drawer for corner
+      - drawer for white edge
+      - drawer for white paper
+      - drawer for white thing
     must_convey:
     - - $key_evidence.noun
       - card
