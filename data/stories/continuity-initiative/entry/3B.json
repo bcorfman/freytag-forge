@@ -1325,6 +1325,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "treatment_wing_door",
+        "value": "detention_level"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "wrist_tags",
         "value": "detention_level"
       },
@@ -1483,6 +1489,12 @@
         "predicate": "wk_place_text",
         "subject": "tech_badge",
         "value": "swinging on a lanyard at his chest"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "treatment_wing_door",
+        "value": "at the far end of the floor, the way to the treatment wing"
       },
       {
         "object": null,
@@ -1842,6 +1854,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "theorist",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "treatment_wing_door",
         "value": "in"
       },
       {
