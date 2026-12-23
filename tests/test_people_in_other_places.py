@@ -59,7 +59,7 @@ def test_a_command_about_the_officer_outside_is_answered_without_the_model(comma
     assert model.requests == []
     assert "by the front door" in result.published
     assert "outside" in result.published
-    assert "Kristin would have to go there." in result.published
+    assert "Kristin would have to go there to do that." in result.published
     assert "not here" not in result.published
     assert result.records[-1].committed_facts == []
 
