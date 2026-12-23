@@ -347,6 +347,8 @@ beats:
     verbatim: true
   sets:
     case_options_seen: true
+  when:
+    case_taken: false
 reveals:
 - id: sl_2b_a
   storylet_id: SL-2B-A
@@ -958,14 +960,14 @@ pressure_moments:
   - Somewhere behind the stacks a door bangs shut. The sweep has reached the next row.
 lines:
   abort_2b: '- The scene is no longer `2B`.'
-  file_retained_2b: She was left behind as bait, kept here for $theorist to find. The order that left her behind is signed with the title of $antagonist.first, the $loop_voice.office.
-  theorist_writes_2b: $theorist admits that he helped write $secret_system.
-  theorist_stops_2b: He says he tried to stop it after he learned its purpose.
+  file_retained_2b: $player was left behind as bait, free on purpose so she would lead them to $theorist. The order that left her behind is signed with the title of $antagonist.first, the $loop_voice.office.
+  theorist_writes_2b: "\"I helped write $secret_system,\" $theorist whispers, his eyes on the gap where the aisle turns. \"I was very good at it. That's the part I can't scrape off.\""
+  theorist_stops_2b: "\"When I saw what it was for, I tried to stop it,\" he breathes. \"I failed, and then I ran, and I've been running in a very small circle ever since.\""
   uprising_boundary_2b: '- The uprising and broadcast solution remain undisclosed.'
   protected_system_boundary_2b: '- The protected system, $theorist’s past, and $executive’s interest remain undisclosed.'
   photo_under_case_2b: Under the case, pinned to the blotter, is a photograph of $player. RETAINED is stamped across it in red.
   plate_gap_2b: Where the brass plate was, the steel shows bare.
   note_from_runner_2b: A runner brushes past and presses a folded note into $player's palm. It ends with the name $friend.nickname.
   note_window_2b: Before the sweep reaches the aisle, $player has time to write one word on the back and press it into the runner's hand.
-  file_kept_2b: She was not lost. She was kept here for $theorist to find. The order that held her here is signed with the title of $antagonist.first, the $loop_voice.office.
+  file_kept_2b: $player was not missed when the others were taken. She was left behind on purpose, to lead them to $theorist. The order that left her free is signed with the title of $antagonist.first, the $loop_voice.office.
   plate_choice_2b: A brass plate on the front of the case carries $theorist's name. His thumbnail is already under its edge. "Leave my name, or let me scrape it off," he whispers. "Before the sweep gets here."

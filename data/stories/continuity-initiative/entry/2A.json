@@ -588,6 +588,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "decoy_case",
+        "value": "theorist"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "detention_level",
         "value": "regional_facility"
       },
@@ -864,6 +870,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "decoy_case",
+        "value": "on his shoulder strap, empty"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "facility_gate",
         "value": "at the facility perimeter"
       },
@@ -1022,6 +1034,12 @@
         "predicate": "wk_relation",
         "subject": "corridor_guards",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "decoy_case",
+        "value": "carried_by"
       },
       {
         "object": null,

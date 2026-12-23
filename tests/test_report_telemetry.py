@@ -139,7 +139,6 @@ def test_derives_seeded_snapshot_entry_state(tmp_path: Path) -> None:
     assert entry["turn_index"] == 36
     assert entry["fired_pacing_event_ids"] == [
         "card_unread_1a",
-        "decision_case_2b",
         "friend_tea_cools_1a",
         "home_search_narrows_1a",
         "kitchen_walls_after_door_1a",

@@ -60,7 +60,7 @@ def _probe_copy(selected: str) -> str:
 
 def test_the_two_deliveries_say_only_what_is_new() -> None:
     entries = _entries(LIVE_PACKAGE)
-    expected_delivery_sentence_count = {"k_sl_2b_b_r4": 10, "k_sl_2b_b_r5": 11}
+    expected_delivery_sentence_count = {"k_sl_2b_b_r4": 11, "k_sl_2b_b_r5": 12}
     expected_must_convey = {
         "k_sl_2b_b_r4": [
             [
@@ -184,6 +184,6 @@ def test_the_probe_script_copies_drop_the_repeat() -> None:
         copy = _probe_copy(entry_id).casefold()
         assert all(term not in copy for term in REPEAT_TERMS)
         assert sw("the file names the system $secret_system.").casefold() in copy.casefold()
-        assert sw("$theorist.first admits that he helped write $secret_system.").casefold() in copy.casefold()
+        assert sw("I helped write $secret_system,").casefold() in copy.casefold()
 
     assert sw("$player.first was bait.") in _probe_copy("k_sl_2b_a_r1")

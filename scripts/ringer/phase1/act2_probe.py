@@ -284,13 +284,19 @@ def _provider_payload(selected: str | None) -> dict[str, Any]:
         ),
         "k_sl_2b_b_r4": (
             "The file names the system JANUS. "
-            "Brandon admits that he helped write JANUS. He says he tried to stop it after he learned its purpose. "
+            "\"I helped write JANUS,\" Brandon whispers, his eyes on the gap where the aisle turns. "
+            "\"I was very good at it. That's the part I can't scrape off.\" "
+            "\"When I saw what it was for, I tried to stop it,\" he breathes. "
+            "\"I failed, and then I ran, and I've been running in a very small circle ever since.\" "
             "Kristin keeps his name "
             "in the record. The JANUS files are copied. Kristin carries the copied files."
         ),
         "k_sl_2b_b_r5": (
             "The file names the system JANUS. "
-            "Brandon admits that he helped write JANUS. He says he tried to stop it after he learned its purpose. "
+            "\"I helped write JANUS,\" Brandon whispers, his eyes on the gap where the aisle turns. "
+            "\"I was very good at it. That's the part I can't scrape off.\" "
+            "\"When I saw what it was for, I tried to stop it,\" he breathes. "
+            "\"I failed, and then I ran, and I've been running in a very small circle ever since.\" "
             "Kristin lets him erase his name from the record. The development record now has a gap. "
             "The JANUS files are copied. Kristin carries "
             "the copied files."
