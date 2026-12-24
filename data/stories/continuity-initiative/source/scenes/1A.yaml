@@ -113,10 +113,10 @@ outline:
   - federal emergency patrol led by $officer
   - $friend’s office search
   - $friend's $key_evidence.noun
-  - $neighbor.first $neighbor.last at the fence
+  - $neighbor.first at the fence
   - marked front gate
   - reflective tape
-  prose: "$neighbor.first $neighbor.last, a retired bus driver in his seventies, stands at the fence between the yards. His wife is one of the missing. He saw county vans near 3:40 with no markings $player can read, and two men with a clipboard checking the addresses on the street. They skipped the house next door. He is not sure what he saw, and he says so. He will not repeat it to the patrol.\n\nAn emergency patrol arrives at $friend's home unusually quickly. $officer, young and polite, works from a printed list. He conducts a quick welfare check and a targeted look at $friend's work area, asking specifically about her research and findings. He studies the lake photograph on the refrigerator a beat too long. He does not open the drawer. If $player has not taken the card, or takes it out of his sight, he finds nothing. If she takes it while he is watching, he challenges her, and the patrol's suspicion follows her out of the house.\n\nAfter the patrol leaves, $player notices that one officer has quietly marked the front gate with a strip of reflective tape.\n\nShe understands that the authorities intend to return."
+  prose: "$neighbor.first, a retired bus driver in his seventies, stands at the fence between the yards. His wife is one of the missing. He saw county vans near 3:40 with no markings $player can read, and two men with a clipboard checking the addresses on the street. They skipped the house next door. He is not sure what he saw, and he says so. He will not repeat it to the patrol.\n\nAn emergency patrol arrives at $friend's home unusually quickly. $officer, young and polite, works from a printed list. He conducts a quick welfare check and a targeted look at $friend's work area, asking specifically about her research and findings. He studies the lake photograph on the refrigerator a beat too long. He does not open the drawer. If $player has not taken the card, or takes it out of his sight, he finds nothing. If she takes it while he is watching, he challenges her, and the patrol's suspicion follows her out of the house.\n\nAfter the patrol leaves, $player notices that one officer has quietly marked the front gate with a strip of reflective tape.\n\nShe understands that the authorities intend to return."
 facts:
   friend_abduction_suspicion:
     purpose: $player has enough signs of forced entry and missing work materials to reasonably suspect $friend might have been abducted.
@@ -127,7 +127,7 @@ facts:
   loop_voice_heard:
     purpose: $player has heard the man's calm voice that reads the looping emergency statement and signs off as the $loop_voice.office.
   neighbor_account_heard:
-    purpose: $player has heard what $neighbor.first $neighbor.last saw before dawn.
+    purpose: $player has heard what $neighbor.first saw before dawn.
   friend_text_read:
     purpose: $player has read $friend's 4:07am text on her phone.
   player_calls_read:
@@ -503,7 +503,7 @@ reveals:
       back_door_examined: false
       patrol_in_house: false
       patrol_on_scene: false
-    boundaries: &id001
+    boundaries:
     - secret_system_selection_system
     - theorist_history
     - secret_system_phase_two
@@ -789,24 +789,24 @@ reveals:
   - 1A.4
   notes:
     available_when: "- $player is outside the house.\n- $player has not yet heard the neighbor."
-    participants: "- $player.first $player.last\n- $neighbor.first $neighbor.last"
+    participants: "- $player.first $player.last\n- $neighbor.first"
     dramatic_purpose: '- Give the player a human witness who is unsure and frightened, and plant the sense that something went door to door.'
-    possible_realizations: '- $neighbor.first $neighbor.last recounts what he saw when $player talks to $neighbor.first $neighbor.last or asks the neighbor, while admitting he is not sure what he saw.'
+    possible_realizations: '- $neighbor.first recounts what he saw when $player talks to $neighbor.first or asks the neighbor, while admitting he is not sure what he saw.'
     effects: '- Sets `neighbor_account_heard`.'
-    completion: "- $player has heard $neighbor.first $neighbor.last's account."
+    completion: "- $player has heard $neighbor.first's account."
     abort: '- $player leaves scene 1A.'
     protected_boundary: '$lines.boundary_1a'
   variants:
     r1:
       realization_id: SL-1A-I-R1
-      intent: $neighbor.first $neighbor.last recounts what he saw when $player talks to $neighbor.first $neighbor.last or asks the neighbor, without claiming certainty.
+      intent: $neighbor.first recounts what he saw when $player talks to $neighbor.first or asks the neighbor, without claiming certainty.
       commits:
         neighbor_account_heard: true
       helps_exit: []
       from_outline:
       - 1A.4
       claim_id: k_sl_1a_i_r1
-      says: $neighbor.first $neighbor.last saw unmarked vans near 3:40 and two men with a clipboard checking the addresses on the street; they skipped the house next door, and he is not sure what he saw.
+      says: $neighbor.first saw unmarked vans near 3:40 and two men with a clipboard checking the addresses on the street; they skipped the house next door, and he is not sure what he saw.
       entities:
       - player
       - neighbor
@@ -821,8 +821,8 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $neighbor.first $neighbor.last stands at the fence with his hands in his jacket. His wife is one of the missing, and he has not slept. Near 3:40 he saw two vans with no markings he could read, and two men with a clipboard checking the addresses up and down the street. They skipped the house next door. He says he is not sure what he saw, and he asks $player not to tell the patrol he talked.
-      earn_when: talks to $neighbor.first $neighbor.last or asks the neighbor
+      text: $neighbor.first stands at the fence with his hands in his jacket. His wife is one of the missing, and he has not slept. Near 3:40 he saw two vans with no markings he could read, and two men with a clipboard checking the addresses up and down the street. They skipped the house next door. He says he is not sure what he saw, and he asks $player not to tell the patrol he talked.
+      earn_when: talks to $neighbor.first or asks the neighbor
 - id: sl_1a_j
   storylet_id: SL-1A-J
   title: What $friend's Phone Kept
@@ -1525,11 +1525,14 @@ reveals:
       earliest_turn: 0
       target_turn: 2
       latest_turn: 12
-    available_while: &id002
+    available_while:
       drawer_gap_pointed_out: false
       key_evidence_recovered: false
       drawer_opened: false
-    boundaries: *id001
+    boundaries:
+    - secret_system_selection_system
+    - theorist_history
+    - secret_system_phase_two
   from_outline:
   - 1A.1
   variants:
@@ -1560,7 +1563,10 @@ reveals:
       repeatable: false
       text: "Three letters are scratched beside the handle, small enough to miss: KMS. The cuts are pale and new. They are $player's initials, and $player did not make them."
       earn_when: looks closely at the workstation, the drawer handle, or the drawer markings
-      when: *id002
+      when:
+        drawer_gap_pointed_out: false
+        key_evidence_recovered: false
+        drawer_opened: false
       draft_exact_handoff: true
   notes:
     protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
