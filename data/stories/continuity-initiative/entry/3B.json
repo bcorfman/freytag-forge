@@ -53,7 +53,6 @@
       "SL-3A-D",
       "SL-3A-G",
       "SL-3A-J",
-      "blocks_numbered_3a",
       "bridge_1a_actionable_lead",
       "bridge_1a_card_read",
       "bridge_1b_departure",
@@ -68,7 +67,6 @@
       "friend_tea_noticed_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
-      "loop_word_3a",
       "park_lockdown_1b",
       "patrol_arrives_1a",
       "patrol_enters_1a",
@@ -76,7 +74,6 @@
       "patrol_returns_1a",
       "player_steadies_1a",
       "pursuit_1b",
-      "tag_hidden_3a",
       "tech_found_hidden_2b",
       "watch_with_friend_3a"
     ],
@@ -130,12 +127,6 @@
     {
       "object": null,
       "predicate": "bench_clues_recovered",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "blocks_numbered",
       "subject": "story",
       "value": "true"
     },
@@ -435,12 +426,6 @@
     },
     {
       "object": null,
-      "predicate": "loop_word_noticed",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "military_override_codes_available",
       "subject": "story",
       "value": "true"
@@ -618,12 +603,6 @@
       "predicate": "story_elapsed_seconds",
       "subject": "story",
       "value": "2160"
-    },
-    {
-      "object": null,
-      "predicate": "tag_hidden_seen",
-      "subject": "story",
-      "value": "true"
     },
     {
       "object": null,

@@ -326,6 +326,7 @@ beats:
     patrol_on_scene: false
     patrol_departed: false
   where: kitchen
+  waits_for_quiet_turn: true
 - id: player_steadies_1a
   where: friend_home
   at_turn: 4

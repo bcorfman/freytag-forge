@@ -37,19 +37,16 @@ REACHED = ("friend_reached", "watch_with_friend")
 def flagged_package(tmp_path_factory):
     root = tmp_path_factory.mktemp("flagged") / "continuity-initiative"
     shutil.copytree(SHIPPED, root)
-    import os
-
-    cwd = Path.cwd()
-    os.chdir(root / "source")
     try:
-        for beat in FLAGGED:
-            assert main(["set", f"beat:{beat}.waits_for_quiet_turn", "true"]) == 0, beat
-        assert main(["fmt"]) == 0
+        path = root / "source/scenes/3A.yaml"
+        scene = load_document(path)
+        for beat in scene["beats"]:
+            if beat["id"] in FLAGGED:
+                beat["waits_for_quiet_turn"] = True
+        path.write_text(dumps_document(scene), encoding="utf-8")
         return load_story_package(root), root
     except Exception as error:  # noqa: BLE001 - the red run must name the missing feature
         pytest.fail(f"waits_for_quiet_turn is not supported: {error}")
-    finally:
-        os.chdir(cwd)
 
 
 def _model(wanted_claim: str | None = None):
@@ -78,9 +75,13 @@ def _turn(state, command: str, claim: str | None = None) -> str:
     return run_draft_line(state, command, _model(claim), earlier=[]).published
 
 
-def test_flag_round_trips_through_the_story_cli(flagged_package) -> None:
-    package, root = flagged_package
-    flags = {event.id: event.waits_for_quiet_turn for event in package.pacing.events}
+def test_flag_round_trips_through_the_story_cli(tmp_path, monkeypatch) -> None:
+    root = tmp_path / "continuity-initiative"
+    shutil.copytree(SHIPPED, root)
+    monkeypatch.chdir(root / "source")
+    assert main(["set", "beat:loop_word_3a.waits_for_quiet_turn", "true"]) == 0
+    assert main(["fmt"]) == 0
+    flags = {event.id: event.waits_for_quiet_turn for event in load_story_package(root).pacing.events}
     assert flags["loop_word_3a"] is True
     assert flags["detention_lockdown_3a"] is False
     scene = load_document(root / "source/scenes/3A.yaml")
