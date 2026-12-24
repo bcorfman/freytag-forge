@@ -334,7 +334,10 @@ def _reply_format(
         "fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"],
         "prose": "The story text for this command.",
         "attempt": {
-            "about": "Names of the things and people the command is about.",
+            "about": (
+                "Names of the things and people the command is about, and any place your story text takes "
+                f"{protagonist} into."
+            ),
             "relocates": "Names of things the player tries to move. List them even if the try fails.",
             "makes": "Names of new things the player makes from things here. Use [] if the command makes nothing.",
         },
