@@ -298,6 +298,8 @@ def test_3a_authored_a_turn_does_not_repeat_the_quiet_moment() -> None:
         assert text.count("unhurried moment") <= 1
 
     state, engine = _engine(turn_index=12)
+    engine._activate_pacing()
+    engine.turn("Wait and watch the block.")
     text = _turn_text(engine.turn("Wait and watch the block.")).casefold()
     assert state.current_scene_id == "3B"
     assert "two detention blocks never opened behind them" in text

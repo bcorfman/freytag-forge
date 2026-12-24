@@ -59,7 +59,8 @@ def test_the_takeover_marks_her_and_the_text_says_why() -> None:
 
 
 def test_an_idle_player_is_marked_at_the_takeover() -> None:
-    state, _engine = scene_engine(PACKAGE, "1B", true_facts=(), turn_index=5)
+    state, engine = scene_engine(PACKAGE, "1B", true_facts=(), turn_index=5)
+    engine._activate_pacing()
     text = " ".join([_wait(state), _wait(state)])
     assert _has(state, "stranger_took_over_1b")
     assert _has(state, "player_marked_by_patrol")
@@ -67,7 +68,8 @@ def test_an_idle_player_is_marked_at_the_takeover() -> None:
 
 
 def test_the_idle_player_carries_both_costs_into_1c() -> None:
-    state, _engine = scene_engine(PACKAGE, "1B", true_facts=(), turn_index=5)
+    state, engine = scene_engine(PACKAGE, "1B", true_facts=(), turn_index=5)
+    engine._activate_pacing()
     text = " ".join([_wait(state), _wait(state), _wait(state)])
     assert "Stay behind the pallets." in text
     assert "checks every corner before she can" in text

@@ -125,3 +125,13 @@ def test_a_waiting_line_is_shown_before_later_scheduled_lines() -> None:
         order += [event_id for event_id in watched if event_id in state.fired_event_ids - before]
     assert order[0] == "records_chime_3b", order
     assert order.index("records_chime_3b") < order.index("relay_power_3b"), order
+
+
+def test_an_idle_3c_still_reaches_the_ending_by_its_deadline() -> None:
+    """Holding a line for a turn never pushes the forced evacuation chain past scene turn 19."""
+    state, _engine = scene_engine(PACKAGE, "3C", true_facts=("broadcast_started",), turn_index=0)
+    for _ in range(19):
+        _idle_turn(state)
+        if state.story_complete:
+            break
+    assert state.story_complete
