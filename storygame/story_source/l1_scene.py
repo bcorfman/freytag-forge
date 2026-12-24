@@ -641,6 +641,7 @@ def _check_variant(value: object, address: str, issue: Issue, reveal_defaults: d
         "outcome": _rule("mapping"),
         "claim_id": _rule("str"),
         "draft_exact_handoff": _rule("bool"),
+        "authored_only": _rule("bool"),
         "says": _rule("str"),
         "when": _rule("any"),
         "text": _rule("str"),
@@ -690,6 +691,7 @@ def _check_variant_claim(record: dict[Any, Any], address: str, issue: Issue, rev
         "commits_subset",
         "extra_claims",
         "draft_exact_handoff",
+        "authored_only",
     }
     if "claim_id" not in record:
         for key in claim_keys & record.keys():

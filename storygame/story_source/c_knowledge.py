@@ -428,6 +428,7 @@ def _definition(
         leak_terms=leak_terms,
         delivery_text=text,
         draft_exact_handoff=claim.get("draft_exact_handoff", False),
+        authored_only=claim.get("authored_only", False),
         delivery_variants=text_when,
         speaker_text=_speaker_text(claim, variant, parts),
         voiceable=claim.get("voiceable", variant.get("voiceable", reveal.get("voiceable", True))),
