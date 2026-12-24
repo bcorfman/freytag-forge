@@ -209,6 +209,8 @@ facts:
     purpose: $theorist has called the pump and barrier problem over the emergency speakers.
   executive_taken_by_prisoners_3c:
     purpose: $executive's own guards stood down and the prisoners took her.
+  sealed_blocks_answered_3c:
+    purpose: $friend has tried the two sealed blocks from the broadcast controls and promised to come back for them.
 placements:
   drainage_pump_controls:
     parent: maintenance_network
@@ -248,6 +250,15 @@ beats:
   say:
   - text: The national feed stutters, and $antagonist.first's face takes it over, calm as ever. He tells the country that the people in this broadcast chamber are terrorists. The national broadcast controls are still live in front of $player.
     verbatim: true
+- id: sealed_blocks_answer_3c
+  at_turn: 2
+  sets:
+    sealed_blocks_answered_3c: true
+  say:
+  - text: The two sealed blocks answer the panel with a red bar. The lockdown took those doors, and no panel down here can open them now. $friend has already tried. "I know every name in there," she says. "We come back for them." She keys the emergency speakers and tells the captives in the maintenance tunnels to keep moving.
+    verbatim: true
+  when:
+    blocks_sealed_late: true
 - id: friend_warns_on_air_3c
   at_turn: 3
   sets:
@@ -1199,8 +1210,14 @@ ending:
   text: $lines.theorist_farewell_3c Dawn finds $friend alive and $player reunited with her. The captives are out. $theorist was last seen holding the relay, and no one knows what happened to him. $antagonist.first is still out there. Their old lives are gone.
   additions:
   - when:
-    - barrier_held
-    text: The lower levels stand.
+    - theorist_name_kept
+    text: $theorist's confession stood beside the record.
+  - when:
+    - theorist_name_erased
+    text: $theorist's confession was the only proof.
+  - when:
+    - theorist_hurt_at_relay
+    text: His burned hand had held the relay open long enough for that confession to go out.
   - when:
     - carts_gone
     text: The carts that rolled out of the command corridor never came back.
@@ -1218,20 +1235,11 @@ ending:
     - executive_captured
     text: Copies are with independent networks. The prisoners hold $executive.
   - when:
-    - theorist_name_kept
-    text: $theorist's confession stood beside the record.
-  - when:
-    - theorist_name_erased
-    text: $theorist's confession was the only proof.
-  - when:
     - phase_two_conflict_plan_known
     text: The file from the archive copies labels the operation Phase One and shows Phase Two.
   - when:
     - blocks_sealed_late
     text: Two holding blocks never opened. Those are the names $friend keeps saying aloud.
-  - when:
-    - theorist_hurt_at_relay
-    text: His burned hand was clamped on the relay.
   - when:
     - executive_expects_decoy
     - truth_no_longer_containable
