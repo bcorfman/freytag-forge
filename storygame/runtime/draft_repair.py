@@ -92,6 +92,7 @@ _REASONS = {
     "commitment_refused": "That promise or relationship is not possible.",
     "discovery_not_eligible": "That discovery cannot be earned after these changes.",
     "discovery_denied": "The listed discovery was not earned.",
+    "find_owns_move": "Only the listed discovery can move that, and it was not earned. Leave it where it is.",
     "protected_harm_not_by_player": "That harm must not happen unless the player character causes it.",
     "narration_safety": "The prose says something it may not say here.",
 }
