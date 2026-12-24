@@ -578,6 +578,7 @@ def _check_beats(value: object, address: str, issue: Issue) -> None:
         "when": _rule("any"),
         "sets": _rule("mapping", True),
         "trailing": _rule("bool"),
+        "waits_for_quiet_turn": _rule("bool"),
         "delivers": _rule("list"),
         "verbatim": _rule("bool"),
         "say": _rule("any"),
