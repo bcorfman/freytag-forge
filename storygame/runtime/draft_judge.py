@@ -134,6 +134,22 @@ def _change_field(record, field: str):
     return getattr(record, field, None)
 
 
+def _find_covers_reply(starting, reveal_id, reply, changes) -> bool:
+    item = starting.package.knowledge_indexes.by_id[reveal_id]
+    owned = {
+        effect.move
+        for fact in item.establishes
+        for effect in starting.package.world.fact_effects.get(fact.fact_id, ())
+        if effect.move
+    }
+    owned |= set(item.entity_ids) | set(item.reach_entity_ids)
+    return (
+        not reply.additions
+        and not reply.commitments
+        and all(_change_field(record, "thing") in owned for record in changes.records)
+    )
+
+
 def _commit_without_discovery_context(context: DraftContext, review_raw: str) -> DraftLineResult:
     owned = _discovery_owned_moves(context)
     fields = [
@@ -655,7 +671,10 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             reveal_id,
             delivery_text,
             listed_names=listed_text_in(prepared.request.payload),
-            include_draft_prose=not use_authored_observation,
+            include_draft_prose=not (
+                use_authored_observation
+                or (reveal_id is not None and _find_covers_reply(starting, reveal_id, reply, changes))
+            ),
         )
     except ProposalValidationError as error:
         record = finish_refusal(
