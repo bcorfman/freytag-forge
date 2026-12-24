@@ -562,6 +562,8 @@
     "tests/test_1a_complete_fixes.py": 7.5,
     "tests/test_delivery_text_nesting.py": 0.01,
     "tests/test_people_elsewhere_endings.py": 0.09,
-    "tests/test_reply_move_then_act.py": 2.84
+    "tests/test_reply_move_then_act.py": 2.84,
+    "tests/test_1a_phone_call.py": 2.55,
+    "tests/test_possessive_reference.py": 0.11
   }
 }

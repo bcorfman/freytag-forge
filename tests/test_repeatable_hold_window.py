@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+import re
+
 from storygame.runtime.draft_turn import run_draft_line
 from tests.test_1a_five_run_fixes import _model, _state
 
 HOLD = "does not pull away yet"
+HOLD_SENTENCES = re.compile(
+    r"Kristin (?:does not pull away yet|keeps her hands on the wheel and does not pull away)\."
+    r".*?(?:what the \w+ does|She waits)\."
+)
 
 
 def _truck_state():
@@ -52,3 +58,19 @@ def test_the_exit_turn_prints_the_exit_without_the_hold() -> None:
     assert state.current_scene_id == "1B"
     assert "heads for the park" in text
     assert HOLD not in text
+
+
+def test_repeated_drive_attempts_do_not_reprint_the_same_hold() -> None:
+    state = _truck_state()
+    holds = []
+    for _ in range(8):
+        text, _advanced = _attempt(state, "Drive to the park.")
+        match = HOLD_SENTENCES.search(text)
+        if match:
+            holds.append(match.group(0))
+        if state.current_scene_id != "1A":
+            break
+
+    assert len(holds) >= 4
+    assert len(set(holds[:3])) == 3
+    assert len(set(holds)) >= 3

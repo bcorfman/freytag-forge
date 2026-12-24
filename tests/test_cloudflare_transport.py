@@ -2247,15 +2247,16 @@ def test_turn_rules_name_possessive_items_in_the_current_scene() -> None:
 
     assert (
         sw_frozen(
-            "Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop, "
-            "$player.first's watch."
+            "Say who owns a thing the first time you name it: $friend.first's phone, $player.first's phone, "
+            "$player.first's laptop, $player.first's watch."
         )
         in rules
     )
     assert (
         sw_frozen(
-            "$friend.first's phone stores only $friend.first's things. $player.first's laptop stores only "
-            "$player.first's things. $player.first's watch stores only $player.first's things."  # noqa: E501
+            "$friend.first's phone stores only $friend.first's things. $player.first's phone stores only "
+            "$player.first's things. $player.first's laptop stores only $player.first's things. "
+            "$player.first's watch stores only $player.first's things."  # noqa: E501
         )
         in rules
     )
@@ -2276,8 +2277,8 @@ def test_turn_rules_omit_unplaced_possessive_scene_item() -> None:
     assert "Avery's hidden card" not in " ".join(rules)
     assert (
         sw_frozen(
-            "Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop, "
-            "$player.first's watch."
+            "Say who owns a thing the first time you name it: $friend.first's phone, $player.first's phone, "
+            "$player.first's laptop, $player.first's watch."
         )
         in rules
     )
@@ -2342,15 +2343,16 @@ def test_opening_rules_omit_unplaced_memory_card(monkeypatch) -> None:
     assert sw_frozen("$friend.first's $key_evidence.noun") not in captured["payload"]["user"]
     assert (
         sw_frozen(
-            "Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop, "
-            "$player.first's watch."
+            "Say who owns a thing the first time you name it: $friend.first's phone, $player.first's phone, "
+            "$player.first's laptop, $player.first's watch."
         )
         in captured["payload"]["user"]
     )
     assert (
         sw_frozen(
-            "$friend.first's phone stores only $friend.first's things. $player.first's laptop stores only "
-            "$player.first's things. $player.first's watch stores only $player.first's things."  # noqa: E501
+            "$friend.first's phone stores only $friend.first's things. $player.first's phone stores only "
+            "$player.first's things. $player.first's laptop stores only $player.first's things. "
+            "$player.first's watch stores only $player.first's things."  # noqa: E501
         )
         in captured["payload"]["user"]
     )
