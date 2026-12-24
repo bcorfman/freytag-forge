@@ -243,6 +243,7 @@ def build_events(scene: Mapping[str, Any]) -> tuple[PacingEvent, ...]:
                 realizations=realizations,
                 delivers=tuple(record.get("delivers", ())),
                 trailing=record.get("trailing", False),
+                waits_for_quiet_turn=record.get("waits_for_quiet_turn", False),
             )
         )
     return apply_scene_order(
