@@ -1,8 +1,8 @@
 """A find the judge refuses cannot move the things that find owns.
 
-Run 3, 2C command 3: "Swap my data case with Brandon's decoy case." The reply claimed the swap find, the judge refused it,
-and the reply's own place changes still handed the real data case to Brandon. The next turn's authored delivery then
-contradicted where the cases were.
+Run 3, 2C command 3: the swap command. The reply claimed the swap find, the judge refused it, and the reply's own
+place changes still handed the real data case to Brandon. The next turn's authored delivery then contradicted where
+the cases were.
 """
 
 from __future__ import annotations
@@ -40,7 +40,9 @@ RUN_REPLY = {
 }
 REPAIRED = dict(
     RUN_REPLY,
-    prose="Kristin glances at Brandon's twin case, then back at Rebecca, and keeps the real one tight against her ribs.",
+    prose=(
+        "Kristin glances at Brandon's twin case, then back at Rebecca, and keeps the real one tight against her ribs."
+    ),
     attempt={"about": ["Steel data case", "empty twin"], "relocates": [], "makes": []},
     changes=[],
     discovery=None,

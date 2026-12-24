@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from copy import deepcopy
 from dataclasses import replace
 
@@ -116,7 +116,45 @@ def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
     return _commit(context)
 
 
+def _discovery_owned_moves(context: DraftContext) -> set[str]:
+    package = context.prepared.state.package
+    claim_id = context.prepared.request.handles.get(context.discovery["requested"])
+    world = world_for(package, context.prepared.state.facts)
+    return {
+        effect.move
+        for established in package.knowledge_indexes.by_id[claim_id].establishes
+        for effect in package.world.fact_effects.get(established.fact_id, ())
+        if effect.move is not None and not world.is_a(effect.move, "character") and not world.is_a(effect.move, "group")
+    }
+
+
+def _change_field(record, field: str):
+    if isinstance(record, Mapping):
+        return record.get(field)
+    return getattr(record, field, None)
+
+
 def _commit_without_discovery_context(context: DraftContext, review_raw: str) -> DraftLineResult:
+    owned = _discovery_owned_moves(context)
+    fields = [
+        f"changes.{i}"
+        for i, record in enumerate(context.change_result.records)
+        if _change_field(record, "op") == "place" and _change_field(record, "thing") in owned
+    ]
+    if fields:
+        record = finish_refusal(
+            context.base,
+            stop="piece_failure",
+            refusals=[refusal(12, "discovery_denied", ["discovery"]), refusal(12, "find_owns_move", fields)],
+            raw_replies=[context.raw, review_raw],
+            parsed=context.parsed,
+            prose=context.reply.prose,
+            model_calls=context.draft_calls,
+            discovery=context.discovery,
+            review=context.review,
+            usable=True,
+        )
+        return DraftLineResult("", (record,))
     denied = refusal(12, "discovery_denied", ["discovery"])
     context.reveal_id = None
     context.delivery_text = None
