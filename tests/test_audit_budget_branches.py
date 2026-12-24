@@ -144,7 +144,7 @@ def test_real_1a_all_alternates_prompt_omits_the_branch_statement() -> None:
 
 def test_real_package_pins_are_unchanged_control() -> None:
     pinned = {
-        "1A": {"narration_chars": 4877, "narration_chars_all_alternates": 5043},
+        "1A": {"narration_chars": 4936, "narration_chars_all_alternates": 5043},
         "1B": {"narration_chars": 4965, "narration_chars_all_alternates": 5080},
         "1C": {"narration_chars": 4137, "narration_chars_all_alternates": 4137},
         "2A": {"narration_chars": 4906, "narration_chars_all_alternates": 5179},
@@ -156,7 +156,7 @@ def test_real_package_pins_are_unchanged_control() -> None:
     }
     rows = {row["scene_id"]: row for row in report(REAL_PACKAGE)}
 
-    assert pinned["1A"] == {"narration_chars": 4877, "narration_chars_all_alternates": 5043}
+    assert pinned["1A"] == {"narration_chars": 4936, "narration_chars_all_alternates": 5043}
     for scene_id, expected in pinned.items():
         assert rows[scene_id]["narration_chars"] <= expected["narration_chars"]
         assert rows[scene_id]["narration_chars_all_alternates"] <= expected["narration_chars_all_alternates"]

@@ -232,4 +232,4 @@ def test_more_than_four_eligible() -> None:
     assert "k_sl_1a_c_r2" in {candidate.id for candidate in projection.candidates}
     # 1A laptop reach: b_r1 is excluded while Kristin remains in the kitchen.
     assert len(projection.reveal_universe) == 10
-    assert projection.reveal_universe[-1].id == "k_sl_1a_j_r4"
+    assert projection.reveal_universe[-1].id == "k_sl_1a_n_r1"

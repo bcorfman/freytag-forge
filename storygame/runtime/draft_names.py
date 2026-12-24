@@ -91,9 +91,24 @@ def bind_name(state: RuntimeState, name: str, *, refs: Collection[str] = ()) -> 
     for marker in ("'s ", "’s "):
         marker_index = lowered.find(marker)
         if marker_index > 0:
+            owner_name = name[:marker_index]
             binding = bind_name(state, name[marker_index + len(marker) :], refs=refs)
-            if binding.status == "bound" and binding.entity_id not in known:
-                return NameBinding("unavailable")
+            if binding.status == "bound":
+                if binding.entity_id not in known:
+                    return NameBinding("unavailable")
+                owner_id = world.owner(binding.entity_id)
+                owner_matches = owner_id is None or (
+                    owner_id in world.matching_ids_loose(owner_name)
+                    or _label_key(display_name(state.package, state.facts, world, owner_id)) == _label_key(owner_name)
+                )
+                if not owner_matches:
+                    return NameBinding("unavailable")
+                if owner_id is None:
+                    own_name = world.name(binding.entity_id).casefold()
+                    for own_marker in ("'s ", "’s "):
+                        own_marker_index = own_name.find(own_marker)
+                        if own_marker_index > 0 and _label_key(own_name[:own_marker_index]) != _label_key(owner_name):
+                            return NameBinding("unavailable")
             if binding.status == "ambiguous" and not set(binding.candidates) <= known:
                 return NameBinding("unavailable")
             return binding

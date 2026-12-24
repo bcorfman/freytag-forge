@@ -475,7 +475,7 @@ beats:
     card_read_1a: true
     patrol_return_pressure: true
   say:
-  - text: $player sidesteps the gloved hand and is out the front door before the officer can close it. Behind her his radio starts reading out her description. In the truck, $friend's card opens on the laptop. The files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
+  - text: $player sidesteps the gloved hand and is out the front door before the officer can close it. Behind her he is still shouting into his radio. In the truck, $friend's card opens on the laptop. The files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
     verbatim: true
     when:
       officer_demanded_card: true
@@ -493,7 +493,7 @@ beats:
       patrol_departed: true
     text: Down the street, the patrol car that left is turning back toward $friend's house.
     verbatim: true
-  - text: A second patrol car pulls up outside $friend's house, and the officer's radio answers it with $player's description.
+  - text: A second patrol car pulls up outside $friend's house, and the officer's radio answers it with her truck's license number.
     verbatim: true
     when:
       patrol_in_house: true
