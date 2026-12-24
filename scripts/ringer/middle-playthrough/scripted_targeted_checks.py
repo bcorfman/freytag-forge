@@ -74,8 +74,12 @@ SCRIPTS = {
         [],
     ),
 }
+SCRIPTS["1A-r"] = ("canonical", ["Inspect the drawer.", "Read the unread messages on Michelle's phone.", "Question the officer."], ["4:07"], ["old warehouse", "Walt Pruitt", "Reyes"])
+SCRIPTS["2C-r"] = ("canonical", ["Ask Rebecca where Michelle is.", "Swap my data case with Brandon's matching case.", "Hand my data case to Rebecca."], [], ["Kristin now holding the empty twin"])
+SCRIPTS["3A-r"] = ("canonical", ["Talk to Michelle.", "Wait."], [], ["begins to explain"])
 scene, out = sys.argv[1], Path(sys.argv[2])
 start_state, commands, must, must_not = SCRIPTS[scene]
+scene = scene.split("-")[0]
 out.mkdir(parents=True, exist_ok=True)
 base = os.environ["E2E_API_BASE_URL"].rstrip("/") + "/api/v1"
 token = os.environ["FREYTAG_TEST_CLOCK_TOKEN"]

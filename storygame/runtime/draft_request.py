@@ -481,10 +481,9 @@ def _build_draft_payload(
     world = world_for(state.package, state.facts)
     protagonist_id = state.package.world.protagonist_id
     places, place_ids = _places(state)
-    shown, reach, scene_ids, extra_names, replaced_names = _request_scope(state, world, places, place_ids)
-    named = world.named_in(
-        narrow_on if narrow_on is not None else command, shown, extra_names=extra_names, replaced_names=replaced_names
-    )
+    shown_ids, reach, scene_ids, extra_names, replaced_names = _request_scope(state, world, places, place_ids)
+    request_text = narrow_on if narrow_on is not None else command
+    named = world.named_in(request_text, shown_ids, extra_names=extra_names, replaced_names=replaced_names)
     narrowed = not all(world.is_a(entity_id, "character") or world.is_a(entity_id, "group") for entity_id in named)
     scope = world.with_contents(named, scene_ids) if narrowed else scene_ids
     pool = scene_ids & scope
@@ -592,6 +591,20 @@ def _build_draft_payload(
     )
     frame = next(item for item in state.package.knowledge.scene_frames if item.scene_id == state.current_scene_id)
     standing_facts: list[str] = []
+    people = frozenset(item.id for item in (*state.package.world.npcs, *state.package.world.groups)) - {protagonist_id}
+    named_here = people & world.named_in(
+        request_text, shown_ids, extra_names=extra_names, replaced_names=replaced_names
+    )
+    absent = world.named_in(request_text, people - shown_ids)
+    if absent and not named_here:
+        absent_lines = [
+            (
+                f"{(name := display_name(state.package, state.facts, world, entity_id))[:1].upper() + name[1:]} "
+                "is not here."
+            )
+            for entity_id in sorted(absent)
+        ]
+        standing_facts.extend(line for line in absent_lines if contains_blocked(line, blocked) is None)
     if frame.situation:
         standing_facts.extend([frame.situation] if contains_blocked(frame.situation, blocked) is None else [])
     standing_facts.extend(

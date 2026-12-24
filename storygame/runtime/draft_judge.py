@@ -96,6 +96,46 @@ def judge_draft(
     context = _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_entity_id)
     if isinstance(context, DraftLineResult):
         return context
+    owned_by_handle = {
+        handle: _discovery_owned_moves(context, reveal_id) for handle, reveal_id in prepared.request.handles.items()
+    }
+    owned = set().union(*owned_by_handle.values())
+    claimed_handle = context.reply.discovery
+    if claimed_handle is not None:
+        owned.difference_update(owned_by_handle.get(claimed_handle, ()))
+    world = world_for(prepared.state.package, context.starting.facts)
+    refused_changes = [
+        (index, record)
+        for index, record in enumerate(context.change_result.records)
+        if (
+            _change_field(record, "op") == "place"
+            and _change_field(record, "thing") in owned
+            and (
+                world.is_a(_change_field(record, "to"), "character") or world.is_a(_change_field(record, "to"), "group")
+            )
+        )
+    ]
+    if refused_changes:
+        refused_things = {record["thing"] for _, record in refused_changes}
+        handles = sorted(
+            handle
+            for handle, handle_owned in owned_by_handle.items()
+            if handle != claimed_handle and handle_owned & refused_things
+        )
+        fields = [f"changes.{index}" for index, _ in refused_changes]
+        record = finish_refusal(
+            context.base,
+            stop="piece_failure",
+            refusals=[
+                refusal(12, "find_owns_custody", fields, term=" or ".join(handles)),
+            ],
+            raw_replies=[context.raw],
+            parsed=context.parsed,
+            prose=context.reply.prose,
+            model_calls=context.draft_calls,
+            usable=True,
+        )
+        return DraftLineResult("", (record,))
     if context.review_request is None:
         return _commit(context)
     return _pending_review(context)
@@ -116,9 +156,10 @@ def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
     return _commit(context)
 
 
-def _discovery_owned_moves(context: DraftContext) -> set[str]:
+def _discovery_owned_moves(context: DraftContext, claim_id: str | None = None) -> set[str]:
     package = context.prepared.state.package
-    claim_id = context.prepared.request.handles.get(context.discovery["requested"])
+    if claim_id is None:
+        claim_id = context.prepared.request.handles.get(context.discovery["requested"])
     world = world_for(package, context.prepared.state.facts)
     return {
         effect.move
