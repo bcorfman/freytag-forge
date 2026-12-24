@@ -177,6 +177,15 @@ def _change_field(record, field: str):
 
 def _find_covers_reply(starting, reveal_id, reply, changes) -> bool:
     item = starting.package.knowledge_indexes.by_id[reveal_id]
+    owned = _find_owned_entities(starting, item)
+    return (
+        not reply.additions
+        and not reply.commitments
+        and all(_change_field(record, "thing") in owned for record in changes.records)
+    )
+
+
+def _find_owned_entities(starting, item) -> set[str]:
     owned = {
         effect.move
         for fact in item.establishes
@@ -184,10 +193,30 @@ def _find_covers_reply(starting, reveal_id, reply, changes) -> bool:
         if effect.move
     }
     owned |= set(item.entity_ids) | set(item.reach_entity_ids)
-    return (
-        not reply.additions
-        and not reply.commitments
-        and all(_change_field(record, "thing") in owned for record in changes.records)
+    return owned
+
+
+def _authored_only_reveal_id(prepared, starting, reply, forced_discovery) -> str | None:
+    if reply.discovery is None:
+        return None
+    reveal_id = prepared.request.handles[reply.discovery]
+    item = starting.package.knowledge_indexes.by_id[reveal_id]
+    if not item.authored_only:
+        return None
+    if forced_discovery is None and not explain_reveal(starting, PLAYER_AUDIENCE, item).eligible:
+        return None
+    return reveal_id
+
+
+def _keep_authored_only_changes(starting, reply):
+    invented_names = {value.casefold() for addition in reply.additions for value in (addition.ref, addition.name)}
+    return tuple(
+        change
+        for change in reply.changes
+        if bind_name(starting, change.thing).status == "bound"
+        and not any(
+            value is not None and value.casefold() in invented_names for value in (change.thing, change.by, change.to)
+        )
     )
 
 
@@ -263,6 +292,14 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         )
         reply = replace(reply, discovery=forced_handle)
         reply = replace(reply, additions=_additions_the_changes_use(reply))
+    authored_only_reveal_id = _authored_only_reveal_id(prepared, starting, reply, forced_discovery)
+    if authored_only_reveal_id is not None:
+        reply = replace(
+            reply,
+            additions=(),
+            changes=_keep_authored_only_changes(starting, reply),
+            commitments=(),
+        )
     denied_refs = denied_addition_refs(
         reply.prose,
         reply.additions,
@@ -699,7 +736,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
                 discovery=discovery,
             )
             return DraftLineResult("", (record,))
-        use_authored_observation = (
+        use_authored_observation = item.authored_only or (
             prepared.forced_discovery == reveal_id
             and item.draft_exact_handoff
             and not (changes.records or reply.commitments)

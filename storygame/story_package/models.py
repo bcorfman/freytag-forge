@@ -197,6 +197,7 @@ class KnowledgeDefinition(_Model):
     leak_terms: tuple[str, ...] | None = None
     delivery_text: str | None = None
     draft_exact_handoff: StrictBool = Field(default=False, exclude_if=lambda value: not value)
+    authored_only: StrictBool = Field(default=False, exclude_if=lambda value: not value)
     delivery_variants: tuple[DeliveryVariant, ...] = Field(default=(), exclude_if=lambda value: not value)
     speaker_text: Mapping[str, StrictStr] = Field(
         default_factory=_FrozenSpeakerText, exclude_if=lambda value: not value
@@ -223,6 +224,12 @@ class KnowledgeDefinition(_Model):
             raise ValueError(
                 f"claim {self.id}: draft_exact_handoff requires action evidence, delivery text and earn_when"
             )
+        return self
+
+    @model_validator(mode="after")
+    def authored_only_requires_exact_handoff(self) -> KnowledgeDefinition:
+        if self.authored_only and not self.draft_exact_handoff:
+            raise ValueError(f"claim {self.id}: authored_only requires draft_exact_handoff=true")
         return self
 
     @model_validator(mode="after")

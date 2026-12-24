@@ -1030,6 +1030,7 @@ reveals:
       text: $lines.fingers_find_taped_1a She peels it loose. $lines.evidence_pocketed_1a $lines.friend_knew_where_1a $lines.laptop_out_truck_1a
       earn_when: $lines.drawer_search_1a
       draft_exact_handoff: true
+      authored_only: true
     r2:
       realization_id: SL-1A-E-R2
       intent: $player finds the hidden card while a patrol officer is in the house, and the officer challenges her.
@@ -1066,6 +1067,7 @@ reveals:
       text: $lines.fingers_find_taped_1a She peels it loose, and the tape rasps. $lines.evidence_pocketed_1a $lines.friend_knew_where_1a $lines.laptop_out_truck_1a The officer turns at the sound. "What have you got there?" His hand is already out.
       earn_when: $lines.drawer_search_1a
       draft_exact_handoff: true
+      authored_only: true
     r3:
       realization_id: SL-1A-E-R3
       intent: The patrol forces the card out of hiding when the player has not found it.
