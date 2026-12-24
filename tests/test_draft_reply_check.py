@@ -213,7 +213,8 @@ def test_please_plug_the_card_is_granted_without_a_review(monkeypatch):
 
     assert result.records[0].outcome == "committed"
     assert result.records[0].discovery.granted is True
-    assert "Kristin plugs the memory card into the laptop." in result.published
+    assert result.published.startswith("The card holds Michelle's saved files and a damaged recording.")
+    assert "Kristin plugs the memory card into the laptop." not in result.published
     assert [request.kind for request in fake.requests] == ["draft"]
 
     state = _card_state()
