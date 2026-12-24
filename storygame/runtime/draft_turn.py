@@ -60,7 +60,7 @@ from storygame.runtime.engine_text import (
     fixed_actor_name,
     fixed_article_name,
 )
-from storygame.runtime.reference_resolution import Clarification, answer_option
+from storygame.runtime.reference_resolution import Clarification, answer_option, rewrite_owner_aware_command
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import PendingReferenceQuestion, RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.world_model import world_for, world_schema_for
@@ -251,6 +251,7 @@ def _prepare_piece(
         line_index=line_index,
         answered=answered,
     )
+    payload = {**payload, "command": rewrite_owner_aware_command(setup_state, piece)}
     request = DraftRequest(
         kind="draft",
         piece=piece_index,

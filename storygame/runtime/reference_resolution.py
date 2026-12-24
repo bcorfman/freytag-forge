@@ -42,6 +42,7 @@ class _NounMatch:
     start: int
     end: int
     entity_ids: tuple[str, ...]
+    candidate_entity_ids: tuple[str, ...]
 
 
 _STOPWORDS = frozenset(
@@ -170,6 +171,7 @@ def _noun_matches(state: RuntimeState, command: str) -> tuple[_NounMatch, ...]:
             continue
         match = re.search(rf"(?<!\w){re.escape(noun)}(?!\w)", rest, re.IGNORECASE)
         if match:
+            candidate_entity_ids = tuple(sorted(entity_ids))
             if len(entity_ids) > 1:
                 owned_ids = {entity_id for entity_id in entity_ids if world.owner(entity_id) == protagonist_id}
                 preceding_words = _tokens(command[: match.start()])
@@ -179,15 +181,34 @@ def _noun_matches(state: RuntimeState, command: str) -> tuple[_NounMatch, ...]:
                     entity_ids = owned_ids or entity_ids
                 elif owned_ids and len(owned_ids) < len(entity_ids):
                     entity_ids = set(entity_ids) - owned_ids
-            matches.append(_NounMatch(noun, match.start(), match.end(), tuple(sorted(entity_ids))))
+            matches.append(
+                _NounMatch(
+                    noun,
+                    match.start(),
+                    match.end(),
+                    tuple(sorted(entity_ids)),
+                    candidate_entity_ids,
+                )
+            )
     return tuple(sorted(matches, key=lambda match: (match.start, match.noun)))
 
 
-def _replace_matches(command: str, matches: tuple[_NounMatch, ...], replacements: dict[str, str]) -> str:
+def _replace_matches(
+    command: str,
+    matches: tuple[_NounMatch, ...],
+    replacements: dict[str, str],
+    *,
+    replace_articles: bool = False,
+) -> str:
     selected = [match for match in matches if match.noun in replacements]
     result = command
     for match in sorted(selected, key=lambda item: item.start, reverse=True):
-        result = f"{result[: match.start]}{replacements[match.noun]}{result[match.end :]}"
+        start = match.start
+        if replace_articles:
+            prefix = re.search(r"(?<!\w)(?:my|the|a|an)\s+$", result[:start], re.IGNORECASE)
+            if prefix:
+                start = prefix.start()
+        result = f"{result[:start]}{replacements[match.noun]}{result[match.end :]}"
     return result
 
 
@@ -251,6 +272,25 @@ def _answer_option(clarification: Clarification, answer: str) -> tuple[str, str]
 
 def answer_option(clarification: Clarification, answer: str) -> tuple[str, str] | None:
     return _answer_option(clarification, answer)
+
+
+def rewrite_owner_aware_command(state: RuntimeState, command: str) -> str:
+    """Rewrite only ownership-narrowed shared nouns for the model request."""
+
+    result = resolve_references(state, command)
+    if result.question is not None:
+        return command
+
+    matches = _noun_matches(state, command)
+    things = {thing.entity_id: thing for thing in _scene_things(state)}
+    replacements = {
+        match.noun: things[match.entity_ids[0]].name
+        for match in matches
+        if len(match.candidate_entity_ids) > 1
+        and len(match.entity_ids) == 1
+        and match.entity_ids != match.candidate_entity_ids
+    }
+    return _replace_matches(command, matches, replacements, replace_articles=True)
 
 
 def resolve_references(
