@@ -612,6 +612,6 @@ def test_nudge_text_normal_search_earns_fact_and_moves_normally(tmp_path: Path) 
 
     assert _has_fact(state, "brass_key_found")
     assert state.current_scene_id == "1B"
-    assert result.published.startswith("Ada finds the brass key. Ada finds the brass key.")
+    assert result.published.startswith("Ada finds the brass key. Ada carries the lantern into the lamp room.")
     assert NUDGE not in result.published
     assert "keeps it safe" not in result.published
