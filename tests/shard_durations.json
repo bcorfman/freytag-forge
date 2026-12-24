@@ -551,6 +551,7 @@
     "tests/test_3a_idle_lines.py": 12.84,
     "tests/test_request_shown_trim.py": 4.86,
     "tests/test_narrowed_idle_lines.py": 6.84,
-    "tests/test_quiet_turn_beats.py": 50.11
+    "tests/test_quiet_turn_beats.py": 50.11,
+    "tests/test_already_shown_elsewhere_lines.py": 2.36
   }
 }
