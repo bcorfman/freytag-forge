@@ -77,6 +77,80 @@ SCRIPTS = {
 SCRIPTS["1A-r"] = ("canonical", ["Inspect the drawer.", "Read the unread messages on Michelle's phone.", "Question the officer."], ["4:07"], ["old warehouse", "Walt Pruitt", "Reyes"])
 SCRIPTS["2C-r"] = ("canonical", ["Ask Rebecca where Michelle is.", "Swap my data case with Brandon's matching case.", "Hand my data case to Rebecca."], [], ["Kristin now holding the empty twin"])
 SCRIPTS["3A-r"] = ("canonical", ["Talk to Michelle.", "Wait."], [], ["begins to explain"])
+SCRIPTS["3A-q"] = ("canonical", ["Wait.", "Wait.", "Wait.", "Wait.", "Talk to Michelle.", "Wait."], ["tight embrace", "Roll call"], [])
+SCRIPTS["1A-p"] = ("canonical", ["Go to the truck."] + ["Wait."] * 9 + ["Drive to the park."], ["pulls away from the curb"], [])
+SCRIPTS["1A-x1"] = ("canonical", [
+    "Look closely at Michelle's workstation.",
+    "Examine the back door.",
+    "Pull open Michelle's drawer.",
+    "Close Michelle's drawer.",
+    "Search the gap under Michelle's drawer.",
+    "Read the text on Michelle's phone.",
+    "Go out to my truck.",
+    "Plug Michelle's memory card into my laptop.",
+    "Talk to Walt.",
+    "Listen to the emergency broadcast on my truck radio.",
+    "Look at the front gate.",
+    "Drive to the park.",
+    "Drive to the park.",
+], ["4:07am", "pulls away from the curb", "Other patrols are checking parked vehicles", "turning back toward"],
+   ["still in one stack", "still parked", "Michelle's laptop", "Reyes"])
+
+SCRIPTS["1A-x2"] = ("canonical", [
+    "Call out for Michelle.",
+    "Look closely at the manuscript pages.",
+    "Look closely at the lake photograph.",
+    "Open the refrigerator.",
+    "Read the text on Michelle's phone.",
+    "Listen at the front door.",
+    "Watch the officer.",
+    "Listen to the officer's questions about Michelle's research.",
+    "Reach into the gap under Michelle's drawer.",
+    "Put the memory card in my pocket.",
+    "Look out the front window.",
+    "Go out to my truck.",
+    "Drive to the park.",
+], ["rams it back", "What have you got there?", "description that is hers", "stops searching the house"],
+   ["still in one stack", "still parked", "Michelle's laptop", "Reyes"])
+
+SCRIPTS["1A-x3"] = ("canonical", [
+    "Examine the back door.",
+    "Close Michelle's drawer.",
+    "Search the gap under Michelle's drawer.",
+    "Go out to my truck.",
+    "Get in my truck.",
+    "Plug Michelle's memory card into my laptop.",
+    "Talk to Walt.",
+    "Turn on my truck radio.",
+    "Drive to the park.",
+    "Get back in the truck.",
+    "Drive to the park.",
+    "Watch the street.",
+    "Drive to the park.",
+], ["The patrol is still at the house", "The officer comes out of the house, and the patrol pulls away from the curb", "Other patrols are checking parked vehicles"],
+   ["still in one stack", "still parked", "patrol car is still", "Michelle's laptop"])
+
+SCRIPTS["1A-x4"] = ("canonical", [
+    "Look around the kitchen.",
+    "Call Michelle on my phone.",
+    "Read the unread messages on Michelle's phone.",
+    "Go into the back yard.",
+    "Open the refrigerator.",
+    "Ask Walt about Michelle.",
+    "Make a cup of coffee.",
+    "Ask the officer what happened to Michelle.",
+    "Hide in the back hall.",
+    "Leave through the back door.",
+    "Climb over the fence.",
+    "Look under the kitchen table.",
+    "Pick up Michelle's reading glasses.",
+], ["4:07am", "pulls away from the curb"],
+   ["still in one stack", "kitchen table", "Michelle's laptop", "Michelle answers"])
+
+SCRIPTS["1A-x5"] = ("canonical", ["Look around the kitchen."] + ["Wait."] * 12,
+   ["stopped rising", "eyes go to the back door", "lemon cake", "rams it back", "white corner flicks", "pulls away from the curb", "something small and white", "turning back toward"],
+   ["still in one stack", "Michelle's laptop", "still parked"])
+
 scene, out = sys.argv[1], Path(sys.argv[2])
 start_state, commands, must, must_not = SCRIPTS[scene]
 scene = scene.split("-")[0]
