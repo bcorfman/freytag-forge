@@ -219,7 +219,7 @@ def _prepare_piece(
     setup_state.last_turn_delivery = TurnDelivery()
     setup_state.turn_index += 1
     setup_engine = RuntimeEngine(setup_state, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
-    setup_engine._activate_pacing(realize_complications=True, defer_guarded_events=True)
+    setup_engine._activate_pacing(realize_complications=True, defer_guarded_events=True, hold_text_beats=True)
     setup_state.last_turn_delivery = setup_state.last_turn_delivery.model_copy(
         update={
             "cue_fact_id": setup_state.staged_cue_fact_id,

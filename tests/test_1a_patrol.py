@@ -110,6 +110,7 @@ def test_scene_1a_patrol_return_uses_default_without_departure() -> None:
     state.facts.assert_fact(Fact(predicate="patrol_return_pressure", subject="story", value="true"))
 
     engine = RuntimeEngine(state, _neutral_provider)
+    engine._activate_pacing()
     engine.turn("Wait and observe.")
 
     assert state.last_turn_delivery.complication_text == DEFAULT_RETURN_TEXT

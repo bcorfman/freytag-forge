@@ -475,7 +475,7 @@ beats:
     home_search_window_narrowing: true
   say:
   - text: Other patrols are checking parked vehicles down the block.
-    verbatim: false
+    verbatim: true
 - id: card_glimpse_1a
   at_turn: 9
   when:

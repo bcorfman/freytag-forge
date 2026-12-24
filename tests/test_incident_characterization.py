@@ -122,6 +122,7 @@ def test_loader_rejects_pacing_event_beyond_scene_min_turns(tmp_path: Path) -> N
 def test_rejected_turn_restores_security_pacing_then_accepted_turn_fires_it() -> None:
     state = _scene_1c_state()
     state.turn_index = 4
+    RuntimeEngine(state, lambda _: {"segments": []})._activate_pacing()
     before = state.snapshot()
 
     def rejected(_input: str) -> dict[str, object]:
@@ -136,7 +137,7 @@ def test_rejected_turn_restores_security_pacing_then_accepted_turn_fires_it() ->
     result = accepted.turn("Inspect the loading docks.")
     assert "transfer_window_1c" in state.fired_event_ids
     assert Fact(predicate="transfer_window_missed", subject="story", value="true") in state.facts.asserted
-    assert state.last_turn_delivery.complication_text == story_text("beat:van_arrives_1c.say[0].text")
+    assert state.last_turn_delivery.complication_text == story_text("beat:transfer_window_1c.say[0].text")
     assert all("transfer line goes dark" not in segment.text for segment in result.segments)
 
 

@@ -539,6 +539,9 @@
     "tests/test_1a_one_officer.py": 0.12,
     "tests/test_recovery_beats_respect_earned_outcomes.py": 2.06,
     "tests/test_swap_and_sweep_facts.py": 0.42,
-    "tests/test_run3_names_and_voice.py": 1.09
+    "tests/test_run3_names_and_voice.py": 1.09,
+    "tests/test_granted_find_drops_the_fallback.py": 0.67,
+    "tests/test_timed_lines_never_lose_their_text.py": 4.01,
+    "tests/test_timed_lines_print_and_people_stay_listed.py": 1.07
   }
 }

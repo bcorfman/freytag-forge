@@ -93,6 +93,7 @@ def test_hiding_the_case_is_not_the_name_choice() -> None:
 
 def _complication_at(turn: int, facts: tuple[str, ...]) -> str:
     state, engine = scene_engine(PACKAGE, "2B", true_facts=facts, turn_index=turn - 1)
+    engine._activate_pacing()
     engine.turn("Wait.")
     return state.last_turn_delivery.complication_text or ""
 

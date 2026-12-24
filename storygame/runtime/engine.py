@@ -434,7 +434,7 @@ class RuntimeEngine(CanonicalEventMixin):
 
         self._record_turn(proposal)
         self._advance_pacing(proposal.narrative_seconds if clock_seconds is None else clock_seconds)
-        self._activate_pacing(realize_complications=True)
+        self._activate_pacing(realize_complications=True, hold_text_beats=True)
         if (
             self.state.last_turn_delivery.complication_verbatim
             and self.state.last_turn_delivery.complication_text
@@ -451,9 +451,9 @@ class RuntimeEngine(CanonicalEventMixin):
         canonical_segments = (
             self._apply_canonical_route_events() if not (canonical_event_id and proposal.transition) else ()
         )
-        self._activate_pacing()
+        self._activate_pacing(hold_text_beats=True)
         entry_segments = self._apply_authored_transition()
-        self._activate_pacing()
+        self._activate_pacing(hold_text_beats=True)
         if self._unresolved_incident():
             resolution_segments, deadline_event_ids = (), ()
         else:
@@ -674,7 +674,7 @@ class RuntimeEngine(CanonicalEventMixin):
                         "capture_issues": tuple(capture_record.get("issues", ())),
                     }
                 )
-            self._activate_pacing(realize_complications=True, defer_guarded_events=True)
+            self._activate_pacing(realize_complications=True, defer_guarded_events=True, hold_text_beats=True)
             self.state.last_turn_delivery = self.state.last_turn_delivery.model_copy(
                 update={
                     "cue_fact_id": self.state.staged_cue_fact_id,
@@ -1438,7 +1438,7 @@ class RuntimeEngine(CanonicalEventMixin):
             refusal_segment = None
         self._record_turn(pending)
         self._advance_pacing(pending.narrative_seconds)
-        self._activate_pacing(realize_complications=True)
+        self._activate_pacing(realize_complications=True, hold_text_beats=True)
         if (
             self.state.last_turn_delivery.complication_verbatim
             and self.state.last_turn_delivery.complication_text
@@ -1453,9 +1453,9 @@ class RuntimeEngine(CanonicalEventMixin):
                 }
             )
         canonical_segments = self._apply_canonical_route_events()
-        self._activate_pacing()
+        self._activate_pacing(hold_text_beats=True)
         entry_segments = self._apply_authored_transition()
-        self._activate_pacing()
+        self._activate_pacing(hold_text_beats=True)
         if canonical_segments or entry_segments:
             pending = pending.model_copy(
                 update={"segments": (*pending.segments, *canonical_segments, *(entry_segments or ()))}
@@ -1515,7 +1515,13 @@ class RuntimeEngine(CanonicalEventMixin):
             return (bridge, *entry)
         return None
 
-    def _activate_pacing(self, *, realize_complications: bool = False, defer_guarded_events: bool = False) -> None:
+    def _activate_pacing(
+        self,
+        *,
+        realize_complications: bool = False,
+        defer_guarded_events: bool = False,
+        hold_text_beats: bool = False,
+    ) -> None:
         """Activate only package-declared, scene-bound optional storylets."""
 
         turns_since_entry = self.state.turn_index - self.state.scene_entered_at_turn
@@ -1568,6 +1574,16 @@ class RuntimeEngine(CanonicalEventMixin):
                 # The pre-narration pass also defers authored trailing events.
                 if defer_guarded_events and (
                     event.trailing or any(predicate.equals is False for predicate in event.when)
+                ):
+                    continue
+                if (
+                    hold_text_beats
+                    and self._beat_has_text_now(event)
+                    and (
+                        not realize_complications
+                        or self.state.last_turn_delivery.complication_text is not None
+                        or self._earlier_text_beat_due(event, turns_since_entry)
+                    )
                 ):
                     continue
                 realization = None
@@ -1674,6 +1690,27 @@ class RuntimeEngine(CanonicalEventMixin):
             self.state.staged_handoff_fact_ids = missing or self._bridge_missing_fact_ids()
         elif unresolved_incident is not None or not self._escalation_eligible():
             self.state.staged_handoff_fact_ids = ()
+
+    def _beat_has_text_now(self, event) -> bool:
+        return event.where is None and any(
+            all(self._predicate_matches(p) for p in candidate.when) for candidate in event.realizations
+        )
+
+    def _earlier_text_beat_due(self, event, turns_since_entry: int) -> bool:
+        """True when another unfired beat of this scene with text is due and scheduled before this one."""
+        events = self.state.package.pacing.events
+        order = {item.id: index for index, item in enumerate(events)}
+        rank = (event.at_turn, order[event.id])
+        return any(
+            other.id != event.id
+            and other.scene_id == self.state.current_scene_id
+            and other.id not in self.state.fired_event_ids
+            and turns_since_entry >= other.at_turn
+            and (other.at_turn, order[other.id]) < rank
+            and all(self._predicate_matches(p) for p in other.when)
+            and self._beat_has_text_now(other)
+            for other in events
+        )
 
     def _cue_reveal_available(self, fact_id: str) -> bool:
         """Return whether a scene reveal that establishes a cue fact can be earned; spent costs cannot re-cue."""

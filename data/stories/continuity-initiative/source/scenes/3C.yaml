@@ -359,14 +359,14 @@ beats:
     text: Water seeps under the outer doors. With $theorist's name scraped off the case, nothing in it says who built $secret_system.
     verbatim: true
   - text: Water seeps under the outer doors. $antagonist.first's emergency deluge is becoming real.
-    verbatim: false
+    verbatim: true
 - id: evacuation_window_3c
   at_turn: 14
   sets:
     evacuation_window_missed: true
   say:
   - text: The surge is on them.
-    verbatim: false
+    verbatim: true
   delivers:
   - k_sl_3c_h_route_effects
 - id: evacuation_recovery_3c
@@ -388,7 +388,7 @@ beats:
     evacuation_recovery_ready: true
   say:
   - text: The surge is building at the barrier and the pumps.
-    verbatim: false
+    verbatim: true
   when:
     evacuation_window_missed: true
     barrier_held: false
@@ -405,7 +405,7 @@ beats:
     text: $lines.routes_closing_3c $executive gave $player the locations, but $player left without a copy of her marked site list.
     verbatim: true
   - text: $lines.routes_closing_3c The remaining routes are narrowing fast.
-    verbatim: false
+    verbatim: true
 reveals:
 - id: sl_3c_a
   storylet_id: SL-3C-A
