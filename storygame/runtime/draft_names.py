@@ -87,6 +87,16 @@ def bind_name(state: RuntimeState, name: str, *, refs: Collection[str] = ()) -> 
         return NameBinding("bound", entity_id=next(iter(short_matches)))
     if short_matches:
         return NameBinding("ambiguous", candidates=tuple(sorted(short_matches)))
+    lowered = name.casefold()
+    for marker in ("'s ", "’s "):
+        marker_index = lowered.find(marker)
+        if marker_index > 0:
+            binding = bind_name(state, name[marker_index + len(marker) :], refs=refs)
+            if binding.status == "bound" and binding.entity_id not in known:
+                return NameBinding("unavailable")
+            if binding.status == "ambiguous" and not set(binding.candidates) <= known:
+                return NameBinding("unavailable")
+            return binding
     return NameBinding("unavailable")
 
 

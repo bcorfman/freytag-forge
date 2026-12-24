@@ -558,6 +558,10 @@
     "tests/test_exit_turn_drops_missing_name_line.py": 3.03,
     "tests/test_people_elsewhere_lines.py": 0.27,
     "tests/test_repeatable_claim_regrant.py": 2.67,
-    "tests/test_repeatable_hold_window.py": 1.88
+    "tests/test_repeatable_hold_window.py": 1.88,
+    "tests/test_1a_complete_fixes.py": 7.5,
+    "tests/test_delivery_text_nesting.py": 0.01,
+    "tests/test_people_elsewhere_endings.py": 0.09,
+    "tests/test_reply_move_then_act.py": 2.84
   }
 }

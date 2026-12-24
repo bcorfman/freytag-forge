@@ -390,7 +390,7 @@ beats:
     patrol_in_house: true
     officer_entered_house: true
   say:
-  - text: The front door opens. An officer walks in and heads straight for $friend's workstation.
+  - text: The front door opens. An officer walks in, looks $player over, and checks her against a printed list. Whatever he finds there, he lets her be and heads straight for $friend's workstation.
     verbatim: true
     elsewhere: An officer opens $friend's front door and walks inside, toward the kitchen.
   when:
@@ -431,9 +431,9 @@ beats:
   say:
   - when:
       officer_demanded_card: true
-    text: The officer's radio crackles with a description that is hers. He backs out through the front door, eyes on her the whole way, and the patrol pulls away from the curb.
+    text: The officer's radio barks an urgent call, and he swears under his breath. "Don't leave, ma'am. I'll be back for that." On his way out, $player hears him stop at her truck and read its license number into his radio, one letter at a time. Then the patrol pulls away from the curb.
     verbatim: true
-    elsewhere: The officer comes out of the house as his radio crackles with a description that is hers. He walks to the patrol car with his eyes on her the whole way, and the patrol pulls away from the curb.
+    elsewhere: The officer comes out of the house as his radio barks an urgent call. He stops beside her truck, reads its license number into his radio, and looks straight at her. "Don't leave, ma'am. I'll be back for that." Then the patrol pulls away from the curb.
   - when:
       officer_entered_house: true
     text: The officer's radio crackles. He gives the kitchen one last look, walks out the front door, and the patrol pulls away from the curb.
@@ -456,7 +456,7 @@ beats:
   say:
   - text: Something clatters at the workstation. The drawer has sagged open in its frame, and something small and white lies on the floor beneath it. $player pockets it and runs for her truck. Down the block, the patrols checking parked cars are getting closer. On her laptop the files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
     verbatim: true
-    elsewhere: Something clatters inside $friend's house. $player goes back in and finds the workstation drawer sagged open in its frame, with something small and white on the floor beneath it. She pockets it and runs for her truck. Down the block, the patrols checking parked cars are getting closer. On her laptop the files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
+    elsewhere: Something clatters inside $friend's house. By the time $player reaches the workstation, the drawer has sagged open in its frame, and something small and white lies on the floor beneath it. She pockets it and runs for her truck. Down the block, the patrols checking parked cars are getting closer. On her laptop the files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
   delivers:
   - k_card_fell_1a
   where: friend_home
@@ -795,6 +795,7 @@ reveals:
         friend_warning_known: true
       text: "$player turns up the truck radio. A man's voice, calm and certain, reads the emergency statement and signs off as the $loop_voice.office. It runs on a loop: a few minutes later it begins again. Two passes by $player's watch: the same ninety seconds, word for word, down to the same breath before he signs off."
       earn_when: listens to the emergency broadcast on the truck radio long enough to catch it repeating
+      draft_exact_handoff: true
 - id: sl_1a_i
   storylet_id: SL-1A-I
   title: The Neighbor at the Fence
@@ -1647,7 +1648,7 @@ exit:
   needs:
   - item: key_evidence
     relation: exists
-  bridge: $player starts the truck and heads for the park, avoiding checkpoints and emergency patrols.
+  bridge: $player heads for the park by the back streets, avoiding checkpoints and emergency patrols.
 order:
   storylets:
   - SL-1A-A

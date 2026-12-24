@@ -68,16 +68,29 @@ claims:
     - broadcast loop confirmed
     action_evidence:
     - - listen
+      - listen to
       - hear
       - turn up
+      - turn on
+      - switch on
+      - tune
+      - tune in
+      - tune to
+      - tune into
     - - radio
       - broadcast
-    - - time
-      - timed
-      - watch
-      - repeat
-      - second pass
-      - two passes
+      - truck radio
+      - my radio
+      - my truck radio
+      - emergency broadcast
+      - emergency radio
+      - radio broadcast
+      - broadcast on my truck radio
+      - emergency broadcast on my truck radio
+      - emergency broadcast on the radio
+      - emergency broadcast on radio
+      - broadcast on the radio
+      - broadcast on radio
     must_convey:
     - - radio
       - broadcast
