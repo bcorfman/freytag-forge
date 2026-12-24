@@ -19,6 +19,7 @@ participants:
 items:
 - key_evidence
 - friend_phone
+- player_phone
 - player_laptop
 - friend_drawer
 - workstation_chair
@@ -132,6 +133,8 @@ facts:
     purpose: $player has read $friend's 4:07am text on her phone.
   player_calls_read:
     purpose: $player has seen her own unanswered calls to $friend on the phone.
+  player_called_friend:
+    purpose: $player has called $friend's number and heard her phone answer.
   drawer_opened:
     purpose: $player has opened $friend's workstation drawer.
   officer_watched_text:
@@ -315,6 +318,9 @@ placements:
     parent: friend_drawer
   drawer_spare_batteries:
     parent: friend_drawer
+  player_phone:
+    parent: player
+    text: in $player's pocket
 beats:
 - id: friend_tea_cools_1a
   at_turn: 3
@@ -963,6 +969,39 @@ reveals:
         friend_text_read: true
       text: Below the text, $player's own calls to $friend fill the log, one after another, and none of them were answered.
       earn_when: checks the call log on $friend's phone
+    r4:
+      realization_id: SL-1A-J-R4
+      intent: $player calls $friend's number and hears $friend's phone answer for her.
+      commits:
+        player_called_friend: true
+      helps_exit: []
+      from_outline:
+      - 1A.2
+      claim_id: k_sl_1a_j_r4
+      says: $player called $friend, and the phone answered for her.
+      entities:
+      - player
+      - friend_phone
+      reach:
+      - friend_phone
+      relevance:
+        entity_ids:
+        - friend_phone
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: true
+      when: {}
+      text: $player calls $friend. This time the call goes through, and $friend's phone starts to buzz. It is the only answer she gets. Wherever $friend is now, she does not have it. $player ends the call.
+      earn_when: calls $friend
+      draft_exact_handoff: true
+      text_when:
+      - when:
+        - patrol_in_house
+        text: $player calls $friend. This time the call goes through, and $friend's phone starts to buzz, loud in the quiet house. The officer turns toward the sound, and he is still looking at the phone when $player ends the call.
 - id: sl_1a_e
   storylet_id: SL-1A-E
   title: The KMS Mark

@@ -300,6 +300,10 @@ items:
     - phone
     use_held: true
     description: $player has known its passcode for years.
+  player_phone:
+    name: $player's phone
+    owner: player
+    description: It unlocks when it recognizes her face.
   player_laptop:
     name: $player's laptop
     use_seated: true

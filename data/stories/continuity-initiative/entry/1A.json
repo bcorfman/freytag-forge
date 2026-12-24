@@ -430,6 +430,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "player_phone",
+        "value": "player"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "player_truck",
         "value": "outside_house"
       },
@@ -594,6 +600,12 @@
         "predicate": "wk_place_text",
         "subject": "player_laptop",
         "value": "on the center console of Kristin's truck"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "player_phone",
+        "value": "in Kristin's pocket"
       },
       {
         "object": null,
@@ -840,6 +852,12 @@
         "predicate": "wk_relation",
         "subject": "player_laptop",
         "value": "on"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "player_phone",
+        "value": "carried_by"
       },
       {
         "object": null,

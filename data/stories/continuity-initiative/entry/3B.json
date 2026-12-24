@@ -1253,6 +1253,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "player_phone",
+        "value": "player"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "player_watch",
         "value": "friend"
       },
@@ -1471,6 +1477,12 @@
         "predicate": "wk_place_text",
         "subject": "officer",
         "value": "at Michelle's workstation"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "player_phone",
+        "value": "in Kristin's pocket"
       },
       {
         "object": null,
@@ -1813,6 +1825,12 @@
         "predicate": "wk_relation",
         "subject": "player",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "player_phone",
+        "value": "carried_by"
       },
       {
         "object": null,
