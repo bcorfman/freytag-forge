@@ -550,6 +550,7 @@
     "tests/test_find_owns_custody.py": 1.76,
     "tests/test_3a_idle_lines.py": 12.84,
     "tests/test_request_shown_trim.py": 4.86,
-    "tests/test_narrowed_idle_lines.py": 6.84
+    "tests/test_narrowed_idle_lines.py": 6.84,
+    "tests/test_quiet_turn_beats.py": 50.11
   }
 }

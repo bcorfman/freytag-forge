@@ -262,6 +262,7 @@ beats:
     detention_lockdown_spreading: false
     detention_uprising_started: false
   where: detention_level
+  waits_for_quiet_turn: true
 - id: runner_report_3a
   at_turn: 3
   sets:
@@ -276,6 +277,7 @@ beats:
     detention_lockdown_spreading: false
     detention_uprising_started: false
   where: detention_level
+  waits_for_quiet_turn: true
 - id: loop_word_3a
   at_turn: 4
   sets:
@@ -291,6 +293,7 @@ beats:
     detention_lockdown_spreading: false
     detention_uprising_started: false
   where: detention_level
+  waits_for_quiet_turn: true
 - id: blocks_numbered_3a
   at_turn: 5
   sets:
@@ -302,6 +305,7 @@ beats:
     detention_lockdown_spreading: false
     detention_uprising_started: false
   where: detention_level
+  waits_for_quiet_turn: true
 - id: theorist_eyes_reader_3a
   at_turn: 6
   sets:
@@ -317,6 +321,7 @@ beats:
     detention_lockdown_spreading: false
     detention_uprising_started: false
   where: detention_level
+  waits_for_quiet_turn: true
 - id: teams_done_counting_3a
   at_turn: 7
   sets:
@@ -336,6 +341,7 @@ beats:
     detention_lockdown_spreading: false
     detention_uprising_started: false
   where: detention_level
+  waits_for_quiet_turn: true
 - id: override_deadline_3a
   at_turn: 9
   sets:
@@ -392,6 +398,7 @@ beats:
     signal_window_missed: false
     detention_uprising_started: false
   where: detention_level
+  waits_for_quiet_turn: true
 - id: treatment_wing_sealed_3a
   at_turn: 10
   when:

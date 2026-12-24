@@ -55,8 +55,10 @@ def test_canonical_path_is_deterministic_at_every_scene_entry(canonical_entries:
 def test_canonical_entry_facts_are_a_strict_subset_of_thorough(canonical_entries: list[RuntimeState]) -> None:
     canonical = canonical_entries
     thorough = _entry_states("thorough")
-    canonical_facts = [_true_story_facts(state) for state in canonical]
-    thorough_facts = [_true_story_facts(state) for state in thorough]
+    # A beat flagged waits_for_quiet_turn fires only on a turn without a find, so a thorough player can miss it.
+    held = {effect.fact_id for event in PACKAGE.pacing.events if event.waits_for_quiet_turn for effect in event.effects}
+    canonical_facts = [_true_story_facts(state) - held for state in canonical]
+    thorough_facts = [_true_story_facts(state) - held for state in thorough]
 
     assert all(left <= right for left, right in zip(canonical_facts, thorough_facts, strict=True))
     assert any(left < right for left, right in zip(canonical_facts, thorough_facts, strict=True))
