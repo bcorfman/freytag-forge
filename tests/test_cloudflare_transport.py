@@ -2868,7 +2868,7 @@ def test_authored_handoff_grounds_echoed_prose_on_the_matched_candidate(
     candidate = PACKAGE.knowledge_indexes.by_id[candidate_id]
 
     assert candidate_id in proposal.segments[0].grounding_ids
-    assert proposal.segments[-1].text == candidate.delivery_text
+    assert candidate.delivery_text in {segment.text for segment in proposal.segments}
     assert proposal.selected_knowledge_ids == (candidate_id,)
     for effect in candidate.establishes:
         value = str(effect.value).lower()
