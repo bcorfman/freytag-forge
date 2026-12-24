@@ -196,6 +196,20 @@ facts:
     purpose: $friend and $player met only in the last rush of the lockdown and owe each other a longer reunion.
   signal_last_call_given:
     purpose: $friend has made the last call for the signal and is waiting on $player.
+  loop_word_noticed:
+    purpose: The captives have all looked up at the same spot in the facility message, and $theorist saw it.
+  tag_hidden_seen:
+    purpose: A captive beside $player has hidden the transfer date on the tag on his wrist.
+  blocks_numbered:
+    purpose: The armored teams have walked the row reading each holding block number aloud.
+  runner_report_heard:
+    purpose: The runner has come back from the treatment-wing door with word that a second team guards the official.
+  theorist_eyes_reader:
+    purpose: $theorist has been caught staring at the door reader at the top of the block.
+  teams_done_counting:
+    purpose: The armored teams have stopped walking the row, and the block is waiting for the lockdown.
+  sealed_block_still_listening:
+    purpose: The captives in a sealed block are still holding a radio to the door so the loop reaches them.
 placements:
   override_codes:
     parent: senior_official
@@ -236,6 +250,98 @@ placements:
     parent: detention_level
     text: waiting near the treatment-wing door
 beats:
+- id: tag_hidden_3a
+  at_turn: 2
+  sets:
+    tag_hidden_seen: true
+  say:
+  - text: One of the captives near $player keeps tugging a long sleeve down over the plastic tag on his wrist, as if the date stamped on it cannot come true while nobody reads it.
+    verbatim: true
+  when:
+    detention_lockdown_spreading: false
+    detention_uprising_started: false
+  where: detention_level
+- id: runner_report_3a
+  at_turn: 3
+  sets:
+    runner_report_heard: true
+  say:
+  - when:
+      military_override_codes_available: true
+    text: $friend's runner slips back from the treatment-wing door and is gone again in the same breath. "They have put a second team on his corridor," $friend tells $player. "What he gave you is the last thing coming out of that wing."
+    verbatim: true
+  - when:
+      official_believes: true
+    text: $friend's runner slips back from the treatment-wing door and bends to her ear. "He is asking for you," $friend tells $player. "And they have put a second team on his corridor. Do not make him ask twice."
+    verbatim: true
+  - text: $friend's runner slips back from the treatment-wing door, bends to her ear and is gone again. "A second team on his corridor now," $friend tells $player. "Whatever we do about him, we do it soon."
+    verbatim: true
+  when:
+    friend_reached: true
+    friend_sighted: false
+    detention_lockdown_spreading: false
+    detention_uprising_started: false
+  where: detention_level
+- id: loop_word_3a
+  at_turn: 4
+  sets:
+    loop_word_noticed: true
+  say:
+  - when:
+      radio_loop_known: true
+    text: Every captive in the row lifts their eyes at the same spot in the facility's message, just for a second, then looks down again. $theorist saw it too. "One word," he whispers. "Your friend hid an uprising within their own announcement. I spent years shouting on the internet. I have been doing this wrong."
+    verbatim: true
+  - text: Every captive in the row lifts their eyes at the same spot in the facility's message, just for a second, then looks down again. $theorist saw it too. "They all moved on one word," he whispers. "Either that is a signal, or I have finally been right about something. I honestly do not know which one scares me more."
+    verbatim: true
+  when:
+    detention_lockdown_spreading: false
+    detention_uprising_started: false
+  where: detention_level
+- id: blocks_numbered_3a
+  at_turn: 5
+  sets:
+    blocks_numbered: true
+  say:
+  - text: Out on the floor the armored teams change shift at the far doors without leaving a gap. Then one of them starts walking the row, reading the number over each holding block aloud. "Roll call," $theorist murmurs. "Except they are calling the doors, not the people. That is never good news for the people."
+    verbatim: true
+  when:
+    detention_lockdown_spreading: false
+    detention_uprising_started: false
+  where: detention_level
+- id: theorist_eyes_reader_3a
+  at_turn: 6
+  sets:
+    theorist_eyes_reader: true
+  say:
+  - when:
+      checkpoint_opened: true
+    text: $theorist stands with his back to the door reader at the top of the block, as if it might say his name. "Do not tell anyone that was easy," he says. "Easy is how they find you."
+    verbatim: true
+  - text: $theorist keeps looking at the door reader at the top of the block the way a man looks at a place he used to live. When $player catches him at it, he says, "Nice reader. Good bones," and finds something else to look at.
+    verbatim: true
+  when:
+    detention_lockdown_spreading: false
+    detention_uprising_started: false
+  where: detention_level
+- id: teams_done_counting_3a
+  at_turn: 7
+  sets:
+    teams_done_counting: true
+  say:
+  - when:
+      friend_reached: false
+    text: Out on the floor the voice reading block numbers has stopped. Across the holding blocks $friend breaks off in the middle of a message and looks toward the far doors, and every captive near her looks where she looks.
+    verbatim: true
+  - when:
+      watch_with_friend: true
+    text: $friend turns her wrist to read the time on $player's watch and leaves her thumb over the face. Out on the floor the voice reading block numbers has stopped. "Right on time," she says quietly. "You always were. Do not start being late now."
+    verbatim: true
+  - text: Out on the floor the voice reading block numbers has stopped, and the quiet is worse. "They have finished counting," $friend tells $player. "Next they start closing."
+    verbatim: true
+  when:
+    detention_lockdown_spreading: false
+    detention_uprising_started: false
+  where: detention_level
 - id: override_deadline_3a
   at_turn: 9
   sets:
@@ -276,6 +382,22 @@ beats:
     possible_friend_reached: true
   sets:
     watch_with_friend: true
+- id: sealed_block_listening_3a
+  at_turn: 9
+  sets:
+    sealed_block_still_listening: true
+  say:
+  - when:
+      friend_reached: false
+    text: Down the row a $secret_channel.noun within one of the sealed blocks cuts out in the middle of the loop. A moment later it comes back, thinner, as if someone on the other side is holding it to the seam of the door. Across the floor $friend turns toward the sound and does not turn back.
+    verbatim: true
+  - text: Down the row a $secret_channel.noun within one of the sealed blocks cuts out in the middle of the loop. A moment later it comes back, thinner, as if someone on the other side is holding it to the seam of the door. $friend's lips move. She is counting names now, not doors.
+    verbatim: true
+  when:
+    military_override_codes_available: false
+    signal_window_missed: false
+    detention_uprising_started: false
+  where: detention_level
 - id: treatment_wing_sealed_3a
   at_turn: 10
   when:
@@ -283,6 +405,7 @@ beats:
   sets:
     military_override_codes_available: true
     official_left_behind: true
+    override_codes_deadline_known: true
   say:
   - when:
       official_believes: true
