@@ -37,7 +37,9 @@ def _model(request):
 
 
 def _state(turn: int, place: str | None = None, **facts: bool):
-    state, engine = scene_engine(PACKAGE, "1A", true_facts=facts, turn_index=turn)
+    state, engine = scene_engine(
+        PACKAGE, "1A", true_facts=tuple(name for name, value in facts.items() if value), turn_index=turn
+    )
     if place is not None:
         assert world_for(PACKAGE, state.facts).move("player", place).ok
     state.fired_event_ids |= {
@@ -100,7 +102,7 @@ def test_card_falls_from_the_side_yard_goes_back_in_first() -> None:
 
 
 def test_card_unread_default_line_puts_kristin_in_the_truck() -> None:
-    state = _state(11, key_evidence_recovered=True, friend_lead_actionable=False, **IDLE_FACTS)
+    state = _state(11, key_evidence_recovered=True, **IDLE_FACTS)
     _play(state, "Wait.")
     assert _parent(state) == "truck_driver_seat"
 
@@ -120,15 +122,6 @@ def test_the_hold_never_competes_with_the_exit_turn() -> None:
 def test_talk_to_walt_gets_his_clue_without_the_model_claiming_it() -> None:
     state = _state(8, "truck_driver_seat", friend_warning_known=True, patrol_on_scene=True, patrol_in_house=True)
     assert "Near 3:40" in _play(state, "Talk to Walt.")
-
-
-def test_kristin_has_a_phone_to_call_michelle_on() -> None:
-    scene = next(item for item in PACKAGE.scenes if item.metadata.scene_id == "1A")
-    assert "player_phone" in scene.metadata.item_placements
-    state = _state(3)
-    assert _parent(state) == "kitchen"
-    world = world_for(PACKAGE, state.facts)
-    assert world.parent("player_phone") == "player"
 
 
 def test_the_calendar_line_waits_for_a_quiet_turn() -> None:

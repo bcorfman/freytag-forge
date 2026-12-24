@@ -343,7 +343,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
             parent="kitchen", text="unbroken on the floor beside the manuscript pages"
         ),
         "manuscript_pages": ItemPlacement(
-            parent="kitchen", text="in a stack on the floor by the chair, marked in red pen"
+            parent="kitchen", text="strewn across the floor by the chair, crumpled a little and marked in red pen"
         ),
         "kitchen_calendar": ItemPlacement(
             parent="kitchen", text="a paper calendar hanging on the wall by the refrigerator"
