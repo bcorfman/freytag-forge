@@ -119,7 +119,7 @@ def people_elsewhere_line(state, entity_ids: Sequence[str]) -> str:
     protagonist = protagonist_name(state.package)
     endings = (
         f"{protagonist} would have to go there to do that.",
-        f"Not from here. {protagonist} would have to go over.",
+        f"{protagonist} would have to go over there first.",
         f"From here, {protagonist} could only call out.",
     )
     return f"{location_sentence}. {endings[state.turn_index % 3]}"

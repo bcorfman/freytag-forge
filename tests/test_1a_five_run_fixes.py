@@ -94,10 +94,10 @@ def test_idle_card_falls_names_no_officer_and_puts_kristin_in_the_truck() -> Non
     assert _parent(state) == "truck_driver_seat"
 
 
-def test_card_falls_from_the_side_yard_goes_back_in_first() -> None:
+def test_card_falls_from_the_side_yard_reaches_the_workstation_first() -> None:
     state = _state(11, "side_yard", **IDLE_FACTS)
     text = _play(state, "Wait.")
-    assert "goes back in" in text
+    assert "By the time Kristin reaches the workstation" in text
     assert _parent(state) == "truck_driver_seat"
 
 
