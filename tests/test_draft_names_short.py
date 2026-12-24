@@ -58,7 +58,7 @@ def test_every_eligible_short_form_binds(scene_id: str) -> None:
 def test_hidden_and_shared_short_forms() -> None:
     state = _state("1A")
     assert bind_name(state, "token").status == "unavailable"
-    assert bind_name(state, "my phone").status == "unavailable"
+    assert bind_name(state, "my phone").entity_id == "player_phone"
     chair = next(item for item in PACKAGE.world.items if item.id == "workstation_chair")
     world = PACKAGE.world.model_copy(
         update={

@@ -93,7 +93,13 @@ def test_observation_request_projects_entering_context_and_calls_narrator() -> N
     assert "- Enter the truck." not in user
     assert user.count("- Already done:") == 1
     assert sw("Already done: $player.first gets into the driver's seat of her truck.") in user
-    assert sw("- Show these in your reply: $player.first's laptop, $player.first's watch, truck radio.") in user
+    assert (
+        sw(
+            "- Show these in your reply: $player.first's laptop, $player.first's phone, "
+            "$player.first's watch, truck radio."
+        )
+        in user
+    )
 
 
 def test_observation_request_uses_current_holder_not_stale_place() -> None:

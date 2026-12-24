@@ -324,6 +324,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
             parent="player", text=sw("on $player.first's wrist, a birthday gift from $friend")
         ),
         "friend_phone": ItemPlacement(parent="kitchen", text="on the kitchen floor"),
+        "player_phone": ItemPlacement(parent="player", text=sw("in $player.first's pocket")),
         "player_laptop": ItemPlacement(
             parent="truck_center_console", text=sw("on the center console of $player.first's truck")
         ),
@@ -651,6 +652,7 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_1a_j_r1",
         "k_sl_1a_j_r2",
         "k_sl_1a_j_r3",
+        "k_sl_1a_n_r1",
         "k_sl_1a_b_r0",
         "k_sl_1a_b_r0w",
         "k_sl_1a_f_r1",

@@ -33,5 +33,13 @@ def resolve_delivery_text(item: KnowledgeDefinition, true_fact_ids: Collection[s
     facts = set(true_fact_ids)
     matches = tuple(variant for variant in variants if set(variant.requires) <= facts)
     if len(matches) > 1:
+        required_sets = tuple(set(variant.requires) for variant in matches)
+        most_specific = tuple(
+            index
+            for index, required in enumerate(required_sets)
+            if all(required > other for other_index, other in enumerate(required_sets) if index != other_index)
+        )
+        if len(most_specific) == 1:
+            return matches[most_specific[0]].text
         return AMBIGUOUS
     return matches[0].text if matches else base_text

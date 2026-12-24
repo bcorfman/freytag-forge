@@ -178,7 +178,12 @@ def test_enter_truck_projects_laptop_and_separates_completed_step():
     assert len(laptop) == 1
     assert laptop[0].place == "center console"
     assert laptop[0].holder is None
-    assert context.required == (sw("$player.first's laptop"), sw("$player.first's watch"), "truck radio")
+    assert context.required == (
+        sw("$player.first's laptop"),
+        sw("$player.first's phone"),
+        sw("$player.first's watch"),
+        "truck radio",
+    )
     assert context.action == "Enter the truck."
     assert context.completed_actions == (sw("$player.first gets into the driver's seat of her truck."),)
     assert context.action not in context.completed_actions

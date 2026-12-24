@@ -68,16 +68,29 @@ claims:
     - broadcast loop confirmed
     action_evidence:
     - - listen
+      - listen to
       - hear
       - turn up
+      - turn on
+      - switch on
+      - tune
+      - tune in
+      - tune to
+      - tune into
     - - radio
       - broadcast
-    - - time
-      - timed
-      - watch
-      - repeat
-      - second pass
-      - two passes
+      - truck radio
+      - my radio
+      - my truck radio
+      - emergency broadcast
+      - emergency radio
+      - radio broadcast
+      - broadcast on my truck radio
+      - emergency broadcast on my truck radio
+      - emergency broadcast on the radio
+      - emergency broadcast on radio
+      - broadcast on the radio
+      - broadcast on radio
     must_convey:
     - - radio
       - broadcast
@@ -214,6 +227,44 @@ claims:
     - - one after another
     - - none of them were answered
       - unanswered
+  k_sl_1a_n_r1:
+    aliases:
+    - $player calls $friend
+    action_evidence:
+    - - call
+      - phone
+      - dial
+      - ring
+      - call up
+      - try calling
+      - try to call
+      - try phoning
+      - try ringing
+    - - $friend
+      - $friend.first
+      - $friend.nickname
+      - her
+      - $friend on my phone
+      - $friend.first on my phone
+      - $friend.nickname on my phone
+      - $friend with my phone
+      - $friend.first with my phone
+      - $friend.nickname with my phone
+      - $friend using my phone
+      - $friend.first using my phone
+      - $friend.nickname using my phone
+      - $friend from my phone
+      - $friend.first from my phone
+      - $friend.nickname from my phone
+      - $friend's phone
+      - $friend.first's phone
+      - $friend.nickname's phone
+      - $friend's number
+      - $friend.first's number
+    must_convey:
+    - - phone
+    - - buzz
+      - buzzes
   k_sl_1a_b_r0:
     aliases:
     - $key_evidence.noun recovered

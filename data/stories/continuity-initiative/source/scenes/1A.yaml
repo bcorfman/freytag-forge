@@ -19,6 +19,7 @@ participants:
 items:
 - key_evidence
 - friend_phone
+- player_phone
 - player_laptop
 - friend_drawer
 - workstation_chair
@@ -132,6 +133,8 @@ facts:
     purpose: $player has read $friend's 4:07am text on her phone.
   player_calls_read:
     purpose: $player has seen her own unanswered calls to $friend on the phone.
+  player_called_friend:
+    purpose: $player has called $friend's number and heard her phone answer.
   drawer_opened:
     purpose: $player has opened $friend's workstation drawer.
   officer_watched_text:
@@ -315,6 +318,9 @@ placements:
     parent: friend_drawer
   drawer_spare_batteries:
     parent: friend_drawer
+  player_phone:
+    parent: player
+    text: in $player's pocket
 beats:
 - id: friend_tea_cools_1a
   at_turn: 3
@@ -390,7 +396,7 @@ beats:
     patrol_in_house: true
     officer_entered_house: true
   say:
-  - text: The front door opens. An officer walks in and heads straight for $friend's workstation.
+  - text: The front door opens. An officer walks in, looks $player over, and checks her against a printed list. Whatever he finds there, he lets her be and heads straight for $friend's workstation.
     verbatim: true
     elsewhere: An officer opens $friend's front door and walks inside, toward the kitchen.
   when:
@@ -431,9 +437,9 @@ beats:
   say:
   - when:
       officer_demanded_card: true
-    text: The officer's radio crackles with a description that is hers. He backs out through the front door, eyes on her the whole way, and the patrol pulls away from the curb.
+    text: The officer's radio barks an urgent call, and he swears under his breath. "Don't leave, ma'am. I'll be back for that." On his way out, $player hears him stop at her truck and read its license number into his radio, one letter at a time. Then the patrol pulls away from the curb.
     verbatim: true
-    elsewhere: The officer comes out of the house as his radio crackles with a description that is hers. He walks to the patrol car with his eyes on her the whole way, and the patrol pulls away from the curb.
+    elsewhere: The officer comes out of the house as his radio barks an urgent call. He stops beside her truck, reads its license number into his radio, and looks straight at her. "Don't leave, ma'am. I'll be back for that." Then the patrol pulls away from the curb.
   - when:
       officer_entered_house: true
     text: The officer's radio crackles. He gives the kitchen one last look, walks out the front door, and the patrol pulls away from the curb.
@@ -456,7 +462,7 @@ beats:
   say:
   - text: Something clatters at the workstation. The drawer has sagged open in its frame, and something small and white lies on the floor beneath it. $player pockets it and runs for her truck. Down the block, the patrols checking parked cars are getting closer. On her laptop the files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
     verbatim: true
-    elsewhere: Something clatters inside $friend's house. $player goes back in and finds the workstation drawer sagged open in its frame, with something small and white on the floor beneath it. She pockets it and runs for her truck. Down the block, the patrols checking parked cars are getting closer. On her laptop the files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
+    elsewhere: Something clatters inside $friend's house. By the time $player reaches the workstation, the drawer has sagged open in its frame, and something small and white lies on the floor beneath it. She pockets it and runs for her truck. Down the block, the patrols checking parked cars are getting closer. On her laptop the files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
   delivers:
   - k_card_fell_1a
   where: friend_home
@@ -469,7 +475,7 @@ beats:
     card_read_1a: true
     patrol_return_pressure: true
   say:
-  - text: $player sidesteps the gloved hand and is out the front door before the officer can close it. Behind her his radio starts reading out her description. In the truck, $friend's card opens on the laptop. The files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
+  - text: $player sidesteps the gloved hand and is out the front door before the officer can close it. Behind her he is still shouting into his radio. In the truck, $friend's card opens on the laptop. The files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
     verbatim: true
     when:
       officer_demanded_card: true
@@ -487,7 +493,7 @@ beats:
       patrol_departed: true
     text: Down the street, the patrol car that left is turning back toward $friend's house.
     verbatim: true
-  - text: A second patrol car pulls up outside $friend's house, and the officer's radio answers it with $player's description.
+  - text: A second patrol car pulls up outside $friend's house, and the officer's radio answers it with her truck's license number.
     verbatim: true
     when:
       patrol_in_house: true
@@ -795,6 +801,7 @@ reveals:
         friend_warning_known: true
       text: "$player turns up the truck radio. A man's voice, calm and certain, reads the emergency statement and signs off as the $loop_voice.office. It runs on a loop: a few minutes later it begins again. Two passes by $player's watch: the same ninety seconds, word for word, down to the same breath before he signs off."
       earn_when: listens to the emergency broadcast on the truck radio long enough to catch it repeating
+      draft_exact_handoff: true
 - id: sl_1a_i
   storylet_id: SL-1A-I
   title: The Neighbor at the Fence
@@ -1482,6 +1489,14 @@ reveals:
       - when:
         - patrol_departed
         text: $player does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she drives to the park now, she may lead it straight to the bench. $lines.waits_street_1a
+      - when:
+        - patrol_on_scene
+        - departure_held
+        text: $player keeps her hands on the wheel and does not pull away. The patrol car hasn't moved, and if she drives to the park now, she leads it straight to the bench. She waits.
+      - when:
+        - patrol_departed
+        - home_search_window_narrowing
+        text: $player does not pull away yet. Down the block the patrols are checking parked cars one by one, and a truck pulling out now would be the only thing moving on the street. If she drives to the park, she hands them the bench. $lines.waits_street_1a
       earn_when: tries to drive or head to the park before the street is clear
       draft_exact_handoff: true
 - id: sl_1a_d
@@ -1598,6 +1613,58 @@ reveals:
       draft_exact_handoff: true
   notes:
     protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+- id: sl_1a_n
+  storylet_id: SL-1A-N
+  title: The Call
+  guidance:
+    pressure_role: Let $player try her own phone and hear $friend's answer from the kitchen floor.
+    window:
+      earliest_turn: 0
+      target_turn: 13
+      latest_turn: 13
+    available_while: {}
+    boundaries:
+    - secret_system_selection_system
+    - theorist_history
+    - secret_system_phase_two
+  from_outline:
+  - 1A.2
+  variants:
+    r1:
+      realization_id: SL-1A-N-R1
+      intent: $player calls $friend's number and hears $friend's phone answer for her.
+      commits:
+        player_called_friend: true
+      helps_exit: []
+      from_outline:
+      - 1A.2
+      claim_id: k_sl_1a_n_r1
+      says: $player called $friend, and the phone answered for her.
+      entities:
+      - player
+      - friend_phone
+      reach:
+      - friend_phone
+      relevance:
+        entity_ids:
+        - friend_phone
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: true
+      when: {}
+      text: $player calls $friend. This time the call goes through, and $friend's phone starts to buzz. It is the only answer she gets. Wherever $friend is now, she does not have it. $player ends the call.
+      earn_when: calls $friend
+      draft_exact_handoff: true
+      text_when:
+      - when:
+        - patrol_in_house
+        text: $player calls $friend. This time the call goes through, and $friend's phone starts to buzz, loud in the quiet house. The officer turns toward the sound, and he is still looking at the phone when $player ends the call.
+  notes:
+    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
 bridge:
 - id: bridge_1a_actionable_lead
   kind: bridge
@@ -1647,7 +1714,7 @@ exit:
   needs:
   - item: key_evidence
     relation: exists
-  bridge: $player starts the truck and heads for the park, avoiding checkpoints and emergency patrols.
+  bridge: $player heads for the park by the back streets, avoiding checkpoints and emergency patrols.
 order:
   storylets:
   - SL-1A-A
