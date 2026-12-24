@@ -1,0 +1,28 @@
+{
+  "run_name": "pr16-audit",
+  "workdir": "/home/bcorfman/dev/ringer-work/pr16-audit",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-middle",
+  "tasks": [
+    {
+      "key": "a-audit-start-place",
+      "task_type": "code-fix",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=high"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 2400,
+      "check_timeout_s": 1200,
+      "spec": "Your current working directory IS a git worktree of the freytag-forge repository. Edit files here directly and only here. Never git commit, never run `uv`, never call a model or the network, never pass --cov to pytest, never use repository indexing (codebase-memory-mcp is off); Serena read tools are fine, Serena write and onboarding tools are not used. FIRST run: [ -e .venv ] || ln -s \"$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd)/.venv\" .venv   (shared virtualenv only; do not edit it). Run tests as `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp .venv/bin/python -m pytest -q -p no:cacheprovider -n 8 <files>`. Leave changes uncommitted; the check exports the diff. Before finishing run `.venv/bin/python -m ruff check --fix` and `.venv/bin/python -m ruff format` on the changed .py files only. Do not edit anything under data/, docs/, scripts/, packages/ or .plans/. Do not edit the red test files named below; they define the behaviour.TASK audit-budget-start-place. The prompt-size audit (storygame/audit_budget.py) measures a scene's narrator prompt after establishing knowledge entries. When it establishes EVERY alternate of scene 1A, it asserts the facts card_fell_1a and card_read_1a, whose world effect (a `move` of the player to the truck driver seat) is applied while the audit assembles the prompt, so the measured prompt is from the truck instead of the kitchen and is SMALLER than the one-per-storylet prompt. The audit must measure a scene from the place where the scene starts the player.\n\nFiles you may change:\n- storygame/audit_budget.py only. In `_state_for` (or `_narration_measurement`), after the establish loop, apply the pending world effects of the established facts (`storygame.runtime.world_model.apply_world_effects(package, state.facts)`; it records marker facts so they are not applied twice) and then place the protagonist back at the scene's start place, the same way `apply_scene_placements` does it: `world_for(package, state.facts).place(package.world.protagonist_id, scene.metadata.location_id)`. Do not skip effects other than the player's own position: other moves and reveals should still land. Keep the change a few lines.\n\nDo not change: any story file, snapshot or fixture; other storygame modules; any test file. The red test file tests/test_audit_budget_player_place.py is already written: do NOT edit it; it must pass at the end. Do not run the whole suite. Do not index the repo.\n",
+      "check": "set -eo pipefail\nstart=$(date +%s)\nmkdir -p /home/bcorfman/dev/ringer-work/pr16-audit/out\n[ -e .venv ] || ln -s \"$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd)/.venv\" .venv\ngit add -A\ngit diff --cached HEAD > /home/bcorfman/dev/ringer-work/pr16-audit/out/a-audit-start-place.patch\nchanged=$(git diff --cached --name-only --diff-filter=ACMR HEAD)\ndeleted=$(git diff --cached --name-only --diff-filter=D HEAD)\n[ -z \"$deleted\" ] || { echo \"files were deleted: $deleted\"; exit 1; }\n[ -n \"$changed\" ] || { echo \"no changes made\"; exit 1; }\nfor f in $changed; do\n  case \"$f\" in\n    storygame/audit_budget.py) ;;\n    tests/test_audit_budget_player_place.py) echo \"red test file must not be edited: $f\"; exit 1;;\n    tests/*.py) ;;\n    *) echo \"file not allowed: $f\"; exit 1;;\n  esac\ndone\ngit diff --cached HEAD --stat -- tests/test_audit_budget_player_place.py | grep . && { echo \"red tests were edited\"; exit 1; }\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\npyfiles=$(git diff --cached --name-only --diff-filter=ACMR HEAD | grep '\\.py$')\n.venv/bin/python -m ruff format --check $pyfiles\n.venv/bin/python -m ruff check $pyfiles\n.venv/bin/python -m pytest -q -p no:cacheprovider -n 8 --tb=short -rs tests/test_audit_budget_player_place.py > /home/bcorfman/dev/ringer-work/pr16-audit/out/a-audit-start-place-new.txt 2>&1 || { tail -60 /home/bcorfman/dev/ringer-work/pr16-audit/out/a-audit-start-place-new.txt; exit 1; }\ngrep -i \"skipped\" /home/bcorfman/dev/ringer-work/pr16-audit/out/a-audit-start-place-new.txt && { echo \"a new test was skipped\"; exit 1; }\n.venv/bin/python -m pytest -q -p no:cacheprovider -n 8 --tb=short -rs tests/test_audit_budget_player_place.py tests/test_audit_budget.py tests/test_audit_budget_branches.py > /home/bcorfman/dev/ringer-work/pr16-audit/out/a-audit-start-place-reg.txt 2>&1 || { tail -80 /home/bcorfman/dev/ringer-work/pr16-audit/out/a-audit-start-place-reg.txt; exit 1; }\nelapsed=$(( $(date +%s) - start ))\n[ \"$elapsed\" -le 600 ] || { echo \"check took $elapsed s, budget 600 s\"; exit 1; }\necho \"ok in $elapsed s\"\n",
+      "expect_files": [
+        "/home/bcorfman/dev/ringer-work/pr16-audit/out/a-audit-start-place.patch"
+      ],
+      "verified": "Red tests pass, regression files pass, only allowed files changed, ruff clean."
+    }
+  ]
+}
