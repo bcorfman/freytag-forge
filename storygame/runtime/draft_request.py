@@ -614,10 +614,12 @@ def _build_draft_payload(
         if contains_blocked(text, blocked) is None
     )
     candidates = [
-        ShownCandidate(realization.text, None)
+        ShownCandidate(text, None)
         for event in state.package.pacing.events
         if event.scene_id == state.current_scene_id and event.id in state.fired_event_ids
         for realization in event.realizations
+        for text in (realization.text, realization.elsewhere)
+        if text is not None
     ]
     candidates.extend(
         ShownCandidate(text, item_id)
