@@ -60,7 +60,7 @@ def test_owned_line_is_not_sent_when_owned_thing_is_left_out_of_narrowed_pool():
         state,
         command="Inspect the wooden chair.",
         projection=projection,
-        excluded_ids={"friend_workstation"},
+        excluded_ids={"friend_workstation", "friend_phone"},
     )
 
     assert all(row["name"] != "workstation" for row in payload["scene"]["things"])
