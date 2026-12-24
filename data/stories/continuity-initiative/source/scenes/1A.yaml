@@ -447,7 +447,7 @@ beats:
     card_fell_1a: true
     patrol_return_pressure: true
   say:
-  - text: Out front a car door slams, and in the kitchen something clatters. The workstation drawer has sagged open in its frame, and something small and white lies on the floor beneath it. $player gets to it first. An officer is already at the front door, looking straight at her. He keys his radio and reads out a description that is hers. She has it in her pocket before he finishes. In the truck, the files on $friend's laptop name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
+  - text: Out front a car door slams, and in the kitchen something clatters. The workstation drawer has sagged open in its frame, and something small and white lies on the floor beneath it. $player gets to it first. An officer is already at the front door, looking straight at her. He keys his radio and reads out a description that is hers. She has it in her pocket before he finishes. In the truck, the files open on $player's laptop and name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
     verbatim: true
   delivers:
   - k_card_fell_1a
@@ -1671,6 +1671,6 @@ lines:
   laptop_out_truck_1a: Her laptop is still out in her truck.
   drawer_search_1a: searches the drawer, the gap in the drawer, or the space beneath it
   federal_program_boundary_1a: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
-  door_deduction_1a: The frame is split around the deadbolt. The bolt is still thrown. The splinters around the frame point outward. The door was broken from inside. $player thinks of how neatly the chair lay when she came in, with the manuscript pages still in one stack. The tablet and work bag are gone. She doubts $friend left on her own.
+  door_deduction_1a: The frame is split around the deadbolt. The bolt is still thrown. The splinters around the frame point outward. The door was broken from inside. $player thinks of the chair lying almost neatly on its side, and the pages crumpled but not torn. The tablet and work bag are gone. She doubts $friend left on her own.
   kitchen_walls_after_door_1a: On the wall calendar, Saturday is circled in her handwriting and marked K, lemon cake. It is $player's birthday. The photograph beside it shows the two of them laughing at a lake.
   kitchen_still_life_1a: Her unbroken reading glasses lie on the floor beside the manuscript pages, which are marked in red pen. She never goes anywhere without them.
