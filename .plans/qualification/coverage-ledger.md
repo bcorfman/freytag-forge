@@ -38,6 +38,7 @@ Realization counts: 1A: 23, 1B: 12, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 ### PRESSURE RESPONSES
 
 - `friend_tea_cools_1a`: not exercised
+- `friend_tea_noticed_1a`: not exercised
 - `player_steadies_1a`: not exercised
 - `door_from_side_yard_1a`: not exercised
 - `kitchen_walls_after_door_1a`: not exercised
@@ -379,6 +380,8 @@ Realization counts: 1A: 23, 1B: 12, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 - `pumps_call_3c`: not exercised
 - `pumps_call_late_3c`: not exercised
 - `collapse_3c`: not exercised
+- `flood_rising_reported_3c`: not exercised
+- `friend_calls_the_choice_3c`: not exercised
 - `evacuation_window_3c`: not exercised
 - `evacuation_recovery_3c`: not exercised
 - `evacuation_nudge_3c`: not exercised
