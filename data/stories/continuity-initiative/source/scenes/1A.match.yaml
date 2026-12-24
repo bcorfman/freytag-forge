@@ -227,7 +227,7 @@ claims:
     - - one after another
     - - none of them were answered
       - unanswered
-  k_sl_1a_j_r4:
+  k_sl_1a_n_r1:
     aliases:
     - $player calls $friend
     action_evidence:
