@@ -122,11 +122,13 @@ def test_talk_to_walt_gets_his_clue_without_the_model_claiming_it() -> None:
     assert "Near 3:40" in _play(state, "Talk to Walt.")
 
 
-def test_call_michelle_on_my_phone_is_not_refused_for_a_missing_phone() -> None:
+def test_kristin_has_a_phone_to_call_michelle_on() -> None:
+    scene = next(item for item in PACKAGE.scenes if item.metadata.scene_id == "1A")
+    assert "player_phone" in scene.metadata.item_placements
     state = _state(3)
-    text = _play(state, "Call Michelle on my phone.", _model_about("Kristin's phone"))
-    assert "no phone" not in text.lower()
-    assert "finds no phone" not in text.lower()
+    assert _parent(state) == "kitchen"
+    world = world_for(PACKAGE, state.facts)
+    assert world.parent("player_phone") == "player"
 
 
 def test_the_calendar_line_waits_for_a_quiet_turn() -> None:
