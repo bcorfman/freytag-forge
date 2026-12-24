@@ -959,6 +959,13 @@ def _commit(context):
         staged_cue_stage=staged_cue_stage,
         compose_staged_cue=True,
     )
+    if (
+        context.dropped_addition_fallback is not None
+        and starting.current_scene_id != context.before.current_scene_id
+        and finished.segments
+        and finished.segments[0].text == context.dropped_addition_fallback
+    ):
+        finished = finished.model_copy(update={"segments": finished.segments[1:]})
     return _record_commit(context, starting, finished)
 
 

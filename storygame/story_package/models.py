@@ -1008,6 +1008,7 @@ class StoryPackage(_Model):
     incidents: tuple[Incident, ...] = ()
     connections: tuple[Connection, ...] = ()
     follow_up_realization_ids: frozenset[str] = Field(default_factory=frozenset, exclude=True)
+    repeatable_realization_ids: frozenset[str] = Field(default_factory=frozenset, exclude=True)
 
     @model_validator(mode="after")
     def index_follow_up_realizations(self) -> StoryPackage:
@@ -1040,6 +1041,12 @@ class StoryPackage(_Model):
             )
         }
         object.__setattr__(self, "follow_up_realization_ids", frozenset(follow_ups))
+        repeatables = {
+            item.source.realization_id
+            for item in self.knowledge.knowledge
+            if item.repeatable and item.source.kind == "storylet_realization" and item.source.realization_id is not None
+        }
+        object.__setattr__(self, "repeatable_realization_ids", frozenset(repeatables))
         return self
 
     @property

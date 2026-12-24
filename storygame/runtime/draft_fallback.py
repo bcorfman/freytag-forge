@@ -62,6 +62,8 @@ def elsewhere_line(state, missing_name: str) -> str | None:
     where = world.place_text(thing_id)
     if where is None:
         return None
+    if world.is_a(thing_id, "character"):
+        return people_elsewhere_line(state, (thing_id,))
     name = bearing_name(state, thing_id)
     subject = name[:1].upper() + name[1:]
     if state.turn_index % 2 == 0:
@@ -96,6 +98,20 @@ def people_elsewhere_line(state, entity_ids: Sequence[str]) -> str:
         verb = "is" if len(names) == 1 else "are"
         area_name = world.name(area_id)
         place_text = place_by_area[area_id]
+        if area_name and area_name.casefold().split(maxsplit=1)[0] not in {
+            "outside",
+            "at",
+            "in",
+            "on",
+            "by",
+            "near",
+            "inside",
+            "behind",
+            "beside",
+            "under",
+            "over",
+        }:
+            area_name = f"in {area_name}"
         location = area_name if place_text is None else f"{area_name}, {place_text}"
         clauses.append(f"{subject} {verb} {location}")
 

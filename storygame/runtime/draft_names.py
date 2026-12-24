@@ -141,6 +141,16 @@ def elsewhere_entity(state: RuntimeState, name: str) -> str | None:
         if (area := world.area(entity_id)) is not None and area in places and area != here
     }
     matches = _short_name_ids(state, world, ids, name)
+    matches.update(
+        entity_id
+        for entity_id in world.matching_ids_loose(name)
+        if entity_id in ids and world.is_a(entity_id, "character")
+    )
+    matches = {
+        entity_id
+        for entity_id in matches
+        if not any(world.is_hidden(ancestor) for ancestor in (entity_id, *world.chain(entity_id)))
+    }
     return next(iter(matches)) if len(matches) == 1 else None
 
 
