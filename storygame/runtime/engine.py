@@ -1540,6 +1540,11 @@ class RuntimeEngine(CanonicalEventMixin):
             for item in self.state.package.knowledge.knowledge
             if item.source.realization_id in self.state.package.follow_up_realization_ids
         }
+        repeatable_storylet_ids = {
+            item.source.storylet_id
+            for item in self.state.package.knowledge.knowledge
+            if item.source.realization_id in self.state.package.repeatable_realization_ids
+        }
         for storylet in self.state.package.storylet_routes.storylets:
             if storylet.scene_id != self.state.current_scene_id:
                 continue
@@ -1548,7 +1553,7 @@ class RuntimeEngine(CanonicalEventMixin):
                 continue
             if storylet.id in self.state.fired_event_ids:
                 self.state.active_event_ids.discard(storylet.id)
-                if storylet.id in follow_up_storylet_ids and all(
+                if storylet.id in (follow_up_storylet_ids | repeatable_storylet_ids) and all(
                     self._predicate_matches(predicate) for predicate in storylet.activation_conditions
                 ):
                     self.state.active_event_ids.add(storylet.id)
