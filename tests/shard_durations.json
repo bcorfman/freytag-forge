@@ -552,6 +552,11 @@
     "tests/test_request_shown_trim.py": 4.86,
     "tests/test_narrowed_idle_lines.py": 6.84,
     "tests/test_quiet_turn_beats.py": 50.11,
-    "tests/test_already_shown_elsewhere_lines.py": 2.36
+    "tests/test_already_shown_elsewhere_lines.py": 2.36,
+    "tests/test_1a_five_run_fixes.py": 3.85,
+    "tests/test_audit_budget_player_place.py": 0.5,
+    "tests/test_exit_turn_drops_missing_name_line.py": 3.03,
+    "tests/test_people_elsewhere_lines.py": 0.27,
+    "tests/test_repeatable_claim_regrant.py": 2.67
   }
 }

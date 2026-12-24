@@ -250,7 +250,12 @@ class RuntimeState(BaseModel):
             follow_up = (
                 event.event_id in candidate_fired and event.realization_id in self.package.follow_up_realization_ids
             )
-            if event.event_id not in candidate_active or (event.event_id in candidate_fired and not follow_up):
+            repeatable = (
+                event.event_id in candidate_fired and event.realization_id in self.package.repeatable_realization_ids
+            )
+            if event.event_id not in candidate_active or (
+                event.event_id in candidate_fired and not (follow_up or repeatable)
+            ):
                 raise RuntimeStateError("event is not eligible")
             for operation in event.operations:
                 self._apply_operation(candidate_facts, operation)
