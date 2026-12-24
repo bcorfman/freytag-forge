@@ -38,6 +38,8 @@ def test_verbatim_text_is_appended_and_committed_when_provider_ignores_it() -> N
         if realization.verbatim
     )
 
+    engine.turn("Keep moving toward the stairs.")
+    engine.turn("Keep moving toward the stairs.")
     proposal = engine.turn("Keep moving toward the stairs.")
 
     assert proposal.segments[-1].text == realization.text
@@ -80,7 +82,7 @@ def test_continuity_gap_realizations_and_defaults_are_all_verbatim() -> None:
         assert {realization.when[0].fact_id for realization in event.realizations if realization.when} == gap_ids
 
 
-def test_collision_spends_event_without_emitting_gap_line() -> None:
+def test_collision_preserves_both_lines_in_schedule_order() -> None:
     competing = PacingEvent(
         id="competing_3c_complication",
         scene_id="3C",
@@ -95,10 +97,15 @@ def test_collision_spends_event_without_emitting_gap_line() -> None:
     state.facts.assert_fact(Fact(predicate="evidence_gap_development_record", subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Keep moving."}]})
 
-    proposal = engine.turn("Keep moving toward the stairs.")
+    engine.turn("Keep moving toward the stairs.")
+    engine.turn("Keep moving toward the stairs.")
+    competing_proposal = engine.turn("Keep moving toward the stairs.")
 
     collapse = next(event for event in package.pacing.events if event.id == "collapse_3c")
     assert state.last_turn_delivery.complication_text == competing.realizations[0].text
     assert state.last_turn_delivery.complication_verbatim is False
-    assert collapse.realizations[0].text not in " ".join(segment.text for segment in proposal.segments)
+    assert competing.realizations[0].text not in " ".join(segment.text for segment in competing_proposal.segments)
+    assert collapse.realizations[0].text not in " ".join(segment.text for segment in competing_proposal.segments)
+    collapse_proposal = engine.turn("Keep moving toward the stairs.")
+    assert collapse.realizations[0].text in " ".join(segment.text for segment in collapse_proposal.segments)
     assert "collapse_3c" in state.fired_event_ids

@@ -64,7 +64,9 @@ def test_showing_exposure_does_not_commit_later_resolution_events() -> None:
 def test_resolution_deadline_shows_and_commits_remaining_chain() -> None:
     handoff = next(window for window in PACKAGE.pacing.scenes if window.scene_id == "3C").handoff_after_turns
     state = _state_3c(turn_index=handoff - 1)
-    result = RuntimeEngine(state, _Provider()).turn("Get everyone to the surface.")
+    engine = RuntimeEngine(state, _Provider())
+    engine._activate_pacing()
+    result = engine.turn("Get everyone to the surface.")
     narration = " ".join(segment.text for segment in result.segments)
 
     assert Fact(predicate="evacuation_complete", subject="story", value="true") in state.facts.asserted
