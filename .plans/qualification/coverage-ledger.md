@@ -276,10 +276,17 @@ Realization counts: 1A: 23, 1B: 12, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 
 ### PRESSURE RESPONSES
 
+- `tag_hidden_3a`: not exercised
+- `runner_report_3a`: not exercised
+- `loop_word_3a`: not exercised
+- `blocks_numbered_3a`: not exercised
+- `theorist_eyes_reader_3a`: not exercised
+- `teams_done_counting_3a`: not exercised
 - `override_deadline_3a`: not exercised
 - `friend_sees_player_3a`: not exercised
 - `detention_lockdown_3a`: not exercised
 - `watch_with_friend_3a`: not exercised
+- `sealed_block_listening_3a`: not exercised
 - `treatment_wing_sealed_3a`: not exercised
 - `signal_window_3a`: not exercised
 - `reunion_under_fire_3a`: not exercised

@@ -547,6 +547,8 @@
     "tests/test_3c_ending_recap_and_sealed_blocks.py": 7.25,
     "tests/test_authored_find_replaces_retelling.py": 2.16,
     "tests/test_absent_person_is_stated.py": 1.6,
-    "tests/test_find_owns_custody.py": 1.76
+    "tests/test_find_owns_custody.py": 1.76,
+    "tests/test_3a_idle_lines.py": 12.84,
+    "tests/test_request_shown_trim.py": 4.86
   }
 }

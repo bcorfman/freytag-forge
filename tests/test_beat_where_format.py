@@ -61,12 +61,12 @@ def test_load_refuses_bad_where_beats(tmp_path, field, value, needle) -> None:
         load_story_package(root)
 
 
-def test_only_1a_beats_carry_where_fields(tmp_path) -> None:
+def test_only_1a_and_3a_beats_carry_where_fields(tmp_path) -> None:
     root = copy_story(tmp_path)
     package = load_story_package(root)
 
     beats_with_where = {
-        event.id for event in package.pacing.events if event.scene_id == "1A" and event.where is not None
+        event.id for event in package.pacing.events if event.scene_id in ("1A", "3A") and event.where is not None
     }
     assert beats_with_where
     assert all(event.where is not None for event in package.pacing.events if event.id in beats_with_where)
