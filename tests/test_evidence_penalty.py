@@ -80,20 +80,24 @@ def test_spent_3c_events_do_not_repeat_their_payoff() -> None:
     state = _state("3C", turn_index=3)
     state.facts.assert_fact(Fact(predicate=GAPS[0], subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Keep moving."}]})
+    engine._activate_pacing()
     collapse = next(event for event in PACKAGE.pacing.events if event.id == "collapse_3c")
     routes = next(event for event in PACKAGE.pacing.events if event.id == "routes_collapse_3c")
 
     engine.turn("Keep moving toward the stairs.")
     first_collapse = state.last_turn_delivery.complication_text
     state.turn_index = 4
+    engine._activate_pacing()
     engine.turn("Keep moving toward the gate.")
 
     assert "collapse_3c" in state.fired_event_ids
     assert state.last_turn_delivery.complication_text not in {realization.text for realization in collapse.realizations}
     state.turn_index = 9
+    engine._activate_pacing()
     engine.turn("Help the captives toward the gate.")
     first_routes = state.last_turn_delivery.complication_text
     state.turn_index = 10
+    engine._activate_pacing()
     engine.turn("Help the captives toward the surface.")
 
     assert "routes_collapse_3c" in state.fired_event_ids
@@ -102,7 +106,7 @@ def test_spent_3c_events_do_not_repeat_their_payoff() -> None:
     assert first_routes is not None
 
 
-def test_3c_pacing_collision_spends_event_without_retrying_gap_line() -> None:
+def test_3c_pacing_collision_holds_the_later_line_and_never_retries_it() -> None:
     competing = PacingEvent(
         id="competing_3c_complication",
         scene_id="3C",
@@ -116,18 +120,19 @@ def test_3c_pacing_collision_spends_event_without_retrying_gap_line() -> None:
     state = RuntimeState(package=package, current_scene_id="3C", phase="resolution", turn_index=3)
     state.facts.assert_fact(Fact(predicate=GAPS[0], subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Keep moving."}]})
+    engine._activate_pacing()
     collapse = next(event for event in package.pacing.events if event.id == "collapse_3c")
 
     engine.turn("Keep moving toward the stairs.")
     assert state.last_turn_delivery.complication_text == competing.realizations[0].text
-    assert "collapse_3c" in state.fired_event_ids
-    assert collapse.realizations[0].text not in state.last_turn_delivery.complication_text
+    assert "collapse_3c" not in state.fired_event_ids
 
-    state.turn_index = 4
     engine.turn("Keep moving toward the gate.")
-    # The authored post-broadcast ladder may speak on this turn, but the spent collapse line is never retried.
-    assert collapse.realizations[0].text not in (state.last_turn_delivery.complication_text or "")
+    assert state.last_turn_delivery.complication_text == collapse.realizations[0].text
     assert "collapse_3c" in state.fired_event_ids
+
+    engine.turn("Keep moving toward the surface.")
+    assert collapse.realizations[0].text not in (state.last_turn_delivery.complication_text or "")
 
 
 def _resolution_reachability(gap_ids: tuple[str, ...]) -> tuple[object, ...]:
@@ -233,10 +238,12 @@ def _pacing_texts(gap_ids: tuple[str, ...]) -> tuple[str | None, str | None]:
     for gap_id in gap_ids:
         state.facts.assert_fact(Fact(predicate=gap_id, subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Keep moving."}]})
+    engine._activate_pacing()
 
     engine.turn("Keep moving toward the stairs.")
     collapse_text = state.last_turn_delivery.complication_text
     state.turn_index = 9
+    engine._activate_pacing()
     engine.turn("Help the captives toward the gate.")
     return collapse_text, state.last_turn_delivery.complication_text
 

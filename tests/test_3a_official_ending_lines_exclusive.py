@@ -37,6 +37,7 @@ def _step(state, _engine=None) -> None:
 
 def test_when_the_beat_fires_the_framed_official_claims_are_closed() -> None:
     state, engine = scene_engine(PACKAGE, "3A", true_facts=BEFORE, turn_index=9)
+    engine._activate_pacing()
     _step(state, engine)
     assert _has(state, "official_left_behind")
     for claim in CLAIMS:

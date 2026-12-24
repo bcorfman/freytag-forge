@@ -233,10 +233,15 @@ def test_resolution_pacing_realization_reaches_narrator_when_escalation_is_gated
     engine.turn("Keep moving toward the stairs.")
     engine.turn("Help the captives up the stairs.")
     engine.turn("Open the nearest flood door.")
-    engine.turn("Guide the captives toward the relay.")
+    result = engine.turn("Guide the captives toward the relay.")
 
     event = next(event for event in PACKAGE.pacing.events if event.id == "collapse_3c")
-    assert event.realizations[-1].text in captured[3]
+    # Every authored timed line is verbatim now (run 3: the model's request never carried the text of a hint), so the
+    # default line is published as written instead of being offered to the narrator.
+    assert event.realizations[-1].verbatim is True
+    assert event.realizations[-1].text in captured[3] or any(
+        event.realizations[-1].text in segment.text for segment in result.segments
+    )
 
 
 def test_unfired_pacing_event_does_not_cross_a_scene_exit() -> None:

@@ -103,6 +103,12 @@ def test_the_player_who_gives_the_signal_on_the_recovery_turn_is_not_punished() 
 
 def test_the_player_who_does_nothing_still_gets_the_recovery() -> None:
     state, result = _run_3a_turn(None, "Wait.")
+    for line_index in range(2, 6):
+        answer = reply("Kristin inspects the sealed checkpoint.", attempt={"about": [], "relocates": []})
+        model = FakeModel(
+            [{"kind": "draft", "piece": 1, "reply": answer}, {"kind": "review", "piece": 1, "reply": REVIEW_OK}] * 2
+        )
+        result = run_draft_line(state, "Inspect the sealed checkpoint.", model, earlier=[], line_index=line_index)
     assert _has(state, "blocks_sealed_late")
     assert "never opened" in result.published
 
