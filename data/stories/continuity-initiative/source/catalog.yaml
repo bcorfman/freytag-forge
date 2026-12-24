@@ -738,6 +738,7 @@ items:
     - news networks
     - networks
     - broadcast console
+    - panel
     kind: supporter
     fixed: true
   drawer_pens:
