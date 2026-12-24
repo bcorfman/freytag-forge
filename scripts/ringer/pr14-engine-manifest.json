@@ -1,0 +1,28 @@
+{
+  "run_name": "pr14-engine",
+  "workdir": "/home/bcorfman/dev/ringer-work/pr14-engine",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-middle",
+  "tasks": [
+    {
+      "key": "a-shown-elsewhere-lines",
+      "task_type": "code-fix",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=high"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 2400,
+      "check_timeout_s": 1200,
+      "spec": "Your current working directory IS a git worktree of the freytag-forge repository. Edit files here directly and only here. Never git commit, never run `uv`, never call a model or the network, never pass --cov to pytest, never use repository indexing (codebase-memory-mcp is off); Serena read tools are fine, Serena write and onboarding tools are not used. FIRST run: [ -e .venv ] || ln -s \"$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd)/.venv\" .venv   (shared virtualenv only; do not edit it). Run tests as `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp .venv/bin/python -m pytest -q -p no:cacheprovider -n 8 <files>`. Leave changes uncommitted; the check exports the diff. Before finishing run `.venv/bin/python -m ruff check --fix` and `.venv/bin/python -m ruff format` on the changed .py files only. Do not edit anything under data/, docs/, scripts/, packages/ or .plans/. Do not edit the red test files named below; they define the behaviour.TASK shown-elsewhere-lines. Make the narrator's ALREADY SHOWN list include the authored `elsewhere` text of fired pacing beats, not only their main text. Work only in your current directory.\n\nFiles you may change:\n- storygame/runtime/draft_request.py: only the `candidates` list built from fired pacing events (around line 616). Today it is `ShownCandidate(realization.text, None) for event ... for realization in event.realizations`. Change it so each realization contributes both `realization.text` and `realization.elsewhere`, skipping a text that is None, e.g. `for text in (realization.text, realization.elsewhere) if text is not None`.\n\nDo not change: any story file or entry snapshot; `shown_beat_texts`; the trim logic; any test file. The red test file tests/test_already_shown_elsewhere_lines.py is already written: do NOT edit it; all its tests must pass at the end. Do not run the whole suite. Do not index the repo.\n",
+      "check": "set -eo pipefail\nstart=$(date +%s)\nmkdir -p /home/bcorfman/dev/ringer-work/pr14-engine/out\n[ -e .venv ] || ln -s \"$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd)/.venv\" .venv\ngit add -A\ngit diff --cached HEAD > /home/bcorfman/dev/ringer-work/pr14-engine/out/a-shown-elsewhere-lines.patch\nchanged=$(git diff --cached --name-only --diff-filter=ACMR HEAD)\ndeleted=$(git diff --cached --name-only --diff-filter=D HEAD)\n[ -z \"$deleted\" ] || { echo \"files were deleted: $deleted\"; exit 1; }\n[ -n \"$changed\" ] || { echo \"no changes made\"; exit 1; }\nfor f in $changed; do\n  case \"$f\" in\n    storygame/runtime/draft_request.py) ;;\n    tests/test_already_shown_elsewhere_lines.py) echo \"red test file must not be edited: $f\"; exit 1;;\n    tests/*.py) ;;\n    *) echo \"file not allowed: $f\"; exit 1;;\n  esac\ndone\ngit diff --cached HEAD --stat -- tests/test_already_shown_elsewhere_lines.py | grep . && { echo \"red tests were edited\"; exit 1; }\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\npyfiles=$(git diff --cached --name-only --diff-filter=ACMR HEAD | grep '\\.py$')\n.venv/bin/python -m ruff format --check $pyfiles\n.venv/bin/python -m ruff check $pyfiles\n.venv/bin/python -m pytest -q -p no:cacheprovider -n 8 --tb=short -rs tests/test_already_shown_elsewhere_lines.py > /home/bcorfman/dev/ringer-work/pr14-engine/out/a-shown-elsewhere-lines-new.txt 2>&1 || { tail -60 /home/bcorfman/dev/ringer-work/pr14-engine/out/a-shown-elsewhere-lines-new.txt; exit 1; }\ngrep -i \"skipped\" /home/bcorfman/dev/ringer-work/pr14-engine/out/a-shown-elsewhere-lines-new.txt && { echo \"a new test was skipped\"; exit 1; }\n.venv/bin/python -m pytest -q -p no:cacheprovider -n 8 --tb=short -rs tests/test_already_shown_elsewhere_lines.py tests/test_request_shown_trim.py tests/test_1a_patrol.py tests/test_1a_pacing_timeline.py tests/test_patrol_and_window_lines.py tests/test_beat_where_format.py tests/test_draft_reply.py tests/test_markdown_story_package.py tests/test_draft_request.py > /home/bcorfman/dev/ringer-work/pr14-engine/out/a-shown-elsewhere-lines-reg.txt 2>&1 || { tail -80 /home/bcorfman/dev/ringer-work/pr14-engine/out/a-shown-elsewhere-lines-reg.txt; exit 1; }\nelapsed=$(( $(date +%s) - start ))\n[ \"$elapsed\" -le 600 ] || { echo \"check took $elapsed s, budget 600 s\"; exit 1; }\necho \"ok in $elapsed s\"\n",
+      "expect_files": [
+        "/home/bcorfman/dev/ringer-work/pr14-engine/out/a-shown-elsewhere-lines.patch"
+      ],
+      "verified": "Red tests pass, regression files pass, only allowed files changed, ruff clean."
+    }
+  ]
+}
