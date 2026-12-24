@@ -226,6 +226,8 @@ facts:
     purpose: A patrol officer came into $friend's house and was inside it.
   officer_name_known:
     purpose: $player has learned the patrol officer's name.
+  friend_tea_noticed:
+    purpose: $player has noticed that the tea on the workstation has stopped steaming.
 placements:
   key_evidence:
     parent: friend_drawer
@@ -312,6 +314,18 @@ beats:
   at_turn: 3
   sets:
     friend_tea_cooled: true
+- id: friend_tea_noticed_1a
+  at_turn: 3
+  sets:
+    friend_tea_noticed: true
+  say:
+  - text: The steam has stopped rising from the mug of tea on $friend's workstation. It was still steaming when $player walked in.
+    verbatim: true
+  when:
+    friend_tea_cooled: true
+    patrol_on_scene: false
+    patrol_departed: false
+  where: kitchen
 - id: player_steadies_1a
   where: friend_home
   at_turn: 4

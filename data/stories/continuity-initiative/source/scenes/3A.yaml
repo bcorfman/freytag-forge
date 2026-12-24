@@ -258,6 +258,7 @@ beats:
   - text: One of the captives near $player keeps tugging a long sleeve down over the plastic tag on his wrist, as if the date stamped on it cannot come true while nobody reads it.
     verbatim: true
   when:
+    wrist_tags_read: false
     detention_lockdown_spreading: false
     detention_uprising_started: false
   where: detention_level
@@ -266,19 +267,12 @@ beats:
   sets:
     runner_report_heard: true
   say:
-  - when:
-      military_override_codes_available: true
-    text: $friend's runner slips back from the treatment-wing door and is gone again in the same breath. "They have put a second team on his corridor," $friend tells $player. "What he gave you is the last thing coming out of that wing."
-    verbatim: true
-  - when:
-      official_believes: true
-    text: $friend's runner slips back from the treatment-wing door and bends to her ear. "He is asking for you," $friend tells $player. "And they have put a second team on his corridor. Do not make him ask twice."
-    verbatim: true
   - text: $friend's runner slips back from the treatment-wing door, bends to her ear and is gone again. "A second team on his corridor now," $friend tells $player. "Whatever we do about him, we do it soon."
     verbatim: true
   when:
     friend_reached: true
     friend_sighted: false
+    behavioral_experiments_known: false
     detention_lockdown_spreading: false
     detention_uprising_started: false
   where: detention_level

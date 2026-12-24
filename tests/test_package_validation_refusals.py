@@ -278,8 +278,12 @@ def _package_with(package, **updates: object):
                     update={
                         "events": _replace(
                             p.pacing.events,
-                            1,
-                            when=(p.pacing.events[1].when[0].model_copy(update={"fact_id": "missing"}),),
+                            _index_of(p.pacing.events, lambda e: e.id == "player_steadies_1a", "player_steadies_1a"),
+                            when=(
+                                next(e for e in p.pacing.events if e.id == "player_steadies_1a")
+                                .when[0]
+                                .model_copy(update={"fact_id": "missing"}),
+                            ),
                         )
                     }
                 ),
