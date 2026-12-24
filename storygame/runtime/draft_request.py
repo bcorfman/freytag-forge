@@ -476,6 +476,7 @@ def _build_draft_payload(
     line_index: int = 1,
     answered: str | None = None,
     excluded_ids: Collection[str] = frozenset(),
+    shown_skip: int = 0,
 ) -> dict:
     """Build a deterministic, JSON-serialisable request without changing state."""
     world = world_for(state.package, state.facts)
@@ -629,6 +630,7 @@ def _build_draft_payload(
         record.text for record in earlier if record.scene == state.current_scene_id and record.outcome == "committed"
     ]
     already_shown = shown_beat_texts(candidates, record_texts, blocked=blocked, listed_claim_ids=listed_claim_ids)
+    already_shown = already_shown[shown_skip:]
     committed_ids = {item.id for item in projection.committed_knowledge}
     not_known_yet = []
     for item in state.package.knowledge.knowledge:
@@ -763,6 +765,41 @@ def _build_draft_payload_with_trim(
             answered=answered,
             excluded_ids=excluded_ids,
         )
+    if len(json.dumps(payload)) > REQUEST_LIMIT_BYTES:
+        shown_count = len(payload.get("already_shown", ()))
+        if shown_count:
+            low, high = 1, shown_count
+            fitting_skip = None
+            while low <= high:
+                skip = (low + high) // 2
+                trial_payload = _build_draft_payload(
+                    state,
+                    command=command,
+                    narrow_on=narrow_on,
+                    projection=projection,
+                    earlier=earlier,
+                    line_index=line_index,
+                    answered=answered,
+                    excluded_ids=excluded_ids,
+                    shown_skip=skip,
+                )
+                if len(json.dumps(trial_payload)) <= REQUEST_LIMIT_BYTES:
+                    fitting_skip = skip
+                    high = skip - 1
+                else:
+                    low = skip + 1
+            shown_skip = fitting_skip if fitting_skip is not None else shown_count
+            payload = _build_draft_payload(
+                state,
+                command=command,
+                narrow_on=narrow_on,
+                projection=projection,
+                earlier=earlier,
+                line_index=line_index,
+                answered=answered,
+                excluded_ids=excluded_ids,
+                shown_skip=shown_skip,
+            )
     size = len(json.dumps(payload))
     if size > REQUEST_LIMIT_BYTES:
         raise DraftRequestTooLarge(size, REQUEST_LIMIT_BYTES, len(excluded_ids))
