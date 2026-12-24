@@ -219,9 +219,15 @@ facts:
   card_glimpsed:
     purpose: $player has glimpsed a white card in the gap under the drawer.
   card_fell_1a:
-    purpose: The card has dropped from the sagging drawer and $player has taken it while an officer watched.
+    purpose: The card has dropped from the sagging drawer and $player has taken it.
+    on_assert:
+    - move: player
+      parent: truck_driver_seat
   card_read_1a:
     purpose: $player has read the files from $friend's card in the truck.
+    on_assert:
+    - move: player
+      parent: truck_driver_seat
   officer_entered_house:
     purpose: A patrol officer came into $friend's house and was inside it.
   officer_name_known:
@@ -267,7 +273,7 @@ placements:
     text: unbroken on the floor beside the manuscript pages
   manuscript_pages:
     parent: kitchen
-    text: in a stack on the floor by the chair, marked in red pen
+    text: strewn across the floor by the chair, crumpled a little and marked in red pen
   kitchen_calendar:
     parent: kitchen
     text: a paper calendar hanging on the wall by the refrigerator
@@ -369,6 +375,7 @@ beats:
   say:
   - text: $lines.kitchen_walls_after_door_1a
     verbatim: true
+  waits_for_quiet_turn: true
 - id: patrol_arrives_1a
   at_turn: 6
   sets:
@@ -447,10 +454,12 @@ beats:
     card_fell_1a: true
     patrol_return_pressure: true
   say:
-  - text: Out front a car door slams, and in the kitchen something clatters. The workstation drawer has sagged open in its frame, and something small and white lies on the floor beneath it. $player gets to it first. An officer is already at the front door, looking straight at her. He keys his radio and reads out a description that is hers. She has it in her pocket before he finishes. In the truck, the files open on $player's laptop and name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
+  - text: Something clatters at the workstation. The drawer has sagged open in its frame, and something small and white lies on the floor beneath it. $player pockets it and runs for her truck. Down the block, the patrols checking parked cars are getting closer. On her laptop the files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
     verbatim: true
+    elsewhere: Something clatters inside $friend's house. $player goes back in and finds the workstation drawer sagged open in its frame, with something small and white on the floor beneath it. She pockets it and runs for her truck. Down the block, the patrols checking parked cars are getting closer. On her laptop the files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
   delivers:
   - k_card_fell_1a
+  where: friend_home
 - id: card_unread_1a
   at_turn: 12
   when:
@@ -838,6 +847,7 @@ reveals:
       repeatable: false
       text: $neighbor.first stands at the fence with his hands in his jacket. His wife is one of the missing, and he has not slept. Near 3:40 he saw two vans with no markings he could read, and two men with a clipboard checking the addresses up and down the street. They skipped the house next door. He says he is not sure what he saw, and he asks $player not to tell the patrol he talked.
       earn_when: talks to $neighbor.first or asks the neighbor
+      draft_exact_handoff: true
 - id: sl_1a_j
   storylet_id: SL-1A-J
   title: What $friend's Phone Kept
@@ -1417,6 +1427,7 @@ reveals:
       latest_turn: 12
     available_while:
       friend_lead_actionable: true
+      patrol_return_pressure: false
     boundaries:
     - secret_system_selection_system
     - theorist_history
@@ -1471,6 +1482,7 @@ reveals:
         - patrol_departed
         text: $player does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she drives to the park now, she may lead it straight to the bench. $lines.waits_street_1a
       earn_when: tries to drive or head to the park before the street is clear
+      draft_exact_handoff: true
 - id: sl_1a_d
   storylet_id: SL-1A-D
   title: The Rest of $friend's Files

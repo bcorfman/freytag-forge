@@ -13,7 +13,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.world_model import apply_scene_placements
+from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import KnowledgeDefinition, StoryPackage
 
@@ -88,6 +88,9 @@ def _state_for(
         for effect in entry.establishes:
             if effect.op == "assert":
                 _story_fact(state, effect.fact_id, effect.value)
+    if establish:
+        apply_world_effects(package, state.facts)
+        world_for(package, state.facts).place(package.world.protagonist_id, scene.metadata.location_id)
     return state, entries
 
 

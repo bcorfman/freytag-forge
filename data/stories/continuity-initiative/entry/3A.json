@@ -592,6 +592,12 @@
       "value": null
     },
     {
+      "object": "card_read_1a",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
       "object": "case_swapped",
       "predicate": "world_effects_applied",
       "subject": "story",

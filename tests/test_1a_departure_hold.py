@@ -79,7 +79,8 @@ def test_departure_hold_storylet_is_declared() -> None:
     assert [option.id for option in storylet.realizations] == ["SL-1A-K-R1"]
     assert (storylet.earliest_turn, storylet.target_turn, storylet.latest_turn) == (4, 10, 12)
     assert [condition.model_dump() for condition in storylet.activation_conditions] == [
-        {"fact_id": "friend_lead_actionable", "equals": True}
+        {"fact_id": "friend_lead_actionable", "equals": True},
+        {"fact_id": "patrol_return_pressure", "equals": False},
     ]
 
 

@@ -95,6 +95,10 @@ claims:
       - ask
       - speak
       - tell
+      - talk to
+      - talk with
+      - speak to
+      - speak with
     - - $neighbor
       - neighbor
       - $neighbor.last
@@ -648,6 +652,13 @@ claims:
       - set off
       - take the truck
       - get to
+      - drive to
+      - head to
+      - go to
+      - ride to
+      - head for
+      - drive toward
+      - head toward
     - - park
       - bench
     must_convey:

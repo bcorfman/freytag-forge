@@ -348,6 +348,8 @@ def test_shipped_package_declares_expected_world_effects() -> None:
         "friend_private_proof",
         "checkpoint_opened",
         "lemon_cake_calendar_read",
+        "card_fell_1a",
+        "card_read_1a",
         "detention_uprising_started",
         "drawer_gap_pointed_out",
         "watch_with_friend",

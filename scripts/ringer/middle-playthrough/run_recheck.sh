@@ -4,12 +4,12 @@
 set -u
 SCENE="$1"; LABEL="$2"
 OUT=/home/bcorfman/dev/ringer-work/middle-playthrough-2; D="$OUT/$LABEL"; mkdir -p "$D"
-LEDGER="$OUT/ledger.txt"; CAP_TURNS=800
+LEDGER="$OUT/ledger.txt"; CAP_TURNS=900
 used=$(awk '{s+=$2} END{print s+0}' "$LEDGER" 2>/dev/null)
 [ "${used:-0}" -lt "$CAP_TURNS" ] || { echo "FAIL: turn ledger at $used of $CAP_TURNS"; exit 1; }
 cd /home/bcorfman/dev/freytag-forge && set -a && . ./.env && set +a
 sha=$(curl -s --max-time 20 "$E2E_API_BASE_URL/api/v1/version")
-echo "$sha" | grep -q 58f6d3bc || { echo "FAIL: staging not on the expected SHA: $sha"; exit 1; }
+echo "$sha" | grep -q 12637dfd || { echo "FAIL: staging not on the expected SHA: $sha"; exit 1; }
 cd /home/bcorfman/dev/freytag-middle
 python3 scripts/ringer/middle-playthrough/scripted_targeted_checks.py "$SCENE" "$D" > "$D/log.txt" 2>&1 || { tail -20 "$D/log.txt"; echo "FAIL: scripted run"; exit 1; }
 cut -c1-900 "$D/log.txt"
