@@ -40,7 +40,7 @@ def test_the_returning_patrol_lines_are_true_wherever_kristin_is() -> None:
     assert says[0]["text"] == "Down the street, the patrol car that left is turning back toward $friend's house."
     assert says[1]["text"] == (
         "A second patrol car pulls up outside $friend's house, and the officer's radio answers it with "
-        "$player's description."
+        "her truck's license number."
     )
     assert says[2]["text"] == "A federal emergency patrol turns onto $friend's street."
     assert "trailing" not in _beat("1A", "patrol_returns_1a")

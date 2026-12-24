@@ -162,6 +162,10 @@ places:
     parent: outside_house
     closes_when: scene_1b_entry_known
     closed_text: The patrol marked the house. Going back now means being caught there.
+    aliases:
+    - the back yard
+    - back yard
+    - backyard
 characters:
   player:
     name: Kristin Schweitzer
@@ -296,6 +300,11 @@ items:
     - phone
     use_held: true
     description: $player has known its passcode for years.
+    owner: friend
+  player_phone:
+    name: $player's phone
+    owner: player
+    description: It unlocks when it recognizes her face.
   player_laptop:
     name: $player's laptop
     use_seated: true

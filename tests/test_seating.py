@@ -327,6 +327,7 @@ def test_seated_kristin_stands_before_leaving():
                 "drawer",
                 "mug of tea",
                 "workstation",
+                "Kristin's phone",
                 "Kristin's watch",
                 "wooden chair",
             ),

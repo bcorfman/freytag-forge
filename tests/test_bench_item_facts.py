@@ -2390,6 +2390,7 @@ def test_package_seed_scene_1a_matches_authored_things():
     assert things == {
         sw("$player.first"): {"place": sw("$friend.first's kitchen"), "condition": []},
         sw("$friend.first's phone"): {"place": "on the kitchen floor", "condition": []},
+        sw("$player.first's phone"): {"place": sw("$player.first"), "condition": []},
         sw("$player.first's laptop"): {
             "place": sw("on the center console of $player.first's truck"),
             "condition": ["closed"],
