@@ -387,6 +387,7 @@ beats:
     evacuation_complete: false
     evacuation_window_missed: false
   where: regional_facility
+  waits_for_quiet_turn: true
 - id: friend_calls_the_choice_3c
   at_turn: 13
   sets:
@@ -399,6 +400,7 @@ beats:
     evacuation_complete: false
     evacuation_window_missed: false
   where: regional_facility
+  waits_for_quiet_turn: true
 - id: evacuation_window_3c
   at_turn: 14
   sets:

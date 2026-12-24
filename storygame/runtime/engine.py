@@ -434,7 +434,11 @@ class RuntimeEngine(CanonicalEventMixin):
 
         self._record_turn(proposal)
         self._advance_pacing(proposal.narrative_seconds if clock_seconds is None else clock_seconds)
-        self._activate_pacing(realize_complications=True, hold_text_beats=True)
+        self._activate_pacing(
+            realize_complications=True,
+            hold_text_beats=True,
+            quiet_turn=not proposal.selected_knowledge_ids,
+        )
         if (
             self.state.last_turn_delivery.complication_verbatim
             and self.state.last_turn_delivery.complication_text
@@ -451,9 +455,9 @@ class RuntimeEngine(CanonicalEventMixin):
         canonical_segments = (
             self._apply_canonical_route_events() if not (canonical_event_id and proposal.transition) else ()
         )
-        self._activate_pacing(hold_text_beats=True)
+        self._activate_pacing(hold_text_beats=True, quiet_turn=not proposal.selected_knowledge_ids)
         entry_segments = self._apply_authored_transition()
-        self._activate_pacing(hold_text_beats=True)
+        self._activate_pacing(hold_text_beats=True, quiet_turn=not proposal.selected_knowledge_ids)
         if self._unresolved_incident():
             resolution_segments, deadline_event_ids = (), ()
         else:
@@ -1438,7 +1442,11 @@ class RuntimeEngine(CanonicalEventMixin):
             refusal_segment = None
         self._record_turn(pending)
         self._advance_pacing(pending.narrative_seconds)
-        self._activate_pacing(realize_complications=True, hold_text_beats=True)
+        self._activate_pacing(
+            realize_complications=True,
+            hold_text_beats=True,
+            quiet_turn=not pending.selected_knowledge_ids,
+        )
         if (
             self.state.last_turn_delivery.complication_verbatim
             and self.state.last_turn_delivery.complication_text
@@ -1453,9 +1461,9 @@ class RuntimeEngine(CanonicalEventMixin):
                 }
             )
         canonical_segments = self._apply_canonical_route_events()
-        self._activate_pacing(hold_text_beats=True)
+        self._activate_pacing(hold_text_beats=True, quiet_turn=not pending.selected_knowledge_ids)
         entry_segments = self._apply_authored_transition()
-        self._activate_pacing(hold_text_beats=True)
+        self._activate_pacing(hold_text_beats=True, quiet_turn=not pending.selected_knowledge_ids)
         if canonical_segments or entry_segments:
             pending = pending.model_copy(
                 update={"segments": (*pending.segments, *canonical_segments, *(entry_segments or ()))}
@@ -1521,6 +1529,7 @@ class RuntimeEngine(CanonicalEventMixin):
         realize_complications: bool = False,
         defer_guarded_events: bool = False,
         hold_text_beats: bool = False,
+        quiet_turn: bool = True,
     ) -> None:
         """Activate only package-declared, scene-bound optional storylets."""
 
@@ -1589,6 +1598,8 @@ class RuntimeEngine(CanonicalEventMixin):
                 realization = None
                 if event.where is not None:
                     if not realize_complications or defer_guarded_events:
+                        continue
+                    if event.waits_for_quiet_turn and not quiet_turn:
                         continue
                     world = world_for(self.state.package, self.state.facts)
                     protagonist_id = self.state.package.world.protagonist_id

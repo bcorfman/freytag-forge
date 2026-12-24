@@ -25,6 +25,9 @@ its facts make deliverable, checked against the facts the beat sets), and
   sees the world as it was before the event, then the effects apply and the
   verbatim text is appended. Use it for an arrival or departure the player's
   own command should still be able to address. Default false.
+- `waits_for_quiet_turn: true` (where beats only) holds the beat on a turn that
+  delivered a find; it fires on the next turn that did not, if its conditions
+  still hold.
 
 `pressure_moments` maps a present NPC's id, or `clock`, to a list of short
 story-text lines. Each line shows at most once after a quiet pressure turn;

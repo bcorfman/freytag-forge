@@ -1007,6 +1007,8 @@ def _validate(package: StoryPackage) -> None:
                 raise StoryPackageError(
                     f"pacing event '{event.id}' with a transition must have elsewhere on every entry"
                 )
+        elif event.waits_for_quiet_turn:
+            raise StoryPackageError(f"pacing event '{event.id}' waits_for_quiet_turn needs a where place")
         window = windows[event.scene_id]
         if not 0 <= event.at_turn <= window.handoff_after_turns:
             raise StoryPackageError(f"pacing event '{event.id}' escapes its scene pacing window")

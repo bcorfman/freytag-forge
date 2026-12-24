@@ -813,6 +813,11 @@ class PacingEvent(_Model):
         exclude_if=lambda value: value is False,
         description="Apply the event after the player's action is narrated.",
     )
+    waits_for_quiet_turn: StrictBool = Field(
+        default=False,
+        exclude_if=lambda value: value is False,
+        description="Hold a where-bound event until a turn that delivered no find has passed.",
+    )
 
     @field_validator("delivers")
     @classmethod
