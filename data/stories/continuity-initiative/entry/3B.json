@@ -65,6 +65,7 @@
       "bridge_3a_command_assault",
       "card_unread_1a",
       "friend_tea_cools_1a",
+      "friend_tea_noticed_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
       "loop_word_3a",
@@ -75,7 +76,6 @@
       "patrol_returns_1a",
       "player_steadies_1a",
       "pursuit_1b",
-      "runner_report_3a",
       "tag_hidden_3a",
       "tech_found_hidden_2b",
       "watch_with_friend_3a"
@@ -280,6 +280,12 @@
     {
       "object": null,
       "predicate": "friend_tea_cooled",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "friend_tea_noticed",
       "subject": "story",
       "value": "true"
     },
@@ -538,12 +544,6 @@
     {
       "object": null,
       "predicate": "route_plan_ready",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "runner_report_heard",
       "subject": "story",
       "value": "true"
     },

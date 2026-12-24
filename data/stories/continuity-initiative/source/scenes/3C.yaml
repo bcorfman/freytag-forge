@@ -211,6 +211,10 @@ facts:
     purpose: $executive's own guards stood down and the prisoners took her.
   sealed_blocks_answered_3c:
     purpose: $friend has tried the two sealed blocks from the broadcast controls and promised to come back for them.
+  flood_rising_reported:
+    purpose: $friend has told $player over the radio that the water is rising and the pumps are still dead.
+  choice_called_3c:
+    purpose: $friend has asked $player over the radio to choose between the pumps and the lower levels before the surge decides.
 placements:
   drainage_pump_controls:
     parent: maintenance_network
@@ -371,6 +375,30 @@ beats:
     verbatim: true
   - text: Water seeps under the outer doors. $antagonist.first's emergency deluge is becoming real.
     verbatim: true
+- id: flood_rising_reported_3c
+  at_turn: 11
+  sets:
+    flood_rising_reported: true
+  say:
+  - text: $friend's voice comes over $player's radio, with water loud behind it. "The water is rising in the maintenance tunnel. The pumps are still dead, and the barrier is still open. The captives are with me, ready to move."
+    verbatim: true
+  when:
+    pumps_call_given_3c: true
+    evacuation_complete: false
+    evacuation_window_missed: false
+  where: regional_facility
+- id: friend_calls_the_choice_3c
+  at_turn: 13
+  sets:
+    choice_called_3c: true
+  say:
+  - text: $friend comes over the radio again. "$player, I need your answer. Power the pumps and hold the barrier, or give the lower levels to the water. Wait much longer, and the surge decides for us."
+    verbatim: true
+  when:
+    pumps_call_given_3c: true
+    evacuation_complete: false
+    evacuation_window_missed: false
+  where: regional_facility
 - id: evacuation_window_3c
   at_turn: 14
   sets:
