@@ -155,6 +155,8 @@ def _scene_things(state: RuntimeState) -> tuple[_Thing, ...]:
 def _noun_matches(state: RuntimeState, command: str) -> tuple[_NounMatch, ...]:
     rest, full_matches = _masked_full_names(state, command)
     things = _scene_things(state)
+    world = world_for(state.package, state.facts)
+    protagonist_id = state.package.protagonist_id
     by_head: dict[str, set[str]] = {}
     for thing in things:
         if thing.entity_id in full_matches:
@@ -168,6 +170,15 @@ def _noun_matches(state: RuntimeState, command: str) -> tuple[_NounMatch, ...]:
             continue
         match = re.search(rf"(?<!\w){re.escape(noun)}(?!\w)", rest, re.IGNORECASE)
         if match:
+            if len(entity_ids) > 1:
+                owned_ids = {entity_id for entity_id in entity_ids if world.owner(entity_id) == protagonist_id}
+                preceding_words = _tokens(command[: match.start()])
+                while preceding_words and preceding_words[-1] in {"a", "an", "the"}:
+                    preceding_words = preceding_words[:-1]
+                if preceding_words and preceding_words[-1] == "my":
+                    entity_ids = owned_ids or entity_ids
+                elif owned_ids and len(owned_ids) < len(entity_ids):
+                    entity_ids = set(entity_ids) - owned_ids
             matches.append(_NounMatch(noun, match.start(), match.end(), tuple(sorted(entity_ids))))
     return tuple(sorted(matches, key=lambda match: (match.start, match.noun)))
 

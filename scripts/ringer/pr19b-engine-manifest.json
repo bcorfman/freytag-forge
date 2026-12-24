@@ -1,0 +1,28 @@
+{
+  "run_name": "pr19b-engine",
+  "workdir": "/home/bcorfman/dev/ringer-work/pr19b-engine",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-middle",
+  "tasks": [
+    {
+      "key": "a-possessive-reference",
+      "task_type": "code-fix",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=high"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 2400,
+      "check_timeout_s": 1200,
+      "spec": "Your current working directory IS a git worktree of the freytag-forge repository. Edit files here directly and only here. Never git commit, never run `uv`, never call a model or the network, never pass --cov to pytest, never use repository indexing (codebase-memory-mcp is off); Serena read tools are fine, Serena write and onboarding tools are not used. FIRST run: [ -e .venv ] || ln -s \"$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd)/.venv\" .venv   (shared virtualenv only; do not edit it). Run tests as `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp .venv/bin/python -m pytest -q -p no:cacheprovider -n 5 <files>`. Leave changes uncommitted; the check exports the diff. Before finishing run `.venv/bin/python -m ruff check --fix` and `.venv/bin/python -m ruff format` on the changed .py files only. Do not edit anything under data/, docs/, scripts/, packages/ or .plans/. Do not edit the red test files named below; they define the behaviour.TASK possessive-reference. In storygame/runtime/reference_resolution.py a bare noun head that matches several things asks 'Do you mean X or Y?'. Scene 1A now has two phones: `friend_phone` (name \"$friend's phone\", no declared owner) and `player_phone` (owned by the player). Today 'Turn on the phone.' and 'Use my phone.' both ask which one. Add a possessive narrowing step in `_noun_matches` (or `_fresh_result`, wherever the candidate set for one noun is final) that uses only the DECLARED owner (the world's `owner(entity_id)`; held items do not count): (1) when the word right before the noun in the command is 'my' (ignoring a, an, the), keep only candidates whose declared owner is the protagonist; if none are, leave the candidates unchanged. (2) for any other phrase ('the phone', 'her phone', bare 'phone') when the candidates mix protagonist-owned things with others, drop the protagonist-owned ones. Two things that are both not hers must still ask exactly as today (tests/test_reference_protected.py covers that), and a single candidate is untouched. Story-agnostic: no story ids in code.\n\nFiles you may change: storygame/runtime/reference_resolution.py only. Do not change any story file, snapshot or other test. The red test file tests/test_possessive_reference.py is written: do NOT edit it; all its tests must pass at the end. Do not run the whole suite. Do not index the repo.\n",
+      "check": "set -eo pipefail\nstart=$(date +%s)\nmkdir -p /home/bcorfman/dev/ringer-work/pr19b-engine/out\n[ -e .venv ] || ln -s \"$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd)/.venv\" .venv\ngit add -A\ngit diff --cached HEAD > /home/bcorfman/dev/ringer-work/pr19b-engine/out/a-possessive-reference.patch\nchanged=$(git diff --cached --name-only --diff-filter=ACMR HEAD)\ndeleted=$(git diff --cached --name-only --diff-filter=D HEAD)\n[ -z \"$deleted\" ] || { echo \"files were deleted: $deleted\"; exit 1; }\n[ -n \"$changed\" ] || { echo \"no changes made\"; exit 1; }\nfor f in $changed; do\n  case \"$f\" in\n    storygame/runtime/reference_resolution.py) ;;\n    tests/test_possessive_reference.py) echo \"red test file must not be edited: $f\"; exit 1;;\n    tests/*.py) ;;\n    *) echo \"file not allowed: $f\"; exit 1;;\n  esac\ndone\ngit diff --cached HEAD --stat -- tests/test_possessive_reference.py | grep . && { echo \"red tests were edited\"; exit 1; }\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\npyfiles=$(git diff --cached --name-only --diff-filter=ACMR HEAD | grep '\\.py$')\n.venv/bin/python -m ruff format --check $pyfiles\n.venv/bin/python -m ruff check $pyfiles\n.venv/bin/python -m pytest -q -p no:cacheprovider -n 5 --tb=short -rs tests/test_possessive_reference.py > /home/bcorfman/dev/ringer-work/pr19b-engine/out/a-possessive-reference-new.txt 2>&1 || { tail -60 /home/bcorfman/dev/ringer-work/pr19b-engine/out/a-possessive-reference-new.txt; exit 1; }\ngrep -i \"skipped\" /home/bcorfman/dev/ringer-work/pr19b-engine/out/a-possessive-reference-new.txt && { echo \"a new test was skipped\"; exit 1; }\n.venv/bin/python -m pytest -q -p no:cacheprovider -n 5 --tb=short -rs tests/test_possessive_reference.py tests/test_reference_protected.py tests/test_reference_resolution.py tests/test_reference_clarification.py tests/test_reference_binding.py tests/test_reference_evidence_append.py tests/test_recent_cue_reference.py tests/test_draft_clarify_scenarios.py tests/test_web_demo_clarification.py > /home/bcorfman/dev/ringer-work/pr19b-engine/out/a-possessive-reference-reg.txt 2>&1 || { tail -80 /home/bcorfman/dev/ringer-work/pr19b-engine/out/a-possessive-reference-reg.txt; exit 1; }\nelapsed=$(( $(date +%s) - start ))\n[ \"$elapsed\" -le 900 ] || { echo \"check took $elapsed s, budget 900 s\"; exit 1; }\necho \"ok in $elapsed s\"\n",
+      "expect_files": [
+        "/home/bcorfman/dev/ringer-work/pr19b-engine/out/a-possessive-reference.patch"
+      ],
+      "verified": "Red tests pass, regression files pass, only allowed files changed, ruff clean."
+    }
+  ]
+}

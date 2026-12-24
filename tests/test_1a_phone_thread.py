@@ -10,7 +10,7 @@ from storygame.story_package.loader import load_story_package
 
 ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
-PHONE_REALIZATIONS = ("SL-1A-J-R1", "SL-1A-J-R2", "SL-1A-J-R3")
+PHONE_REALIZATIONS = ("SL-1A-J-R1", "SL-1A-J-R2", "SL-1A-J-R3", "SL-1A-J-R4")
 PHONE_KNOWLEDGE = ("k_sl_1a_j_r1", "k_sl_1a_j_r2", "k_sl_1a_j_r3")
 
 

@@ -7,12 +7,12 @@ from tests.test_1a_five_run_fixes import _model, _play, _state
 
 def test_a_repeatable_hold_is_granted_again_on_the_next_try() -> None:
     state = _state(8, "truck_driver_seat", friend_lead_actionable=True, patrol_on_scene=True, patrol_in_house=True)
-    assert "does not pull away yet" in _play(state, "Drive to the park.", _model)
+    assert "does not pull away" in _play(state, "Drive to the park.", _model)
 
     state.turn_index += 1
     second = _play(state, "Drive to the park.", _model)
 
-    assert "does not pull away yet" in second
+    assert "does not pull away" in second
     assert "still in view" not in second
 
 

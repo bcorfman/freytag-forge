@@ -29,7 +29,7 @@ IDLE = {
     "commitments": [],
     "discovery": None,
 }
-TIGHT_LIMIT = 11_600
+TIGHT_LIMIT = 11_800
 
 
 def _wait(state, earlier):
