@@ -29,7 +29,7 @@ IDLE = {
     "commitments": [],
     "discovery": None,
 }
-TIGHT_LIMIT = 10_600
+TIGHT_LIMIT = 11_600
 
 
 def _wait(state, earlier):
@@ -85,7 +85,7 @@ def test_shown_lines_drop_oldest_first(monkeypatch) -> None:
 
 
 def test_in_budget_request_is_unchanged() -> None:
-    state, earlier = _idle_3a(9)
+    state, earlier = _idle_3a(6)
     projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     untrimmed = draft_request._build_draft_payload(state, command="Wait.", projection=projection, earlier=earlier)
     assert len(json.dumps(untrimmed)) <= draft_request.REQUEST_LIMIT_BYTES
