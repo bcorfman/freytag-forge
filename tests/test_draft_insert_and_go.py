@@ -176,7 +176,7 @@ def test_going_to_a_named_place_without_a_move_is_repaired():
 
     assert result.records[0].repair.attempted
     assert world_for(state.package, state.facts).parent("player") == "kitchen"
-    assert "If the player asked to go there" in fake.log[1]["payload"]["repair"]["problems"][0]["problem"]
+    assert "If your story text has Kristin go there" in fake.log[1]["payload"]["repair"]["problems"][0]["problem"]
 
 
 def test_looking_about_the_current_place_needs_no_repair():
