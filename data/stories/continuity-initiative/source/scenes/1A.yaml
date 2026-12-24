@@ -447,7 +447,7 @@ beats:
     card_fell_1a: true
     patrol_return_pressure: true
   say:
-  - text: Out front a car door slams, and in the kitchen something clatters. The workstation drawer has sagged open in its frame, and something small and white lies on the floor beneath it. $player gets to it first. An officer is already at the front door, looking straight at her. He keys his radio and reads out a description that is hers. She has it in her pocket before he finishes. In the truck, $friend's card opens on $player's laptop. The files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
+  - text: Out front a car door slams, and in the kitchen something clatters. The workstation drawer has sagged open in its frame, and something small and white lies on the floor beneath it. $player gets to it first. An officer is already at the front door, looking straight at her. He keys his radio and reads out a description that is hers. She has it in her pocket before he finishes. In the truck, the files open on $player's laptop and name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
     verbatim: true
   delivers:
   - k_card_fell_1a
