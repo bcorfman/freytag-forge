@@ -406,10 +406,22 @@ def repair_payload(
             row = {"field": field, "problem": problem}
             problems.append(row)
     for name, index in missing_player_move_names(first_reply, state):
+        binding = bind_name(state, name)
+        if binding.status == "bound" and binding.entity_id == state.package.world.protagonist_id:
+            field = f"attempt.relocates.{index}"
+            problem = MISSING_PLAYER_MOVE_PROBLEM.format(name=name)
+        else:
+            protagonist = protagonist_name(state.package)
+            field = f"attempt.about.{index}"
+            problem = (
+                f"Your reply is about {name}, but no change moves {protagonist} there. "
+                f"If your story text has {protagonist} go there, add the place change. "
+                "If she stays where she is, rewrite the story text so she stays."
+            )
         problems.append(
             {
-                "field": f"attempt.relocates.{index}",
-                "problem": MISSING_PLAYER_MOVE_PROBLEM.format(name=name),
+                "field": field,
+                "problem": problem,
             }
         )
     payload["repair"] = {"previous_reply": previous_reply, "problems": problems}
