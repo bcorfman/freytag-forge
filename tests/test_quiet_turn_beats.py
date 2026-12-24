@@ -1,0 +1,155 @@
+"""A beat flagged waits_for_quiet_turn is held on a turn that delivered a find and fires on the next quiet turn.
+
+Live 3A: the reunion embrace was followed by Brandon's "Roll call" joke on the same turn, and the vouch by the
+"one word" joke. A held beat is never lost (it fires once, later) and never delays an unflagged deadline beat.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from storygame.runtime.draft_turn import run_draft_line
+from storygame.story_cli import main
+from storygame.story_package.loader import load_story_package
+from storygame.story_source.diagnostics import SourceError
+from storygame.story_source.yamlio import dumps_document, load_document
+from tests.scene_harness import scene_engine
+
+SHIPPED = Path("data/stories/continuity-initiative")
+FLAGGED = (
+    "tag_hidden_3a",
+    "runner_report_3a",
+    "loop_word_3a",
+    "blocks_numbered_3a",
+    "theorist_eyes_reader_3a",
+    "teams_done_counting_3a",
+    "sealed_block_listening_3a",
+)
+REVIEW_YES = json.dumps({"discovery_met": "yes", "answers_command": "yes", "changes_match": "yes", "conflicts": []})
+REACHED = ("friend_reached", "watch_with_friend")
+
+
+@pytest.fixture(scope="module")
+def flagged_package(tmp_path_factory):
+    root = tmp_path_factory.mktemp("flagged") / "continuity-initiative"
+    shutil.copytree(SHIPPED, root)
+    import os
+
+    cwd = Path.cwd()
+    os.chdir(root / "source")
+    try:
+        for beat in FLAGGED:
+            assert main(["set", f"beat:{beat}.waits_for_quiet_turn", "true"]) == 0, beat
+        assert main(["fmt"]) == 0
+        return load_story_package(root), root
+    except Exception as error:  # noqa: BLE001 - the red run must name the missing feature
+        pytest.fail(f"waits_for_quiet_turn is not supported: {error}")
+    finally:
+        os.chdir(cwd)
+
+
+def _model(wanted_claim: str | None = None):
+    def model(request):
+        if request.kind == "review":
+            return REVIEW_YES
+        handle = None
+        if wanted_claim is not None:
+            handle = next((h for h, claim in request.handles.items() if claim == wanted_claim), None)
+        return json.dumps(
+            {
+                "prose": "Kristin acts.",
+                "attempt": {"about": [], "relocates": []},
+                "clarify": [],
+                "additions": [],
+                "changes": [],
+                "commitments": [],
+                "discovery": handle,
+            }
+        )
+
+    return model
+
+
+def _turn(state, command: str, claim: str | None = None) -> str:
+    return run_draft_line(state, command, _model(claim), earlier=[]).published
+
+
+def test_flag_round_trips_through_the_story_cli(flagged_package) -> None:
+    package, root = flagged_package
+    flags = {event.id: event.waits_for_quiet_turn for event in package.pacing.events}
+    assert flags["loop_word_3a"] is True
+    assert flags["detention_lockdown_3a"] is False
+    scene = load_document(root / "source/scenes/3A.yaml")
+    beats = {beat["id"]: beat for beat in scene["beats"]}
+    assert beats["loop_word_3a"]["waits_for_quiet_turn"] is True
+    assert "waits_for_quiet_turn" not in beats["detention_lockdown_3a"]
+
+
+def test_loader_refuses_the_flag_without_a_where_place(tmp_path) -> None:
+    root = tmp_path / "continuity-initiative"
+    shutil.copytree(SHIPPED, root)
+    path = root / "source/scenes/1A.yaml"
+    scene = load_document(path)
+    beat = next(item for item in scene["beats"] if item["id"] == "patrol_arrives_1a")
+    assert "where" not in beat
+    beat["waits_for_quiet_turn"] = True
+    path.write_text(dumps_document(scene), encoding="utf-8")
+    with pytest.raises(SourceError, match="needs a where place"):
+        load_story_package(root)
+
+
+def test_the_reunion_turn_carries_no_idle_joke_and_the_joke_comes_next_turn(flagged_package) -> None:
+    package, _ = flagged_package
+    state, engine = scene_engine(package, "3A", turn_index=0)
+    engine._activate_pacing()
+    for _ in range(4):
+        _turn(state, "Wait.")
+    reunion = _turn(state, "Talk to Michelle.", "k_sl_3a_a_r1")
+    assert "tight embrace" in reunion
+    assert "Roll call" not in reunion
+    assert "blocks_numbered_3a" not in state.fired_event_ids
+    later = _turn(state, "Wait.")
+    assert "Roll call" in later
+    assert "blocks_numbered_3a" in state.fired_event_ids
+
+
+def test_each_held_line_prints_at_most_once(flagged_package) -> None:
+    package, _ = flagged_package
+    state, engine = scene_engine(package, "3A", turn_index=0)
+    engine._activate_pacing()
+    texts = []
+    for _ in range(4):
+        texts.append(_turn(state, "Wait."))
+    texts.append(_turn(state, "Talk to Michelle.", "k_sl_3a_a_r1"))
+    for _ in range(12):
+        if state.current_scene_id != "3A":
+            break
+        texts.append(_turn(state, "Wait."))
+    joined = " ".join(texts)
+    assert joined.count("Roll call") == 1
+    assert joined.count("keeps tugging a long sleeve") == 1
+
+
+def test_the_idle_timeline_is_unchanged_by_the_flag(flagged_package) -> None:
+    flagged, _ = flagged_package
+    shipped = load_story_package(SHIPPED)
+
+    def timeline(package):
+        state, engine = scene_engine(package, "3A", true_facts=REACHED, turn_index=0)
+        engine._activate_pacing()
+        seen = set(state.fired_event_ids)
+        rows = []
+        for _ in range(20):
+            if state.current_scene_id != "3A":
+                break
+            _turn(state, "Wait.")
+            new = sorted(state.fired_event_ids - seen)
+            seen |= set(new)
+            rows.append((state.turn_index, new))
+        return rows
+
+    assert timeline(flagged) == timeline(shipped)
