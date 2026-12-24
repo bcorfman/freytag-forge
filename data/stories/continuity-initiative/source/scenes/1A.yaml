@@ -1473,6 +1473,7 @@ reveals:
       repeatable: true
       when:
         friend_lead_actionable: true
+        patrol_return_pressure: false
       text: $player does not pull away yet. If anyone is watching the street, driving to the park now would lead them straight to the bench. $lines.waits_street_1a
       text_when:
       - when:
