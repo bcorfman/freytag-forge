@@ -337,6 +337,12 @@
       "value": null
     },
     {
+      "object": "card_read_1a",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
       "object": "friend_tea_cooled",
       "predicate": "world_effects_applied",
       "subject": "story",

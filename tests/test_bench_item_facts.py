@@ -2417,7 +2417,10 @@ def test_package_seed_scene_1a_matches_authored_things():
         "house gate": {"place": "at the front of the house", "condition": []},
         "mug of tea": {"place": sw("on $friend.first's workstation"), "condition": ["steaming"]},
         "reading glasses": {"place": "unbroken on the floor beside the manuscript pages", "condition": []},
-        "manuscript pages": {"place": "in a stack on the floor by the chair, marked in red pen", "condition": []},
+        "manuscript pages": {
+            "place": "strewn across the floor by the chair, crumpled a little and marked in red pen",
+            "condition": [],
+        },
         "wall calendar": {"place": "a paper calendar hanging on the wall by the refrigerator", "condition": []},
         "lake photograph": {
             "place": sw(
