@@ -300,6 +300,7 @@ items:
     - phone
     use_held: true
     description: $player has known its passcode for years.
+    owner: friend
   player_phone:
     name: $player's phone
     owner: player

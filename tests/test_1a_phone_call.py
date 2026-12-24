@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import pytest
 
+from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.facts import Fact
 from storygame.runtime.world_model import world_for
-from tests.test_1a_five_run_fixes import PACKAGE, _play, _state
+from tests.test_1a_five_run_fixes import PACKAGE, _model, _play, _state
 
 CALLS = ["Call Michelle on my phone.", "Call Michelle.", "Call Shelly on my phone.", "Dial Michelle."]
 
@@ -43,5 +45,28 @@ def test_the_call_works_from_the_truck_with_the_phone_in_her_hand() -> None:
     state = _state(3, "kitchen")
     _play(state, "Read the text on Michelle's phone.")
     assert world_for(PACKAGE, state.facts).move("player", "truck_driver_seat").ok
+
+    assert "phone starts to buzz" in _play(state, "Call Michelle on my phone.")
+
+
+def _offered(state, command: str) -> set[str]:
+    result = run_draft_line(state, command, _model, earlier=[])
+    return {claim for record in result.records for claim in (record.offered or {}).values()}
+
+
+def test_calling_first_does_not_lock_out_the_text_or_the_call_log() -> None:
+    state = _state(1, "kitchen")
+    assert "phone starts to buzz" in _play(state, "Call Michelle on my phone.")
+
+    offered = _offered(state, "Read the text on Michelle's phone.")
+    assert "k_sl_1a_j_r1" in offered
+
+    state.facts.assert_fact(Fact(predicate="friend_text_read", subject="story", value="true"))
+    assert "k_sl_1a_j_r3" in _offered(state, "Check the call log on Michelle's phone.")
+
+
+def test_reading_first_then_calling_still_rings_the_phone() -> None:
+    state = _state(1, "kitchen")
+    _offered(state, "Read the text on Michelle's phone.")
 
     assert "phone starts to buzz" in _play(state, "Call Michelle on my phone.")

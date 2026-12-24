@@ -969,39 +969,6 @@ reveals:
         friend_text_read: true
       text: Below the text, $player's own calls to $friend fill the log, one after another, and none of them were answered.
       earn_when: checks the call log on $friend's phone
-    r4:
-      realization_id: SL-1A-J-R4
-      intent: $player calls $friend's number and hears $friend's phone answer for her.
-      commits:
-        player_called_friend: true
-      helps_exit: []
-      from_outline:
-      - 1A.2
-      claim_id: k_sl_1a_j_r4
-      says: $player called $friend, and the phone answered for her.
-      entities:
-      - player
-      - friend_phone
-      reach:
-      - friend_phone
-      relevance:
-        entity_ids:
-        - friend_phone
-        priority: -1
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: false
-      repeatable: true
-      when: {}
-      text: $player calls $friend. This time the call goes through, and $friend's phone starts to buzz. It is the only answer she gets. Wherever $friend is now, she does not have it. $player ends the call.
-      earn_when: calls $friend
-      draft_exact_handoff: true
-      text_when:
-      - when:
-        - patrol_in_house
-        text: $player calls $friend. This time the call goes through, and $friend's phone starts to buzz, loud in the quiet house. The officer turns toward the sound, and he is still looking at the phone when $player ends the call.
 - id: sl_1a_e
   storylet_id: SL-1A-E
   title: The KMS Mark
@@ -1644,6 +1611,58 @@ reveals:
         key_evidence_recovered: false
         drawer_opened: false
       draft_exact_handoff: true
+  notes:
+    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+- id: sl_1a_n
+  storylet_id: SL-1A-N
+  title: The Call
+  guidance:
+    pressure_role: Let $player try her own phone and hear $friend's answer from the kitchen floor.
+    window:
+      earliest_turn: 0
+      target_turn: 13
+      latest_turn: 13
+    available_while: {}
+    boundaries:
+    - secret_system_selection_system
+    - theorist_history
+    - secret_system_phase_two
+  from_outline:
+  - 1A.2
+  variants:
+    r1:
+      realization_id: SL-1A-N-R1
+      intent: $player calls $friend's number and hears $friend's phone answer for her.
+      commits:
+        player_called_friend: true
+      helps_exit: []
+      from_outline:
+      - 1A.2
+      claim_id: k_sl_1a_n_r1
+      says: $player called $friend, and the phone answered for her.
+      entities:
+      - player
+      - friend_phone
+      reach:
+      - friend_phone
+      relevance:
+        entity_ids:
+        - friend_phone
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: true
+      when: {}
+      text: $player calls $friend. This time the call goes through, and $friend's phone starts to buzz. It is the only answer she gets. Wherever $friend is now, she does not have it. $player ends the call.
+      earn_when: calls $friend
+      draft_exact_handoff: true
+      text_when:
+      - when:
+        - patrol_in_house
+        text: $player calls $friend. This time the call goes through, and $friend's phone starts to buzz, loud in the quiet house. The officer turns toward the sound, and he is still looking at the phone when $player ends the call.
   notes:
     protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
 bridge:
