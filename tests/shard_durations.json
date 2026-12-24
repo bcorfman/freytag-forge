@@ -566,6 +566,7 @@
     "tests/test_1a_phone_call.py": 2.55,
     "tests/test_possessive_reference.py": 0.11,
     "tests/test_possessive_name_binding.py": 0.14,
-    "tests/test_authored_find_turns.py": 2.05
+    "tests/test_authored_find_turns.py": 2.05,
+    "tests/test_draft_owner_aware_command.py": 2.13
   }
 }
