@@ -194,6 +194,25 @@ def missing_player_move_names(reply: Mapping | None, state) -> tuple[tuple[str, 
         binding = _bind_place_name(state, name)
         if binding.status == "bound" and binding.entity_id in reachable_places_by_id:
             return ((name, index),)
+
+    additions = reply.get("additions")
+    if not isinstance(additions, Sequence) or isinstance(additions, (str, bytes)):
+        return ()
+    for index, addition in enumerate(additions):
+        if not isinstance(addition, Mapping):
+            continue
+        if addition.get("kind") != "thing":
+            continue
+        parent = addition.get("parent")
+        if not isinstance(parent, str):
+            continue
+        binding = _bind_place_name(state, parent)
+        if (
+            binding.status == "bound"
+            and world.is_a(binding.entity_id, "area")
+            and binding.entity_id in reachable_places_by_id
+        ):
+            return ((world.name(binding.entity_id), index),)
     return ()
 
 
@@ -412,7 +431,27 @@ def repair_payload(
             problem = MISSING_PLAYER_MOVE_PROBLEM.format(name=name)
         else:
             protagonist = protagonist_name(state.package)
-            field = f"attempt.about.{index}"
+            attempt = first_reply.get("attempt") if isinstance(first_reply, Mapping) else None
+            about = attempt.get("about") if isinstance(attempt, Mapping) else None
+            additions = first_reply.get("additions") if isinstance(first_reply, Mapping) else None
+            is_about_signal = (
+                isinstance(about, Sequence)
+                and not isinstance(about, (str, bytes))
+                and index < len(about)
+                and about[index] == name
+            )
+            is_addition_signal = False
+            if (
+                not is_about_signal
+                and isinstance(additions, Sequence)
+                and not isinstance(additions, (str, bytes))
+                and index < len(additions)
+                and isinstance(additions[index], Mapping)
+                and isinstance(additions[index].get("parent"), str)
+            ):
+                parent_binding = _bind_place_name(state, additions[index]["parent"])
+                is_addition_signal = parent_binding.status == "bound" and parent_binding.entity_id == binding.entity_id
+            field = f"additions.{index}.parent" if is_addition_signal else f"attempt.about.{index}"
             problem = (
                 f"Your reply is about {name}, but no change moves {protagonist} there. "
                 f"If your story text has {protagonist} go there, add the place change. "
