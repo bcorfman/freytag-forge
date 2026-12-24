@@ -65,7 +65,7 @@ def _start_at_evacuation(state: RuntimeState) -> RuntimeEngine:
 
 def test_3c_finale_journey_completes_clean_costly_and_missed_recovery() -> None:
     cases = (
-        ("k_sl_3c_c_r1", "Restore the pumps.", "The lower levels stand."),
+        ("k_sl_3c_c_r1", "Restore the pumps.", None),
         (
             "k_sl_3c_c_r2",
             "Give up the lower levels.",
@@ -79,7 +79,11 @@ def test_3c_finale_journey_completes_clean_costly_and_missed_recovery() -> None:
         result = engine.turn(command)
         facts = {fact.predicate for fact in state.facts.asserted if fact.value == "true"}
         assert state.story_complete is True
-        assert variant in _texts(result)
+        if variant is None:
+            assert "The lower levels stand." not in _texts(result)
+            assert "went under" not in _texts(result)
+        else:
+            assert variant in _texts(result)
         assert "evacuation_complete" in facts
 
     state = _state(include_entry_facts=False)

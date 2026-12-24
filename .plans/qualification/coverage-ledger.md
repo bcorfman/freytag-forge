@@ -363,6 +363,7 @@ Realization counts: 1A: 23, 1B: 12, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 ### PRESSURE RESPONSES
 
 - `antagonist_cuts_in_3c`: not exercised
+- `sealed_blocks_answer_3c`: not exercised
 - `friend_warns_on_air_3c`: not exercised
 - `friend_answers_on_air_3c`: not exercised
 - `executive_reaches_case_3c`: not exercised
