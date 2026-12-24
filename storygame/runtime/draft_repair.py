@@ -93,6 +93,7 @@ _REASONS = {
     "discovery_not_eligible": "That discovery cannot be earned after these changes.",
     "discovery_denied": "The listed discovery was not earned.",
     "find_owns_move": "Only the listed discovery can move that, and it was not earned. Leave it where it is.",
+    "find_owns_custody": "Only a listed discovery can hand that to someone. Leave it where it is.",
     "protected_harm_not_by_player": "That harm must not happen unless the player character causes it.",
     "narration_safety": "The prose says something it may not say here.",
 }
@@ -356,6 +357,12 @@ def repair_payload(
             problem = reason_for(refusal["step"], code)
             if code == "narration_known_term_leak" and refusal.get("term"):
                 problem = f'Do not write "{refusal["term"]}".'
+            if code == "find_owns_custody" and refusal.get("term"):
+                problem = (
+                    f"Only a listed discovery can hand that to someone. If the command does what "
+                    f"{refusal['term']} asks, put {refusal['term']} in the discovery field. "
+                    "If not, leave it where it is."
+                )
             if code == "undeclared_state" and field.startswith("changes.") and field.count(".") == 1:
                 index_text = field.split(".")[1]
                 changes = first_reply.get("changes") if isinstance(first_reply, Mapping) else None
