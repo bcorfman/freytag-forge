@@ -1282,6 +1282,57 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             current_parent = self.parent(current_parent)
         return tuple(chain)
 
+    def route(self, origin_id, target_id, reached_through):
+        """Return the ordered areas walked through from origin to target."""
+        if not self._is_a(origin_id, "area") or not self._is_a(target_id, "area") or origin_id == target_id:
+            return ()
+
+        route, seen, active = [], set(), set()
+
+        def add(area_id):
+            if area_id not in seen:
+                seen.add(area_id)
+                route.append(area_id)
+
+        def visit(area_id):
+            if area_id in active:
+                return
+            active.add(area_id)
+
+            through_id = reached_through.get(area_id)
+            if (
+                through_id is not None
+                and through_id != origin_id
+                and not self.contains(through_id, origin_id)
+                and self._is_a(through_id, "area")
+            ):
+                visit(through_id)
+
+            for ancestor_id in reversed(self.chain(area_id)):
+                if (
+                    self._is_a(ancestor_id, "area")
+                    and ancestor_id != origin_id
+                    and not self.contains(ancestor_id, origin_id)
+                ):
+                    add(ancestor_id)
+            add(area_id)
+            active.remove(area_id)
+
+        visit(target_id)
+        return tuple(route)
+
+    def walk_stop(self, origin_id, hops, *, closed, blockers):
+        """Return the last entered hop and the first reason a walk stopped."""
+        last_id = origin_id
+        for hop_id in hops:
+            if hop_id in closed:
+                return last_id, "closed", hop_id
+            blocking_ids = [blocker_id for blocker_id in blockers if self.area(blocker_id) == hop_id]
+            if blocking_ids:
+                return last_id, "person", min(blocking_ids)
+            last_id = hop_id
+        return last_id, None, None
+
     def descendants(self, entity_id) -> tuple[str, ...]:
         """Return each direct or indirect child once in breadth-first order."""
         found = []

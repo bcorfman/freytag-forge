@@ -10,6 +10,7 @@ turns:
   nudge: 11
   handoff: 15
 scripted_opening: false
+route_walk: false
 companions:
 - theorist
 - friend

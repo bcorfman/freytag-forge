@@ -577,6 +577,9 @@
     "tests/test_people_elsewhere_group_grammar.py": 0.04,
     "tests/test_whole_command_possessive.py": 0.01,
     "tests/test_2c_2b_forced_choices.py": 14.73,
-    "tests/test_draft_short_move_repair.py": 3.8
+    "tests/test_draft_short_move_repair.py": 3.8,
+    "tests/test_blocks_passage.py": 1.29,
+    "tests/test_place_reached_through.py": 1.12,
+    "tests/test_route_walk.py": 3.08
   }
 }

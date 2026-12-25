@@ -99,6 +99,20 @@ def closed_place_ids(package: StoryPackage, facts: FactStore) -> frozenset[str]:
     )
 
 
+def passage_blockers(package: StoryPackage) -> frozenset[str]:
+    """Return authored characters and groups marked as stopping passage."""
+    return frozenset(entity.id for entity in (*package.world.npcs, *package.world.groups) if entity.blocks_passage)
+
+
+def reached_through_map(package: StoryPackage) -> dict[str, str]:
+    """Return authored places and the places they are reached through."""
+    return {
+        location.id: location.reached_through
+        for location in package.world.locations
+        if location.reached_through is not None
+    }
+
+
 def ground_root(package: StoryPackage, facts: FactStore, scene_id: str) -> str:
     """Return the scene-grounded area used for travel discovery."""
     scene = next(scene for scene in package.scenes if scene.metadata.scene_id == scene_id)

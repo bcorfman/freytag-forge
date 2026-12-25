@@ -971,6 +971,7 @@ def _check_scene_file(file: str, data: object, issue: Issue) -> None:
         "pressure": _rule("str", True),
         "turns": _rule("mapping", True),
         "scripted_opening": _rule("bool"),
+        "route_walk": _rule("bool"),
         "companions": _rule("list"),
         **{spec.name: _rule("mapping") for spec in PER_CHARACTER_FIELDS},
         "participants": _rule("list"),

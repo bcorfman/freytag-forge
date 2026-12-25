@@ -305,6 +305,7 @@ class Entity(_Model):
     name: str = Field(min_length=1)
     aliases: tuple[str, ...] = ()
     scoped_aliases: tuple[str, ...] = ()
+    blocks_passage: StrictBool = False
     disclosure: Literal["legacy", "public"] = "legacy"
     fallback_ids: tuple[str, ...] = ()
     unnamed_label: str | None = None
@@ -353,6 +354,7 @@ class Location(Entity):
     owner: str | None = Field(default=None, pattern=_ID)
     description: str | None = None
     closes_when: str | None = Field(default=None, pattern=_ID)
+    reached_through: str | None = Field(default=None, pattern=_ID)
     closed_text: str | None = None
 
     @field_validator("closed_text")
@@ -693,6 +695,7 @@ class SceneMetadata(_Model):
     entry_text: str = Field(min_length=1)
     entry_variants: tuple[EntryTextVariant, ...] = ()
     scripted_opening: bool = False
+    route_walk: StrictBool = Field(default=True, exclude_if=lambda value: value is True)
     transition_ids: tuple[str, ...] = ()
     bridge_text: Mapping[str, str] = {}
     item_placements: Mapping[str, str | ItemPlacement] = {}
