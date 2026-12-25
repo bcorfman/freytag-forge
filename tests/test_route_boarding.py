@@ -136,3 +136,10 @@ def test_the_model_is_told_nothing_about_a_walk_when_she_does_not_move() -> None
     _state_after, fake, _result = _play(before=_put("corridor_guards", "outside_house"))
 
     assert not any("walked from" in line for line in fake.log[0]["payload"]["instructions"])
+
+
+def test_the_model_is_told_she_is_now_seated_when_the_walk_boarded_her() -> None:
+    _state_after, fake, _result = _play()
+
+    lines = fake.log[0]["payload"]["instructions"]
+    assert any("walked from the kitchen to" in line and "now in the driver's seat" in line for line in lines)
