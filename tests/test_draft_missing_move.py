@@ -1,6 +1,9 @@
 import json
 from pathlib import Path
 
+import pytest
+
+from storygame.runtime import draft_turn
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_names import NameBinding
 from storygame.runtime.draft_repair import missing_player_move_names
@@ -10,6 +13,12 @@ from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 
 ROOT = Path(__file__).parents[1]
+
+
+@pytest.fixture(autouse=True)
+def _model_alone_moves_her(monkeypatch):
+    """These cases are about repairing a reply whose move is missing, so the engine's own route walk stays out."""
+    monkeypatch.setattr(draft_turn, "_prepare_route_walk", lambda state, command, engine: (command, None))
 
 
 def _state():

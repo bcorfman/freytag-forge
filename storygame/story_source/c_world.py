@@ -59,6 +59,17 @@ def build_world(
         reached_through = record.get("reached_through")
         if reached_through is not None and reached_through not in place_ids:
             raise ValueError(f"place '{place_id}' reached_through names unknown place '{reached_through}'")
+    for entity_kind, records in (
+        ("character", _records(catalog.get("characters"))),
+        ("group", _records(catalog.get("groups"))),
+    ):
+        for entity_id, record in records:
+            blocks_passage_when = record.get("blocks_passage_when")
+            if blocks_passage_when is not None and blocks_passage_when not in fact_ids:
+                raise ValueError(
+                    f"{entity_kind} '{entity_id}' blocks_passage_when names unknown fact or scene entry "
+                    f"'{blocks_passage_when}'"
+                )
     locations = tuple(Location.model_validate(record) for _, record in place_records)
     npcs = tuple(Npc.model_validate(record) for _, record in _records_without_bio(catalog.get("characters"), fact_ids))
     groups = tuple(Group.model_validate(record) for _, record in _records(catalog.get("groups")))

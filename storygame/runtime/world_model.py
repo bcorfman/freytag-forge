@@ -99,9 +99,14 @@ def closed_place_ids(package: StoryPackage, facts: FactStore) -> frozenset[str]:
     )
 
 
-def passage_blockers(package: StoryPackage) -> frozenset[str]:
-    """Return authored characters and groups marked as stopping passage."""
-    return frozenset(entity.id for entity in (*package.world.npcs, *package.world.groups) if entity.blocks_passage)
+def passage_blockers(package: StoryPackage, facts: FactStore) -> frozenset[str]:
+    """Return characters and groups currently stopping passage."""
+    return frozenset(
+        entity.id
+        for entity in (*package.world.npcs, *package.world.groups)
+        if entity.blocks_passage
+        or (entity.blocks_passage_when is not None and _true(facts, entity.blocks_passage_when))
+    )
 
 
 def reached_through_map(package: StoryPackage) -> dict[str, str]:

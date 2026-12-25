@@ -580,6 +580,7 @@
     "tests/test_draft_short_move_repair.py": 3.8,
     "tests/test_blocks_passage.py": 1.29,
     "tests/test_place_reached_through.py": 1.12,
-    "tests/test_route_walk.py": 3.08
+    "tests/test_route_walk.py": 3.08,
+    "tests/test_route_boarding.py": 3.88
   }
 }

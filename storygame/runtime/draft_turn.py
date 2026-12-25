@@ -29,6 +29,7 @@ from storygame.runtime.draft_records import (
 from storygame.runtime.draft_remembered import remembered_detail
 from storygame.runtime.draft_repair import (
     MAX_LINE_CALLS,
+    _command_vehicle,
     go_command_target,
     last_retry_payload,
     missing_player_move_names,
@@ -241,28 +242,43 @@ def _prepare_route_walk(setup_state: RuntimeState, command: str, setup_engine: R
     scene = next(item for item in setup_state.package.scenes if item.metadata.scene_id == setup_state.current_scene_id)
     if not scene.metadata.route_walk:
         return command, None
-    target = go_command_target(setup_state, command)
-    if target is None:
-        return command, None
 
     world = world_for(setup_state.package, setup_state.facts)
     protagonist = setup_state.package.world.protagonist_id
     origin = world.area(protagonist)
-    if any(
-        world.is_a(place, "vehicle") for place in (target, *world.chain(target), protagonist, *world.chain(protagonist))
-    ):
+    vehicle_id = _command_vehicle(command, world, protagonist)
+    target = go_command_target(setup_state, command)
+    if target is None and vehicle_id is None:
         return command, None
     reached_through = reached_through_map(setup_state.package)
-    if target not in reached_through:
-        return command, None
-    hops = world.route(origin, target, reached_through)
+    if vehicle_id is not None:
+        if world.vehicle_aboard(protagonist) is not None or any(
+            world.is_a(place, "vehicle") for place in (protagonist, *world.chain(protagonist))
+        ):
+            return command, None
+        reachable, _ = reachable_places(setup_state)
+        vehicle_area = world.area(vehicle_id)
+        if vehicle_area not in reachable:
+            return command, None
+        area_hops = () if origin == vehicle_area else world.route(origin, vehicle_area, reached_through)
+        hops = (*area_hops, vehicle_id)
+    else:
+        if any(
+            world.is_a(place, "vehicle")
+            for place in (target, *world.chain(target), protagonist, *world.chain(protagonist))
+        ):
+            return command, None
+        if target not in reached_through:
+            return command, None
+        hops = world.route(origin, target, reached_through)
     last_place, reason, stopped_place = world.walk_stop(
         origin,
         hops,
         closed=closed_place_ids(setup_state.package, setup_state.facts),
-        blockers=passage_blockers(setup_state.package),
+        blockers=passage_blockers(setup_state.package, setup_state.facts),
     )
-    if reason is None and last_place == target and len(hops) > 1 and setup_engine.text_beat_due():
+    route_target = vehicle_id if vehicle_id is not None else target
+    if reason is None and last_place == route_target and len(hops) > 1 and setup_engine.text_beat_due():
         last_place, reason, stopped_place = hops[0], "event", None
     if last_place != origin:
         applied = apply_changes(
@@ -272,7 +288,7 @@ def _prepare_route_walk(setup_state: RuntimeState, command: str, setup_engine: R
                     "place",
                     world.name(protagonist),
                     world.name(protagonist),
-                    world.name(last_place),
+                    world.name(vehicle_id if vehicle_id is not None and last_place == vehicle_id else last_place),
                     False,
                     None,
                 ),
@@ -282,7 +298,9 @@ def _prepare_route_walk(setup_state: RuntimeState, command: str, setup_engine: R
             return command, None
 
     last_phrase = _place_phrase(world, last_place)
-    if last_place != origin:
+    if vehicle_id is not None and last_place == vehicle_id:
+        prepared_command = command
+    elif last_place != origin:
         prepared_command = f"Go to {last_phrase}."
     elif reason in {"person", "closed"}:
         prepared_command = f"Stay in {last_phrase}."
@@ -400,6 +418,7 @@ def _prepare_piece(
     base["request_trimmed"] = trimmed
     base["listed_names"] = list(listed_names_in(payload))
     base["_route_walk_text"] = route_walk_text
+    base["_route_walk_boarded"] = _route_walk_boarded(before, setup_state)
     base["offered"] = dict(handles)
     base["cues"] = [cue] if cue is not None else []
     _remembered, remembered_id = remembered_detail(setup_state, earlier)
@@ -434,6 +453,15 @@ def _route_walk_repair_state(prepared: PreparedPiece):
         return prepared.state
     original = source_world.area(protagonist)
     return prepared.source_state if current != original else prepared.state
+
+
+def _route_walk_boarded(before, state) -> str | None:
+    protagonist = state.package.world.protagonist_id
+    source_world = world_for(state.package, before.facts)
+    prepared_world = world_for(state.package, state.facts)
+    if source_world.vehicle_aboard(protagonist) is not None:
+        return None
+    return prepared_world.vehicle_aboard(protagonist)
 
 
 def _seated_use_discovery(state, command, projection):
@@ -700,7 +728,9 @@ def _run_piece(
         return first.transport_result
     record = first.records[-1]
     repair_state = _route_walk_repair_state(prepared)
-    missing_player_move = bool(missing_player_move_names(record.parsed_reply, repair_state))
+    missing_player_move = bool(
+        missing_player_move_names(record.parsed_reply, repair_state)
+    ) and not _route_walk_boarded(prepared.before, prepared.state)
     if _no_repair(record, repair_used) and not missing_player_move:
         return _append_route_walk_text(
             prepared,
