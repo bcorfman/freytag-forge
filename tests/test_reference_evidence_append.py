@@ -82,4 +82,4 @@ def test_negated_copy_does_not_earn_reveal(monkeypatch: pytest.MonkeyPatch) -> N
     result = RuntimeEngine(state, provider).turn("Do not copy the file.")
 
     assert result.selected_knowledge_ids == ()
-    assert provider.last_reveal_selection["reference_names"] == ["copied JANUS files"]
+    assert provider.last_reveal_selection["reference_names"] == []

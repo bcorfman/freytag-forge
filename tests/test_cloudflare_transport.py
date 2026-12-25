@@ -270,7 +270,7 @@ def test_recalled_earlier_knowledge_has_its_own_prompt_section(monkeypatch) -> N
     provider(sw_frozen("Ask $theorist.first about the infrastructure corridors."))
 
     user = captured["payload"]["user"]
-    statement = PACKAGE.knowledge_indexes.by_id["k_sl_2a_c_r6"].statement
+    statement = PACKAGE.knowledge_indexes.by_id["k_sl_2a_c_r5"].statement
     earlier = user.split("EARLIER IN THE STORY:\n", 1)[1].split("\n\nCONSTRAINTS:", 1)[0]
     scene = user.split("SCENE:\n", 1)[1].split("\n\nEARLIER IN THE STORY:", 1)[0]
     assert f"- {statement}" in earlier

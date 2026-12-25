@@ -163,6 +163,24 @@ claims:
       - speak
       - announce
       - put out
+      - tell $friend.first to key
+      - tell $friend.first to send
+      - tell $friend.first to signal
+      - tell $friend.first to move
+      - tell $friend.first to begin
+      - tell $friend.first to rise
+      - have $friend.first key
+      - have $friend.first send
+      - have $friend.first signal
+      - have $friend.first move
+      - ask $friend.first to start
+      - ask $friend.first to give
+      - ask $friend.first to move
+      - ask $friend.first to send
+      - order
+      - command
+      - call
+      - sound
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -200,6 +218,79 @@ claims:
       - truth to captives
       - truth to prisoners
       - truth
+      - rise
+      - rise signal
+      - go rise
+      - rise signal to captives
+      - rise signal to prisoners
+      - rise signal on radio
+      - rise signal over radio
+      - rise signal on $secret_channel.noun
+      - rise signal over $secret_channel.noun
+      - signal to rise
+      - signal for captives to rise
+      - signal for prisoners to rise
+      - start rise
+      - rise to captives
+      - captives
+      - prisoners
+      - captives to rise
+      - prisoners to rise
+      - captives to move
+      - prisoners to move
+      - move captives
+      - move prisoners
+      - captives out
+      - prisoners out
+      - start uprising
+      - uprising to captives
+      - uprising signal
+      - uprising signal to captives
+      - word to rise
+      - word for captives to rise
+      - order to rise
+      - order to captives
+      - order to prisoners
+      - $friend.first to move captives
+      - $friend.first to move prisoners
+      - $friend.first to move detainees
+      - $friend.first to move blocks
+      - $friend.first to free captives
+      - $friend.first to free prisoners
+      - $friend.first to free detainees
+      - $friend.first to free blocks
+      - $friend.first to release captives
+      - $friend.first to release prisoners
+      - $friend.first to release detainees
+      - $friend.first to release blocks
+      - $friend.first to lead captives
+      - $friend.first to lead prisoners
+      - $friend.first to lead detainees
+      - $friend.first to lead blocks
+      - $friend.first to start captives
+      - $friend.first to start prisoners
+      - $friend.first to start detainees
+      - $friend.first to start blocks
+      - $friend.first to give captives
+      - $friend.first to give prisoners
+      - $friend.first to give detainees
+      - $friend.first to give blocks
+      - $friend.first to rise with captives
+      - $friend.first to rise with prisoners
+      - $friend.first to rise with detainees
+      - $friend.first to rise with blocks
+      - $friend.first to send captives
+      - $friend.first to send prisoners
+      - $friend.first to send detainees
+      - $friend.first to send blocks
+      - $friend.first to rise
+      - $friend.first to start rise
+      - $friend.first to give signal
+      - $friend.first to send signal
+      - $friend.first to key radio
+      - $friend.first to use radio
+      - $friend.first to start uprising
+      - $friend.first to begin uprising
     must_convey: []
     leak_terms: []
   k_sl_3a_c_r2:
@@ -222,6 +313,24 @@ claims:
       - speak
       - announce
       - put out
+      - tell $friend.first to key
+      - tell $friend.first to send
+      - tell $friend.first to signal
+      - tell $friend.first to move
+      - tell $friend.first to begin
+      - tell $friend.first to rise
+      - have $friend.first key
+      - have $friend.first send
+      - have $friend.first signal
+      - have $friend.first move
+      - ask $friend.first to start
+      - ask $friend.first to give
+      - ask $friend.first to move
+      - ask $friend.first to send
+      - order
+      - command
+      - call
+      - sound
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -259,6 +368,79 @@ claims:
       - truth to captives
       - truth to prisoners
       - truth
+      - rise
+      - rise signal
+      - go rise
+      - rise signal to captives
+      - rise signal to prisoners
+      - rise signal on radio
+      - rise signal over radio
+      - rise signal on $secret_channel.noun
+      - rise signal over $secret_channel.noun
+      - signal to rise
+      - signal for captives to rise
+      - signal for prisoners to rise
+      - start rise
+      - rise to captives
+      - captives
+      - prisoners
+      - captives to rise
+      - prisoners to rise
+      - captives to move
+      - prisoners to move
+      - move captives
+      - move prisoners
+      - captives out
+      - prisoners out
+      - start uprising
+      - uprising to captives
+      - uprising signal
+      - uprising signal to captives
+      - word to rise
+      - word for captives to rise
+      - order to rise
+      - order to captives
+      - order to prisoners
+      - $friend.first to move captives
+      - $friend.first to move prisoners
+      - $friend.first to move detainees
+      - $friend.first to move blocks
+      - $friend.first to free captives
+      - $friend.first to free prisoners
+      - $friend.first to free detainees
+      - $friend.first to free blocks
+      - $friend.first to release captives
+      - $friend.first to release prisoners
+      - $friend.first to release detainees
+      - $friend.first to release blocks
+      - $friend.first to lead captives
+      - $friend.first to lead prisoners
+      - $friend.first to lead detainees
+      - $friend.first to lead blocks
+      - $friend.first to start captives
+      - $friend.first to start prisoners
+      - $friend.first to start detainees
+      - $friend.first to start blocks
+      - $friend.first to give captives
+      - $friend.first to give prisoners
+      - $friend.first to give detainees
+      - $friend.first to give blocks
+      - $friend.first to rise with captives
+      - $friend.first to rise with prisoners
+      - $friend.first to rise with detainees
+      - $friend.first to rise with blocks
+      - $friend.first to send captives
+      - $friend.first to send prisoners
+      - $friend.first to send detainees
+      - $friend.first to send blocks
+      - $friend.first to rise
+      - $friend.first to start rise
+      - $friend.first to give signal
+      - $friend.first to send signal
+      - $friend.first to key radio
+      - $friend.first to use radio
+      - $friend.first to start uprising
+      - $friend.first to begin uprising
     must_convey: []
     leak_terms: []
   k_sl_3a_f_r1:
@@ -476,6 +658,14 @@ claims:
       - get
       - tell
       - let
+      - introduce
+      - present
+      - bring
+      - take
+      - send
+      - walk
+      - lead
+      - show
     - - $friend.first to vouch for me to senior official
       - $friend.first to vouch for me
       - $friend.first vouch for me
@@ -484,6 +674,158 @@ claims:
       - $friend.first to talk to senior official
       - $friend.first talk to senior official
       - $friend.first to speak to senior official
+      - $friend.first to senior official
+      - $friend.first to speak for me to senior official
+      - $friend.first to speak for me with senior official
+      - $friend.first to vouch to senior official
+      - $friend.first to senior official for me
+      - $friend.first to senior official to vouch for me
+      - me to senior official
+      - me and $friend.first to senior official
+      - $friend.first to official
+      - $friend.first to vouch for me to official
+      - $friend.first to vouch for me with official
+      - $friend.first to speak for me to official
+      - $friend.first to speak for me with official
+      - $friend.first to talk to official
+      - $friend.first to speak to official
+      - $friend.first to vouch to official
+      - $friend.first to official for me
+      - $friend.first to official to vouch for me
+      - me to official
+      - me and $friend.first to official
+      - $friend.first to captive official
+      - $friend.first to vouch for me to captive official
+      - $friend.first to vouch for me with captive official
+      - $friend.first to speak for me to captive official
+      - $friend.first to speak for me with captive official
+      - $friend.first to talk to captive official
+      - $friend.first to speak to captive official
+      - $friend.first to vouch to captive official
+      - $friend.first to captive official for me
+      - $friend.first to captive official to vouch for me
+      - me to captive official
+      - me and $friend.first to captive official
+      - $friend.first to imprisoned official
+      - $friend.first to vouch for me to imprisoned official
+      - $friend.first to vouch for me with imprisoned official
+      - $friend.first to speak for me to imprisoned official
+      - $friend.first to speak for me with imprisoned official
+      - $friend.first to talk to imprisoned official
+      - $friend.first to speak to imprisoned official
+      - $friend.first to vouch to imprisoned official
+      - $friend.first to imprisoned official for me
+      - $friend.first to imprisoned official to vouch for me
+      - me to imprisoned official
+      - me and $friend.first to imprisoned official
+      - $friend.first to imprisoned senior official
+      - $friend.first to vouch for me to imprisoned senior official
+      - $friend.first to vouch for me with imprisoned senior official
+      - $friend.first to speak for me to imprisoned senior official
+      - $friend.first to speak for me with imprisoned senior official
+      - $friend.first to talk to imprisoned senior official
+      - $friend.first to speak to imprisoned senior official
+      - $friend.first to vouch to imprisoned senior official
+      - $friend.first to imprisoned senior official for me
+      - $friend.first to imprisoned senior official to vouch for me
+      - me to imprisoned senior official
+      - me and $friend.first to imprisoned senior official
+      - $friend.first to grey haired man
+      - $friend.first to vouch for me to grey haired man
+      - $friend.first to vouch for me with grey haired man
+      - $friend.first to speak for me to grey haired man
+      - $friend.first to speak for me with grey haired man
+      - $friend.first to talk to grey haired man
+      - $friend.first to speak to grey haired man
+      - $friend.first to vouch to grey haired man
+      - $friend.first to grey haired man for me
+      - $friend.first to grey haired man to vouch for me
+      - me to grey haired man
+      - me and $friend.first to grey haired man
+      - $friend.first to grey haired captive
+      - $friend.first to vouch for me to grey haired captive
+      - $friend.first to vouch for me with grey haired captive
+      - $friend.first to speak for me to grey haired captive
+      - $friend.first to speak for me with grey haired captive
+      - $friend.first to talk to grey haired captive
+      - $friend.first to speak to grey haired captive
+      - $friend.first to vouch to grey haired captive
+      - $friend.first to grey haired captive for me
+      - $friend.first to grey haired captive to vouch for me
+      - me to grey haired captive
+      - me and $friend.first to grey haired captive
+      - $friend.first to grey haired official
+      - $friend.first to vouch for me to grey haired official
+      - $friend.first to vouch for me with grey haired official
+      - $friend.first to speak for me to grey haired official
+      - $friend.first to speak for me with grey haired official
+      - $friend.first to talk to grey haired official
+      - $friend.first to speak to grey haired official
+      - $friend.first to vouch to grey haired official
+      - $friend.first to grey haired official for me
+      - $friend.first to grey haired official to vouch for me
+      - me to grey haired official
+      - me and $friend.first to grey haired official
+      - $friend.first to man behind glass
+      - $friend.first to vouch for me to man behind glass
+      - $friend.first to vouch for me with man behind glass
+      - $friend.first to speak for me to man behind glass
+      - $friend.first to speak for me with man behind glass
+      - $friend.first to talk to man behind glass
+      - $friend.first to speak to man behind glass
+      - $friend.first to vouch to man behind glass
+      - $friend.first to man behind glass for me
+      - $friend.first to man behind glass to vouch for me
+      - me to man behind glass
+      - me and $friend.first to man behind glass
+      - $friend.first to man behind window
+      - $friend.first to vouch for me to man behind window
+      - $friend.first to vouch for me with man behind window
+      - $friend.first to speak for me to man behind window
+      - $friend.first to speak for me with man behind window
+      - $friend.first to talk to man behind window
+      - $friend.first to speak to man behind window
+      - $friend.first to vouch to man behind window
+      - $friend.first to man behind window for me
+      - $friend.first to man behind window to vouch for me
+      - me to man behind window
+      - me and $friend.first to man behind window
+      - $friend.first to man in treatment wing
+      - $friend.first to vouch for me to man in treatment wing
+      - $friend.first to vouch for me with man in treatment wing
+      - $friend.first to speak for me to man in treatment wing
+      - $friend.first to speak for me with man in treatment wing
+      - $friend.first to talk to man in treatment wing
+      - $friend.first to speak to man in treatment wing
+      - $friend.first to vouch to man in treatment wing
+      - $friend.first to man in treatment wing for me
+      - $friend.first to man in treatment wing to vouch for me
+      - me to man in treatment wing
+      - me and $friend.first to man in treatment wing
+      - $friend.first to captive in treatment wing
+      - $friend.first to vouch for me to captive in treatment wing
+      - $friend.first to vouch for me with captive in treatment wing
+      - $friend.first to speak for me to captive in treatment wing
+      - $friend.first to speak for me with captive in treatment wing
+      - $friend.first to talk to captive in treatment wing
+      - $friend.first to speak to captive in treatment wing
+      - $friend.first to vouch to captive in treatment wing
+      - $friend.first to captive in treatment wing for me
+      - $friend.first to captive in treatment wing to vouch for me
+      - me to captive in treatment wing
+      - me and $friend.first to captive in treatment wing
+      - $friend.first to imprisoned man
+      - $friend.first to vouch for me to imprisoned man
+      - $friend.first to vouch for me with imprisoned man
+      - $friend.first to speak for me to imprisoned man
+      - $friend.first to speak for me with imprisoned man
+      - $friend.first to talk to imprisoned man
+      - $friend.first to speak to imprisoned man
+      - $friend.first to vouch to imprisoned man
+      - $friend.first to imprisoned man for me
+      - $friend.first to imprisoned man to vouch for me
+      - me to imprisoned man
+      - me and $friend.first to imprisoned man
     must_convey:
     - - eyes are level
     - - nods once
@@ -574,6 +916,24 @@ claims:
       - speak
       - announce
       - put out
+      - tell $friend.first to key
+      - tell $friend.first to send
+      - tell $friend.first to signal
+      - tell $friend.first to move
+      - tell $friend.first to begin
+      - tell $friend.first to rise
+      - have $friend.first key
+      - have $friend.first send
+      - have $friend.first signal
+      - have $friend.first move
+      - ask $friend.first to start
+      - ask $friend.first to give
+      - ask $friend.first to move
+      - ask $friend.first to send
+      - order
+      - command
+      - call
+      - sound
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -611,6 +971,79 @@ claims:
       - truth to captives
       - truth to prisoners
       - truth
+      - rise
+      - rise signal
+      - go rise
+      - rise signal to captives
+      - rise signal to prisoners
+      - rise signal on radio
+      - rise signal over radio
+      - rise signal on $secret_channel.noun
+      - rise signal over $secret_channel.noun
+      - signal to rise
+      - signal for captives to rise
+      - signal for prisoners to rise
+      - start rise
+      - rise to captives
+      - captives
+      - prisoners
+      - captives to rise
+      - prisoners to rise
+      - captives to move
+      - prisoners to move
+      - move captives
+      - move prisoners
+      - captives out
+      - prisoners out
+      - start uprising
+      - uprising to captives
+      - uprising signal
+      - uprising signal to captives
+      - word to rise
+      - word for captives to rise
+      - order to rise
+      - order to captives
+      - order to prisoners
+      - $friend.first to move captives
+      - $friend.first to move prisoners
+      - $friend.first to move detainees
+      - $friend.first to move blocks
+      - $friend.first to free captives
+      - $friend.first to free prisoners
+      - $friend.first to free detainees
+      - $friend.first to free blocks
+      - $friend.first to release captives
+      - $friend.first to release prisoners
+      - $friend.first to release detainees
+      - $friend.first to release blocks
+      - $friend.first to lead captives
+      - $friend.first to lead prisoners
+      - $friend.first to lead detainees
+      - $friend.first to lead blocks
+      - $friend.first to start captives
+      - $friend.first to start prisoners
+      - $friend.first to start detainees
+      - $friend.first to start blocks
+      - $friend.first to give captives
+      - $friend.first to give prisoners
+      - $friend.first to give detainees
+      - $friend.first to give blocks
+      - $friend.first to rise with captives
+      - $friend.first to rise with prisoners
+      - $friend.first to rise with detainees
+      - $friend.first to rise with blocks
+      - $friend.first to send captives
+      - $friend.first to send prisoners
+      - $friend.first to send detainees
+      - $friend.first to send blocks
+      - $friend.first to rise
+      - $friend.first to start rise
+      - $friend.first to give signal
+      - $friend.first to send signal
+      - $friend.first to key radio
+      - $friend.first to use radio
+      - $friend.first to start uprising
+      - $friend.first to begin uprising
     must_convey: []
     leak_terms: []
   k_sl_3a_m_r1:
@@ -633,6 +1066,24 @@ claims:
       - speak
       - announce
       - put out
+      - tell $friend.first to key
+      - tell $friend.first to send
+      - tell $friend.first to signal
+      - tell $friend.first to move
+      - tell $friend.first to begin
+      - tell $friend.first to rise
+      - have $friend.first key
+      - have $friend.first send
+      - have $friend.first signal
+      - have $friend.first move
+      - ask $friend.first to start
+      - ask $friend.first to give
+      - ask $friend.first to move
+      - ask $friend.first to send
+      - order
+      - command
+      - call
+      - sound
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -670,6 +1121,79 @@ claims:
       - truth to captives
       - truth to prisoners
       - truth
+      - rise
+      - rise signal
+      - go rise
+      - rise signal to captives
+      - rise signal to prisoners
+      - rise signal on radio
+      - rise signal over radio
+      - rise signal on $secret_channel.noun
+      - rise signal over $secret_channel.noun
+      - signal to rise
+      - signal for captives to rise
+      - signal for prisoners to rise
+      - start rise
+      - rise to captives
+      - captives
+      - prisoners
+      - captives to rise
+      - prisoners to rise
+      - captives to move
+      - prisoners to move
+      - move captives
+      - move prisoners
+      - captives out
+      - prisoners out
+      - start uprising
+      - uprising to captives
+      - uprising signal
+      - uprising signal to captives
+      - word to rise
+      - word for captives to rise
+      - order to rise
+      - order to captives
+      - order to prisoners
+      - $friend.first to move captives
+      - $friend.first to move prisoners
+      - $friend.first to move detainees
+      - $friend.first to move blocks
+      - $friend.first to free captives
+      - $friend.first to free prisoners
+      - $friend.first to free detainees
+      - $friend.first to free blocks
+      - $friend.first to release captives
+      - $friend.first to release prisoners
+      - $friend.first to release detainees
+      - $friend.first to release blocks
+      - $friend.first to lead captives
+      - $friend.first to lead prisoners
+      - $friend.first to lead detainees
+      - $friend.first to lead blocks
+      - $friend.first to start captives
+      - $friend.first to start prisoners
+      - $friend.first to start detainees
+      - $friend.first to start blocks
+      - $friend.first to give captives
+      - $friend.first to give prisoners
+      - $friend.first to give detainees
+      - $friend.first to give blocks
+      - $friend.first to rise with captives
+      - $friend.first to rise with prisoners
+      - $friend.first to rise with detainees
+      - $friend.first to rise with blocks
+      - $friend.first to send captives
+      - $friend.first to send prisoners
+      - $friend.first to send detainees
+      - $friend.first to send blocks
+      - $friend.first to rise
+      - $friend.first to start rise
+      - $friend.first to give signal
+      - $friend.first to send signal
+      - $friend.first to key radio
+      - $friend.first to use radio
+      - $friend.first to start uprising
+      - $friend.first to begin uprising
     must_convey: []
     leak_terms: []
   k_sl_3a_n_r1:
@@ -911,6 +1435,24 @@ claims:
       - speak
       - announce
       - put out
+      - tell $friend.first to key
+      - tell $friend.first to send
+      - tell $friend.first to signal
+      - tell $friend.first to move
+      - tell $friend.first to begin
+      - tell $friend.first to rise
+      - have $friend.first key
+      - have $friend.first send
+      - have $friend.first signal
+      - have $friend.first move
+      - ask $friend.first to start
+      - ask $friend.first to give
+      - ask $friend.first to move
+      - ask $friend.first to send
+      - order
+      - command
+      - call
+      - sound
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -948,6 +1490,79 @@ claims:
       - truth to captives
       - truth to prisoners
       - truth
+      - rise
+      - rise signal
+      - go rise
+      - rise signal to captives
+      - rise signal to prisoners
+      - rise signal on radio
+      - rise signal over radio
+      - rise signal on $secret_channel.noun
+      - rise signal over $secret_channel.noun
+      - signal to rise
+      - signal for captives to rise
+      - signal for prisoners to rise
+      - start rise
+      - rise to captives
+      - captives
+      - prisoners
+      - captives to rise
+      - prisoners to rise
+      - captives to move
+      - prisoners to move
+      - move captives
+      - move prisoners
+      - captives out
+      - prisoners out
+      - start uprising
+      - uprising to captives
+      - uprising signal
+      - uprising signal to captives
+      - word to rise
+      - word for captives to rise
+      - order to rise
+      - order to captives
+      - order to prisoners
+      - $friend.first to move captives
+      - $friend.first to move prisoners
+      - $friend.first to move detainees
+      - $friend.first to move blocks
+      - $friend.first to free captives
+      - $friend.first to free prisoners
+      - $friend.first to free detainees
+      - $friend.first to free blocks
+      - $friend.first to release captives
+      - $friend.first to release prisoners
+      - $friend.first to release detainees
+      - $friend.first to release blocks
+      - $friend.first to lead captives
+      - $friend.first to lead prisoners
+      - $friend.first to lead detainees
+      - $friend.first to lead blocks
+      - $friend.first to start captives
+      - $friend.first to start prisoners
+      - $friend.first to start detainees
+      - $friend.first to start blocks
+      - $friend.first to give captives
+      - $friend.first to give prisoners
+      - $friend.first to give detainees
+      - $friend.first to give blocks
+      - $friend.first to rise with captives
+      - $friend.first to rise with prisoners
+      - $friend.first to rise with detainees
+      - $friend.first to rise with blocks
+      - $friend.first to send captives
+      - $friend.first to send prisoners
+      - $friend.first to send detainees
+      - $friend.first to send blocks
+      - $friend.first to rise
+      - $friend.first to start rise
+      - $friend.first to give signal
+      - $friend.first to send signal
+      - $friend.first to key radio
+      - $friend.first to use radio
+      - $friend.first to start uprising
+      - $friend.first to begin uprising
     must_convey: []
     leak_terms: []
   k_sl_3a_p_r1:
