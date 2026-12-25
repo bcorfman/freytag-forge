@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 12, 3C: 16.
+Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 18, 3B: 12, 3C: 16.
 
 ## 1A
 
@@ -273,6 +273,7 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 - `k_sl_3a_j_r2`: **reachable_by_nightly_journey**
 - `k_sl_3a_j_r3`: **reachable_by_nightly_journey**
 - `k_sl_3a_k_route_effects`: **observer_only**
+- `k_sl_3a_l_r1`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -299,7 +300,7 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 
 ### ENTRY-STATE CLASSES
 
-- facts: behavioral_experiments_known, command_levels_assault_underway, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, official_left_behind, signal_window_missed, uprising_prepared; journeys: 0
+- facts: authorization_kept_3a, behavioral_experiments_known, command_levels_assault_underway, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, official_left_behind, signal_window_missed, uprising_prepared; journeys: 0
 
 ### ACTION CLASSES
 
