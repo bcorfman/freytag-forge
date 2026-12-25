@@ -6,7 +6,7 @@ freytag_phase: rising_action
 situation: The freight terminal has loading docks above a service level. A dock ramp runs down from the loading docks to the service level, with a roll-up door at the bottom. A row of shrink-wrapped water pallets runs along the dock edge and ends a few steps from the top of the ramp. A steel service entrance is set in the dock wall behind the pallets.
 pressure: Observe the transfer and choose what to secure
 turns:
-  min: 8
+  min: 7
   nudge: 8
   handoff: 11
 scripted_opening: false
@@ -351,6 +351,8 @@ reveals:
       repeatable: false
       when:
         transfer_window_missed: false
+      draft_exact_handoff: true
+      authored_only: true
       text: $player finds electrical load, fresh air from the vents, and signs of recent work. The freight terminal is still running. $theorist says, "Get down behind the pallets. Something is backing up to the ramp."
       earn_when: inspects signs of activity at the loading docks
 - id: sl_1c_b
