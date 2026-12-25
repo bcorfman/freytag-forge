@@ -481,6 +481,38 @@ claims:
     must_convey:
     - - signal recovery
       - route effects
+  k_sl_3a_l_r1:
+    aliases:
+    - authorization stays with $player
+    action_evidence:
+    - - give
+      - hand
+      - pass
+      - offer
+      - slip
+      - press
+      - give $friend.first
+      - hand $friend.first
+      - pass $friend.first
+      - offer $friend.first
+      - slip $friend.first
+      - give her
+      - hand her
+    - - one-use authorization
+      - authorization
+      - gate authorization
+      - emergency gate authorization
+      - override codes
+      - authorization codes
+      - codes
+      - one-use authorization to $friend.first
+      - authorization to $friend.first
+      - gate authorization to $friend.first
+      - authorization to her
+      - codes to $friend.first
+      - one-use authorization into $friend.first's hand
+    must_convey: []
+    leak_terms: []
 deliveries:
   friend_reached:
     must_convey:

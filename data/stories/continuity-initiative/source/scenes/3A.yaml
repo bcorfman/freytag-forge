@@ -146,6 +146,12 @@ facts:
       fallback_text: The framed senior official gives $player one-use authorization for the emergency surface gates. It will expire when $antagonist.first activates his new authority, so it creates a narrow escape window rather than a solution.
       cue_text: A prisoner with an official access seal watches the gate-status panel cycle toward expiry.
       nudge_text: The senior official waits among the government prisoners, and he seems to know what the gate panel is for.
+  authorization_kept_3a:
+    purpose: $friend pushed the one-use authorization back into $player's hand.
+    on_assert:
+    - move: override_codes
+      parent: player
+      text: in $player's hand
   detention_uprising_started:
     purpose: $friend’s resistance has openly begun coordinated action and the protagonists are committed to moving toward the command/broadcast levels.
     on_assert:
@@ -1243,6 +1249,62 @@ reveals:
         commits_subset:
           detention_uprising_started: true
           blocks_sealed_late: true
+- id: sl_3a_l
+  storylet_id: SL-3A-L
+  title: The Authorization Stays
+  guidance:
+    pressure_role: Keep the one-use authorization in $player's hand when she offers it to $friend, who needs her hands free for the radio.
+    window:
+      earliest_turn: 0
+      target_turn: 13
+      latest_turn: 13
+    available_while:
+      military_override_codes_available: true
+      authorization_kept_3a: false
+    boundaries:
+    - secret_system_phase_two
+  from_outline:
+  - 3A.4
+  notes:
+    available_when: '- $player holds the senior official''s one-use authorization.'
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last"
+    dramatic_purpose: '- Keep the authorization with $player so the gate escape later in the story is hers to use.'
+    possible_realizations: '- $friend pushes the authorization back into $player''s hand.'
+    effects: '- Sets `authorization_kept_3a`.'
+    completion: '- $player still holds the authorization.'
+    abort: '- None.'
+    protected_boundary: '- The authorization still opens the emergency surface gates once.'
+  variants:
+    r1:
+      realization_id: SL-3A-L-R1
+      intent: $player offers the one-use authorization to $friend, and $friend pushes it back.
+      commits:
+        authorization_kept_3a: true
+      helps_exit: []
+      from_outline:
+      - 3A.4
+      claim_id: k_sl_3a_l_r1
+      says: $friend pushes the one-use authorization back into $player's hand.
+      entities:
+      - friend
+      - override_codes
+      - secret_channel
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        military_override_codes_available: true
+      text: "$friend pushes it back into $player's hand. \"The gates are yours. I have the radio.\""
+      earn_when: gives or hands the one-use authorization to $friend
+      draft_exact_handoff: true
+      authored_only: true
 bridge:
 - id: bridge_3a_command_assault
   kind: bridge

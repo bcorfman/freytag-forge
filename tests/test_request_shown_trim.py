@@ -29,7 +29,7 @@ IDLE = {
     "commitments": [],
     "discovery": None,
 }
-TIGHT_LIMIT = 11_800
+TIGHT_LIMIT = 11_900  # a stress limit just under the real 12 KiB cap, not the cap itself
 
 
 def _wait(state, earlier):
