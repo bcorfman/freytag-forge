@@ -59,3 +59,8 @@ None so far.
   - NEW Brandon, after the signal (cameras_dark): "Thirty years I've wanted a camera to stop looking at me. I thought it would feel bigger."
   - Signal outcomes (SL-3A-C): freed official goes up "saying his own name to every camera he passes"; signal on time leaves "the senior official's hand flat on the glass"; signal late leaves two blocks shut and Michelle not looking at her while she counts them.
   - Removed (atmosphere, for your review): the turn-2 line about a captive tugging a long sleeve down over the plastic tag on his wrist, "as if the date stamped on it cannot come true while nobody reads it." The official at the window now owns turn 2.
+
+## 3A radio-listening line (2026-12-25, staging fix)
+
+Scene 3A, "Listen to the radio" (SL-3A-G) is now authored text instead of model narration, because the model improvised the message on staging and the word path could not be reached.
+New text: "Kristin tunes in to the stolen radio. It is the same calm message, looped. Michelle's code words ride inside it and change one word. The captives know it by heart, and the guards no longer hear it. Michelle says that when it stops, everyone will know."
