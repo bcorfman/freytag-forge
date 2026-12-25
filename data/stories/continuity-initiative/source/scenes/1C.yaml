@@ -490,6 +490,8 @@ reveals:
       - when:
         - ramp_closing_warned
         text: Under the roar of the engine, $player crawls to the last pallet and crosses the open steps. She presses her birthday watch, engraved on the back, into the hooded woman's hand. The fingers close on it by reflex, and the woman walks on without turning. The nearer guard starts to turn. $theorist slams his palm against the service door, and the guard swings toward the noise. $player drops back behind the pallets. $theorist crouches beside her, breathing hard. "I gave them the door instead of you. The watch is with her. I hope she gets a chance to look at it. We pull back and find another way in."
+      draft_exact_handoff: true
+      authored_only: true
     r2:
       realization_id: SL-1C-C-R2
       intent: Ask $theorist about the transfer route or have him open the service entrance with the $route_clue.noun.
@@ -529,6 +531,8 @@ reveals:
         transfer_window_missed: false
       text: $player follows $theorist to the service entrance. He uses the $route_clue.noun to open it and shows her where the transfer route runs below. Boots scrape on the ramp behind them. $player looks back just as the hooded woman disappears down the ramp. $theorist eases the service door shut. "We know the way now. We come back ready."
       earn_when: asks about the transfer route, follows $theorist through the service entrance, or uses the $route_clue.noun on it
+      draft_exact_handoff: true
+      authored_only: true
 - id: sl_1c_d
   storylet_id: SL-1C-D
   title: The Sweep Closes In

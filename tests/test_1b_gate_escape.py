@@ -50,7 +50,7 @@ def _play(command: str, facts: tuple[str, ...], turn: int, storylet: str):
     state, engine = scene_engine(PACKAGE, "1B", true_facts=facts, turn_index=turn)
     state.active_event_ids.add(storylet)
     if "gate_held_for_bench_1b" in facts:
-        state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject="k_sl_1b_c_r3", value="true"))
+        state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject="k_sl_1b_i_r1", value="true"))
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": IGNORED}] * 3)
     result = run_draft_line(state, command, model, earlier=[], line_index=1)
     return state, engine, result
@@ -66,7 +66,7 @@ def _wait_text(facts: tuple[str, ...], turn: int) -> str:
 
 
 def test_the_gate_holds_until_the_bench_is_searched() -> None:
-    state, _engine, result = _play(GATE_CODE, NAMED, 5, "SL-1B-C")
+    state, _engine, result = _play(GATE_CODE, NAMED, 5, "SL-1B-I")
 
     assert "Not yet." in result.published
     assert _has(state, "gate_held_for_bench_1b")
@@ -75,7 +75,7 @@ def test_the_gate_holds_until_the_bench_is_searched() -> None:
 
 
 def test_following_him_to_the_gate_is_held_the_same_way() -> None:
-    state, _engine, result = _play(FOLLOW, NAMED, 5, "SL-1B-C")
+    state, _engine, result = _play(FOLLOW, NAMED, 5, "SL-1B-I")
 
     assert "Not yet." in result.published
     assert not _has(state, "park_pursuit_resolved")
@@ -126,3 +126,17 @@ def test_a_player_who_never_held_the_gate_also_leaves_on_the_gate_turn() -> None
     state, _engine, _result = _play(GATE_CODE, (*NAMED, "bench_clues_recovered"), 2, "SL-1B-C")
 
     assert state.current_scene_id == "1C"
+
+
+def test_the_gate_hold_does_not_spend_the_storylet_that_opens_the_gate() -> None:
+    from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
+
+    state, _engine = scene_engine(PACKAGE, "1B", true_facts=(*NAMED, "bench_clues_recovered"), turn_index=7)
+    index = PACKAGE.knowledge_indexes.by_id
+    hold_claim = "k_sl_1b_i_r1" if "k_sl_1b_i_r1" in index else "k_sl_1b_c_r3"
+    hold_storylet = index[hold_claim].source.storylet_id
+    state.fired_event_ids.add(hold_storylet)
+    state.active_event_ids.update({"SL-1B-C", hold_storylet})
+
+    for claim in ("k_sl_1b_c_r1", "k_sl_1b_c_r2"):
+        assert explain_reveal(state, PLAYER_AUDIENCE, index[claim]).eligible, claim

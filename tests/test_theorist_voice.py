@@ -91,7 +91,7 @@ def test_the_relay_is_scorched_and_smoked_before_he_coughs() -> None:
     entry = _scene("3C")["entry"]
     assert "its housing is scorched black, and the air around it is bitter" in entry
     assert "smoke" not in entry  # a smoking prop invites a put-it-out chore
-    assert json.dumps(_scene("3C")).count("hoarse and coughing on the fumes from the scorched housing") == 4
+    assert json.dumps(_scene("3C")).count("hoarse and coughing on the fumes from the scorched housing") == 5
     relay = " ".join(s["text"] for s in _beat("3B", "theorist_goes_3b")["say"])
     assert "smoke" in relay
 

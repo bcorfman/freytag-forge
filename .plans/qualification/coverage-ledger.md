@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 12, 3C: 13.
+Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 12, 3C: 16.
 
 ## 1A
 
@@ -72,13 +72,13 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 - `k_sl_1b_b_r2`: **reachable_by_nightly_journey**
 - `k_sl_1b_c_r1`: **reachable_by_nightly_journey**
 - `k_sl_1b_c_r2`: **reachable_by_nightly_journey**
-- `k_sl_1b_c_r3`: **reachable_by_nightly_journey**
-- `k_sl_1b_c_r4`: **reachable_by_nightly_journey**
 - `k_sl_1b_d_r1`: **reachable_by_nightly_journey**
 - `k_sl_1b_e_r1`: **reachable_by_nightly_journey**
 - `k_sl_1b_f_r1`: **reachable_by_nightly_journey**
 - `k_sl_1b_g_r1`: **reachable_by_nightly_journey**
 - `k_sl_1b_h_r1`: **reachable_by_nightly_journey**
+- `k_sl_1b_i_r1`: **reachable_by_nightly_journey**
+- `k_sl_1b_i_r2`: **reachable_by_nightly_journey**
 - `k_stranger_took_over_1b`: **observer_only**
 
 ### EARNED EXITS
@@ -356,6 +356,7 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 - `k_evacuation_recovery_ready`: **observer_only**
 - `k_sl_3c_a_r1`: **reachable_by_nightly_journey**
 - `k_sl_3c_a_r2`: **reachable_by_nightly_journey**
+- `k_sl_3c_a_r3`: **reachable_by_nightly_journey**
 - `k_sl_3c_b_r1`: **reachable_by_nightly_journey**
 - `k_sl_3c_b_r2`: **reachable_by_nightly_journey**
 - `k_sl_3c_c_r1`: **reachable_by_nightly_journey**
@@ -366,6 +367,8 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 - `k_sl_3c_e_r2`: **retired_or_unreachable** — the rebuilt 3C resolution ends the game before captives_reaching_surface can be earned, so the 3C aftermath storylets D and E cannot play; story gap N-3: the 3C aftermath storylets D and E cannot play; fix the package, then delete this entry
 - `k_sl_3c_h_route_effects`: **observer_only**
 - `k_sl_3c_i_r1`: **reachable_by_nightly_journey**
+- `k_sl_3c_j_r1`: **reachable_by_nightly_journey**
+- `k_sl_3c_j_r2`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 

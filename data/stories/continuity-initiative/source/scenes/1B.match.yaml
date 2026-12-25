@@ -241,7 +241,7 @@ claims:
       - to unlock gate
       - to open service gate
     must_convey: []
-  k_sl_1b_c_r3:
+  k_sl_1b_i_r1:
     aliases:
     - gate held for the bench
     action_evidence:
@@ -293,7 +293,7 @@ claims:
       - grate
       - service gate door
     must_convey: []
-  k_sl_1b_c_r4:
+  k_sl_1b_i_r2:
     aliases:
     - gate held for the bench
     action_evidence:
