@@ -143,3 +143,17 @@ def test_the_model_is_told_she_is_now_seated_when_the_walk_boarded_her() -> None
 
     lines = fake.log[0]["payload"]["instructions"]
     assert any("walked from the kitchen to" in line and "now in the driver's seat" in line for line in lines)
+
+
+def test_the_model_is_told_the_game_writes_the_getting_in_line() -> None:
+    _state_after, fake, _result = _play()
+
+    lines = fake.log[0]["payload"]["instructions"]
+    assert any("walked from the kitchen to" in line and "the game adds" in line for line in lines)
+
+
+def test_a_place_walk_is_not_told_the_game_writes_a_getting_in_line() -> None:
+    _state_after, fake, _result = _play("Go into the back yard.")
+
+    lines = fake.log[0]["payload"]["instructions"]
+    assert not any("the game adds" in line for line in lines)
