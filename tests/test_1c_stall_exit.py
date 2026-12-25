@@ -71,12 +71,11 @@ def _run_to_turn(state: RuntimeState, turn: int, provider=_provider) -> list[str
     return texts
 
 
-def _withdrawal_segments(state: RuntimeState) -> tuple[str, ...]:
+def _handoff_segments(state: RuntimeState) -> tuple[str, ...]:
     source = next(scene.metadata for scene in PACKAGE.scenes if scene.metadata.scene_id == "1C")
     target = next(scene.metadata for scene in PACKAGE.scenes if scene.metadata.scene_id == "2A")
     return (
         ACTION,
-        WITHDRAWAL,
         source.bridge_text["t_1c_2a"],
         *scene_entry_texts(target, RuntimeEngine._true_facts(state.facts)),
     )
@@ -94,7 +93,7 @@ def test_staller_gets_miss_nudge_withdrawal_and_clean_no_advantage_handoff() -> 
     }
     assert MISS in by_turn[5]
     assert by_turn[6].count(NUDGE) == 1
-    assert WITHDRAWAL in by_turn[8]
+    assert WITHDRAWAL in by_turn[7]
     assert state.current_scene_id == "2A"
     assert not {
         "service_level_access_known",
@@ -105,8 +104,8 @@ def test_staller_gets_miss_nudge_withdrawal_and_clean_no_advantage_handoff() -> 
     assert {"facility_proof", "captives_confirmed_alive"} <= _facts(state)
     all_text = " ".join(text for texts in by_turn.values() for text in texts)
     assert not any(fallback in all_text for fallback in ADVANTAGE_FALLBACKS)
-    assert by_turn[8] == _withdrawal_segments(state)
-    assert by_turn[8].count(WITHDRAWAL) == 1
+    assert by_turn[7].count(WITHDRAWAL) == 1
+    assert by_turn[8] == _handoff_segments(state)
 
 
 def test_stall_exit_resume_preserves_action_complication_bridge_and_entry(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -121,12 +120,11 @@ def test_stall_exit_resume_preserves_action_complication_bridge_and_entry(monkey
     assert pending.game_break is not None
     resumed = engine.resolve_break("proceed")
     assert resumed is not None
-    assert tuple(segment.text for segment in resumed.segments) == _withdrawal_segments(state)
-    assert tuple(segment.text for segment in resumed.segments).count(WITHDRAWAL) == 1
+    assert tuple(segment.text for segment in resumed.segments) == _handoff_segments(state)
     assert state.current_scene_id == "2A"
 
 
-@pytest.mark.parametrize("recovery_turn", [6, 7, 8])
+@pytest.mark.parametrize("recovery_turn", [6, 7])
 def test_recovery_on_deadline_turn_prevents_nudge_or_withdrawal(recovery_turn: int) -> None:
     state = _state()
     engine = RuntimeEngine(state, _provider)
