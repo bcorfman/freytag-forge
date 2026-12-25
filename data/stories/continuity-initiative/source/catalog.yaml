@@ -191,7 +191,7 @@ characters:
     - $theorist.first $theorist.last
     unnamed_label: the man watching $player
     named_by: theorist_identified
-    narrator_bio: A 54-year-old former software developer who now lives as an isolated conspiracy researcher estranged from his family. His warnings about a shadow emergency program were widely dismissed before the disappearances. He talks fast and sideways, makes dark jokes, and suspects ordinary things, but he goes quiet about his own past. He helps $player.
+    narrator_bio: A 54-year-old former software developer who now lives as an isolated conspiracy researcher estranged from his family. His warnings about a shadow emergency program were widely dismissed before the disappearances. He talks fast and sideways, makes dark jokes, and suspects ordinary things, but he goes quiet about his own past. He knows the freight terminal's service entrance and the transfer route below it, and he will not say how. He helps $player.
     axes:
     - conscious:
       - awake
