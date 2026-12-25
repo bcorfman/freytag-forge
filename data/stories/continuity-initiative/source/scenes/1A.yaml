@@ -1498,7 +1498,7 @@ reveals:
       - when:
         - patrol_departed
         - home_search_window_narrowing
-        text: $player does not pull away yet. Down the block the patrols are checking parked cars one by one, and a truck pulling out now would be the only thing moving on the street. If she drives to the park, she hands them the bench. $lines.waits_street_1a
+        text: $player does not pull away yet. Down the block the patrols are checking parked cars one by one, and a truck pulling out now would be the only thing moving on the street. If she drives to the park now, she's sure to be followed. She waits instead to see what happens on the street.
       earn_when: tries to drive or head to the park before the street is clear
       draft_exact_handoff: true
 - id: sl_1a_d

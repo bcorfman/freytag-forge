@@ -717,6 +717,7 @@ claims:
       - drive
     - - park
     - - bench
+      - followed
     - - waits
       - wait
   k_scene_1a_entry:
