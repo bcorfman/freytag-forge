@@ -20,6 +20,18 @@ claims:
       - prisoners
       - ramp
       - dock ramp
+      - van on ramp
+      - van on dock ramp
+      - captives on ramp
+      - captives on dock ramp
+      - prisoners on ramp
+      - prisoners on dock ramp
+      - van and captives on ramp
+      - van and captives on dock ramp
+      - transfer van and captives on ramp
+      - transfer van and captives on dock ramp
+      - van and captives
+      - van and prisoners
       - power
       - electrical load
       - ventilation

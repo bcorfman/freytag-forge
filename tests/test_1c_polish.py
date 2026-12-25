@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from storygame.runtime.candidate_matcher import ActionEvidenceCandidate, uniquely_matched_candidate
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
@@ -116,3 +118,32 @@ def test_the_wait_path_withdrawal_and_the_2a_opening_share_one_turn() -> None:
     assert state.current_scene_id == "2A"
     assert any("We are leaving. Now" in text for text in turns[6])
     assert everything.count("We are leaving. Now") == 1
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Study the van and the captives on the ramp.",
+        "Watch the prisoners on the dock ramp.",
+        "Observe the captives on the ramp.",
+        "Study the van on the ramp.",
+        "Study the van and the captives.",
+        "Study the captives.",
+    ],
+)
+def test_the_whole_pre_van_command_prints_the_authored_proof_line(command: str) -> None:
+    from pathlib import Path as _Path
+
+    from storygame.runtime.draft_fake_model import FakeModel
+    from storygame.runtime.draft_turn import run_draft_line
+    from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
+    from tests.test_draft_turn import reply
+
+    state = state_from_snapshot(PACKAGE, load_entry_snapshot(STORY, "1C"), _Path("data/stories/continuity-initiative"))
+    model = FakeModel(
+        [{"kind": "draft", "piece": 1, "reply": reply("Kristin peers around.", attempt={"about": [], "relocates": []})}]
+        * 3
+    )
+    result = run_draft_line(state, command, model, earlier=[], line_index=1)
+
+    assert "Get down behind the pallets" in result.published
