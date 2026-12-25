@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 18, 3B: 12, 3C: 16.
+Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 21, 3B: 12, 3C: 16.
 
 ## 1A
 
@@ -264,8 +264,7 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 18, 3B: 1
 - `k_sl_3a_b_r2`: **reachable_by_nightly_journey**
 - `k_sl_3a_c_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_c_r2`: **reachable_by_nightly_journey**
-- `k_sl_3a_d_r1`: **reachable_by_nightly_journey**
-- `k_sl_3a_d_r2`: **reachable_by_nightly_journey**
+- `k_sl_3a_c_r3`: **reachable_by_nightly_journey**
 - `k_sl_3a_f_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_g_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_h_r1`: **reachable_by_nightly_journey**
@@ -275,6 +274,10 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 18, 3B: 1
 - `k_sl_3a_j_r3`: **reachable_by_nightly_journey**
 - `k_sl_3a_k_route_effects`: **observer_only**
 - `k_sl_3a_l_r1`: **reachable_by_nightly_journey**
+- `k_sl_3a_m_r1`: **reachable_by_nightly_journey**
+- `k_sl_3a_n_r1`: **reachable_by_nightly_journey**
+- `k_sl_3a_o_r1`: **reachable_by_nightly_journey**
+- `k_sl_3a_o_r2`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -282,18 +285,19 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 18, 3B: 1
 
 ### PRESSURE RESPONSES
 
-- `tag_hidden_3a`: not exercised
+- `watch_with_friend_3a`: not exercised
+- `uprising_moves_3a`: not exercised
+- `cameras_dark_3a`: not exercised
+- `official_window_3a`: not exercised
+- `friend_sees_player_3a`: not exercised
 - `runner_report_3a`: not exercised
 - `loop_word_3a`: not exercised
-- `blocks_numbered_3a`: not exercised
+- `lockdown_called_3a`: not exercised
 - `theorist_eyes_reader_3a`: not exercised
-- `teams_done_counting_3a`: not exercised
-- `override_deadline_3a`: not exercised
-- `friend_sees_player_3a`: not exercised
-- `detention_lockdown_3a`: not exercised
-- `watch_with_friend_3a`: not exercised
-- `sealed_block_listening_3a`: not exercised
-- `treatment_wing_sealed_3a`: not exercised
+- `trust_or_door_3a`: not exercised
+- `lockdown_unwon_3a`: not exercised
+- `lockdown_won_3a`: not exercised
+- `block_still_listening_3a`: not exercised
 - `signal_window_3a`: not exercised
 - `reunion_under_fire_3a`: not exercised
 - `signal_nudge_3a`: not exercised
@@ -301,7 +305,7 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 18, 3B: 1
 
 ### ENTRY-STATE CLASSES
 
-- facts: authorization_kept_3a, behavioral_experiments_known, command_levels_assault_underway, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, official_left_behind, signal_window_missed, uprising_prepared; journeys: 0
+- facts: authorization_kept_3a, behavioral_experiments_known, command_levels_assault_underway, detention_lockdown_spreading, detention_uprising_started, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, official_freed_3a, official_left_behind, signal_window_missed; journeys: 0
 
 ### ACTION CLASSES
 
