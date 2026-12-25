@@ -77,8 +77,7 @@ UNCLOCKED_JOURNEY = [
     ("k_sl_3a_a_r1", "3A"),
     ("k_sl_3a_b_r2", "3A"),
     ("k_sl_3a_j_r1", "3A"),
-    ("k_sl_3a_d_r1", "3A"),
-    ("k_sl_3a_c_r1", "3B"),
+    ("k_sl_3a_c_r2", "3B"),
     ("k_sl_3b_a_r1", "3B"),
     ("k_sl_3b_e_r1", "3B"),
     ("k_sl_3b_b_r1", "3B"),
@@ -109,6 +108,8 @@ CLOCKED_JOURNEY = [
 ]
 
 JOURNEY_COMMANDS = {
+    "k_sl_3a_b_r2": "Read the transfer slip.",
+    "k_sl_3a_c_r2": "Give the signal on the radio.",
     "k_sl_2b_a_r1": "Call the audit clerk on her radio.",
     "k_sl_2b_b_r5": "Let the theorist scrape his name off the plate.",
     "k_sl_2b_c_r3": "Write one word back on the note.",
@@ -195,10 +196,8 @@ def test_clocked_canon_journey_reaches_the_resolution_scene() -> None:
         "patrol_returns_1a",
     } <= state.fired_event_ids
     assert {"purge_window_2c", "SL-2C-D"} & state.fired_event_ids
-    # The deadline line waits for a player who has not already learned the deadline from the find itself.
-    assert "override_deadline_3a" in state.fired_event_ids or (
-        Fact(predicate="override_codes_deadline_known", subject="story", value="true") in state.facts.asserted
-    )
+    # Winning the official hands over the authorization and its deadline in the same line.
+    assert Fact(predicate="override_codes_deadline_known", subject="story", value="true") in state.facts.asserted
     assert "relay_cost_3b" in state.fired_event_ids
     assert state.story_complete is True
     assert Fact(predicate="evacuation_complete", subject="story", value="true") in state.facts.asserted
