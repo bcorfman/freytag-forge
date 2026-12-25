@@ -385,6 +385,7 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
         "k_sl_3a_j_r1",
         "k_sl_3a_j_r2",
         "k_sl_3a_j_r3",
+        "k_sl_3a_l_r1",
     }
     expected = {
         "k_sl_3a_b_r1": (

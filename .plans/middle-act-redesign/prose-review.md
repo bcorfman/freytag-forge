@@ -26,6 +26,8 @@ Daniel (owner) said "keep all the new Daniel lines" on 2026-12-24: every line ab
 
 - Daniel's bio (lasting trait, new sentence after "goes quiet about his own past"): "He knows the freight terminal's service entrance and the transfer route below it, and he will not say how." It stops the model from having him say he does not know the route in 1C, then open the entrance one turn later.
 
+- 3A, giving the one-use authorization to Josephine (new storylet SL-3A-L, approved with the fix on 2026-12-25): "Josephine pushes it back into Claire's hand. \"The gates are yours. I have the radio.\"" It keeps the authorization with Claire, as the 3B and 3C text assumes. Not written (backlog): the same for handing it to Daniel.
+
 Daniel's pump-and-barrier call itself is unchanged: its words now live once in the 3C `lines:` and play before the choice when the call has not come yet.
 
 ## Proposed changes to existing Daniel lines
