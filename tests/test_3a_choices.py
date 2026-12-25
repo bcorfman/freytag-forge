@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.entry_seed import bare_state_for_scene
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
@@ -170,3 +171,61 @@ def test_winning_the_official_is_followed_by_michelle_offering_the_radio() -> No
 
     assert "the word is yours to give" in text[1]
     assert not _has(state, "detention_uprising_started")
+
+
+def _play_bare(commands: list[str], facts: tuple[str, ...] = ("friend_reached",)):
+    """A player who skipped every earlier discovery: authored lines must not trip the known-term guard."""
+    state = bare_state_for_scene(PACKAGE, "3A")
+    for fact_id in facts:
+        state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
+    published: list[str] = []
+    for command in commands:
+        published.append(run_draft_line(state, command, _model).published or "")
+        if state.current_scene_id != "3A":
+            break
+    return state, published
+
+
+def test_freeing_the_official_works_for_a_player_who_skipped_earlier_discoveries() -> None:
+    state, text = _play_bare([VOUCH, OPEN])
+
+    assert "boom shut" in text[1]
+    assert _has(state, "official_freed_3a")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Question the imprisoned senior official.",
+        "Ask the senior official for surface-gate authorization.",
+        "Demand surface-gate authorization from the senior official.",
+        "Ask the captive official for his authorization code.",
+    ],
+)
+def test_asking_the_official_for_the_authorization_too_early_gets_the_refusal(command: str) -> None:
+    state, text = _play([command])
+
+    assert "Show me something they did not write for me" in text[0] or "Another test" in text[0]
+    assert not _has(state, "military_override_codes_available")
+
+
+def test_showing_the_case_to_the_captive_official_wins_him() -> None:
+    state, text = _play(["Show my data case to the captive official."])
+
+    assert "keeping count" in text[0]
+    assert _has(state, "official_believes")
+
+
+def test_a_signal_before_reaching_michelle_is_answered_in_the_story_not_by_the_model() -> None:
+    state, text = _play([SIGNAL], facts=())
+
+    assert "Here first" in text[0]
+    assert state.current_scene_id == "3A"
+    assert not _has(state, "detention_uprising_started")
+
+
+def test_a_signal_after_the_authorization_but_before_reaching_michelle_still_says_come_here() -> None:
+    state, text = _play(["Wait."] * 8 + [SIGNAL], facts=())
+
+    assert "Here first" in text[-1]
+    assert state.current_scene_id == "3A"
