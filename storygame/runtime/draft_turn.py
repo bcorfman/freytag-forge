@@ -418,6 +418,7 @@ def _prepare_piece(
     base["request_trimmed"] = trimmed
     base["listed_names"] = list(listed_names_in(payload))
     base["_route_walk_text"] = route_walk_text
+    base["_route_walk_boarded"] = _route_walk_boarded(before, setup_state)
     base["offered"] = dict(handles)
     base["cues"] = [cue] if cue is not None else []
     _remembered, remembered_id = remembered_detail(setup_state, earlier)
@@ -454,11 +455,13 @@ def _route_walk_repair_state(prepared: PreparedPiece):
     return prepared.source_state if current != original else prepared.state
 
 
-def _route_walk_boarded(prepared: PreparedPiece) -> bool:
-    protagonist = prepared.state.package.world.protagonist_id
-    source_world = world_for(prepared.state.package, prepared.before.facts)
-    prepared_world = world_for(prepared.state.package, prepared.state.facts)
-    return source_world.vehicle_aboard(protagonist) is None and prepared_world.vehicle_aboard(protagonist) is not None
+def _route_walk_boarded(before, state) -> str | None:
+    protagonist = state.package.world.protagonist_id
+    source_world = world_for(state.package, before.facts)
+    prepared_world = world_for(state.package, state.facts)
+    if source_world.vehicle_aboard(protagonist) is not None:
+        return None
+    return prepared_world.vehicle_aboard(protagonist)
 
 
 def _seated_use_discovery(state, command, projection):
@@ -727,7 +730,7 @@ def _run_piece(
     repair_state = _route_walk_repair_state(prepared)
     missing_player_move = bool(
         missing_player_move_names(record.parsed_reply, repair_state)
-    ) and not _route_walk_boarded(prepared)
+    ) and not _route_walk_boarded(prepared.before, prepared.state)
     if _no_repair(record, repair_used) and not missing_player_move:
         return _append_route_walk_text(
             prepared,

@@ -585,7 +585,23 @@ def _apply_reply_changes(
     fixed_set = fixed_ids(starting)
     before_changes = deepcopy(starting)
     auto_board = _automatic_boarding_change(starting, reply, prepared.request.payload["command"])
-    changes = (*reply.changes, auto_board) if auto_board is not None else reply.changes
+    boarded_vehicle = base.get("_route_walk_boarded")
+    if boarded_vehicle is not None:
+        world = world_for(starting.package, starting.facts)
+        protagonist = starting.package.world.protagonist_id
+        vehicle_places = {boarded_vehicle, *world.vehicle_seats(boarded_vehicle)}
+        changes = tuple(
+            change
+            for change in reply.changes
+            if not (
+                change.op == "place"
+                and bind_name(starting, change.thing).entity_id == protagonist
+                and bind_name(starting, change.to).entity_id not in vehicle_places
+            )
+        )
+    else:
+        changes = reply.changes
+    changes = (*changes, auto_board) if auto_board is not None else changes
     change_snapshot = starting.snapshot()
 
     def apply(applied):
