@@ -180,6 +180,23 @@ def test_current_seat_and_reachable_from_seat_use_visible_world_entities():
     assert world.reachable_from_seat("seat", "observer") == ("luggage", "seat", "vehicle")
 
 
+def test_stand_from_seat_out_of_reach_excludes_vehicle_parts_held_items_and_other_areas():
+    world = make_world()
+    assert world.move("observer", "seat").ok
+    assert world.move("apple", "observer").ok
+    assert world.place("z_item", "other").ok
+
+    out_of_reach = world.out_of_reach_from_seat("seat", "observer")
+
+    assert "companion" in out_of_reach
+    assert "book" in out_of_reach
+    assert "apple" not in out_of_reach
+    assert "seat" not in out_of_reach
+    assert "vehicle" not in out_of_reach
+    assert "luggage" not in out_of_reach
+    assert "z_item" not in out_of_reach
+
+
 def test_takeable_items_filter_area_visibility_kind_fixed_and_holder():
     world = make_world()
     assert world.move("apple", "hall").ok

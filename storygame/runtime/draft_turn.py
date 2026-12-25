@@ -67,6 +67,7 @@ from storygame.runtime.engine_text import (
 from storygame.runtime.reference_resolution import Clarification, answer_option, rewrite_owner_aware_command
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import PendingReferenceQuestion, RuntimeState, RuntimeStateError, TurnDelivery
+from storygame.runtime.traversal import match_traversal_command
 from storygame.runtime.world_model import (
     closed_place_ids,
     passage_blockers,
@@ -77,6 +78,7 @@ from storygame.runtime.world_model import (
 
 _TAKE_VERBS = ("take", "grab", "pick up", "lift", "get", "collect", "hold")
 _LAPTOP_USE_VERBS = ("read", "plug", "insert", "open", "check", "view", "search", "load", "play")
+_DISTANCE_VERBS = ("look", "watch", "observe", "listen", "call", "shout", "wave", "honk", "radio")
 _DISCOVERY_USE_VERBS = ("plug", "insert", "read", "view", "check")
 
 
@@ -367,6 +369,48 @@ def _names_thing(command: str, names: tuple[str, ...]) -> bool:
 _command_names_thing = _names_thing
 
 
+def _prepare_stand_from_seat(setup_state: RuntimeState, command: str) -> str | None:
+    world = world_for(setup_state.package, setup_state.facts)
+    protagonist = setup_state.package.world.protagonist_id
+    seat = world.current_seat(protagonist)
+    if seat is None:
+        return None
+
+    bare_command = command.strip().casefold()
+    if bare_command.startswith("please "):
+        bare_command = bare_command[7:].lstrip()
+    if any(bare_command == verb or bare_command.startswith(f"{verb} ") for verb in _DISTANCE_VERBS):
+        return None
+    if (
+        go_command_target(setup_state, command) is not None
+        or _command_vehicle(command, world, protagonist) is not None
+        or match_traversal_command(setup_state.package, setup_state.facts, world, command) is not None
+    ):
+        return None
+
+    items = {item.id: item for item in setup_state.package.world.items}
+
+    def entity_names(entity_id: str) -> tuple[str, ...]:
+        item = items.get(entity_id)
+        scoped_aliases = item.scoped_aliases if item is not None else ()
+        return (*world.names(entity_id), *scoped_aliases)
+
+    if not any(
+        _command_names_thing(command, entity_names(entity_id))
+        for entity_id in world.out_of_reach_from_seat(seat, protagonist)
+    ):
+        return None
+
+    area = world.area(seat)
+    if area is None or not world.move(protagonist, area).ok:
+        return None
+    seat_item = items.get(seat)
+    if seat_item is not None and seat_item.leave_text:
+        return seat_item.leave_text
+    anchor = world.seat_anchor(seat)
+    return next((item.leave_text for item in items.values() if item.seat_for == anchor and item.leave_text), None)
+
+
 def _prepare_piece(
     state: RuntimeState,
     line: str,
@@ -395,6 +439,7 @@ def _prepare_piece(
             "handoff_staged": bool(setup_state.staged_handoff_fact_ids),
         }
     )
+    stand_text = _prepare_stand_from_seat(setup_state, line)
     piece = _prepare_held_use(setup_state, line)
     piece = _prepare_seated_use(setup_state, piece)
     route_walk_result = _prepare_route_walk(setup_state, piece, setup_engine)
@@ -460,6 +505,7 @@ def _prepare_piece(
     base["_fallback_state"] = state
     base["request_trimmed"] = trimmed
     base["listed_names"] = list(listed_names_in(payload))
+    base["_stand_text"] = stand_text
     base["_route_walk_text"] = route_walk_text
     base["_route_walk_boarded"] = _route_walk_boarded(before, setup_state)
     base["offered"] = dict(handles)
@@ -479,12 +525,20 @@ def _prepare_piece(
     )
 
 
-def _append_route_walk_text(prepared: PreparedPiece, result: DraftLineResult) -> DraftLineResult:
-    sentence = prepared.base.get("_route_walk_text")
-    if not sentence or not result.records or result.records[-1].outcome != "committed":
+def _attach_step_texts(prepared: PreparedPiece, result: DraftLineResult) -> DraftLineResult:
+    if not result.records or result.records[-1].outcome != "committed":
         return result
     record = result.records[-1]
-    updated = record_update(record, {"text": f"{record.text.rstrip()} {sentence}"})
+    text = record.text.rstrip()
+    stand_text = prepared.base.get("_stand_text")
+    route_walk_text = prepared.base.get("_route_walk_text")
+    if stand_text:
+        text = f"{stand_text} {text}"
+    if route_walk_text:
+        text = f"{text} {route_walk_text}"
+    if text == record.text:
+        return result
+    updated = record_update(record, {"text": text})
     return DraftLineResult(updated.text, (*result.records[:-1], updated), question=result.question)
 
 
@@ -777,14 +831,14 @@ def _run_piece(
         missing_player_move_names(record.parsed_reply, repair_state)
     ) and not _route_walk_boarded(prepared.before, prepared.state)
     if _no_repair(record, repair_used) and not missing_player_move:
-        return _append_route_walk_text(
+        return _attach_step_texts(
             prepared,
             DraftLineResult(
                 _published_record(first.records[-1], first.published), first.records, question=first.question
             ),
         )
     if repair_used:
-        return _append_route_walk_text(
+        return _attach_step_texts(
             prepared,
             DraftLineResult(_published_record(record, first.published), first.records, question=first.question),
         )
@@ -792,7 +846,7 @@ def _run_piece(
         if missing_player_move:
             return DraftLineResult(_published_record(record, first.published), first.records, question=first.question)
         return _line_limit_after_repair(state, record, first)
-    return _append_route_walk_text(
+    return _attach_step_texts(
         prepared,
         _repair_once(
             prepared,
