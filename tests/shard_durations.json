@@ -276,6 +276,7 @@
     "tests/test_draft_warning_cases.py": 1.62,
     "tests/test_draft_warnings.py": 0.0,
     "tests/test_draft_web.py": 6.74,
+    "tests/test_paragraphing.py": 0.1,
     "tests/test_draft_wire.py": 0.01,
     "tests/test_drain_scene_state_payload.py": 0.08,
     "tests/test_drawer_avoidance_repro.py": 0.01,
