@@ -21,7 +21,7 @@ from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_checks import review_reasons, warning_needed
 from storygame.runtime.draft_commitments import apply_commitments
 from storygame.runtime.draft_fallback import fallback_line
-from storygame.runtime.draft_names import bind_name
+from storygame.runtime.draft_names import bind_name, extended_entity
 from storygame.runtime.draft_nudge import apply_nudges, nudge_deliveries
 from storygame.runtime.draft_pending import prepare_draft_warning
 from storygame.runtime.draft_pressure import with_pressure_moment
@@ -501,6 +501,17 @@ def _dropped_addition_fallback(base, parsed, refusals):
             break
     if missing_name is None:
         return None
+    entity_id = extended_entity(fallback_state, missing_name)
+    if entity_id is not None:
+        addition_kind = "thing"
+        for addition in parsed.get("additions", ()):
+            if isinstance(addition, Mapping) and str(addition.get("name", "")).casefold() == missing_name.casefold():
+                addition_kind = addition.get("kind", "thing")
+                break
+        world = world_for(fallback_state.package, fallback_state.facts)
+        entity_is_person = world.is_a(entity_id, "character") or world.is_a(entity_id, "group")
+        if (addition_kind == "character") == entity_is_person:
+            return None
     return fallback_line(
         fallback_state, tuple(base.get("offered", {}).values()), missing_name=missing_name, command=command
     )

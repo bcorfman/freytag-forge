@@ -179,6 +179,22 @@ def elsewhere_entity(state: RuntimeState, name: str) -> str | None:
     return next(iter(matches)) if len(matches) == 1 else None
 
 
+def extended_entity(state: RuntimeState, name: str) -> str | None:
+    """Return the one visible or nearby entity matching a shortened name."""
+    world = world_for(state.package, state.facts)
+    protagonist_id = state.package.world.protagonist_id
+    places = reachable_places(state)[0]
+    candidates = {entry.entity_id for entry in world.scene_view(protagonist_id)}
+    candidates.update(entity_id for entity_id in world.entity_ids() if world.area(entity_id) in places)
+    candidates.discard(protagonist_id)
+    candidates = {
+        entity_id
+        for entity_id in candidates
+        if not any(world.is_hidden(ancestor) for ancestor in (entity_id, *world.chain(entity_id)))
+    }
+    return world.extended_name_match(name, candidates)
+
+
 def _short_name_ids(state, world, ids, name: str) -> set[str]:
     if name.casefold().startswith("my "):
         return _my_name_ids(state, world, ids, name[3:])

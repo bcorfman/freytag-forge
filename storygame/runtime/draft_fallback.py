@@ -6,7 +6,7 @@ import re
 from collections.abc import Collection, Sequence
 
 from storygame.runtime.draft_bearing import bearing_name
-from storygame.runtime.draft_names import elsewhere_entity, known_ids
+from storygame.runtime.draft_names import elsewhere_entity, extended_entity, known_ids
 from storygame.runtime.draft_refusal import refusal_line
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.world_model import world_for
@@ -53,22 +53,73 @@ def bearing_thing(state, reveal_ids: Sequence[str], *, exclude: Collection[str] 
     return None
 
 
-def elsewhere_line(state, missing_name: str) -> str | None:
-    """Say where a named thing is when it sits in another reachable place, instead of denying it."""
-    thing_id = elsewhere_entity(state, missing_name)
-    if thing_id is None:
-        return None
+def _subject_name(state, entity_id: str) -> str:
     world = world_for(state.package, state.facts)
-    where = world.place_text(thing_id)
+    names = world.names(entity_id)
+    article_aliases = [alias for alias in names[1:] if alias.casefold().startswith("the ")]
+    return min(article_aliases, key=len) if article_aliases else bearing_name(state, entity_id)
+
+
+def _area_location(world, area_id: str | None) -> str | None:
+    area_name = world.name(area_id)
+    if area_name and area_name.casefold().split(maxsplit=1)[0] not in {
+        "outside",
+        "at",
+        "in",
+        "on",
+        "by",
+        "near",
+        "inside",
+        "behind",
+        "beside",
+        "under",
+        "over",
+    }:
+        leading_word = area_name.casefold().split(maxsplit=1)[0]
+        if leading_word not in {
+            "the",
+            "a",
+            "an",
+            "this",
+            "that",
+            "these",
+            "those",
+            "her",
+            "his",
+            "their",
+            "its",
+            "my",
+            "your",
+            "our",
+        } and not leading_word.endswith(("'s", "’s", "'", "’")):
+            area_name = f"in the {area_name}"
+        else:
+            area_name = f"in {area_name}"
+    return area_name
+
+
+def _where_line(state, entity_id: str, *, include_area: bool = False) -> str | None:
+    world = world_for(state.package, state.facts)
+    where = world.place_text(entity_id)
+    if include_area:
+        area_name = _area_location(world, world.area(entity_id))
+        if area_name:
+            where = area_name if where is None else f"{area_name}, {where}"
     if where is None:
         return None
-    if world.is_a(thing_id, "character"):
-        return people_elsewhere_line(state, (thing_id,))
-    name = bearing_name(state, thing_id)
+    if world.is_a(entity_id, "character"):
+        return people_elsewhere_line(state, (entity_id,))
+    name = bearing_name(state, entity_id)
     subject = name[:1].upper() + name[1:]
     if state.turn_index % 2 == 0:
         return f"{subject} is {where}."
     return f"{subject} is not in reach. It is {where}."
+
+
+def elsewhere_line(state, missing_name: str) -> str | None:
+    """Say where a named thing is when it sits in another reachable place, instead of denying it."""
+    thing_id = elsewhere_entity(state, missing_name)
+    return None if thing_id is None else _where_line(state, thing_id)
 
 
 def people_elsewhere_line(state, entity_ids: Sequence[str]) -> str:
@@ -76,9 +127,7 @@ def people_elsewhere_line(state, entity_ids: Sequence[str]) -> str:
     world = world_for(state.package, state.facts)
 
     def subject_name(entity_id: str) -> str:
-        names = world.names(entity_id)
-        article_aliases = [alias for alias in names[1:] if alias.casefold().startswith("the ")]
-        return min(article_aliases, key=len) if article_aliases else bearing_name(state, entity_id)
+        return _subject_name(state, entity_id)
 
     names_by_area: dict[str | None, list[str]] = {}
     entity_ids_by_area: dict[str | None, list[str]] = {}
@@ -103,41 +152,8 @@ def people_elsewhere_line(state, entity_ids: Sequence[str]) -> str:
             if len(names) > 1 or any(world.is_a(entity_id, "group") for entity_id in entity_ids_by_area[area_id])
             else "is"
         )
-        area_name = world.name(area_id)
+        area_name = _area_location(world, area_id)
         place_text = place_by_area[area_id]
-        if area_name and area_name.casefold().split(maxsplit=1)[0] not in {
-            "outside",
-            "at",
-            "in",
-            "on",
-            "by",
-            "near",
-            "inside",
-            "behind",
-            "beside",
-            "under",
-            "over",
-        }:
-            leading_word = area_name.casefold().split(maxsplit=1)[0]
-            if leading_word not in {
-                "the",
-                "a",
-                "an",
-                "this",
-                "that",
-                "these",
-                "those",
-                "her",
-                "his",
-                "their",
-                "its",
-                "my",
-                "your",
-                "our",
-            } and not leading_word.endswith(("'s", "’s", "'", "’")):
-                area_name = f"in the {area_name}"
-            else:
-                area_name = f"in {area_name}"
         location = area_name if place_text is None else f"{area_name}, {place_text}"
         clauses.append(f"{subject} {verb} {location}")
 
@@ -193,6 +209,22 @@ def fallback_line(
         if located is not None:
             return located
         world = world_for(state.package, state.facts)
+        extended_id = extended_entity(state, missing_name)
+        if extended_id is not None:
+            visible_here = {entry.entity_id for entry in world.scene_view(state.package.world.protagonist_id)}
+            if extended_id in visible_here:
+                subject = _subject_name(state, extended_id)
+                place_text = world.place_text(extended_id)
+                location = f"{subject[:1].upper() + subject[1:]} is right here"
+                if place_text:
+                    location += f", {place_text}"
+                return f"{location}."
+            exact_name = any(missing_name.casefold() == candidate.casefold() for candidate in world.names(extended_id))
+            may_be_named = world.is_a(extended_id, "character") or extended_id in known_ids(state)
+            if not exact_name and may_be_named:
+                located = _where_line(state, extended_id, include_area=True)
+                if located is not None:
+                    return located
         person_ids = (
             tuple(entity.id for entity in state.package.world.npcs)
             + tuple(entity.id for entity in state.package.world.groups)
