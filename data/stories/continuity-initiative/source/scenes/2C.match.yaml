@@ -159,6 +159,10 @@ claims:
       - "pass her"
       - "hand $executive.first"
       - "give $executive.first"
+      - offer
+      - trade
+      - exchange
+      - sell
     - - "case"
       - "$evidence_case.noun"
       - "steel case"
@@ -174,6 +178,51 @@ claims:
       - "case over to $executive.first"
       - "case in her hands"
       - "$evidence_case.noun in her hands"
+      - case to her for $friend.first
+      - case to her in exchange for $friend.first
+      - case to her in return for $friend.first
+      - case to her for her
+      - case to her in exchange for her
+      - case to her in return for her
+      - case to $executive.first for $friend.first
+      - case to $executive.first in exchange for $friend.first
+      - case to $executive.first in return for $friend.first
+      - case to $executive.first for her
+      - case to $executive.first in exchange for her
+      - case to $executive.first in return for her
+      - case for $friend.first
+      - case in exchange for $friend.first
+      - case in return for $friend.first
+      - $evidence_case.noun to her for $friend.first
+      - $evidence_case.noun to her in exchange for $friend.first
+      - $evidence_case.noun to her in return for $friend.first
+      - $evidence_case.noun to her for her
+      - $evidence_case.noun to her in exchange for her
+      - $evidence_case.noun to her in return for her
+      - $evidence_case.noun to $executive.first for $friend.first
+      - $evidence_case.noun to $executive.first in exchange for $friend.first
+      - $evidence_case.noun to $executive.first in return for $friend.first
+      - $evidence_case.noun to $executive.first for her
+      - $evidence_case.noun to $executive.first in exchange for her
+      - $evidence_case.noun to $executive.first in return for her
+      - $evidence_case.noun for $friend.first
+      - $evidence_case.noun in exchange for $friend.first
+      - $evidence_case.noun in return for $friend.first
+      - steel case to her for $friend.first
+      - steel case to her in exchange for $friend.first
+      - steel case to her in return for $friend.first
+      - steel case to her for her
+      - steel case to her in exchange for her
+      - steel case to her in return for her
+      - steel case to $executive.first for $friend.first
+      - steel case to $executive.first in exchange for $friend.first
+      - steel case to $executive.first in return for $friend.first
+      - steel case to $executive.first for her
+      - steel case to $executive.first in exchange for her
+      - steel case to $executive.first in return for her
+      - steel case for $friend.first
+      - steel case in exchange for $friend.first
+      - steel case in return for $friend.first
     must_convey:
     - - hands
       - puts the $evidence_case.noun
@@ -216,6 +265,166 @@ claims:
       - stair door
       - lock
       - plate
+      - route ticket
+      - route ticket at notched door
+      - route ticket in notched door
+      - route ticket into notched door
+      - route ticket on notched door
+      - route ticket at stair door
+      - route ticket in notched lock
+      - route ticket into notched lock
+      - route ticket at notched lock
+      - ticket
+      - ticket at notched door
+      - ticket in notched door
+      - ticket into notched door
+      - ticket on notched door
+      - ticket at stair door
+      - ticket in notched lock
+      - ticket into notched lock
+      - ticket at notched lock
+      - folded ticket
+      - folded ticket at notched door
+      - folded ticket in notched door
+      - folded ticket into notched door
+      - folded ticket on notched door
+      - folded ticket at stair door
+      - folded ticket in notched lock
+      - folded ticket into notched lock
+      - folded ticket at notched lock
+      - $friend.first's route ticket
+      - $friend.first's route ticket at notched door
+      - $friend.first's route ticket in notched door
+      - $friend.first's route ticket into notched door
+      - $friend.first's route ticket on notched door
+      - $friend.first's route ticket at stair door
+      - $friend.first's route ticket in notched lock
+      - $friend.first's route ticket into notched lock
+      - $friend.first's route ticket at notched lock
+      - $friend.first's ticket
+      - $friend.first's ticket at notched door
+      - $friend.first's ticket in notched door
+      - $friend.first's ticket into notched door
+      - $friend.first's ticket on notched door
+      - $friend.first's ticket at stair door
+      - $friend.first's ticket in notched lock
+      - $friend.first's ticket into notched lock
+      - $friend.first's ticket at notched lock
+      - notched door
+      - notched lock
+      - notched stair door
+      - stair door notched lock
+      - token in notched plate
+      - token in notched lock
+      - token in notched door
+      - token in stair door
+      - token in plate
+      - token in lock
+      - token in door
+      - token in notches
+      - token in transfer stair door
+      - token in plate on stair door
+      - token in lock on stair door
+      - token into notched plate
+      - token into notched lock
+      - token into notched door
+      - token into stair door
+      - token into plate
+      - token into lock
+      - token into door
+      - token into notches
+      - token into transfer stair door
+      - token into plate on stair door
+      - token into lock on stair door
+      - token on notched plate
+      - token on notched lock
+      - token on notched door
+      - token on stair door
+      - token on plate
+      - token on lock
+      - token on door
+      - token on notches
+      - token on transfer stair door
+      - token on plate on stair door
+      - token on lock on stair door
+      - token to notched plate
+      - token to notched lock
+      - token to notched door
+      - token to stair door
+      - token to plate
+      - token to lock
+      - token to door
+      - token to notches
+      - token to transfer stair door
+      - token to plate on stair door
+      - token to lock on stair door
+      - token at notched plate
+      - token at notched lock
+      - token at notched door
+      - token at stair door
+      - token at plate
+      - token at lock
+      - token at door
+      - token at notches
+      - token at transfer stair door
+      - token at plate on stair door
+      - token at lock on stair door
+      - $route_clue.noun
+      - $route_clue.noun in notched plate
+      - $route_clue.noun in notched lock
+      - $route_clue.noun in notched door
+      - $route_clue.noun in stair door
+      - $route_clue.noun in plate
+      - $route_clue.noun in lock
+      - $route_clue.noun in door
+      - $route_clue.noun in notches
+      - $route_clue.noun in transfer stair door
+      - $route_clue.noun in plate on stair door
+      - $route_clue.noun in lock on stair door
+      - $route_clue.noun into notched plate
+      - $route_clue.noun into notched lock
+      - $route_clue.noun into notched door
+      - $route_clue.noun into stair door
+      - $route_clue.noun into plate
+      - $route_clue.noun into lock
+      - $route_clue.noun into door
+      - $route_clue.noun into notches
+      - $route_clue.noun into transfer stair door
+      - $route_clue.noun into plate on stair door
+      - $route_clue.noun into lock on stair door
+      - $route_clue.noun on notched plate
+      - $route_clue.noun on notched lock
+      - $route_clue.noun on notched door
+      - $route_clue.noun on stair door
+      - $route_clue.noun on plate
+      - $route_clue.noun on lock
+      - $route_clue.noun on door
+      - $route_clue.noun on notches
+      - $route_clue.noun on transfer stair door
+      - $route_clue.noun on plate on stair door
+      - $route_clue.noun on lock on stair door
+      - $route_clue.noun to notched plate
+      - $route_clue.noun to notched lock
+      - $route_clue.noun to notched door
+      - $route_clue.noun to stair door
+      - $route_clue.noun to plate
+      - $route_clue.noun to lock
+      - $route_clue.noun to door
+      - $route_clue.noun to notches
+      - $route_clue.noun to transfer stair door
+      - $route_clue.noun to plate on stair door
+      - $route_clue.noun to lock on stair door
+      - $route_clue.noun at notched plate
+      - $route_clue.noun at notched lock
+      - $route_clue.noun at notched door
+      - $route_clue.noun at stair door
+      - $route_clue.noun at plate
+      - $route_clue.noun at lock
+      - $route_clue.noun at door
+      - $route_clue.noun at notches
+      - $route_clue.noun at transfer stair door
+      - $route_clue.noun at plate on stair door
+      - $route_clue.noun at lock on stair door
     must_convey:
     - - lock turns
     - - stairs

@@ -914,6 +914,8 @@ reveals:
       voiceable: true
       repeatable: false
       text: $player fits the $route_clue.noun into the plate on the stair door. The lock turns without a sound, and the door opens on concrete stairs going down. $friend left that $route_clue.noun under a park bench for her to find, and it has been in $player's pocket ever since.
+      draft_exact_handoff: true
+      authored_only: true
     r2:
       realization_id: SL-2C-I-R2
       intent: $theorist forces the notched lock with a card, and the alarm he trips starts the lockdown early.
