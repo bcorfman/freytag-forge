@@ -221,6 +221,9 @@ characters:
     - government prisoner
     - man in the treatment wing
     - authorizer
+    - treatment-wing captive
+    - captive in the treatment wing
+    - treatment wing captive
     narrator_bio: A senior government official whom $antagonist.first has publicly blamed for the catastrophe. He is exhausted and observant.
   officer:
     name: Officer Reyes
@@ -230,6 +233,8 @@ characters:
     - patrol officer
     - the officer
     - $officer.last
+    - federal officer
+    - officer
     narrator_bio: A young, polite federal patrol officer who works from a printed list and does not like what the list asks of him.
     unnamed_label: the officer
     named_by: officer_name_known
