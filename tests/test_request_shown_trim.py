@@ -17,6 +17,7 @@ from storygame.runtime.draft_types import DraftRequestTooLarge
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.story_package.loader import load_story_package
+from storygame.story_source.lookup import story_text
 from tests.scene_harness import scene_engine
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -35,7 +36,8 @@ TIGHT_LIMIT = 11_900  # a stress limit just under the real 12 KiB cap, not the c
 def _wait(state, earlier):
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": IDLE}] * 3)
     result = run_draft_line(state, "Wait.", model, earlier=earlier, line_index=1)
-    earlier.extend(result.records)
+    # The real engine passes only the current command's records, not every prior idle turn.
+    earlier[:] = result.records
     return result
 
 
@@ -70,6 +72,17 @@ def test_long_3a_wait_never_ends_in_request_too_large(monkeypatch) -> None:
 
 def test_shown_lines_drop_oldest_first(monkeypatch) -> None:
     state, earlier = _idle_3a(9)
+    record = earlier[0]
+    # Keep both pieces in the latest command's records; earlier turns are not part of this request.
+    earlier[:] = [
+        record.model_copy(
+            update={
+                "piece_index": index,
+                "text": story_text(f"beat:{event_id}.say[0].text", package=PACKAGE),
+            }
+        )
+        for index, event_id in enumerate(("official_window_3a", "loop_word_3a"), start=1)
+    ]
     full = _payload(state, earlier)
     assert len(full["already_shown"]) >= 2
     monkeypatch.setattr(draft_request, "REQUEST_LIMIT_BYTES", len(json.dumps(full)) - 50)

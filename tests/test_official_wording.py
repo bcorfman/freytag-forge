@@ -31,12 +31,21 @@ def test_only_the_framed_official_is_called_a_senior_official_in_the_catalog() -
     assert len(holders) == 1, holders
 
 
-def test_the_treatment_wing_is_a_place_the_player_can_name() -> None:
-    medical = load_document(SOURCE / "catalog.yaml")["places"]["medical_level"]
-    assert {"treatment wing", "treatment room"} <= set(medical.get("aliases", []))
+def test_the_treatment_wing_door_and_reader_are_nameable_items() -> None:
+    catalog = load_document(SOURCE / "catalog.yaml")["items"]
+    assert {"treatment wing door", "door to the treatment wing"} <= set(
+        catalog["treatment_wing_door"].get("scoped_aliases", [])
+    )
+    assert {"reader on the treatment-wing door", "door reader", "treatment wing reader"} <= set(
+        catalog["treatment_wing_reader"].get("scoped_aliases", [])
+    )
 
 
-def test_the_framed_official_window_closes_once_the_runner_has_brought_the_authorization() -> None:
+def test_the_official_can_be_won_while_he_is_still_behind_the_window() -> None:
     scene = load_document(SOURCE / "scenes" / "3A.yaml")
-    storylet = next(s for s in scene["reveals"] if s["storylet_id"] == "SL-3A-D")
-    assert storylet["guidance"]["available_while"].get("official_left_behind") is False
+    storylet = next(s for s in scene["reveals"] if s["storylet_id"] == "SL-3A-J")
+    assert storylet["guidance"]["available_while"] == {
+        "official_believes": False,
+        "official_left_behind": False,
+        "detention_lockdown_spreading": False,
+    }
