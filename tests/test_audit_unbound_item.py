@@ -33,6 +33,7 @@ KNOWN_UNBOUND = frozenset(
         ("k_sl_3c_c_r2", "override_codes"),
         ("k_sl_3c_a_r1", "evidence_case"),
         ("k_sl_3c_a_r2", "evidence_case"),
+        ("k_sl_3c_a_r3", "evidence_case"),
         # Passing mentions appeared when "truck" and "laptop" became short names.
         ("k_sl_1a_b_r0", "player_laptop"),
         ("k_sl_1a_b_r0", "player_truck"),

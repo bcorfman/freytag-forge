@@ -1,0 +1,28 @@
+{
+  "run_name": "pr34-person-not-here",
+  "workdir": "/home/bcorfman/dev/ringer-work/pr34-engine",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-middle",
+  "tasks": [
+    {
+      "key": "a-person-not-here",
+      "task_type": "code-fix",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=high"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 3000,
+      "check_timeout_s": 1800,
+      "spec": "Your current working directory IS a git worktree of the freytag-forge repository. Edit files here directly and only here. Never git commit, never run `uv`, never call a model or the network, never pass --cov to pytest, never use repository indexing (codebase-memory-mcp is off); Serena read tools are fine, Serena write and onboarding tools are not used. FIRST run: [ -e .venv ] || ln -s \"$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd)/.venv\" .venv   (shared virtualenv only; do not edit it). Run tests as `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp .venv/bin/python -m pytest -q -p no:cacheprovider -n 5 <files>`. Leave changes uncommitted; the check exports the diff. Before finishing run `.venv/bin/python -m ruff check --fix` and `.venv/bin/python -m ruff format` on the changed .py files only. Do not edit anything under data/, docs/, scripts/, packages/ or .plans/. Do not edit the red test files named below; they define the behaviour.TASK person-not-here-line. `fallback_line` in storygame/runtime/draft_fallback.py renders 'Kristin finds no X here.' / 'Kristin searches, but finds no X.' / 'Kristin looks for the X and comes up empty.' when `missing_name` is set and the thing is not elsewhere in reach. When missing_name is the name (or first name, case-insensitive) of any declared character or group in the story package (state.package.world.npcs, .groups, and the protagonist's own companions; use world_for(...).names(entity_id) for every character or group id, the same way `_command_names` does), the line must be '{missing_name} is not here.' with no 'can see ...' suffix, and the three rotating forms are not used. Keep it in the existing missing_name branch after the elsewhere_line check. Things that are not people keep the existing three forms and suffix exactly. Keep the diff small.\n\nFiles you may change: storygame/runtime/draft_fallback.py only. The red tests in tests/test_missing_name_line_grammar.py are written: do NOT edit them; all must pass, and so must every test in the regression list. Do not touch data/ or snapshots. Do not run the whole suite. Do not index the repo.\n",
+      "check": "set -eo pipefail\nstart=$(date +%s)\nmkdir -p /home/bcorfman/dev/ringer-work/pr34-engine/out\n[ -e .venv ] || ln -s \"$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd)/.venv\" .venv\ngit add -A\ngit diff --cached HEAD > /home/bcorfman/dev/ringer-work/pr34-engine/out/a-person-not-here.patch\nchanged=$(git diff --cached --name-only --diff-filter=ACMR HEAD)\ndeleted=$(git diff --cached --name-only --diff-filter=D HEAD)\n[ -z \"$deleted\" ] || { echo \"files were deleted: $deleted\"; exit 1; }\n[ -n \"$changed\" ] || { echo \"no changes made\"; exit 1; }\nfor f in $changed; do\n  case \"$f\" in\n    storygame/runtime/draft_fallback.py) ;;\n    tests/test_missing_name_line_grammar.py) echo \"red test file must not be edited: $f\"; exit 1;;\n    tests/*.py) ;;\n    *) echo \"file not allowed: $f\"; exit 1;;\n  esac\ndone\ngit diff --cached HEAD --stat -- tests/test_missing_name_line_grammar.py | grep . && { echo \"red tests were edited\"; exit 1; }\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\npyfiles=$(git diff --cached --name-only --diff-filter=ACMR HEAD | grep '\\.py$')\n.venv/bin/python -m ruff format --check $pyfiles\n.venv/bin/python -m ruff check $pyfiles\n.venv/bin/python -m pytest -q -p no:cacheprovider -n 5 --tb=short -rs tests/test_missing_name_line_grammar.py > /home/bcorfman/dev/ringer-work/pr34-engine/out/a-person-not-here-new.txt 2>&1 || { tail -60 /home/bcorfman/dev/ringer-work/pr34-engine/out/a-person-not-here-new.txt; exit 1; }\ngrep -i \"skipped\" /home/bcorfman/dev/ringer-work/pr34-engine/out/a-person-not-here-new.txt && { echo \"a new test was skipped\"; exit 1; }\n.venv/bin/python -m pytest -q -p no:cacheprovider -n 5 --tb=short -rs tests/test_missing_name_line_grammar.py tests/test_exit_turn_drops_missing_name_line.py tests/test_people_elsewhere_lines.py tests/test_people_elsewhere_endings.py tests/test_people_in_other_places.py tests/test_1a_five_run_fixes.py tests/test_1a_staged_room.py > /home/bcorfman/dev/ringer-work/pr34-engine/out/a-person-not-here-reg.txt 2>&1 || { tail -80 /home/bcorfman/dev/ringer-work/pr34-engine/out/a-person-not-here-reg.txt; exit 1; }\nelapsed=$(( $(date +%s) - start ))\n[ \"$elapsed\" -le 600 ] || { echo \"check took $elapsed s, budget 600 s\"; exit 1; }\necho \"ok in $elapsed s\"\n",
+      "expect_files": [
+        "/home/bcorfman/dev/ringer-work/pr34-engine/out/a-person-not-here.patch"
+      ],
+      "verified": "Red tests pass, regression files pass, only allowed files changed, ruff clean."
+    }
+  ]
+}

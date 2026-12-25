@@ -13,6 +13,19 @@ Rule: existing Brandon jokes stay as written. Anything below is **new** prose ad
    - hand over: kept "Brandon's jaw sets. He does not look at Kristin." / erased "Brandon glances at Kristin and away again, as if he had expected nothing else."
    - swap: kept "Brandon's jaw sets, and he says nothing." / erased "Brandon looks at Kristin a beat too long, then drops his eyes."
 
+## Owner decision
+
+Brandon (owner) said "keep all the new Brandon lines" on 2026-12-24: every line above stays.
+
+## New lines from the final full playthrough (2026-12-25, for owner review last)
+
+- 1B, Brandon already at the service gate after the bench (new take-over variant; the default variant had Kristin go back to the bench): "Boots pound up the service path. Brandon is already at the secured service gate, punching in a code no civilian should know. The storm-drain grate lifts without a sound. Kristin does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds Kristin's face, and a patrol radio starts reading out her description."
+- 2A, side gate after any of the four ways to get the badge: "The card plate by the side gate takes the county badge, and Kristin and Brandon are through before the shift supervisor looks up from the work order."
+- 3C, pumps and barrier out of reach from the broadcast chamber: "The pumps and the watertight barrier are two levels down in the maintenance network. From the broadcast chamber, all Kristin can do is watch the water seep under the outer doors."
+- 3C, Kristin's own answer on air: "Kristin leans into the microphone and holds up her own photograph from the data case, stamped RETAINED. "This is what he calls a terrorist," she says. "Everything you just saw came out of his own files." Charles keeps talking, but the country is watching the files now."
+
+Brandon's pump-and-barrier call itself is unchanged: its words now live once in the 3C `lines:` and play before the choice when the call has not come yet.
+
 ## Proposed changes to existing Brandon lines
 
 None so far.

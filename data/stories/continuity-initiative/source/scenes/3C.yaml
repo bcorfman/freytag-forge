@@ -216,6 +216,10 @@ facts:
     purpose: $friend has told $player over the radio that the water is rising and the pumps are still dead.
   choice_called_3c:
     purpose: $friend has asked $player over the radio to choose between the pumps and the lower levels before the surge decides.
+  barrier_out_of_reach_noted_3c:
+    purpose: The broadcast chamber is too far from the pumps and the barrier for $player to work them, and the game has said so.
+  kristin_answered_on_air_3c:
+    purpose: $player answered $antagonist.first on air with her own photograph.
 placements:
   drainage_pump_controls:
     parent: maintenance_network
@@ -509,6 +513,7 @@ reveals:
       commits:
         truth_no_longer_containable: true
         national_facility_locations_broadcast: true
+        kristin_answered_on_air_3c: true
       helps_exit: []
       claim_id: k_sl_3c_a_r2
       says: When $antagonist.first calls them terrorists, $player answers him on air, and $friend's live revolts make the truth impossible to contain.
@@ -531,6 +536,35 @@ reveals:
         - broadcast_loop_confirmed
         text: '$antagonist.first is still calling them terrorists. $player answers by putting his own emergency statement on air beside a running clock: ninety seconds, the same breath before he signs off, and then the same ninety seconds again, word for word. Behind it $friend sends the rest out to independent networks: video of the captives, $secret_system records, planning sessions, and detention locations. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
       earn_when: answers $antagonist.first's terrorist claim
+      draft_exact_handoff: true
+      authored_only: true
+    r3:
+      realization_id: SL-3C-A-R3
+      intent: $player answers $antagonist.first on air with her own photograph from the $evidence_case.noun.
+      commits:
+        kristin_answered_on_air_3c: true
+      helps_exit: []
+      claim_id: k_sl_3c_a_r3
+      says: $player answers $antagonist.first on air with her own photograph from the $evidence_case.noun.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        broadcast_started: true
+        national_facility_locations_broadcast: true
+        exposure_answered_by_friend_3c: false
+      text: '$player leans into the microphone and holds up her own photograph from the $evidence_case.noun, stamped RETAINED. "This is what he calls a terrorist," she says. "Everything you just saw came out of his own files." $antagonist.first keeps talking, but the country is watching the files now.'
+      earn_when: answers $antagonist.first's terrorist claim on air
+      draft_exact_handoff: true
+      authored_only: true
 - id: sl_3c_b
   storylet_id: SL-3C-B
   title: $executive Wants the Case
@@ -729,11 +763,18 @@ reveals:
       when:
         truth_no_longer_containable: true
         executive_captured: true
-      text: $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier. She holds it while the captives file past, wet to the knees, until the last one is through. Then she uses the gate authorization herself, and the surface gates release once. The lower levels still stand.
+      text: $lines.pumps_call_3c $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier. She holds it while the captives file past, wet to the knees, until the last one is through. Then she uses the gate authorization herself, and the surface gates release once. The lower levels still stand.
       text_when:
       - when:
+        - pumps_call_given_3c
         - gate_authorization_with_friend
         text: $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier. She holds it while the captives file past, wet to the knees, until the last one is through. At the gates $friend uses the authorization $player gave her, and the surface gates release once. The lower levels still stand.
+      - when:
+        - pumps_call_given_3c
+        text: $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier. She holds it while the captives file past, wet to the knees, until the last one is through. Then she uses the gate authorization herself, and the surface gates release once. The lower levels still stand.
+      - when:
+        - gate_authorization_with_friend
+        text: $lines.pumps_call_3c $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier. She holds it while the captives file past, wet to the knees, until the last one is through. At the gates $friend uses the authorization $player gave her, and the surface gates release once. The lower levels still stand.
       earn_when: restores power to the drainage pumps, starts them, or holds the watertight barrier
       draft_exact_handoff: true
     r2:
@@ -769,12 +810,20 @@ reveals:
       when:
         truth_no_longer_containable: true
         executive_captured: true
-      text: $lines.lower_levels_water_3c Then she uses the gate authorization herself, and the surface gates release once. $theorist remains at the relay.
+      text: $lines.pumps_call_3c $lines.lower_levels_water_3c Then she uses the gate authorization herself, and the surface gates release once. $theorist remains at the relay.
       text_when:
       - when:
+        - pumps_call_given_3c
         - gate_authorization_with_friend
         text: $lines.lower_levels_water_3c At the surface gates $friend uses the authorization $player gave her, and the gates release once. $theorist remains at the relay.
+      - when:
+        - pumps_call_given_3c
+        text: $lines.lower_levels_water_3c Then she uses the gate authorization herself, and the surface gates release once. $theorist remains at the relay.
+      - when:
+        - gate_authorization_with_friend
+        text: $lines.pumps_call_3c $lines.lower_levels_water_3c At the surface gates $friend uses the authorization $player gave her, and the gates release once. $theorist remains at the relay.
       earn_when: gives up or seals off the lower levels, or lets the water have them so the captives can pass
+      draft_exact_handoff: true
 - id: sl_3c_h
   storylet_id: SL-3C-H
   title: The Surge Takes the Choice
@@ -845,6 +894,78 @@ reveals:
         commits_subset:
           evacuation_complete: true
           surge_forced_evacuation: true
+- id: sl_3c_j
+  storylet_id: SL-3C-J
+  title: The Barrier Is Two Levels Down
+  guidance:
+    pressure_role: Say plainly that the pumps and the barrier are out of reach from the broadcast chamber, so $player does not try to work them from here.
+    window:
+      earliest_turn: 0
+      target_turn: 2
+      latest_turn: 14
+    available_while:
+      executive_captured: false
+      evacuation_complete: false
+    boundaries:
+    - secret_system_phase_two
+  from_outline:
+  - 3C.3
+  notes:
+    available_when: "- $player is in the broadcast chamber.\n- The pumps and barrier have not been worked."
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- Escaping prisoners\n- The drainage pumps and watertight barrier"
+    dramatic_purpose: '- Keep the pump and barrier choice honest about where $player is standing.'
+    possible_realizations: '- The pumps and the barrier are two levels down; from the chamber all $player can do is watch the water.'
+    effects: '- Sets `barrier_out_of_reach_noted_3c`.'
+    completion: '- The line has been shown once.'
+    abort: '- None in the canonical incident.'
+    protected_boundary: '- The final Phase Two revelation remains optional.'
+  variants:
+    r1:
+      realization_id: SL-3C-J-R1
+      intent: Tell the player the pumps and the barrier are two levels down, out of reach from the broadcast chamber.
+      commits:
+        barrier_out_of_reach_noted_3c: true
+      helps_exit: []
+      claim_id: k_sl_3c_j_r1
+      says: The pumps and the watertight barrier are two levels down; from the broadcast chamber $player can only watch the water.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: true
+      text: The pumps and the watertight barrier are two levels down in the maintenance network. From the broadcast chamber, all $player can do is watch the water seep under the outer doors.
+      earn_when: restores power to the drainage pumps, starts them, or holds the watertight barrier from the broadcast chamber
+      draft_exact_handoff: true
+      authored_only: true
+    r2:
+      realization_id: SL-3C-J-R2
+      intent: Tell the player the pumps and the barrier are two levels down, out of reach from the broadcast chamber.
+      commits:
+        barrier_out_of_reach_noted_3c: true
+      helps_exit: []
+      claim_id: k_sl_3c_j_r2
+      says: The pumps and the watertight barrier are two levels down; from the broadcast chamber $player can only watch the water.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: true
+      text: The pumps and the watertight barrier are two levels down in the maintenance network. From the broadcast chamber, all $player can do is watch the water seep under the outer doors.
+      earn_when: gives up or seals off the lower levels from the broadcast chamber
+      draft_exact_handoff: true
+      authored_only: true
 - id: sl_3c_f
   storylet_id: SL-3C-F
   title: Open the Surface Gates
@@ -1299,11 +1420,14 @@ order:
   knowledge:
   - k_sl_3c_a_r1
   - k_sl_3c_a_r2
+  - k_sl_3c_a_r3
   - k_sl_3c_b_r1
   - k_sl_3c_b_r2
   - k_sl_3c_i_r1
   - k_sl_3c_c_r1
   - k_sl_3c_c_r2
+  - k_sl_3c_j_r1
+  - k_sl_3c_j_r2
   - k_evacuation_recovery_ready
   - k_sl_3c_h_route_effects
   - k_sl_3c_d_r1
@@ -1343,3 +1467,4 @@ lines:
   falling_action_dangerous_3c: 'Keep falling action dangerous: $player’s Army infrastructure and operations choices preserve routes while $friend moves people, but no single maneuver guarantees every section survives.'
   loop_silent_3c: Across the facility the emergency speakers cut off the calm voice of the emergency statement mid-sentence, and it does not start again.
   theorist_farewell_3c: "The emergency speakers crackle, and the calm voice of the emergency statement comes through, the one that signs off as the $loop_voice.office, breath in the same place and all. “Residents are reminded that the broadcast chamber is closed. Do not return to the broadcast chamber.” Then $theorist, hoarse, coughing on the fumes from the scorched relay housing: “That's not $antagonist.first... that's me. He breathes on schedule... I'm breathing whenever I can get it... I'm not kidding about the chamber, $player. Everyone does what that dumb voice says... so I made it say something decent once. $friend... hold on to her. Go up... Find out what home means now... and tell me about it someday.” Then his voice falls silent."
+  pumps_call_3c: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse and coughing on the fumes from the scorched housing. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already leading the first captives toward the barrier.

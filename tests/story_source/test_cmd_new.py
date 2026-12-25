@@ -216,7 +216,7 @@ def test_new_claim_appends_to_the_scene_knowledge_order_when_the_scene_has_one(t
 
     updated = load_document(root / "scenes" / "3C.yaml")
     assert updated["order"]["knowledge"][-1] == "new_resolution_claim"
-    assert len(updated["order"]["knowledge"]) == 19
+    assert len(updated["order"]["knowledge"]) == 22
     assert_fmt_clean(root, monkeypatch)
 
 
