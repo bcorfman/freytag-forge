@@ -204,7 +204,6 @@ def test_1b_pursuit_realization_responds_to_patrol_mark(marked: bool, expected: 
     state._assert_scene_entry_fact("1B")
     state.scene_entered_at_turn = 0
     state.turn_index = 2
-    state.facts.assert_fact(Fact(predicate="park_pursuit_resolved", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="trust_theorist", subject="story", value="true"))
     if marked:
         state.facts.assert_fact(Fact(predicate="player_marked_by_patrol", subject="story", value="true"))
