@@ -1,0 +1,139 @@
+"""3A is a scene of three decisions: win the official, free him, and when to give the signal.
+
+Each path runs through the real draft pipeline with a model that only waits, so everything printed here is authored
+text that a player command (or the clock) earned.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
+from storygame.runtime.facts import Fact
+from storygame.runtime.state import RuntimeState
+from storygame.story_package.loader import load_story_package
+
+STORY_ROOT = Path(__file__).parents[1] / "data/stories/continuity-initiative"
+PACKAGE = load_story_package(STORY_ROOT)
+SIGNAL = "Give the signal on the radio."
+VOUCH = "Ask Michelle to vouch for me to the senior official."
+FREE = "Have Brandon open the treatment-wing door."
+OPEN = "Open the treatment-wing door."
+IDLE = json.dumps(
+    {
+        "prose": "Kristin waits and listens.",
+        "attempt": {"about": [], "relocates": []},
+        "clarify": [],
+        "additions": [],
+        "changes": [],
+        "commitments": [],
+        "discovery": None,
+    }
+)
+
+
+def _model(_request: object) -> str:
+    return IDLE
+
+
+def _has(state: RuntimeState, fact_id: str) -> bool:
+    return Fact(predicate=fact_id, subject="story", value="true") in state.facts.asserted
+
+
+def _play(commands: list[str], facts: tuple[str, ...] = ("friend_reached",), turns: int | None = None):
+    state = state_from_snapshot(PACKAGE, load_entry_snapshot(STORY_ROOT, "3A"), STORY_ROOT)
+    for fact_id in facts:
+        state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
+    published: list[str] = []
+    for index in range(turns or len(commands)):
+        command = commands[index] if index < len(commands) else "Wait."
+        published.append(run_draft_line(state, command, _model).published or "")
+        if state.current_scene_id != "3A":
+            break
+    return state, published
+
+
+def test_vouching_wins_the_official_and_the_early_signal_then_leaves_him_behind() -> None:
+    state, text = _play([VOUCH, SIGNAL])
+
+    assert "one-use authorization" in text[0]
+    assert _has(state, "official_believes") and _has(state, "military_override_codes_available")
+    assert "hand is flat on the glass" in text[1]
+    assert _has(state, "official_left_behind") and not _has(state, "blocks_sealed_late")
+    assert state.current_scene_id == "3B"
+
+
+def test_freeing_the_official_costs_two_blocks_and_the_signal_takes_him_along() -> None:
+    state, text = _play([VOUCH, FREE, SIGNAL])
+
+    assert "Good bones" in text[1] and "boom shut" in text[1]
+    assert _has(state, "official_freed_3a") and _has(state, "blocks_sealed_late")
+    assert "saying his own name to every camera" in text[2]
+    assert not _has(state, "official_left_behind")
+    assert state.current_scene_id == "3B"
+
+
+@pytest.mark.parametrize(
+    ("command", "facts", "marker"),
+    [
+        ("Show the senior official his entry in the data case.", ("friend_reached",), "keeping count"),
+        ("Recite the senior official his own entry.", ("friend_reached", "case_handed_over"), "on Rebecca's desk"),
+        ("Say the changed word to the senior official.", ("friend_reached", "radio_loop_known"), "through the wall"),
+    ],
+)
+def test_the_player_can_win_the_official_with_the_data_case_the_handed_over_case_or_the_loop_word(
+    command: str, facts: tuple[str, ...], marker: str
+) -> None:
+    state, text = _play([command], facts)
+
+    assert marker in text[0]
+    assert _has(state, "official_believes") and _has(state, "military_override_codes_available")
+
+
+def test_trying_the_door_or_the_signal_too_early_is_refused_and_hints_what_to_do() -> None:
+    state, text = _play([OPEN, "Ask the senior official for the authorization.", SIGNAL, SIGNAL])
+
+    assert "Show me something they did not write for me" in text[0]
+    assert "Show me something they did not write for me" in text[1]
+    assert "Not into a sealed building" in text[2]
+    assert "Not into a sealed building" in text[3]
+    assert not _has(state, "military_override_codes_available")
+    assert not _has(state, "detention_uprising_started")
+    assert state.current_scene_id == "3A"
+
+
+def test_doing_nothing_loses_two_blocks_but_the_runner_still_brings_the_authorization() -> None:
+    state, text = _play([], turns=9)
+
+    assert "Lockdown of the lower blocks begins at the next count" in "".join(text)
+    assert "The runner scoops it up" in text[7]
+    assert _has(state, "blocks_sealed_late") and _has(state, "official_left_behind")
+    assert _has(state, "military_override_codes_available") and not _has(state, "official_believes")
+
+
+def test_the_door_is_padlocked_after_the_count_and_a_late_signal_still_ends_the_scene() -> None:
+    state, text = _play([*["Wait."] * 8, OPEN, SIGNAL])
+
+    assert "That one has a padlock" in text[8]
+    assert "two blocks stay shut behind the lockdown" in text[9]
+    assert _has(state, "detention_uprising_started") and not _has(state, "official_freed_3a")
+    assert state.current_scene_id == "3B"
+
+
+@pytest.mark.parametrize("reached", [True, False])
+def test_an_idle_player_always_leaves_3a(reached: bool) -> None:
+    state, text = _play([], facts=("friend_reached",) if reached else (), turns=16)
+
+    assert state.current_scene_id == "3B", text[-1]
+    assert _has(state, "signal_recovery_ready") or _has(state, "command_levels_assault_underway")
+
+
+def test_the_old_medical_level_habits_cannot_strand_the_player() -> None:
+    state, text = _play(["Go into the treatment wing.", "Search the records cabinet.", "Go to the medical level."])
+
+    assert state.current_scene_id == "3A"
+    assert all(line.startswith("Kristin waits and listens.") for line in text)

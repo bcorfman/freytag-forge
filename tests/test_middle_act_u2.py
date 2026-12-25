@@ -21,17 +21,17 @@ def _reveal_source(storylet_id: str) -> dict:
     return next(reveal for reveal in SOURCE_3A["reveals"] if reveal["storylet_id"] == storylet_id)
 
 
-def test_u2_adds_fixed_records_cabinet_and_transfer_slip_to_3a() -> None:
-    """The treatment wing has a fixed records cabinet and transfer slip in 3A."""
+def test_u2_adds_fixed_treatment_wing_door_reader_and_transfer_slip_to_3a() -> None:
+    """The treatment-wing door, its reader, and the transfer slip are fixed in 3A."""
     items = {item.id: item for item in PACKAGE.world.items}
-    new_ids = {"records_cabinet", "records_transfer_slip"}
+    new_ids = {"treatment_wing_door", "treatment_wing_reader", "records_transfer_slip"}
 
     assert new_ids <= items.keys()
     assert all(items[item_id].fixed is True for item_id in new_ids)
 
     scene = SCENES["3A"]
     assert new_ids <= set(scene.item_ids)
-    assert all(scene.item_placements[item_id].parent == "medical_level" for item_id in new_ids)
+    assert all(scene.item_placements[item_id].parent == "detention_level" for item_id in new_ids)
 
 
 def test_u2_places_experiment_records_in_the_executive_office() -> None:
@@ -51,18 +51,18 @@ def test_u2_behavioral_experiments_do_not_move_the_records() -> None:
     assert all(effect.move != "detention_medical_records" for effect in effects)
 
 
-def test_u2_places_the_senior_official_in_the_medical_level() -> None:
-    """The senior official is encountered in the medical level rather than under the captives."""
+def test_u2_places_the_senior_official_behind_the_treatment_wing_door() -> None:
+    """The senior official is encountered in detention behind the treatment-wing door."""
     placement = SCENES["3A"].character_placements.get("senior_official")
 
     assert placement is not None
-    assert placement.parent == "medical_level"
+    assert placement.parent == "detention_level"
 
 
 def test_u2_official_codes_require_belief_not_experiment_knowledge() -> None:
     """The official's code storylet requires official_believes and not behavioral experiment knowledge."""
     routes = _routes()
-    route = routes.get("SL-3A-D")
+    route = routes.get("SL-3A-J")
 
     assert "official_believes" in PACKAGE.world.facts
     assert route is not None
@@ -79,12 +79,13 @@ def test_u2_retires_the_sl_3a_e_storylet() -> None:
     assert "SL-3A-E" not in _routes()
 
 
-def test_u2_medical_pointer_lines_do_not_name_experiment_records() -> None:
-    """The 3A medical pointer lines do not use the phrase experiment records."""
+def test_u2_authorization_pointer_line_points_to_the_treatment_wing_door() -> None:
+    """3A points to the official behind the treatment-wing door, not a medical-level trip."""
     lines = SOURCE_3A["lines"]
 
-    for line_id in ("medical_point_3a", "friend_points_3a"):
-        assert "experiment records" not in lines[line_id].casefold()
+    assert "medical_point_3a" not in lines
+    assert "treatment-wing door" in lines["friend_points_3a"]
+    assert "authorization" in lines["friend_points_3a"]
 
 
 def test_u2_michelle_problem_line_mentions_authorization_or_the_official() -> None:

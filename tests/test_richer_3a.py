@@ -365,7 +365,7 @@ def test_3a_michelle_handoff_delivery_is_unchanged() -> None:
     )
 
 
-def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
+def test_3a_reveal_ids_and_dependencies_match_the_three_decision_paths() -> None:
     entries = _entries()
     assert {
         entry_id for entry_id in entries if entry_id.startswith("k_sl_3a_") and entry_id != "k_sl_3a_k_route_effects"
@@ -376,8 +376,7 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
         "k_sl_3a_b_r2",
         "k_sl_3a_c_r1",
         "k_sl_3a_c_r2",
-        "k_sl_3a_d_r1",
-        "k_sl_3a_d_r2",
+        "k_sl_3a_c_r3",
         "k_sl_3a_f_r1",
         "k_sl_3a_g_r1",
         "k_sl_3a_h_r1",
@@ -386,6 +385,10 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
         "k_sl_3a_j_r2",
         "k_sl_3a_j_r3",
         "k_sl_3a_l_r1",
+        "k_sl_3a_m_r1",
+        "k_sl_3a_n_r1",
+        "k_sl_3a_o_r1",
+        "k_sl_3a_o_r2",
     }
     expected = {
         "k_sl_3a_b_r1": (
@@ -393,51 +396,82 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
             (("behavioral_experiments_known", True), ("conditioned_release_plan_known", True)),
         ),
         "k_sl_3a_b_r2": (
-            (("friend_reached", True),),
+            (),
             (("behavioral_experiments_known", True),),
         ),
-        "k_sl_3a_d_r1": (
-            (("friend_reached", True), ("official_believes", True), ("official_left_behind", False)),
-            (
-                ("military_override_codes_available", True),
-                ("antagonist_framed_officials_known", True),
-                ("override_codes_deadline_known", True),
-            ),
-        ),
-        "k_sl_3a_d_r2": (
-            (("friend_reached", True), ("official_believes", True), ("official_left_behind", False)),
-            (
-                ("military_override_codes_available", True),
-                ("antagonist_framed_officials_known", True),
-                ("override_codes_deadline_known", True),
-            ),
-        ),
         "k_sl_3a_j_r1": (
-            (("friend_reached", True), ("behavioral_experiments_known", True)),
-            (("official_believes", True),),
+            (),
+            (
+                ("official_believes", True),
+                ("military_override_codes_available", True),
+                ("override_codes_deadline_known", True),
+            ),
         ),
         "k_sl_3a_j_r2": (
-            (("friend_reached", True), ("behavioral_experiments_known", True)),
-            (("official_believes", True),),
+            (("friend_reached", True),),
+            (
+                ("official_believes", True),
+                ("military_override_codes_available", True),
+                ("override_codes_deadline_known", True),
+            ),
         ),
         "k_sl_3a_j_r3": (
-            (("friend_reached", True), ("behavioral_experiments_known", True), ("radio_loop_known", True)),
-            (("official_believes", True),),
+            (("radio_loop_known", True),),
+            (
+                ("official_believes", True),
+                ("military_override_codes_available", True),
+                ("override_codes_deadline_known", True),
+            ),
         ),
         "k_sl_3a_a_r1": ((), (("friend_reached", True), ("uprising_prepared", True))),
         "k_sl_3a_a_r2": ((), (("friend_reached", True), ("uprising_prepared", True))),
         "k_sl_3a_c_r1": (
-            (("friend_reached", True), ("uprising_prepared", True), ("military_override_codes_available", True)),
-            (("detention_uprising_started", True), ("signal_given_by_player", True)),
+            (("friend_reached", True), ("military_override_codes_available", True), ("official_freed_3a", True)),
+            (
+                ("detention_uprising_started", True),
+                ("signal_given_by_player", True),
+                ("blocks_sealed_late", True),
+                ("antagonist_framed_officials_known", True),
+            ),
         ),
         "k_sl_3a_c_r2": (
             (
                 ("friend_reached", True),
-                ("uprising_prepared", True),
                 ("military_override_codes_available", True),
-                ("override_codes_deadline_known", True),
+                ("official_freed_3a", False),
+                ("blocks_sealed_late", False),
             ),
-            (("detention_uprising_started", True), ("signal_given_after_warning", True)),
+            (("detention_uprising_started", True), ("signal_given_by_player", True), ("official_left_behind", True)),
+        ),
+        "k_sl_3a_c_r3": (
+            (
+                ("friend_reached", True),
+                ("military_override_codes_available", True),
+                ("official_freed_3a", False),
+                ("blocks_sealed_late", True),
+            ),
+            (("detention_uprising_started", True),),
+        ),
+        "k_sl_3a_m_r1": (
+            (("military_override_codes_available", False),),
+            (("signal_refusal_heard", True),),
+        ),
+        "k_sl_3a_n_r1": (
+            (("official_believes", True),),
+            (
+                ("official_freed_3a", True),
+                ("antagonist_framed_officials_known", True),
+                ("detention_lockdown_spreading", True),
+                ("blocks_sealed_late", True),
+            ),
+        ),
+        "k_sl_3a_o_r1": (
+            (("official_believes", False), ("detention_lockdown_spreading", False)),
+            (("official_refusal_heard", True),),
+        ),
+        "k_sl_3a_o_r2": (
+            (("detention_lockdown_spreading", True), ("official_freed_3a", False)),
+            (("official_refusal_heard", True),),
         ),
     }
     for entry_id, (requires, establishes) in expected.items():
@@ -728,7 +762,7 @@ def test_the_uprising_signal_puts_the_stolen_radio_in_kristins_hands():
     assert after.holder("secret_channel") == "player"
 
 
-def test_michelles_proof_needs_the_medical_level_and_the_kitchen_calendar():
+def test_michelles_proof_needs_experiment_knowledge_and_the_kitchen_calendar():
     command = sw("Ask $friend.first about the lemon cake.")
     facts = (*ARRIVED, "behavioral_experiments_known", "lemon_cake_calendar_read")
     state, engine = _engine(true_facts=facts)

@@ -224,6 +224,9 @@ characters:
     - treatment-wing captive
     - captive in the treatment wing
     - treatment wing captive
+    - man behind the window
+    - man at the window
+    - official at the window
     narrator_bio: A senior government official whom $antagonist.first has publicly blamed for the catastrophe. He is exhausted and observant.
   officer:
     name: Officer Reyes
@@ -938,6 +941,14 @@ items:
     kind: thing
     fixed: false
     description: A folded note in $friend's private phrasing. It ends with the name only $player uses for her.
+  treatment_wing_reader:
+    name: treatment-wing reader
+    scoped_aliases:
+    - reader on the treatment-wing door
+    - door reader
+    - treatment wing reader
+    kind: thing
+    fixed: true
 kinds:
   desk:
     is:

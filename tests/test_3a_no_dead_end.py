@@ -100,32 +100,32 @@ def test_3a_friend_sighted_beat_records_the_friend_seen_at_turn_three() -> None:
 
 
 def test_3a_lockdown_has_both_guarded_cost_lines_and_a_final_fallback() -> None:
-    """The lockdown first distinguishes an unreached friend, then treatment, then uses an unguarded fallback."""
-    beat = _beat(_source_scene("3A"), "detention_lockdown_3a")
+    """The count distinguishes an unreached friend from the normal authorization handoff."""
+    beat = _beat(_source_scene("3A"), "lockdown_unwon_3a")
 
     assert beat is not None
     if beat is None:
         return
     say = beat.get("say", []) or []
-    assert len(say) >= 3
-    if len(say) < 3:
+    assert len(say) == 2
+    if len(say) != 2:
         return
-    first, second, last = say[0], say[1], say[-1]
+    first, second = say
     assert (first.get("when") or {}).get("friend_reached") is False
     assert "$friend" in str(first.get("text", ""))
-    assert (second.get("when") or {}).get("military_override_codes_available") is False
-    assert "treatment" in str(second.get("text", "")).casefold()
-    assert not last.get("when")
+    assert not second.get("when")
+    assert "treatment-wing door" in str(second.get("text", "")).casefold()
+    assert "authorization" in str(second.get("text", "")).casefold()
 
 
 def test_3a_treatment_wing_runner_leaves_the_official_behind_and_unlocks_codes() -> None:
-    """When codes are unavailable at turn ten, the treatment runner records the official left behind and the codes."""
-    beat = _beat(_source_scene("3A"), "treatment_wing_sealed_3a")
+    """When codes are unavailable at the count, the runner brings the authorization and leaves him behind."""
+    beat = _beat(_source_scene("3A"), "lockdown_unwon_3a")
 
     assert beat is not None
     if beat is None:
         return
-    assert beat.get("at_turn") == 10
+    assert beat.get("at_turn") == 8
     assert (beat.get("when") or {}).get("military_override_codes_available") is False
     assert beat.get("sets", {}).get("military_override_codes_available") is True
     assert beat.get("sets", {}).get("official_left_behind") is True
@@ -134,13 +134,13 @@ def test_3a_treatment_wing_runner_leaves_the_official_behind_and_unlocks_codes()
 
 
 def test_3a_signal_window_is_a_missed_window_without_false_signal_claims() -> None:
-    """The signal window stays at turn eleven, records a miss, and leaves the recovery wording to later beats."""
+    """The signal window records a miss and leaves the recovery wording to later beats."""
     beat = _beat(_source_scene("3A"), "signal_window_3a")
 
     assert beat is not None
     if beat is None:
         return
-    assert beat.get("at_turn") == 11
+    assert beat.get("at_turn") == 9
     assert "when" not in beat
     assert beat.get("sets", {}).get("signal_window_missed") is True
     say = beat.get("say", []) or []
@@ -163,7 +163,7 @@ def test_3a_reunion_deferred_precedes_signal_recovery() -> None:
         return
     reunion = beats[reunion_index]
     assert reunion_index < recovery_index
-    assert reunion.get("at_turn") == 12
+    assert reunion.get("at_turn") == 9
     assert (reunion.get("when") or {}) == {"signal_window_missed": True, "friend_reached": False}
     assert reunion.get("sets", {}).get("reunion_deferred") is True
     text = " ".join(str(line.get("text", "")) for line in reunion.get("say", []) or []).casefold()
@@ -186,7 +186,7 @@ def test_3a_signal_recovery_keeps_the_two_block_cost_and_rewrites_the_signal_lin
     assert nudge is not None
     if nudge is None:
         return
-    assert nudge.get("at_turn") == 12
+    assert nudge.get("at_turn") == 9
 
 
 def test_3a_signal_recovery_storylet_is_textless_and_incident_observations_are_trimmed() -> None:
@@ -258,20 +258,25 @@ def test_3a_never_assigns_friend_code_authority_or_grants_codes_without_the_offi
                         authority_index = lowered.index(authority)
                         if 0 <= authority_index - person_index <= 80:
                             violations.append("/".join(path))
-    treatment = _beat(scene, "treatment_wing_sealed_3a")
-    if treatment is not None:
-        treatment_text = " ".join(str(line.get("text", "")) for line in treatment.get("say", []) or [])
-        assert "$friend" not in treatment_text.casefold() and "michelle" not in treatment_text.casefold()
+    freeing = next((item for item in scene.get("reveals", []) if item.get("storylet_id") == "SL-3A-N"), None)
+    assert freeing is not None
+    if freeing is None:
+        return
+    freeing_text = " ".join(str(variant.get("text", "")) for variant in (freeing.get("variants", {}) or {}).values())
+    assert "senior official" in freeing_text.casefold()
+    assert "treatment-wing reader" in freeing_text.casefold()
     assert not violations
 
-    reveal = next((item for item in scene.get("reveals", []) if item.get("storylet_id") == "SL-3A-D"), None)
-    assert reveal is not None
-    if reveal is None:
-        return
-    for variant in (reveal.get("variants", {}) or {}).values():
-        lines = [variant.get("says", ""), variant.get("text", "")]
-        if any(token in str(line).casefold() for line in lines for token in ("code", "authoriz")):
-            assert all("senior official" in str(line).casefold() for line in lines if line)
+    for reveal_id in ("SL-3A-J", "SL-3A-N"):
+        reveal = next((item for item in scene.get("reveals", []) if item.get("storylet_id") == reveal_id), None)
+        assert reveal is not None
+        if reveal is None:
+            return
+        variants = (reveal.get("variants", {}) or {}).values()
+        for variant in variants:
+            lines = [variant.get("says", ""), variant.get("text", "")]
+            if any(token in str(line).casefold() for line in lines for token in ("code", "authoriz")):
+                assert all("senior official" in str(line).casefold() for line in lines if line)
 
 
 NEUTRAL_STATES = (
@@ -297,6 +302,9 @@ NEUTRAL_STATES = (
             "military_override_codes_available",
             "override_codes_deadline_known",
             "antagonist_framed_officials_known",
+            "official_freed_3a",
+            "detention_lockdown_spreading",
+            "blocks_sealed_late",
         ),
         id="s4-codes-held",
     ),
@@ -323,8 +331,8 @@ def test_neutral_staller_exits_3a_with_a_single_signal_and_the_right_cost(
     assert runner is (not codes_already_held)
 
 
-def test_3a_player_can_give_the_last_call_without_the_recovery_cost() -> None:
-    """A player signal on turn eleven starts the uprising without the late sealed-block cost or recovery line."""
+def test_3a_player_can_give_the_last_call_without_the_recovery_wording() -> None:
+    """A freed official path can signal after the last call without Michelle's recovery wording."""
     facts = (
         "friend_reached",
         "uprising_prepared",
@@ -333,6 +341,7 @@ def test_3a_player_can_give_the_last_call_without_the_recovery_cost() -> None:
         "military_override_codes_available",
         "override_codes_deadline_known",
         "antagonist_framed_officials_known",
+        "official_freed_3a",
     )
     state, engine, provider = _start_3a(facts)
     _run_neutral_turns(engine, provider, 10)
@@ -341,7 +350,7 @@ def test_3a_player_can_give_the_last_call_without_the_recovery_cost() -> None:
     text = _selected_turn(engine, provider, "Give the signal on the radio.").casefold()
 
     assert _fact(state, "signal_given_by_player")
-    assert not _fact(state, "blocks_sealed_late")
+    assert _fact(state, "blocks_sealed_late")
     assert "keys the signal" not in text
 
 
@@ -350,10 +359,11 @@ def test_3a_player_can_scramble_to_the_signal_after_the_window_starts() -> None:
     state, engine, provider = _start_3a(("friend_reached", "uprising_prepared"))
     _run_neutral_turns(engine, provider, 10)
     assert state.current_scene_id == "3A"
-    provider.selected = ("k_sl_3a_c_r1",)
+    provider.selected = ("k_sl_3a_c_r3",)
     text = _selected_turn(engine, provider, "Give the signal on the radio.").casefold()
 
-    assert _fact(state, "signal_given_by_player")
+    assert _fact(state, "detention_uprising_started")
+    assert not _fact(state, "signal_given_by_player")
     assert _fact(state, "official_left_behind")
     assert "keys the signal" not in text
 

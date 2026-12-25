@@ -86,6 +86,9 @@ SIGNAL_READY = (
 
 def _run_3a_turn(discovery: str | None, command: str):
     state, _engine = scene_engine(PACKAGE, "3A", true_facts=SIGNAL_READY, turn_index=13)
+    state.fired_event_ids.update(
+        event.id for event in PACKAGE.pacing.events if event.scene_id == "3A" and event.id != "signal_recovery_3a"
+    )
     answer = reply("Kristin answers.", attempt={"about": [], "relocates": []}, discovery=discovery)
     model = FakeModel(
         [{"kind": "draft", "piece": 1, "reply": answer}, {"kind": "review", "piece": 1, "reply": REVIEW_OK}] * 2
@@ -103,20 +106,23 @@ def test_the_player_who_gives_the_signal_on_the_recovery_turn_is_not_punished() 
 
 def test_the_player_who_does_nothing_still_gets_the_recovery() -> None:
     state, result = _run_3a_turn(None, "Wait.")
+    published = [result.published]
     for line_index in range(2, 6):
         answer = reply("Kristin inspects the sealed checkpoint.", attempt={"about": [], "relocates": []})
         model = FakeModel(
             [{"kind": "draft", "piece": 1, "reply": answer}, {"kind": "review", "piece": 1, "reply": REVIEW_OK}] * 2
         )
         result = run_draft_line(state, "Inspect the sealed checkpoint.", model, earlier=[], line_index=line_index)
+        published.append(result.published)
     assert _has(state, "blocks_sealed_late")
-    assert "never opened" in result.published
+    assert "never opened" in " ".join(published)
 
 
 def test_the_signal_find_accepts_telling_the_friend_to_act() -> None:
     variants = next(r for r in load_document(SCENES / "3A.yaml")["reveals"] if r["id"] == "sl_3a_c")["variants"]
     earn_when = variants["r1"]["earn_when"].casefold()
-    assert "tells $friend to give it or to free the captives" in earn_when
+    assert "gives the signal on the radio" in earn_when
+    assert "tells $friend to start it" in earn_when
 
 
 def test_the_evacuation_recovery_waits_for_a_player_who_is_earning_the_evacuation() -> None:
@@ -126,4 +132,5 @@ def test_the_evacuation_recovery_waits_for_a_player_who_is_earning_the_evacuatio
 
 def test_the_deadline_line_is_not_repeated_after_the_deadline_find() -> None:
     beats = {beat["id"]: beat for beat in load_document(SCENES / "3A.yaml")["beats"]}
-    assert beats["override_deadline_3a"]["when"]["override_codes_deadline_known"] is False
+    assert "override_deadline_3a" not in beats
+    assert beats["lockdown_called_3a"]["when"]["detention_lockdown_spreading"] is False

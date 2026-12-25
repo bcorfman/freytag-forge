@@ -67,7 +67,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "infrastructure corridor",
     ),
     "2C": ("command levels", "command level", "upper command corridors"),
-    "3A": ("detention level", "medical level", "treatment wing", "treatment room", "Los Angeles surface"),
+    "3A": ("detention level", "Los Angeles surface"),
     "3B": (
         "Broadcast relay",
         "relay",
@@ -218,8 +218,10 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "captive": "captives",
         "watch": "player_watch",
         "token": "route_clue",
-        "cabinet": "records_cabinet",
         "slip": "records_transfer_slip",
+        "reader on the treatment-wing door": "treatment_wing_reader",
+        "door reader": "treatment_wing_reader",
+        "treatment wing reader": "treatment_wing_reader",
         "case": "evidence_case",
         "sealed case": "evidence_case",
         "steel case": "evidence_case",
@@ -503,7 +505,7 @@ def test_corridor_place_names_remain_guarded_before_access(scene_id: str) -> Non
             )
 
 
-def test_3a_medical_record_reveal_places_the_entity_and_accepts_its_name(
+def test_3a_transfer_slip_reveal_keeps_records_out_of_the_scene(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     state = _scene_state("3A")
@@ -514,17 +516,17 @@ def test_3a_medical_record_reveal_places_the_entity_and_accepts_its_name(
     result = _engine(
         monkeypatch,
         state,
-        text="The empty cabinet and its transfer slip point to the executive office.",
+        text="The transfer slip on the treatment-wing door points to the executive office.",
         selected=("k_sl_3a_b_r2",),
         grounding=("k_sl_3a_b_r2",),
-    ).turn("Read the medical records.")
+    ).turn("Read the transfer slip.")
 
     assert result.selected_knowledge_ids == ("k_sl_3a_b_r2",)
     world = world_for(PACKAGE, state.facts)
     assert world.parent("detention_medical_records") is None
-    assert (world.parent("records_cabinet"), world.relation("records_cabinet")) == ("medical_level", "in")
+    assert world.parent("treatment_wing_door") == "detention_level"
     assert (world.parent("records_transfer_slip"), world.relation("records_transfer_slip")) == (
-        "medical_level",
+        "detention_level",
         "in",
     )
 
@@ -569,9 +571,10 @@ EXPECTED_HANDOFF_PLACEMENTS = {
         "gate_status_panel": ("detention_level", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),
         "captives": ("detention_level", "in"),
-        "senior_official": ("medical_level", "in"),
-        "records_cabinet": ("medical_level", "in"),
-        "records_transfer_slip": ("medical_level", "in"),
+        "senior_official": ("detention_level", "in"),
+        "records_transfer_slip": ("detention_level", "in"),
+        "treatment_wing_door": ("detention_level", "in"),
+        "treatment_wing_reader": ("detention_level", "in"),
         "friend": ("detention_level", "in"),
         "theorist": ("detention_level", "in"),
     },

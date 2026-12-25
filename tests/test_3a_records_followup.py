@@ -12,21 +12,19 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
-from storygame.story_source.lookup import story_text
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 RECORDS_ID = "detention_medical_records"
 CONDITIONED_CAPTIVE_REVEAL = "k_sl_3a_b_r1"
-MEDICAL_ENTRY_REVEAL = "k_sl_3a_b_r2"
+TRANSFER_SLIP_REVEAL = "k_sl_3a_b_r2"
 RETIRED_FOLLOWUP_REVEAL = "k_sl_3a_e_r1"
 RECORD_COMMANDS = (
-    "Read the experiment records.",
-    "Examine the experiment records.",
-    "Open the experiment records.",
-    "Inspect the medical records.",
-    "Review the survivor records.",
+    "Read the transfer slip.",
+    "Examine the transfer slip.",
+    "Open the transfer slip.",
+    "Inspect the slip on the treatment-wing door.",
+    "Review the transfer slip on the door.",
 )
-DELIVERY_TEXT = story_text("claim:k_sl_3a_b_r2.text")
 
 
 def _state(*, friend_reached: bool = False) -> RuntimeState:
@@ -69,17 +67,17 @@ def _has_fact(state: RuntimeState, fact_id: str) -> bool:
     return any(fact.predicate == fact_id and fact.value == "true" for fact in state.facts.asserted)
 
 
-def _medical_entry_engine() -> RuntimeEngine:
-    engine = _engine(_state(friend_reached=True), MEDICAL_ENTRY_REVEAL)
+def _transfer_slip_engine() -> RuntimeEngine:
+    engine = _engine(_state(friend_reached=True), TRANSFER_SLIP_REVEAL)
     engine._activate_pacing()  # noqa: SLF001 - project the active treatment-room routes.
     return engine
 
 
 @pytest.mark.parametrize("command", RECORD_COMMANDS)
 def test_medical_entry_records_commands_uniquely_match_the_followup(command: str) -> None:
-    engine = _medical_entry_engine()
+    engine = _transfer_slip_engine()
 
-    assert _matched_id(engine, command) == MEDICAL_ENTRY_REVEAL
+    assert _matched_id(engine, command) == TRANSFER_SLIP_REVEAL
 
 
 def test_records_first_keeps_original_route_and_closes_followup() -> None:
@@ -91,26 +89,26 @@ def test_records_first_keeps_original_route_and_closes_followup() -> None:
     assert "SL-3A-B" in engine.state.fired_event_ids
     assert _has_fact(engine.state, "behavioral_experiments_known")
     assert _has_fact(engine.state, "conditioned_release_plan_known")
-    assert RETIRED_FOLLOWUP_REVEAL not in _candidate_ids(engine, "Read the experiment records.")
+    assert RETIRED_FOLLOWUP_REVEAL not in _candidate_ids(engine, "Read the transfer slip.")
 
 
 def test_followup_asserts_conditioning_fact_once_and_then_is_not_a_candidate() -> None:
-    engine = _medical_entry_engine()
-    assert _matched_id(engine, "Read the experiment records.") == MEDICAL_ENTRY_REVEAL
+    engine = _transfer_slip_engine()
+    assert _matched_id(engine, "Read the transfer slip.") == TRANSFER_SLIP_REVEAL
     assert RETIRED_FOLLOWUP_REVEAL not in PACKAGE.knowledge_indexes.by_id
     assert "SL-3A-E" not in {storylet.id for storylet in PACKAGE.storylet_routes.storylets}
 
 
-def test_records_reveals_wait_for_michelle_and_followup_waits_for_medical_entry() -> None:
-    before_michelle = _engine(_state(), MEDICAL_ENTRY_REVEAL)
-    assert MEDICAL_ENTRY_REVEAL not in _candidate_ids(before_michelle, "Read the experiment records.")
+def test_transfer_slip_reveal_waits_for_michelle_and_retired_followup_stays_gone() -> None:
+    before_michelle = _engine(_state(), TRANSFER_SLIP_REVEAL)
+    assert TRANSFER_SLIP_REVEAL not in _candidate_ids(before_michelle, "Read the transfer slip.")
 
-    after_michelle = _engine(_state(friend_reached=True), MEDICAL_ENTRY_REVEAL)
-    assert MEDICAL_ENTRY_REVEAL in _candidate_ids(after_michelle, "Read the experiment records.")
+    after_michelle = _engine(_state(friend_reached=True), TRANSFER_SLIP_REVEAL)
+    assert TRANSFER_SLIP_REVEAL in _candidate_ids(after_michelle, "Read the transfer slip.")
     assert RETIRED_FOLLOWUP_REVEAL not in PACKAGE.knowledge_indexes.by_id
 
 
-@pytest.mark.parametrize("route", [CONDITIONED_CAPTIVE_REVEAL, MEDICAL_ENTRY_REVEAL])
+@pytest.mark.parametrize("route", [CONDITIONED_CAPTIVE_REVEAL, TRANSFER_SLIP_REVEAL])
 def test_followup_is_not_eligible_when_conditioning_plan_is_already_known(route: str) -> None:
     state = _state(friend_reached=True)
     state.facts.assert_fact(Fact(predicate="behavioral_experiments_known", subject="story", value="true"))
@@ -119,18 +117,18 @@ def test_followup_is_not_eligible_when_conditioning_plan_is_already_known(route:
     engine._activate_pacing()  # noqa: SLF001 - exercise authored activation gates.
 
     assert RETIRED_FOLLOWUP_REVEAL not in PACKAGE.knowledge_indexes.by_id
-    assert RETIRED_FOLLOWUP_REVEAL not in _candidate_ids(engine, "Read the experiment records.")
+    assert RETIRED_FOLLOWUP_REVEAL not in _candidate_ids(engine, "Read the transfer slip.")
 
 
 def test_medical_entry_to_official_and_scene_transition_do_not_need_followup() -> None:
-    engine = _medical_entry_engine()
+    engine = _transfer_slip_engine()
 
-    assert _matched_id(engine, "Speak with the senior official.") is None
-    engine.state.facts.assert_fact(Fact(predicate="official_believes", subject="story", value="true"))
+    assert _matched_id(engine, "Speak with the senior official.") == "k_sl_3a_o_r1"
     engine._activate_pacing()  # noqa: SLF001 - refresh the route after the proof fact.
-    assert _matched_id(engine, "Speak with the senior official.") == "k_sl_3a_d_r1"
-    engine.provider = _provider("k_sl_3a_d_r1")
-    engine.turn("Speak with the senior official.")
+    command = "Show the senior official his own entry in the data case."
+    assert _matched_id(engine, command) == "k_sl_3a_j_r1"
+    engine.provider = _provider("k_sl_3a_j_r1")
+    engine.turn(command)
     assert _has_fact(engine.state, "military_override_codes_available")
     assert not _has_fact(engine.state, "conditioned_release_plan_known")
 
@@ -140,16 +138,16 @@ def test_medical_entry_to_official_and_scene_transition_do_not_need_followup() -
     assert engine.state.current_scene_id == "3B"
 
 
-def test_records_are_grounded_and_shown_after_medical_entry_without_pre_reveal_contents() -> None:
-    engine = _medical_entry_engine()
+def test_transfer_slip_is_grounded_on_the_treatment_wing_door_without_pre_reveal_contents() -> None:
+    engine = _transfer_slip_engine()
     records = next(item for item in PACKAGE.world.items if item.id == RECORDS_ID)
-    cabinet = next(item for item in PACKAGE.world.items if item.id == "records_cabinet")
     slip = next(item for item in PACKAGE.world.items if item.id == "records_transfer_slip")
+    door = next(item for item in PACKAGE.world.items if item.id == "treatment_wing_door")
     world = world_for(PACKAGE, engine.state.facts)
     assert records.name == "detention medical records"
     assert world.parent(RECORDS_ID) is None
-    assert world.parent(cabinet.id) == "medical_level"
-    assert world.parent(slip.id) == "medical_level"
+    assert world.parent(door.id) == "detention_level"
+    assert world.parent(slip.id) == "detention_level"
 
     provider = ItemFactsProvider(
         worker_url="",
@@ -159,12 +157,11 @@ def test_records_are_grounded_and_shown_after_medical_entry_without_pre_reveal_c
         mode="single_call",
         seed_from_package=True,
     )
-    provider._selected_names = [cabinet.name, slip.name]
-    prompt = provider.assemble_turn_prompt("Look around the medical level.")
+    provider._selected_names = [door.name, slip.name]
+    prompt = provider.assemble_turn_prompt("Look around the detention level.")
     user_prompt = provider._section_user_prompt(prompt["context"])
 
-    assert f"- {cabinet.name}. Place: standing open and empty against the wall of the treatment room" in user_prompt
-    assert f"- {slip.name}. Place: taped inside the door of the empty cabinet" in user_prompt
-    assert DELIVERY_TEXT in user_prompt
+    assert f"- {door.name}. Place: at the far end of the floor, with a wired window" in user_prompt
+    assert f"- {slip.name}. Place: clipped to the treatment-wing door" in user_prompt
     assert PACKAGE.knowledge_indexes.by_id[CONDITIONED_CAPTIVE_REVEAL].delivery_text not in user_prompt
-    assert PACKAGE.knowledge_indexes.by_id[MEDICAL_ENTRY_REVEAL].statement not in user_prompt
+    assert PACKAGE.knowledge_indexes.by_id[TRANSFER_SLIP_REVEAL].statement not in user_prompt

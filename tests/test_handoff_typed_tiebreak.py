@@ -56,7 +56,7 @@ def test_when_no_tied_match_fits_the_typed_words_the_tie_stands():
     assert uniquely_matched_authored_handoff(WITH_NAMES, (only_names_a, only_names_b), typed_input=TYPED) is None
 
 
-def test_the_framed_official_hands_off_with_the_names_the_engine_appends():
+def test_the_senior_official_handoff_uses_the_current_story_claim():
     package = load_story_package(ROOT)
     state = RuntimeState.bootstrap(package)
     state.current_scene_id = "3A"
@@ -64,10 +64,11 @@ def test_the_framed_official_hands_off_with_the_names_the_engine_appends():
     state._assert_scene_entry_fact("3A")
     state.turn_index = 5
     apply_scene_placements(package, state.facts, "3A")
-    for fact_id in ("friend_reached", "uprising_prepared", "behavioral_experiments_known", "official_believes"):
+    for fact_id in ("friend_reached", "uprising_prepared", "behavioral_experiments_known"):
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
     RuntimeEngine(state, lambda _command: {"segments": []})._activate_pacing()
     provider = CloudflareTurnProvider(worker_url="", token="", state=state)
-    provider.assemble_turn_prompt(TYPED)
+    command = "Show the senior official his own entry in my data case."
+    provider.assemble_turn_prompt(command)
     assert provider.authored_handoff is not None
-    assert provider.authored_handoff.candidate.id == "k_sl_3a_d_r1"
+    assert provider.authored_handoff.candidate.id == "k_sl_3a_j_r1"
