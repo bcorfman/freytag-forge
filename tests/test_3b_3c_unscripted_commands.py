@@ -1,4 +1,4 @@
-"""Natural commands in 3B and 3C reach the authored lines instead of model improvisation."""
+"""Natural commands in 3B and 3C reach the authored lines; the data case is with the player in 3C."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import pytest
 
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
+from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
 
 STORY = Path("data/stories/continuity-initiative")
@@ -57,3 +58,13 @@ def test_3b_valves_open_for_every_natural_way_of_saying_so(command: str) -> None
 )
 def test_3c_authorization_used_before_the_water_is_handled_is_answered_in_the_story(command: str) -> None:
     assert "Not yet" in _first_line("3C", command)
+
+
+def test_the_data_case_is_with_kristin_when_3c_begins_even_if_a_3b_command_left_it_in_the_office() -> None:
+    state = state_from_snapshot(PACKAGE, load_entry_snapshot(STORY, "3B"), STORY)
+    world_for(PACKAGE, state.facts).place("evidence_case", "executive_office")
+    assert world_for(PACKAGE, state.facts).parent("evidence_case") == "executive_office"
+
+    apply_scene_placements(PACKAGE, state.facts, "3C")
+
+    assert world_for(PACKAGE, state.facts).parent("evidence_case") == "player"

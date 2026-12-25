@@ -158,6 +158,11 @@ claims:
       - tell $friend.first to start
       - have $friend.first give
       - have $friend.first start
+      - broadcast
+      - transmit
+      - speak
+      - announce
+      - put out
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -169,6 +174,32 @@ claims:
       - word on radio
       - uprising
       - revolt
+      - word to captives
+      - go word to captives
+      - signal to captives
+      - word to prisoners
+      - go word to prisoners
+      - word to detainees
+      - go word to detainees
+      - signal to detainees
+      - word to blocks
+      - go word to blocks
+      - signal to blocks
+      - truth over radio
+      - truth on radio
+      - word over radio
+      - go word over radio
+      - go word on radio
+      - truth over $secret_channel.noun
+      - truth on $secret_channel.noun
+      - word over $secret_channel.noun
+      - word on $secret_channel.noun
+      - go word over $secret_channel.noun
+      - go word on $secret_channel.noun
+      - signal over $secret_channel.noun
+      - truth to captives
+      - truth to prisoners
+      - truth
     must_convey: []
     leak_terms: []
   k_sl_3a_c_r2:
@@ -186,6 +217,11 @@ claims:
       - tell $friend.first to start
       - have $friend.first give
       - have $friend.first start
+      - broadcast
+      - transmit
+      - speak
+      - announce
+      - put out
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -197,6 +233,32 @@ claims:
       - word on radio
       - uprising
       - revolt
+      - word to captives
+      - go word to captives
+      - signal to captives
+      - word to prisoners
+      - go word to prisoners
+      - word to detainees
+      - go word to detainees
+      - signal to detainees
+      - word to blocks
+      - go word to blocks
+      - signal to blocks
+      - truth over radio
+      - truth on radio
+      - word over radio
+      - go word over radio
+      - go word on radio
+      - truth over $secret_channel.noun
+      - truth on $secret_channel.noun
+      - word over $secret_channel.noun
+      - word on $secret_channel.noun
+      - go word over $secret_channel.noun
+      - go word on $secret_channel.noun
+      - signal over $secret_channel.noun
+      - truth to captives
+      - truth to prisoners
+      - truth
     must_convey: []
     leak_terms: []
   k_sl_3a_f_r1:
@@ -507,6 +569,11 @@ claims:
       - tell $friend.first to start
       - have $friend.first give
       - have $friend.first start
+      - broadcast
+      - transmit
+      - speak
+      - announce
+      - put out
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -518,6 +585,32 @@ claims:
       - word on radio
       - uprising
       - revolt
+      - word to captives
+      - go word to captives
+      - signal to captives
+      - word to prisoners
+      - go word to prisoners
+      - word to detainees
+      - go word to detainees
+      - signal to detainees
+      - word to blocks
+      - go word to blocks
+      - signal to blocks
+      - truth over radio
+      - truth on radio
+      - word over radio
+      - go word over radio
+      - go word on radio
+      - truth over $secret_channel.noun
+      - truth on $secret_channel.noun
+      - word over $secret_channel.noun
+      - word on $secret_channel.noun
+      - go word over $secret_channel.noun
+      - go word on $secret_channel.noun
+      - signal over $secret_channel.noun
+      - truth to captives
+      - truth to prisoners
+      - truth
     must_convey: []
     leak_terms: []
   k_sl_3a_m_r1:
@@ -535,6 +628,11 @@ claims:
       - tell $friend.first to start
       - have $friend.first give
       - have $friend.first start
+      - broadcast
+      - transmit
+      - speak
+      - announce
+      - put out
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -546,6 +644,32 @@ claims:
       - word on radio
       - uprising
       - revolt
+      - word to captives
+      - go word to captives
+      - signal to captives
+      - word to prisoners
+      - go word to prisoners
+      - word to detainees
+      - go word to detainees
+      - signal to detainees
+      - word to blocks
+      - go word to blocks
+      - signal to blocks
+      - truth over radio
+      - truth on radio
+      - word over radio
+      - go word over radio
+      - go word on radio
+      - truth over $secret_channel.noun
+      - truth on $secret_channel.noun
+      - word over $secret_channel.noun
+      - word on $secret_channel.noun
+      - go word over $secret_channel.noun
+      - go word on $secret_channel.noun
+      - signal over $secret_channel.noun
+      - truth to captives
+      - truth to prisoners
+      - truth
     must_convey: []
     leak_terms: []
   k_sl_3a_n_r1:
@@ -782,6 +906,11 @@ claims:
       - tell $friend.first to start
       - have $friend.first give
       - have $friend.first start
+      - broadcast
+      - transmit
+      - speak
+      - announce
+      - put out
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -793,6 +922,32 @@ claims:
       - word on radio
       - uprising
       - revolt
+      - word to captives
+      - go word to captives
+      - signal to captives
+      - word to prisoners
+      - go word to prisoners
+      - word to detainees
+      - go word to detainees
+      - signal to detainees
+      - word to blocks
+      - go word to blocks
+      - signal to blocks
+      - truth over radio
+      - truth on radio
+      - word over radio
+      - go word over radio
+      - go word on radio
+      - truth over $secret_channel.noun
+      - truth on $secret_channel.noun
+      - word over $secret_channel.noun
+      - word on $secret_channel.noun
+      - go word over $secret_channel.noun
+      - go word on $secret_channel.noun
+      - signal over $secret_channel.noun
+      - truth to captives
+      - truth to prisoners
+      - truth
     must_convey: []
     leak_terms: []
   k_sl_3a_p_r1:

@@ -2545,7 +2545,9 @@ def test_world_effect_moves_3c_case_to_kristin():
     state = RuntimeState(package=PACKAGE, current_scene_id="3C", phase="resolution")
     state._assert_scene_entry_fact("3C")
     apply_scene_placements(PACKAGE, state.facts, "3C")
-    assert world_for(PACKAGE, state.facts).parent("evidence_case") is None
+    assert world_for(PACKAGE, state.facts).parent("evidence_case") == "player"
+    world_for(PACKAGE, state.facts).place("evidence_case", "executive_office")
+    assert world_for(PACKAGE, state.facts).parent("evidence_case") == "executive_office"
     state.facts.assert_fact(core.Fact(predicate="case_secured", subject="story", value="true"))
     apply_world_effects(PACKAGE, state.facts)
     assert world_for(PACKAGE, state.facts).parent("evidence_case") == "player"

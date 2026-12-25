@@ -354,3 +354,34 @@ def test_a_player_who_has_not_won_the_official_still_gets_the_turn_seven_beat() 
     _, text = _play(["Wait."] * 7, facts=("friend_reached",))
 
     assert "If that door ever opens" in text[6] or "He doesn't trust you" in text[6]
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Give my word to the captives.",
+        "Broadcast the truth over my stolen radio.",
+        "Send the word to the prisoners.",
+        "Transmit the signal to the captives.",
+    ],
+)
+def test_natural_ways_of_giving_the_signal_too_early_are_answered_in_the_story(command: str) -> None:
+    state, text = _play([command])
+
+    assert "Not into a sealed building" in text[0]
+    assert not _has(state, "detention_uprising_started")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Give my word to the captives.",
+        "Broadcast the truth over my stolen radio.",
+        "Send the word to the prisoners.",
+    ],
+)
+def test_natural_ways_of_giving_the_signal_after_the_authorization_start_the_uprising(command: str) -> None:
+    state, text = _play([VOUCH, command])
+
+    assert _has(state, "detention_uprising_started"), text[1]
+    assert state.current_scene_id != "3A"
