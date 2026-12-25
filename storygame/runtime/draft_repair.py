@@ -183,12 +183,44 @@ def missing_player_move_names(reply: Mapping | None, state) -> tuple[tuple[str, 
             return ()
         return missing_relocates
 
-    if protagonist_id in moved:
-        return ()
     current_place = world.area(protagonist_id)
     reachable, _ = reachable_places(state)
     reachable_places_by_id = set(reachable) - {current_place}
-    for index, name in enumerate(attempt.get("about", ()) if isinstance(attempt, Mapping) else ()):
+    about = attempt.get("about", ()) if isinstance(attempt, Mapping) else ()
+    if protagonist_id in moved:
+        destination = next(
+            (
+                binding.entity_id
+                for change in changes
+                if isinstance(change, Mapping)
+                and change.get("op") == "place"
+                and (thing := bind_name(state, change.get("thing"))).status == "bound"
+                and thing.entity_id == protagonist_id
+                and isinstance(change.get("to"), str)
+                and (binding := _bind_place_name(state, change.get("to"))).status == "bound"
+                and world.is_a(binding.entity_id, "area")
+            ),
+            None,
+        )
+        if destination is None or any(
+            (binding := _bind_place_name(state, name)).status == "bound" and binding.entity_id == destination
+            for name in about
+            if isinstance(name, str)
+        ):
+            return ()
+        for index, name in enumerate(about):
+            if not isinstance(name, str):
+                continue
+            binding = _bind_place_name(state, name)
+            if (
+                binding.status == "bound"
+                and binding.entity_id in reachable_places_by_id
+                and binding.entity_id != destination
+            ):
+                return ((name, index),)
+        return ()
+
+    for index, name in enumerate(about):
         if not isinstance(name, str):
             continue
         binding = _bind_place_name(state, name)
@@ -434,6 +466,41 @@ def repair_payload(
             attempt = first_reply.get("attempt") if isinstance(first_reply, Mapping) else None
             about = attempt.get("about") if isinstance(attempt, Mapping) else None
             additions = first_reply.get("additions") if isinstance(first_reply, Mapping) else None
+            world = world_for(state.package, state.facts)
+            changes = first_reply.get("changes") if isinstance(first_reply, Mapping) else None
+            destination = next(
+                (
+                    change_binding.entity_id
+                    for change in changes
+                    if isinstance(change, Mapping)
+                    and change.get("op") == "place"
+                    and (thing_binding := bind_name(state, change.get("thing"))).status == "bound"
+                    and thing_binding.entity_id == state.package.world.protagonist_id
+                    and isinstance(change.get("to"), str)
+                    and (change_binding := _bind_place_name(state, change.get("to"))).status == "bound"
+                    and world.is_a(change_binding.entity_id, "area")
+                ),
+                None,
+            )
+            place_binding = _bind_place_name(state, name)
+            if destination is not None and place_binding.status == "bound":
+                place_name = world.name(place_binding.entity_id)
+                destination_name = world.name(destination)
+                if place_name != destination_name:
+                    field = f"attempt.about.{index}"
+                    problem = (
+                        f"Your reply is about {place_name}, but the place change moves {protagonist} to "
+                        f"{destination_name}. If your story text has {protagonist} go to {place_name}, "
+                        f"change the place change to {place_name}. If she stops at {destination_name}, "
+                        f"rewrite the story text so it does not say or imply she is going to {place_name}."
+                    )
+                    problems.append(
+                        {
+                            "field": field,
+                            "problem": problem,
+                        }
+                    )
+                    continue
             is_about_signal = (
                 isinstance(about, Sequence)
                 and not isinstance(about, (str, bytes))
