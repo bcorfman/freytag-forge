@@ -104,17 +104,31 @@ claims:
     - detention sectors sealed
     - carts gone
     action_evidence:
-    - - refuse
-      - say no
-      - keep
-      - hold on to
-      - clutch
-      - decline
-    - - case
-      - $evidence_case.noun
-      - $executive
-      - her offer
-      - her price
+    - - "refuse"
+      - "decline"
+      - "reject"
+      - "turn down"
+      - "keep"
+      - "hold on to"
+      - "hold onto"
+      - "clutch"
+      - "hug"
+      - "say"
+      - "tell her"
+      - "tell $executive.first"
+      - "say no to"
+      - "hand her nothing"
+    - - "no"
+      - "case"
+      - "$evidence_case.noun"
+      - "steel case"
+      - "sealed case"
+      - "her offer"
+      - "offer"
+      - "her price"
+      - "her deal"
+      - "deal"
+      - "no to her offer"
     must_convey:
     - - carts roll
       - latch
@@ -133,16 +147,33 @@ claims:
     aliases:
     - case handed over
     action_evidence:
-    - - hand
-      - give
-      - pass
-      - put
-      - surrender
-      - yield
-    - - case
-      - $evidence_case.noun
-      - $executive
-      - her
+    - - "hand"
+      - "give"
+      - "pass"
+      - "surrender"
+      - "hand over"
+      - "give up"
+      - "turn over"
+      - "hand her"
+      - "give her"
+      - "pass her"
+      - "hand $executive.first"
+      - "give $executive.first"
+    - - "case"
+      - "$evidence_case.noun"
+      - "steel case"
+      - "sealed case"
+      - "case to her"
+      - "case to $executive.first"
+      - "$evidence_case.noun to her"
+      - "$evidence_case.noun to $executive.first"
+      - "steel case to her"
+      - "steel case to $executive.first"
+      - "case over"
+      - "case over to her"
+      - "case over to $executive.first"
+      - "case in her hands"
+      - "$evidence_case.noun in her hands"
     must_convey:
     - - hands
       - puts the $evidence_case.noun
@@ -214,21 +245,129 @@ claims:
     - case swapped
     - decoy given
     action_evidence:
-    - - swap
-      - trade
-      - substitute
-      - switch
-      - give
-      - hand
-      - slip
-      - tell
-      - let
-    - - decoy
-      - twin
-      - empty twin
-      - empty case
-      - fake
-      - other case
+    - - "swap"
+      - "switch"
+      - "trade"
+      - "substitute"
+      - "slip"
+      - "give"
+      - "hand"
+      - "pass"
+      - "give her"
+      - "hand her"
+      - "slip her"
+      - "pass her"
+      - "give $executive.first"
+      - "hand $executive.first"
+      - "swap in"
+      - "switch in"
+      - "tell $theorist.first to give her"
+      - "have $theorist.first give her"
+      - "let $theorist.first give her"
+      - "tell $theorist.first to hand her"
+      - "have $theorist.first hand her"
+      - "let $theorist.first hand her"
+      - "tell $theorist.first to swap"
+      - "have $theorist.first swap"
+      - "let $theorist.first swap"
+      - "tell $theorist.first to slip her"
+      - "have $theorist.first slip her"
+    - - "decoy"
+      - "twin"
+      - "empty twin"
+      - "twin case"
+      - "empty case"
+      - "decoy case"
+      - "fake"
+      - "fake case"
+      - "cases"
+      - "case for decoy"
+      - "case for twin"
+      - "case for empty twin"
+      - "$evidence_case.noun for decoy"
+      - "$evidence_case.noun for twin"
+      - "$evidence_case.noun for empty twin"
+      - "decoy for case"
+      - "twin for case"
+      - "empty twin for case"
+      - "decoy to her"
+      - "twin to her"
+      - "empty twin to her"
+      - "decoy to $executive.first"
+      - "twin to $executive.first"
+      - "empty twin to $executive.first"
+      - "case for decoy case"
+      - "case for twin case"
+      - "case for empty case"
+      - "case for fake case"
+      - "case for $theorist.first's decoy"
+      - "case for $theorist.first's decoy case"
+      - "case for $theorist.first's twin"
+      - "case for his decoy"
+      - "case for his decoy case"
+      - "case for his twin"
+      - "case with decoy"
+      - "case with twin"
+      - "case with empty twin"
+      - "case with decoy case"
+      - "case with twin case"
+      - "case with empty case"
+      - "case with fake case"
+      - "case with $theorist.first's decoy"
+      - "case with $theorist.first's decoy case"
+      - "case with $theorist.first's twin"
+      - "case with his decoy"
+      - "case with his decoy case"
+      - "case with his twin"
+      - "$evidence_case.noun for decoy case"
+      - "$evidence_case.noun for twin case"
+      - "$evidence_case.noun for empty case"
+      - "$evidence_case.noun for fake case"
+      - "$evidence_case.noun for $theorist.first's decoy"
+      - "$evidence_case.noun for $theorist.first's decoy case"
+      - "$evidence_case.noun for $theorist.first's twin"
+      - "$evidence_case.noun for his decoy"
+      - "$evidence_case.noun for his decoy case"
+      - "$evidence_case.noun for his twin"
+      - "$evidence_case.noun with decoy"
+      - "$evidence_case.noun with twin"
+      - "$evidence_case.noun with empty twin"
+      - "$evidence_case.noun with decoy case"
+      - "$evidence_case.noun with twin case"
+      - "$evidence_case.noun with empty case"
+      - "$evidence_case.noun with fake case"
+      - "$evidence_case.noun with $theorist.first's decoy"
+      - "$evidence_case.noun with $theorist.first's decoy case"
+      - "$evidence_case.noun with $theorist.first's twin"
+      - "$evidence_case.noun with his decoy"
+      - "$evidence_case.noun with his decoy case"
+      - "$evidence_case.noun with his twin"
+      - "steel case for decoy"
+      - "steel case for twin"
+      - "steel case for empty twin"
+      - "steel case for decoy case"
+      - "steel case for twin case"
+      - "steel case for empty case"
+      - "steel case for fake case"
+      - "steel case for $theorist.first's decoy"
+      - "steel case for $theorist.first's decoy case"
+      - "steel case for $theorist.first's twin"
+      - "steel case for his decoy"
+      - "steel case for his decoy case"
+      - "steel case for his twin"
+      - "steel case with decoy"
+      - "steel case with twin"
+      - "steel case with empty twin"
+      - "steel case with decoy case"
+      - "steel case with twin case"
+      - "steel case with empty case"
+      - "steel case with fake case"
+      - "steel case with $theorist.first's decoy"
+      - "steel case with $theorist.first's decoy case"
+      - "steel case with $theorist.first's twin"
+      - "steel case with his decoy"
+      - "steel case with his decoy case"
+      - "steel case with his twin"
     must_convey:
     - - empty twin
       - decoy

@@ -925,6 +925,7 @@ def _check_exit(value: object, address: str, issue: Issue) -> None:
             "when_all": _rule("any", True),
             "needs": _rule("list"),
             "bridge": _rule("str", True),
+            "leaves_when_ready": _rule("bool"),
         },
         issue,
     )

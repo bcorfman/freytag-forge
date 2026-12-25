@@ -147,6 +147,7 @@ def test_the_gating_of_the_two_entries_is_unchanged() -> None:
     frozen_entries = _entries(FROZEN_PACKAGE)
     excluded = {
         "delivery_text",
+        "draft_exact_handoff",
         "must_convey",
         "leak_terms",
         "not_yet_known",
