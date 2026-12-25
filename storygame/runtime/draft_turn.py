@@ -248,6 +248,10 @@ def _prepare_route_walk(setup_state: RuntimeState, command: str, setup_engine: R
     world = world_for(setup_state.package, setup_state.facts)
     protagonist = setup_state.package.world.protagonist_id
     origin = world.area(protagonist)
+    if any(
+        world.is_a(place, "vehicle") for place in (target, *world.chain(target), protagonist, *world.chain(protagonist))
+    ):
+        return command, None
     reached_through = reached_through_map(setup_state.package)
     if target not in reached_through:
         return command, None
@@ -425,7 +429,10 @@ def _append_route_walk_text(prepared: PreparedPiece, result: DraftLineResult) ->
 def _route_walk_repair_state(prepared: PreparedPiece):
     protagonist = prepared.state.package.world.protagonist_id
     current = world_for(prepared.state.package, prepared.state.facts).area(protagonist)
-    original = world_for(prepared.source_state.package, prepared.source_state.facts).area(protagonist)
+    source_world = world_for(prepared.source_state.package, prepared.source_state.facts)
+    if source_world.vehicle_aboard(protagonist) is not None:
+        return prepared.state
+    original = source_world.area(protagonist)
     return prepared.source_state if current != original else prepared.state
 
 
