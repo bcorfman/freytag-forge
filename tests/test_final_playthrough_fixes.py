@@ -82,7 +82,7 @@ def test_a_compound_command_delivers_a_repeatable_authored_line_once() -> None:
 
 
 def test_two_pieces_on_one_line_still_run_the_second_piece() -> None:
-    _state, result = _play("Power the pumps. Look at the floor.", ("truth_no_longer_containable",))
+    _state, result = _play("Power the pumps and look at the floor.", ("truth_no_longer_containable",))
 
     assert result.published.count("two levels down") == 1
     assert len(result.records) == 2
