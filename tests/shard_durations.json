@@ -592,6 +592,7 @@
     "tests/test_1c_clock_beat.py": 1.5,
     "tests/test_3a_choices.py": 15.82,
     "tests/test_3b_3c_unscripted_commands.py": 2.31,
-    "tests/test_2c_natural_commands.py": 2.55
+    "tests/test_2c_natural_commands.py": 2.55,
+    "tests/test_draft_stand_from_seat.py": 3.14
   }
 }
