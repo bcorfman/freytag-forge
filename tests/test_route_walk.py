@@ -55,16 +55,16 @@ def test_the_walk_starts_from_wherever_she_is() -> None:
     assert _parent(state) == "side_yard"
 
 
-def test_the_officer_in_the_way_keeps_her_where_she_is() -> None:
-    state, fake, result = _play("Go into the back yard.", before=_put("officer", "back_hall"))
+def test_guards_in_the_way_keeps_her_where_she_is() -> None:
+    state, fake, result = _play("Go into the back yard.", before=_put("corridor_guards", "back_hall"))
 
     assert _parent(state) == "kitchen"
     assert "in the way" in result.published
     assert fake.log[0]["payload"]["command"].startswith("Stay in ")
 
 
-def test_the_officer_further_on_stops_her_at_the_last_clear_place() -> None:
-    state, fake, result = _play("Go into the back yard.", before=_put("officer", "outside_house"))
+def test_guards_further_on_stops_her_at_the_last_clear_place() -> None:
+    state, fake, result = _play("Go into the back yard.", before=_put("corridor_guards", "outside_house"))
 
     assert _parent(state) == "back_hall"
     assert "in the way" in result.published

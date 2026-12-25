@@ -260,7 +260,7 @@ def _prepare_route_walk(setup_state: RuntimeState, command: str, setup_engine: R
         origin,
         hops,
         closed=closed_place_ids(setup_state.package, setup_state.facts),
-        blockers=passage_blockers(setup_state.package),
+        blockers=passage_blockers(setup_state.package, setup_state.facts),
     )
     if reason is None and last_place == target and len(hops) > 1 and setup_engine.text_beat_due():
         last_place, reason, stopped_place = hops[0], "event", None

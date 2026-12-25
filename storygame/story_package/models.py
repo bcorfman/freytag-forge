@@ -346,7 +346,7 @@ def _validate_axes(value):
 
 
 class Group(Entity):
-    pass
+    blocks_passage_when: str | None = Field(default=None, pattern=_ID)
 
 
 class Location(Entity):
@@ -478,6 +478,7 @@ class PropDeclaration(_Model):
 class Npc(Entity):
     axes: list[dict[str, list[str]]] = Field(default_factory=list)
     unavailable: str | None = Field(default=None, pattern=_ID)
+    blocks_passage_when: str | None = Field(default=None, pattern=_ID)
     # Written line that ends a promise made to this character once looking again finds nothing.
     kept_promise_line: str | None = None
 
