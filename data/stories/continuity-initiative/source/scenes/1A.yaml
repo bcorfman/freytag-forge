@@ -1498,7 +1498,7 @@ reveals:
       - when:
         - patrol_departed
         - home_search_window_narrowing
-        text: $player does not pull away yet. Down the block the patrols are checking parked cars one by one, and a truck pulling out now would be the only thing moving on the street. If she drives to the park, she hands them the bench. $lines.waits_street_1a
+        text: $player does not pull away yet. Down the block the patrols are checking parked cars one by one, and a truck pulling out now would be the only thing moving on the street. If she drives to the park now, she's sure to be followed. She waits instead to see what happens on the street.
       earn_when: tries to drive or head to the park before the street is clear
       draft_exact_handoff: true
 - id: sl_1a_d
@@ -1746,7 +1746,7 @@ lines:
   evidence_not_have_1a: "- $player does not yet have $friend's $key_evidence.noun."
   gap_wide_1a: A thin gap beneath its lower edge is wide enough for $player's fingers.
   park_holds_back_1a: $player tries to drive to the park before the street is clear and holds back.
-  waits_street_1a: She waits to see what the street does.
+  waits_street_1a: She waits instead to see what happens on the street.
   fingers_find_taped_1a: $player's fingers find something taped beneath the drawer.
   evidence_pocketed_1a: It is $friend's $key_evidence.noun, and she pockets it.
   friend_knew_where_1a: $friend always knew where $player would look.
