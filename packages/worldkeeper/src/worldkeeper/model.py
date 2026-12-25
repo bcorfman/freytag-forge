@@ -605,6 +605,50 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
                 return matches
         return ()
 
+    def extended_name_match(self, name, candidate_ids):
+        """Match a shortened, re-worded name to exactly one candidate entity."""
+
+        def normalized_words(value):
+            if not isinstance(value, str):
+                return ()
+            words = value.casefold().replace("-", " ").split()
+            if words and words[0] in {"a", "an", "the"}:
+                words = words[1:]
+            if words and words[0].endswith("'s"):
+                words = words[1:]
+            return tuple(words)
+
+        player_words = normalized_words(name)
+        if len(player_words) < 2:
+            return None
+
+        def same_last_word(left, right):
+            if left == right:
+                return True
+            return (len(left) > 2 and left.endswith("s") and left[:-1] == right) or (
+                len(right) > 2 and right.endswith("s") and right[:-1] == left
+            )
+
+        def is_subsequence(words):
+            position = 0
+            for word in words[:-1]:
+                if position == len(player_words) - 1:
+                    break
+                if word == player_words[position]:
+                    position += 1
+            return position == len(player_words) - 1
+
+        matches = set()
+        for entity_id in candidate_ids:
+            for entity_name in self.names(entity_id):
+                entity_words = normalized_words(entity_name)
+                if entity_words and same_last_word(player_words[-1], entity_words[-1]) and is_subsequence(entity_words):
+                    matches.add(entity_id)
+                    break
+            if len(matches) > 1:
+                return None
+        return next(iter(matches), None) if len(matches) == 1 else None
+
     def perceivable_ids(self, observer_id) -> frozenset[str]:
         """Return the entities available to a character observer."""
         if not self.exists(observer_id) or not self.is_a(observer_id, "character"):
