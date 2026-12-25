@@ -1321,6 +1321,18 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         visit(target_id)
         return tuple(route)
 
+    def walk_stop(self, origin_id, hops, *, closed, blockers):
+        """Return the last entered hop and the first reason a walk stopped."""
+        last_id = origin_id
+        for hop_id in hops:
+            if hop_id in closed:
+                return last_id, "closed", hop_id
+            blocking_ids = [blocker_id for blocker_id in blockers if self.area(blocker_id) == hop_id]
+            if blocking_ids:
+                return last_id, "person", min(blocking_ids)
+            last_id = hop_id
+        return last_id, None, None
+
     def descendants(self, entity_id) -> tuple[str, ...]:
         """Return each direct or indirect child once in breadth-first order."""
         found = []
