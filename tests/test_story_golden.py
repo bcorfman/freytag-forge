@@ -46,7 +46,7 @@ def test_check_exits_one_and_prints_the_diff_when_the_golden_is_stale(tmp_path: 
     assert _story_golden().main(["--check", "--golden", str(golden)]) == 1
     assert capsys.readouterr().out == (
         "story_id: golden old but the story now has continuity_initiative\n"
-        "storylet_count: golden 70 but the story now has 80\n"
+        "storylet_count: golden 70 but the story now has 81\n"
     )
 
 

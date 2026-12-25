@@ -27,6 +27,13 @@ claims:
       - valve wheels
       - water main
       - water mains
+      - water main relief valves
+      - water main relief valve
+      - water main valves
+      - water main valve
+      - red valve wheels
+      - red valve wheel
+      - water main pressure relief valves
     must_convey: []
   k_sl_3b_a_r2:
     aliases:
