@@ -46,7 +46,7 @@ def test_the_evidence_case_and_mast_are_in_the_finale() -> None:
     control_names = (*world_for(PACKAGE, _state().facts).names(controls.id), *controls.scoped_aliases)
     assert {"national broadcast controls", "news networks", "networks"} <= set(control_names)
     assert {case.id, mast.id, controls.id} <= set(scene.item_ids)
-    assert case.id not in scene.item_placements
+    assert scene.item_placements[case.id].parent == "player"
     assert scene.item_placements[mast.id].parent == "broadcast_chamber"
     assert scene.item_placements[controls.id].parent == "broadcast_chamber"
 
@@ -59,4 +59,4 @@ def test_plugging_the_evidence_case_into_the_mast_commits() -> None:
 
     assert result.records[0].repair is None
     assert result.records[0].refusals == []
-    assert world_for(PACKAGE, state.facts).parent("evidence_case") is None
+    assert world_for(PACKAGE, state.facts).parent("evidence_case") == "player"

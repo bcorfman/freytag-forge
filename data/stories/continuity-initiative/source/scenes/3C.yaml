@@ -251,6 +251,9 @@ placements:
   override_codes:
     parent: player
     text: folded in $player's pocket
+  evidence_case:
+    parent: player
+    text: with $player
 beats:
 - id: antagonist_cuts_in_3c
   at_turn: 1
