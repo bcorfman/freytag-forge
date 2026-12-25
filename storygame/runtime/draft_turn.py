@@ -372,6 +372,7 @@ def _prepare_piece(
     line: str,
     *,
     earlier: Sequence[PieceRecord] = (),
+    delivered_claims: frozenset[str] = frozenset(),
     line_index: int = 1,
     piece_index: int = 1,
     pacing_earlier: Sequence[PieceRecord] | None = None,
@@ -413,6 +414,8 @@ def _prepare_piece(
         )
         handoff = uniquely_matched_authored_handoff(piece, offered, whole_command_ids=exact_ids) if exact_ids else None
         forced_discovery = handoff.candidate.id if handoff and handoff.candidate.id in exact_ids else None
+    if forced_discovery in delivered_claims:
+        forced_discovery = None
     payload, trimmed = _build_draft_payload_with_trim(
         setup_state,
         command=piece,
@@ -718,6 +721,7 @@ def _run_piece(
     model: Callable[[DraftRequest], str],
     *,
     earlier: Sequence[PieceRecord] = (),
+    delivered_claims: frozenset[str] = frozenset(),
     line_index: int = 1,
     repair_used: bool = False,
     calls_used: int = 0,
@@ -732,6 +736,7 @@ def _run_piece(
             state,
             line,
             earlier=earlier,
+            delivered_claims=delivered_claims,
             line_index=line_index,
             piece_index=piece_index,
             pacing_earlier=pacing_earlier,
@@ -825,6 +830,7 @@ def run_draft_line(
     working = deepcopy(state)
     working.pending_reference_question = None
     records: list[PieceRecord] = []
+    delivered_claims: set[str] = set()
     used_calls = calls_used
     used_repair = repair_used
     question_options = None
@@ -835,6 +841,7 @@ def run_draft_line(
             piece,
             model,
             earlier=(*earlier, *records),
+            delivered_claims=frozenset(delivered_claims),
             line_index=line_index,
             repair_used=used_repair,
             calls_used=used_calls,
@@ -853,6 +860,8 @@ def run_draft_line(
         record = result.records[-1]
         question_options = result.question
         records.extend(result.records)
+        for item in result.records:
+            delivered_claims.update(item.deliveries)
         used_calls += len(record.model_calls)
         used_repair |= bool(record.repair and record.repair.attempted)
         if record.stop == "infrastructure":
