@@ -50,11 +50,16 @@ def build_world(
     """Create the immutable world source, preserving catalog order."""
 
     fact_ids = {fact_id for fact_id, _ in facts}
-    for place_id, record in _records(catalog.get("places")):
+    place_records = _records(catalog.get("places"))
+    place_ids = {place_id for place_id, _ in place_records}
+    for place_id, record in place_records:
         closes_when = record.get("closes_when")
         if closes_when is not None and closes_when not in fact_ids:
             raise ValueError(f"place '{place_id}' closes_when names unknown fact or scene entry '{closes_when}'")
-    locations = tuple(Location.model_validate(record) for _, record in _records(catalog.get("places")))
+        reached_through = record.get("reached_through")
+        if reached_through is not None and reached_through not in place_ids:
+            raise ValueError(f"place '{place_id}' reached_through names unknown place '{reached_through}'")
+    locations = tuple(Location.model_validate(record) for _, record in place_records)
     npcs = tuple(Npc.model_validate(record) for _, record in _records_without_bio(catalog.get("characters"), fact_ids))
     groups = tuple(Group.model_validate(record) for _, record in _records(catalog.get("groups")))
     item_records = _records(catalog.get("items"))

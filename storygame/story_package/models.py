@@ -353,6 +353,7 @@ class Location(Entity):
     owner: str | None = Field(default=None, pattern=_ID)
     description: str | None = None
     closes_when: str | None = Field(default=None, pattern=_ID)
+    reached_through: str | None = Field(default=None, pattern=_ID)
     closed_text: str | None = None
 
     @field_validator("closed_text")

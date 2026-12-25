@@ -1282,6 +1282,45 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             current_parent = self.parent(current_parent)
         return tuple(chain)
 
+    def route(self, origin_id, target_id, reached_through):
+        """Return the ordered areas walked through from origin to target."""
+        if not self._is_a(origin_id, "area") or not self._is_a(target_id, "area") or origin_id == target_id:
+            return ()
+
+        route, seen, active = [], set(), set()
+
+        def add(area_id):
+            if area_id not in seen:
+                seen.add(area_id)
+                route.append(area_id)
+
+        def visit(area_id):
+            if area_id in active:
+                return
+            active.add(area_id)
+
+            through_id = reached_through.get(area_id)
+            if (
+                through_id is not None
+                and through_id != origin_id
+                and not self.contains(through_id, origin_id)
+                and self._is_a(through_id, "area")
+            ):
+                visit(through_id)
+
+            for ancestor_id in reversed(self.chain(area_id)):
+                if (
+                    self._is_a(ancestor_id, "area")
+                    and ancestor_id != origin_id
+                    and not self.contains(ancestor_id, origin_id)
+                ):
+                    add(ancestor_id)
+            add(area_id)
+            active.remove(area_id)
+
+        visit(target_id)
+        return tuple(route)
+
     def descendants(self, entity_id) -> tuple[str, ...]:
         """Return each direct or indirect child once in breadth-first order."""
         found = []
