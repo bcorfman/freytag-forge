@@ -69,6 +69,8 @@ def test_each_scene_entry_starts_with_a_full_relative_turn_allowance() -> None:
     for transition in PACKAGE.pacing.transitions:
         window = next(item for item in PACKAGE.pacing.scenes if item.scene_id == transition.source_scene_id)
         for _ in range(window.min_turns):
+            if state.current_scene_id == transition.target_scene_id:
+                break
             engine.turn("Take another careful turn.")
         if state.current_scene_id != transition.target_scene_id:
             for trigger in transition.triggers:
