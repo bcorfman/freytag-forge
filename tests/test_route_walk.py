@@ -119,3 +119,9 @@ def test_a_go_command_in_the_finale_is_left_to_the_model() -> None:
     run_draft_line(state, "Go to the maintenance network.", fake)
 
     assert world_for(PACKAGE, state.facts).area("player") == before
+
+
+def test_only_the_last_two_scenes_opt_out_of_the_walk() -> None:
+    opted_out = {item.metadata.scene_id for item in PACKAGE.scenes if not item.metadata.route_walk}
+
+    assert opted_out == {"3B", "3C"}
