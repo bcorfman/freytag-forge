@@ -310,11 +310,22 @@ def _prepare_route_walk(
             if vehicle_id is not None and last_place == vehicle_id
             else _place_phrase(world, last_place)
         )
-        route_walk_instruction = (
-            f"{fixed_actor_name(setup_state, protagonist)} walked from {origin_phrase} "
-            f"to {destination_phrase} on this command. Show the walk and her arrival in the story text, "
-            "and do not say she was already there."
-        )
+        if vehicle_id is not None and last_place == vehicle_id:
+            seat_id = world.current_seat(protagonist)
+            seat_phrase = _place_phrase(world, seat_id) if seat_id is not None else world.name(vehicle_id)
+            if not seat_phrase.casefold().startswith(("the ", "a ", "an ")):
+                seat_phrase = f"the {seat_phrase}"
+            route_walk_instruction = (
+                f"{fixed_actor_name(setup_state, protagonist)} walked from {origin_phrase} to {destination_phrase} "
+                f"on this command and is now in {seat_phrase}. Show the walk and her getting in, "
+                "and do not say she was already there or that she gets out."
+            )
+        else:
+            route_walk_instruction = (
+                f"{fixed_actor_name(setup_state, protagonist)} walked from {origin_phrase} "
+                f"to {destination_phrase} on this command. Show the walk and her arrival in the story text, "
+                "and do not say she was already there."
+            )
 
     last_phrase = _place_phrase(world, last_place)
     if vehicle_id is not None and last_place == vehicle_id:
