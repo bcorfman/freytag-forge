@@ -1,0 +1,28 @@
+{
+  "run_name": "pr28d-vehicles",
+  "workdir": "/home/bcorfman/dev/ringer-work/pr28d-engine",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-middle",
+  "tasks": [
+    {
+      "key": "a-vehicles",
+      "task_type": "code-fix",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=high"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 3000,
+      "check_timeout_s": 1800,
+      "spec": "Your current working directory IS a git worktree of the freytag-forge repository. Edit files here directly and only here. Never git commit, never run `uv`, never call a model or the network, never pass --cov to pytest, never use repository indexing (codebase-memory-mcp is off); Serena read tools are fine, Serena write and onboarding tools are not used. FIRST run: [ -e .venv ] || ln -s \"$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd)/.venv\" .venv   (shared virtualenv only; do not edit it). Run tests as `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp .venv/bin/python -m pytest -q -p no:cacheprovider -n 5 <files>`. Leave changes uncommitted; the check exports the diff. Before finishing run `.venv/bin/python -m ruff check --fix` and `.venv/bin/python -m ruff format` on the changed .py files only. Do not edit anything under data/, docs/, scripts/, packages/ or .plans/. Do not edit the red test files named below; they define the behaviour.TASK walk-leaves-vehicles. The engine route walk added in `_prepare_route_walk` (storygame/runtime/draft_turn.py) now also fires for 'Go to the truck.' and similar, which breaks the existing automatic boarding: tests/test_draft_vehicle_seat.py::test_the_reply_says_she_is_in_the_drivers_seat, ::test_going_to_the_truck_from_indoors_seats_her and ::test_a_walk_to_the_truck_with_no_listed_move_is_added now fail with 'fake model called after the case entries' (the walk moved her into the truck, so the boarding step no longer applies and a repair is requested). Fix: `_prepare_route_walk` must do nothing (return the command unchanged and no sentence) when the target place is a vehicle (`world.is_a(target, 'vehicle')`) or has a vehicle among its ancestors (`world.chain(target)`), or when the protagonist's current place is a vehicle or inside one. Vehicle journeys stay with the existing boarding and model path. Do not change anything else. Keep the diff to a few lines.\n\nFiles you may change: storygame/runtime/draft_turn.py only. Do not edit any test. All tests in the regression list must pass. Do not touch data/ or snapshots. Do not run the whole suite. Do not index the repo.\n",
+      "check": "set -eo pipefail\nstart=$(date +%s)\nmkdir -p /home/bcorfman/dev/ringer-work/pr28d-engine/out\n[ -e .venv ] || ln -s \"$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd)/.venv\" .venv\ngit add -A\ngit diff --cached HEAD > /home/bcorfman/dev/ringer-work/pr28d-engine/out/a-vehicles.patch\nchanged=$(git diff --cached --name-only --diff-filter=ACMR HEAD)\ndeleted=$(git diff --cached --name-only --diff-filter=D HEAD)\n[ -z \"$deleted\" ] || { echo \"files were deleted: $deleted\"; exit 1; }\n[ -n \"$changed\" ] || { echo \"no changes made\"; exit 1; }\nfor f in $changed; do\n  case \"$f\" in\n    storygame/runtime/draft_turn.py) ;;\n    tests/test_route_walk.py) echo \"red test file must not be edited: $f\"; exit 1;;\n    tests/*.py) ;;\n    *) echo \"file not allowed: $f\"; exit 1;;\n  esac\ndone\ngit diff --cached HEAD --stat -- tests/test_route_walk.py | grep . && { echo \"red tests were edited\"; exit 1; }\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\npyfiles=$(git diff --cached --name-only --diff-filter=ACMR HEAD | grep '\\.py$')\n.venv/bin/python -m ruff format --check $pyfiles\n.venv/bin/python -m ruff check $pyfiles\n.venv/bin/python -m pytest -q -p no:cacheprovider -n 5 --tb=short -rs tests/test_route_walk.py > /home/bcorfman/dev/ringer-work/pr28d-engine/out/a-vehicles-new.txt 2>&1 || { tail -60 /home/bcorfman/dev/ringer-work/pr28d-engine/out/a-vehicles-new.txt; exit 1; }\ngrep -i \"skipped\" /home/bcorfman/dev/ringer-work/pr28d-engine/out/a-vehicles-new.txt && { echo \"a new test was skipped\"; exit 1; }\n.venv/bin/python -m pytest -q -p no:cacheprovider -n 5 --tb=short -rs tests/test_draft_vehicle_seat.py tests/test_route_walk.py tests/test_boarding_already_seated.py tests/test_draft_travel.py tests/test_draft_travel_repair.py tests/test_draft_route_return.py tests/test_draft_group_move.py tests/test_draft_missing_move.py tests/test_closed_place_travel.py tests/test_reply_move_then_act.py tests/test_1a_movement.py tests/test_1a_complete_fixes.py tests/test_1a_five_run_fixes.py tests/test_draft_short_move_repair.py tests/test_draft_place_move_repair.py tests/test_draft_repair.py tests/test_draft_finale_places.py > /home/bcorfman/dev/ringer-work/pr28d-engine/out/a-vehicles-reg.txt 2>&1 || { tail -80 /home/bcorfman/dev/ringer-work/pr28d-engine/out/a-vehicles-reg.txt; exit 1; }\nelapsed=$(( $(date +%s) - start ))\n[ \"$elapsed\" -le 1500 ] || { echo \"check took $elapsed s, budget 1500 s\"; exit 1; }\necho \"ok in $elapsed s\"\n",
+      "expect_files": [
+        "/home/bcorfman/dev/ringer-work/pr28d-engine/out/a-vehicles.patch"
+      ],
+      "verified": "Red tests pass, regression files pass, only allowed files changed, ruff clean."
+    }
+  ]
+}
