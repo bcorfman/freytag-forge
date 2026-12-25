@@ -28,3 +28,15 @@ def test_frank_is_still_called_out_to_from_the_kitchen() -> None:
 
     assert not model.log
     assert "could only call out" in result.published
+
+
+def test_the_missing_name_lookup_does_not_find_frank_elsewhere_from_the_side_yard() -> None:
+    from storygame.runtime.draft_names import elsewhere_entity
+
+    assert elsewhere_entity(_state(2, "side_yard"), "Frank") is None
+
+
+def test_the_missing_name_lookup_still_finds_frank_elsewhere_from_the_kitchen() -> None:
+    from storygame.runtime.draft_names import elsewhere_entity
+
+    assert elsewhere_entity(_state(2, "kitchen"), "Frank") == "neighbor"
