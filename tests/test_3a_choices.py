@@ -148,3 +148,25 @@ def test_listening_to_the_radio_teaches_the_word_that_wins_the_official() -> Non
     assert _has(state, "radio_loop_known")
     assert "through the wall" in text[5]
     assert _has(state, "official_believes")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Show the senior official my steel data case.",
+        "Show my data case to the senior official.",
+        "Show the official my data case.",
+    ],
+)
+def test_natural_ways_of_showing_the_data_case_win_the_official(command: str) -> None:
+    state, text = _play([command])
+
+    assert "keeping count" in text[0]
+    assert _has(state, "official_believes")
+
+
+def test_winning_the_official_is_followed_by_michelle_offering_the_radio() -> None:
+    state, text = _play([VOUCH, "Wait."])
+
+    assert "the word is yours to give" in text[1]
+    assert not _has(state, "detention_uprising_started")

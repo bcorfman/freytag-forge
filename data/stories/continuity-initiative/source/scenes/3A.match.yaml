@@ -313,6 +313,13 @@ claims:
       - his entry against window
       - $evidence_case.noun at window
       - his own entry from $evidence_case.noun
+      - senior official $evidence_case.noun
+      - official $evidence_case.noun
+      - $evidence_case.noun to official
+      - senior official steel $evidence_case.noun
+      - steel $evidence_case.noun to senior official
+      - steel $evidence_case.noun to official
+      - official steel $evidence_case.noun
     must_convey:
     - - keeping count
       - own entry
