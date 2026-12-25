@@ -364,7 +364,7 @@ def test_a_child_of_a_merged_ref_lands_inside_the_existing_thing():
     ]
     result = run_draft_line(
         state,
-        "Go to the front hall.",
+        "Look around the front hall.",
         FakeModel(
             [
                 {"kind": "draft", "piece": 1, "reply": reply(additions=additions)},

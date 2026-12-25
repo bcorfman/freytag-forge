@@ -40,7 +40,7 @@ from storygame.runtime.draft_records import (
     record_update,
     refusal,
 )
-from storygame.runtime.draft_repair import missing_player_named_name
+from storygame.runtime.draft_repair import go_command_target, missing_player_named_name
 from storygame.runtime.draft_reply import Change, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_review import review_payload
 from storygame.runtime.draft_route import return_to_route
@@ -557,7 +557,11 @@ def _early_stop(prepared, starting, base, raw, parsed, reply, fixed_told=frozens
             return DraftLineResult(
                 "", (clarify_failure(base, raw, parsed, reply.prose, "name_not_available", unavailable),)
             )
-        if answered_entity_id in {item[0] for item in options}:
+        option_ids = {item[0] for item in options}
+        if (
+            answered_entity_id in option_ids
+            or go_command_target(starting, prepared.request.payload["command"]) in option_ids
+        ):
             return DraftLineResult(
                 "", (clarify_failure(base, raw, parsed, reply.prose, "clarify_invalid", ["clarify"]),)
             )
