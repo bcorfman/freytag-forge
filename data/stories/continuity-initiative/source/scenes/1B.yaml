@@ -319,6 +319,11 @@ beats:
     when:
       theorist_identified: false
       bench_clues_recovered: true
+  - text: Boots pound up the service path. $theorist is already at the secured service gate, punching in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
+    verbatim: true
+    when:
+      theorist_identified: true
+      bench_clues_recovered: true
   - text: Boots pound up the service path. The man is suddenly at $player's elbow, nodding at the bench and then at the gate. He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
     verbatim: true
   delivers:
@@ -718,13 +723,42 @@ reveals:
       text: $theorist enters a code no civilian should know without a glance at the keypad, and it gets them clear toward the freight route. $player does not like how fast his fingers know it.
       earn_when: asks or tells $theorist to use the gate code or to open the gate
       draft_exact_handoff: true
-    r3:
-      realization_id: SL-1B-C-R3
+- id: sl_1b_i
+  storylet_id: SL-1B-I
+  title: The Gate Holds for the Bench
+  guidance:
+    pressure_role: 'Hold the secured service gate shut until the bench clues are in $player’s pocket, so nothing the bench holds is left behind.'
+    window:
+      earliest_turn: 0
+      target_turn: 3
+      latest_turn: 11
+    available_while:
+      theorist_identified: true
+      missing_may_be_alive: true
+      bench_clues_recovered: false
+    boundaries:
+    - theorist_history
+    - secret_system_selection_system
+    - secret_system_phase_two
+  from_outline:
+  - 1B.4
+  notes:
+    available_when: "- A tactical/emergency team has closed on $player and $theorist.\n- The secured maintenance route is relevant.\n- $theorist remains capable of helping."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Tactical/emergency patrol\n- Secured service gate"
+    dramatic_purpose: "- Turn escape pressure into character evidence.\n- Let $theorist solve an immediate problem in a way that creates a larger trust problem."
+    possible_realizations: "- $theorist opens a secured service gate without looking at its keypad.\n- $player notices how practiced $theorist is with the system.\n- $theorist minimizes the significance of his access.\n- The escape succeeds but the player can press him afterward."
+    effects: "- May increase immediate danger.\n- May leave $theorist more suspicious.\n- May set `theorist_retains_system_access`.\n- May establish `transport_route_identified` when $theorist’s retained access and the escape route make the physical removal route followable."
+    completion: '- $player and $theorist escape the immediate park pursuit.'
+    abort: '- The maintenance route is no longer relevant or the scene has advanced.'
+    protected_boundary: '- The access proves deeper involvement, not the exact nature of $theorist’s guilt.'
+  variants:
+    r1:
+      realization_id: SL-1B-I-R1
       intent: $theorist will not open the service gate until $player has recovered what $friend left under the bench.
       commits:
         gate_held_for_bench_1b: true
       helps_exit: []
-      claim_id: k_sl_1b_c_r3
+      claim_id: k_sl_1b_i_r1
       says: $theorist stops at the service gate and sends $player back to the bench first.
       entities:
       - theorist
@@ -746,13 +780,13 @@ reveals:
       text: $lines.gate_held_1b
       earn_when: follows $theorist toward the service gate, or tries to open or go through it, before the bench clues are found
       draft_exact_handoff: true
-    r4:
-      realization_id: SL-1B-C-R4
+    r2:
+      realization_id: SL-1B-I-R2
       intent: $theorist will not open the service gate until $player has recovered what $friend left under the bench.
       commits:
         gate_held_for_bench_1b: true
       helps_exit: []
-      claim_id: k_sl_1b_c_r4
+      claim_id: k_sl_1b_i_r2
       says: $theorist stops at the service gate and sends $player back to the bench first.
       entities:
       - theorist
@@ -1024,6 +1058,7 @@ order:
   - SL-1B-H
   - SL-1B-B
   - SL-1B-C
+  - SL-1B-I
   deliveries:
   - park_pursuit_resolved
   - transport_route_identified

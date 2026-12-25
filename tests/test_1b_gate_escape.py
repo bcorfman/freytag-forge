@@ -50,7 +50,7 @@ def _play(command: str, facts: tuple[str, ...], turn: int, storylet: str):
     state, engine = scene_engine(PACKAGE, "1B", true_facts=facts, turn_index=turn)
     state.active_event_ids.add(storylet)
     if "gate_held_for_bench_1b" in facts:
-        state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject="k_sl_1b_c_r3", value="true"))
+        state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject="k_sl_1b_i_r1", value="true"))
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": IGNORED}] * 3)
     result = run_draft_line(state, command, model, earlier=[], line_index=1)
     return state, engine, result
@@ -66,7 +66,7 @@ def _wait_text(facts: tuple[str, ...], turn: int) -> str:
 
 
 def test_the_gate_holds_until_the_bench_is_searched() -> None:
-    state, _engine, result = _play(GATE_CODE, NAMED, 5, "SL-1B-C")
+    state, _engine, result = _play(GATE_CODE, NAMED, 5, "SL-1B-I")
 
     assert "Not yet." in result.published
     assert _has(state, "gate_held_for_bench_1b")
@@ -75,7 +75,7 @@ def test_the_gate_holds_until_the_bench_is_searched() -> None:
 
 
 def test_following_him_to_the_gate_is_held_the_same_way() -> None:
-    state, _engine, result = _play(FOLLOW, NAMED, 5, "SL-1B-C")
+    state, _engine, result = _play(FOLLOW, NAMED, 5, "SL-1B-I")
 
     assert "Not yet." in result.published
     assert not _has(state, "park_pursuit_resolved")

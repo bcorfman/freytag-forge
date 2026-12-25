@@ -159,22 +159,25 @@ claims:
     - - cross to
       - go to
       - run to
+      - crawl to
       - reach
       - approach
       - hand
       - give
       - press
       - slip
-      - touch
-      - call to
+      - put
       - whisper to
-    - - woman
-      - hooded woman
-      - her
-      - captive
-      - ramp
-      - $friend
-      - $friend.nickname
+    - - hooded woman
+      - woman
+      - hooded woman and press watch into her hand
+      - hooded woman and give her watch
+      - watch into her hand
+      - watch into hooded woman's hand
+      - hooded woman watch
+      - her watch
+      - watch to hooded woman
+      - watch to her
     must_convey:
     - - watch
     - - hand
@@ -195,17 +198,19 @@ claims:
     aliases:
     - ask $theorist about the transfer route
     action_evidence:
-    - - ask
-      - talk to
-      - question
-      - open
-      - unlock
+    - - follow
+      - follow $theorist.first through
       - use
-      - follow
-    - - $theorist
-      - transfer route
+      - open
+      - ask $theorist.first about
+      - ask about
+    - - $theorist.first
       - service entrance
+      - transfer route
+      - route
       - $route_clue.noun
+      - $route_clue.noun on service entrance
+      - service entrance with $route_clue.noun
     must_convey:
     - - $theorist
       - $theorist's help

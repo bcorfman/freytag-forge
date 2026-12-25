@@ -101,6 +101,9 @@ claims:
       - put
       - cut to
       - switch to
+      - reply to
+      - respond to
+      - talk back to
     - - $antagonist.first's terrorist claim
       - terrorist claim
       - terrorist claims
@@ -163,6 +166,109 @@ claims:
       - the truth
       - $antagonist.first's claim
       - his claim
+      - $antagonist.first
+      - $antagonist.first on air
+      - him
+      - him on air
+    must_convey: []
+  k_sl_3c_a_r3:
+    aliases:
+    - truth no longer containable
+    action_evidence:
+    - - ask
+      - talk to
+      - answer
+      - respond
+      - reply
+      - counter
+      - challenge
+      - refute
+      - reject
+      - deny
+      - expose
+      - show
+      - display
+      - broadcast
+      - air
+      - play
+      - announce
+      - address
+      - confront
+      - rebut
+      - tell
+      - call
+      - put
+      - cut to
+      - switch to
+      - reply to
+      - respond to
+      - talk back to
+    - - $antagonist.first's terrorist claim
+      - terrorist claim
+      - terrorist claims
+      - terrorist charge
+      - terrorist charges
+      - terrorist label
+      - terrorist labels
+      - $antagonist.first's accusation
+      - $antagonist.first's accusations
+      - his accusation
+      - his accusations
+      - his terrorist claim
+      - his terrorist claims
+      - live revolts
+      - live revolt
+      - facility revolts
+      - facility revolt
+      - prison revolts
+      - prison revolt
+      - uprisings
+      - uprising
+      - live uprisings
+      - live uprising
+      - revolt footage
+      - uprising footage
+      - revolt images
+      - uprising images
+      - prisoner revolt
+      - prisoner revolts
+      - captive revolt
+      - captive revolts
+      - live feeds
+      - live feed
+      - revolts
+      - revolt
+      - riots
+      - riot
+      - the riots
+      - a liar
+      - is lying
+      - his lies
+      - $antagonist.first's lies
+      - $antagonist.first's claim
+      - his claim
+      - his recording
+      - the recording
+      - his loop
+      - the loop
+      - emergency statement
+      - his emergency statement
+      - his statement
+      - his voice
+      - my file
+      - my record
+      - retained record
+      - retained file
+      - RETAINED photograph
+      - photograph
+      - emergency statement
+      - the truth
+      - $antagonist.first's claim
+      - his claim
+      - $antagonist.first
+      - $antagonist.first on air
+      - him
+      - him on air
     must_convey: []
   k_sl_3c_b_r1:
     aliases:
@@ -617,7 +723,71 @@ claims:
       - my gate authorization on barrier controls
       - my gate authorization on barrier
       - my gate authorization on pump controls
+  k_sl_3c_j_r1:
+    aliases:
+    - evacuation route open
+    - evacuation complete
+    - barrier held
+    action_evidence:
+    - - restore
+      - hold
+      - brace
+      - close
+      - repair
+      - fix
+      - start
+      - activate
+      - use
+      - operate
+      - power
+      - power up
+      - turn on
+      - switch on
+      - restart
+      - run
+      - restore power to
+      - reach
+    - - pumps
+      - drainage pumps
+      - drainage pump controls
+      - pump controls
+      - watertight barrier
+      - barrier
+      - maintenance pumps
+      - pump
+      - drainage pump
+      - watertight door
+      - barrier controls
+      - maintenance pump controls
+      - maintenance pumps with authorization
+      - maintenance pumps with my authorization
+      - drainage pumps with my authorization
+      - pumps with my authorization
+      - barrier with my authorization
+      - my gate authorization on barrier controls
+      - my gate authorization on barrier
+      - my gate authorization on pump controls
   k_sl_3c_c_r2:
+    aliases:
+    - evacuation route open
+    - evacuation complete
+    - captives out costly
+    - lower levels lost
+    action_evidence:
+    - - give up
+      - abandon
+      - sacrifice
+      - flood
+      - seal
+      - let go
+      - give
+      - release
+      - accept
+    - - lower levels
+      - lower level
+      - detention levels
+      - detention level
+  k_sl_3c_j_r2:
     aliases:
     - evacuation route open
     - evacuation complete

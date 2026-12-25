@@ -31,7 +31,8 @@
   },
   "runtime": {
     "active_event_ids": [
-      "SL-3C-A"
+      "SL-3C-A",
+      "SL-3C-J"
     ],
     "cue_stages": [],
     "current_scene_id": "3C",
