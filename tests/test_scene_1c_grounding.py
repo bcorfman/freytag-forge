@@ -126,7 +126,7 @@ def test_scene_1c_withdrawal_reaches_2a_without_supported_advantage() -> None:
     for fact_id in ("facility_proof", "captives_confirmed_alive"):
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
 
-    for _ in range(7):
+    for _ in range(8):
         _neutral_turn(state)
     assert state.current_scene_id == "2A"
     assert "facility_infiltration_needed" in {

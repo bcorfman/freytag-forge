@@ -86,15 +86,15 @@ def test_staller_gets_miss_nudge_withdrawal_and_clean_no_advantage_handoff() -> 
     state = _state()
     engine = RuntimeEngine(state, _provider)
     responses = []
-    for _ in range(7):
+    for _ in range(8):
         responses.append(engine.turn("Inspect the loading docks for a safe route."))
 
     by_turn = {
         index: tuple(segment.text for segment in response.segments) for index, response in enumerate(responses, 1)
     }
-    assert MISS in by_turn[5]
-    assert by_turn[6].count(NUDGE) == 1
-    assert WITHDRAWAL in by_turn[7]
+    assert MISS in by_turn[6]
+    assert by_turn[7].count(NUDGE) == 1
+    assert WITHDRAWAL in by_turn[8]
     assert state.current_scene_id == "2A"
     assert not {
         "service_level_access_known",
@@ -105,14 +105,14 @@ def test_staller_gets_miss_nudge_withdrawal_and_clean_no_advantage_handoff() -> 
     assert {"facility_proof", "captives_confirmed_alive"} <= _facts(state)
     all_text = " ".join(text for texts in by_turn.values() for text in texts)
     assert not any(fallback in all_text for fallback in ADVANTAGE_FALLBACKS)
-    assert by_turn[7] == _withdrawal_segments(state)
-    assert by_turn[7].count(WITHDRAWAL) == 1
+    assert by_turn[8] == _withdrawal_segments(state)
+    assert by_turn[8].count(WITHDRAWAL) == 1
 
 
 def test_stall_exit_resume_preserves_action_complication_bridge_and_entry(monkeypatch: pytest.MonkeyPatch) -> None:
     state = _state()
     engine = RuntimeEngine(state, _provider)
-    for _ in range(6):
+    for _ in range(7):
         engine.turn("Inspect the loading docks for a safe route.")
 
     monkeypatch.setattr(engine.validator, "validate", lambda *_args: ("forced_dependency",))
@@ -126,34 +126,34 @@ def test_stall_exit_resume_preserves_action_complication_bridge_and_entry(monkey
     assert state.current_scene_id == "2A"
 
 
-@pytest.mark.parametrize("recovery_turn", [6, 7])
+@pytest.mark.parametrize("recovery_turn", [7, 8])
 def test_recovery_on_deadline_turn_prevents_nudge_or_withdrawal(recovery_turn: int) -> None:
     state = _state()
     engine = RuntimeEngine(state, _provider)
     responses = []
-    for _ in range(5):
+    for _ in range(6):
         responses.append(engine.turn("Inspect the loading docks for a safe route."))
-    for _ in range(5, recovery_turn - 1):
+    for _ in range(6, recovery_turn - 1):
         responses.append(engine.turn("Inspect the loading docks for a safe route."))
     recovery = RuntimeEngine(state, _recovery_provider).turn(sw("Follow $theorist.first through the service entrance."))
     responses.append(recovery)
 
     texts = [segment.text for response in responses for segment in response.segments]
     assert state.current_scene_id == "2A"
-    assert texts.count(NUDGE) == (0 if recovery_turn == 6 else 1)
+    assert texts.count(NUDGE) == (0 if recovery_turn == 7 else 1)
     assert WITHDRAWAL not in texts
     assert "facility_infiltration_needed" in _facts(state)
     assert "terminal_sweep_closing" in _facts(state)
 
 
-@pytest.mark.parametrize("save_turn", [5, 6])
+@pytest.mark.parametrize("save_turn", [6, 7])
 def test_save_load_after_miss_and_nudge_preserves_stall_exit(save_turn: int) -> None:
     original = _state()
     _run_to_turn(original, save_turn)
     saved = RuntimeSnapshot.model_validate_json(original.snapshot().model_dump_json())
     restored = _state()
     restored.restore_snapshot(saved)
-    texts = _run_to_turn(restored, 7)
+    texts = _run_to_turn(restored, 8)
     assert WITHDRAWAL in texts
     assert restored.current_scene_id == "2A"
 

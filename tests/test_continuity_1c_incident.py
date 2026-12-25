@@ -185,7 +185,7 @@ def test_recovery_requires_missed_window_and_completes_scene() -> None:
 
     state = _state()
     engine = RuntimeEngine(state, _provider())
-    for _ in range(5):
+    for _ in range(6):
         engine.turn("Inspect the terminal for signs of activity.")
     RuntimeEngine(state, recovery).turn("Follow Brandon through the service entrance.")
 
