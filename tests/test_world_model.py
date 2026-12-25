@@ -320,6 +320,7 @@ def test_shipped_package_declares_expected_world_effects() -> None:
         "relay_open",
         "executive_office_reached",
         "military_override_codes_available",
+        "authorization_kept_3a",
         "case_taken",
         "route_plan_ready",
         "case_handed_over",
