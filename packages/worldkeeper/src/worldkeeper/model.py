@@ -1518,6 +1518,27 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             or (self.is_visible(entity_id) and (anchor in self.chain(entity_id) or self.holder(entity_id) == holder_id))
         )
 
+    def out_of_reach_from_seat(self, seat_id, holder_id) -> tuple[str, ...]:
+        """Return visible non-place entities in the holder's area outside seat reach."""
+        anchor = self.seat_anchor(seat_id)
+        holder_area = self.area(holder_id)
+        if anchor is None or holder_area is None:
+            return ()
+        reachable = set(self.reachable_from_seat(seat_id, holder_id))
+        return tuple(
+            entity_id
+            for entity_id in self.entity_ids()
+            if entity_id not in reachable
+            and entity_id not in {holder_id, seat_id}
+            and self.is_visible(entity_id)
+            and self.area(entity_id) == holder_area
+            and not self.is_a(entity_id, "place")
+            and not self.is_a(entity_id, "area")
+            and anchor not in self.chain(entity_id)
+            and entity_id != anchor
+            and self.holder(entity_id) != holder_id
+        )
+
     def takeable_items(
         self, item_ids: Iterable[str], protagonist_id, fixed_ids: Collection[str] = ()
     ) -> tuple[str, ...]:
