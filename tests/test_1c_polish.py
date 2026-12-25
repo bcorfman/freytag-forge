@@ -42,7 +42,9 @@ def test_the_van_brings_the_captives_guards_numbers_and_van_to_the_docks() -> No
 
     assert [thing for thing in RAMP_THINGS if not _on_the_docks(world, thing)] == []
     assert "dock_ramp" in world.chain("captives")
-    assert "waiting her turn to go down" in SCENE["facts"]["captives_confirmed_alive"]["on_assert"][2]["text"]
+    moves = SCENE["facts"]["captives_confirmed_alive"]["on_assert"]
+    woman = next(move for move in moves if move["move"] == "hooded_woman")
+    assert "waiting her turn to go down" in woman["text"]
 
 
 def test_the_hooded_woman_goes_down_only_when_the_door_shuts() -> None:
