@@ -76,6 +76,7 @@
       "patrol_leaves_1a",
       "patrol_returns_1a",
       "player_steadies_1a",
+      "radio_offer_3a",
       "relay_aftermath_radio_3b",
       "relay_aftermath_water_3b",
       "relay_power_3b",
@@ -558,6 +559,12 @@
     {
       "object": null,
       "predicate": "purge_clock_started",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "radio_offer_shown",
       "subject": "story",
       "value": "true"
     },

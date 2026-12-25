@@ -64,3 +64,8 @@ None so far.
 
 Scene 3A, "Listen to the radio" (SL-3A-G) is now authored text instead of model narration, because the model improvised the message on staging and the word path could not be reached.
 New text: "Kristin tunes in to the stolen radio. It is the same calm message, looped. Michelle's code words ride inside it and change one word. The captives know it by heart, and the guards no longer hear it. Michelle says that when it stops, everyone will know."
+
+## 3A radio offer after the official is won (2026-12-25, blind-player fix)
+
+New beat, 3A, first quiet turn after Kristin holds the authorization and before the count: "Michelle holds the stolen radio out between them, her thumb off the key. "You have the paper," she says. "Whatever else you mean to try first, the word is yours to give.""
+Why: both blind players won the official, then spent four turns trying the authorization on the door reader instead of giving the signal.
