@@ -282,7 +282,54 @@ def test_spending_the_authorization_on_a_door_is_refused_by_brandon_not_improvis
 
 @pytest.mark.parametrize("command", ["Inspect the stolen radio.", "Look at the stolen radio.", "Tune in to the radio."])
 def test_looking_closely_at_the_radio_teaches_the_loop(command: str) -> None:
-    state, text = _play([command])
+    state, text = _play(["Talk to Michelle.", command], facts=())
 
-    assert "same calm message" in text[0]
+    assert "same calm message" in text[1]
     assert _has(state, "radio_loop_known")
+
+
+@pytest.mark.parametrize("command", ["Free the captives.", "Open the detention cells.", "Release the prisoners."])
+def test_freeing_the_captives_before_reaching_michelle_plays_the_real_reunion(command: str) -> None:
+    state, text = _play([command], facts=())
+
+    assert "joins Michelle beside the captives" in text[0]
+    assert _has(state, "friend_reached")
+
+
+def test_michelle_offers_the_radio_only_after_she_has_been_reached() -> None:
+    state, text = _play(["Show my data case to the captive official.", "Wait."], facts=())
+
+    assert not any("thumb off the key" in line for line in text)
+
+    _, text = _play(["Talk to Michelle.", "Show my data case to the captive official.", "Wait."], facts=())
+
+    assert any("thumb off the key" in line for line in text)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Use my authorization on the emergency surface gates.",
+        "Take my authorization to the emergency surface gates.",
+        "Carry my authorization to the emergency surface gates.",
+        "Show my authorization to the armored team.",
+        "Present my emergency-gate authorization to the surface gate reader.",
+    ],
+)
+def test_carrying_the_authorization_to_the_gates_before_the_signal_is_answered_in_the_story(command: str) -> None:
+    state, text = _play([VOUCH, command])
+
+    assert "The word first" in text[1]
+    assert state.current_scene_id == "3A"
+    assert not _has(state, "detention_uprising_started")
+
+
+@pytest.mark.parametrize(
+    "command",
+    ["Follow the senior official up the stairs.", "Follow the senior official to the surface gate."],
+)
+def test_following_the_freed_official_before_the_signal_is_answered_in_the_story(command: str) -> None:
+    state, text = _play([VOUCH, OPEN, command])
+
+    assert "Not without the word" in text[2]
+    assert state.current_scene_id == "3A"

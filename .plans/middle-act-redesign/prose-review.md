@@ -80,3 +80,12 @@ Why: a blind player who called for the signal before walking to Michelle got mod
 
 New line, Scene 3A (SL-3A-P), when Kristin tries to use the one-use authorization on a door or reader: "Brandon stops Kristin with two fingers on the paper before it reaches the reader. "That opens the surface gates, once," he says. "Do not spend it on a door. I can do the door.""
 Why: on staging the model invented the paper opening the detention door, which contradicted later text in 3B and 3C. The senior official can also now be called "the grey-haired man" or "grey-haired captive" (his own description), so those commands reach his authored lines.
+
+## 3A the word comes first (2026-12-25, Opus finding from blind runs 6 and 7)
+
+Scene 3A, three new authored lines (SL-3A-P) and one changed line:
+- Carrying or showing the authorization to the gates or the armed guards before the signal. Brandon: "The gates are at the top of every stair they still hold," he says. "The word first. Then we carry that paper up together."
+- Following the freed senior official up the stairs before the signal. The official: "Not without the word," he says. "Up there they are waiting for one man. I would rather they met a crowd."
+- Michelle's radio offer, changed: "You have the paper," she says. "The word goes first, and the paper goes up with us. Whatever else you mean to try before then, the word is yours to give."
+- "Free the captives", "Open the detention cells" and "Release the prisoners" now play the real reunion with Michelle (the embrace, the tag) instead of model text. Michelle's radio offer and "the authorization stays" line now wait until she has been reached.
+Why: blind players won the official then tried to walk the paper to the gates; Michelle acted before the player had met her.

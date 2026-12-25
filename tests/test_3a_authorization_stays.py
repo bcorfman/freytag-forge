@@ -21,6 +21,7 @@ LINE = "pushes it back into Kristin's hand"
 
 def _hand_over(command: str, *, holds_codes: bool = True, moves: bool = True):
     state = state_from_snapshot(PACKAGE, load_entry_snapshot(STORY, "3A"), STORY)
+    state.facts.assert_fact(Fact(predicate="friend_reached", subject="story", value="true"))
     if holds_codes:
         state.facts.assert_fact(Fact(predicate="military_override_codes_available", subject="story", value="true"))
         assert not apply_world_effects(PACKAGE, state.facts)

@@ -29,6 +29,10 @@ claims:
       - speak to
       - go to
       - call to
+      - open
+      - release
+      - unlock
+      - let out
     - - $friend
       - $friend's voice
       - radio voice
@@ -46,6 +50,11 @@ claims:
       - prisoner escape
       - the prisoner escape
       - detention block
+      - detention cells
+      - cells
+      - holding cells
+      - cell doors
+      - the detention cells
     must_convey: []
   k_sl_3a_a_r2:
     aliases:
@@ -965,6 +974,247 @@ claims:
       - folded paper into door
       - folded paper through reader
       - folded paper through door
+    must_convey: []
+    leak_terms: []
+  k_sl_3a_p_r2:
+    aliases:
+    - signal comes before the authorization is carried up
+    action_evidence:
+    - - use
+      - take
+      - carry
+      - present
+      - show
+      - bring
+      - hold up
+      - offer
+    - - authorization on emergency surface gates
+      - authorization on surface gates
+      - authorization on surface gate
+      - authorization on emergency gates
+      - authorization to emergency surface gates
+      - authorization to surface gates
+      - authorization to surface gate
+      - authorization to emergency gates
+      - authorization at emergency surface gates
+      - authorization at surface gates
+      - authorization at surface gate
+      - authorization to gates
+      - authorization to gate reader
+      - authorization to surface gate reader
+      - authorization at gate reader
+      - authorization at surface gate reader
+      - authorization on gate reader
+      - authorization on surface gate reader
+      - authorization to armored team
+      - authorization to armored teams
+      - authorization to guards
+      - authorization to guard
+      - authorization up to surface gates
+      - authorization up to emergency surface gates
+      - one use authorization on emergency surface gates
+      - one use authorization on surface gates
+      - one use authorization on surface gate
+      - one use authorization on emergency gates
+      - one use authorization to emergency surface gates
+      - one use authorization to surface gates
+      - one use authorization to surface gate
+      - one use authorization to emergency gates
+      - one use authorization at emergency surface gates
+      - one use authorization at surface gates
+      - one use authorization at surface gate
+      - one use authorization to gates
+      - one use authorization to gate reader
+      - one use authorization to surface gate reader
+      - one use authorization at gate reader
+      - one use authorization at surface gate reader
+      - one use authorization on gate reader
+      - one use authorization on surface gate reader
+      - one use authorization to armored team
+      - one use authorization to armored teams
+      - one use authorization to guards
+      - one use authorization to guard
+      - one use authorization up to surface gates
+      - one use authorization up to emergency surface gates
+      - emergency gate authorization on emergency surface gates
+      - emergency gate authorization on surface gates
+      - emergency gate authorization on surface gate
+      - emergency gate authorization on emergency gates
+      - emergency gate authorization to emergency surface gates
+      - emergency gate authorization to surface gates
+      - emergency gate authorization to surface gate
+      - emergency gate authorization to emergency gates
+      - emergency gate authorization at emergency surface gates
+      - emergency gate authorization at surface gates
+      - emergency gate authorization at surface gate
+      - emergency gate authorization to gates
+      - emergency gate authorization to gate reader
+      - emergency gate authorization to surface gate reader
+      - emergency gate authorization at gate reader
+      - emergency gate authorization at surface gate reader
+      - emergency gate authorization on gate reader
+      - emergency gate authorization on surface gate reader
+      - emergency gate authorization to armored team
+      - emergency gate authorization to armored teams
+      - emergency gate authorization to guards
+      - emergency gate authorization to guard
+      - emergency gate authorization up to surface gates
+      - emergency gate authorization up to emergency surface gates
+      - emergency surface gate authorization on emergency surface gates
+      - emergency surface gate authorization on surface gates
+      - emergency surface gate authorization on surface gate
+      - emergency surface gate authorization on emergency gates
+      - emergency surface gate authorization to emergency surface gates
+      - emergency surface gate authorization to surface gates
+      - emergency surface gate authorization to surface gate
+      - emergency surface gate authorization to emergency gates
+      - emergency surface gate authorization at emergency surface gates
+      - emergency surface gate authorization at surface gates
+      - emergency surface gate authorization at surface gate
+      - emergency surface gate authorization to gates
+      - emergency surface gate authorization to gate reader
+      - emergency surface gate authorization to surface gate reader
+      - emergency surface gate authorization at gate reader
+      - emergency surface gate authorization at surface gate reader
+      - emergency surface gate authorization on gate reader
+      - emergency surface gate authorization on surface gate reader
+      - emergency surface gate authorization to armored team
+      - emergency surface gate authorization to armored teams
+      - emergency surface gate authorization to guards
+      - emergency surface gate authorization to guard
+      - emergency surface gate authorization up to surface gates
+      - emergency surface gate authorization up to emergency surface gates
+      - surface gate authorization on emergency surface gates
+      - surface gate authorization on surface gates
+      - surface gate authorization on surface gate
+      - surface gate authorization on emergency gates
+      - surface gate authorization to emergency surface gates
+      - surface gate authorization to surface gates
+      - surface gate authorization to surface gate
+      - surface gate authorization to emergency gates
+      - surface gate authorization at emergency surface gates
+      - surface gate authorization at surface gates
+      - surface gate authorization at surface gate
+      - surface gate authorization to gates
+      - surface gate authorization to gate reader
+      - surface gate authorization to surface gate reader
+      - surface gate authorization at gate reader
+      - surface gate authorization at surface gate reader
+      - surface gate authorization on gate reader
+      - surface gate authorization on surface gate reader
+      - surface gate authorization to armored team
+      - surface gate authorization to armored teams
+      - surface gate authorization to guards
+      - surface gate authorization to guard
+      - surface gate authorization up to surface gates
+      - surface gate authorization up to emergency surface gates
+      - gate authorization on emergency surface gates
+      - gate authorization on surface gates
+      - gate authorization on surface gate
+      - gate authorization on emergency gates
+      - gate authorization to emergency surface gates
+      - gate authorization to surface gates
+      - gate authorization to surface gate
+      - gate authorization to emergency gates
+      - gate authorization at emergency surface gates
+      - gate authorization at surface gates
+      - gate authorization at surface gate
+      - gate authorization to gates
+      - gate authorization to gate reader
+      - gate authorization to surface gate reader
+      - gate authorization at gate reader
+      - gate authorization at surface gate reader
+      - gate authorization on gate reader
+      - gate authorization on surface gate reader
+      - gate authorization to armored team
+      - gate authorization to armored teams
+      - gate authorization to guards
+      - gate authorization to guard
+      - gate authorization up to surface gates
+      - gate authorization up to emergency surface gates
+      - paper on emergency surface gates
+      - paper on surface gates
+      - paper on surface gate
+      - paper on emergency gates
+      - paper to emergency surface gates
+      - paper to surface gates
+      - paper to surface gate
+      - paper to emergency gates
+      - paper at emergency surface gates
+      - paper at surface gates
+      - paper at surface gate
+      - paper to gates
+      - paper to gate reader
+      - paper to surface gate reader
+      - paper at gate reader
+      - paper at surface gate reader
+      - paper on gate reader
+      - paper on surface gate reader
+      - paper to armored team
+      - paper to armored teams
+      - paper to guards
+      - paper to guard
+      - paper up to surface gates
+      - paper up to emergency surface gates
+    must_convey: []
+    leak_terms: []
+  k_sl_3a_p_r3:
+    aliases:
+    - freed official waits for the word
+    action_evidence:
+    - - follow
+      - accompany
+      - escort
+      - go with
+      - go after
+    - - senior official
+      - senior official up stairs
+      - senior official to surface gate
+      - senior official to surface gates
+      - senior official to stairs
+      - senior official out
+      - senior official upstairs
+      - senior official up
+      - captive official
+      - captive official up stairs
+      - captive official to surface gate
+      - captive official to surface gates
+      - captive official to stairs
+      - captive official out
+      - captive official upstairs
+      - captive official up
+      - grey haired man
+      - grey haired man up stairs
+      - grey haired man to surface gate
+      - grey haired man to surface gates
+      - grey haired man to stairs
+      - grey haired man out
+      - grey haired man upstairs
+      - grey haired man up
+      - grey haired captive
+      - grey haired captive up stairs
+      - grey haired captive to surface gate
+      - grey haired captive to surface gates
+      - grey haired captive to stairs
+      - grey haired captive out
+      - grey haired captive upstairs
+      - grey haired captive up
+      - official
+      - official up stairs
+      - official to surface gate
+      - official to surface gates
+      - official to stairs
+      - official out
+      - official upstairs
+      - official up
+      - him
+      - him up stairs
+      - him to surface gate
+      - him to surface gates
+      - him to stairs
+      - him out
+      - him upstairs
+      - him up
     must_convey: []
     leak_terms: []
 deliveries:
