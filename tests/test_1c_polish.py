@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from storygame.runtime.candidate_matcher import ActionEvidenceCandidate, uniquely_matched_candidate
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
@@ -77,3 +78,41 @@ def test_the_wait_path_withdraws_a_turn_sooner() -> None:
     beat = next(item for item in SCENE["beats"] if item["id"] == "transfer_withdrawal_1c")
 
     assert beat["at_turn"] == 7
+
+
+PRE_VAN_COMMANDS = (
+    "Study the van and the captives on the ramp.",
+    "Watch the prisoners on the dock ramp.",
+    "Observe the van.",
+    "Inspect the loading docks.",
+)
+
+
+def test_commands_about_the_van_before_it_arrives_reach_the_facility_proof_line() -> None:
+    item = PACKAGE.knowledge_indexes.by_id["k_sl_1c_a_r1"]
+    candidate = ActionEvidenceCandidate(id=item.id, required_groups=item.action_evidence)
+
+    for command in PRE_VAN_COMMANDS:
+        assert uniquely_matched_candidate(command, (candidate,)) is candidate, command
+
+
+def test_the_facility_proof_line_is_authored_only() -> None:
+    storylet = next(item for item in SCENE["reveals"] if item["storylet_id"] == "SL-1C-A")
+    variant = storylet["variants"]["r1"]
+
+    assert variant["draft_exact_handoff"] is True
+    assert variant["authored_only"] is True
+
+
+def test_the_wait_path_withdrawal_and_the_2a_opening_share_one_turn() -> None:
+    from storygame.runtime.engine import RuntimeEngine
+    from tests.test_1c_stall_exit import _provider, _state
+
+    state = _state()
+    engine = RuntimeEngine(state, _provider)
+    turns = [[s.text for s in engine.turn("Inspect the loading docks for a safe route.").segments] for _ in range(7)]
+    everything = " ".join(text for turn in turns for text in turn)
+
+    assert state.current_scene_id == "2A"
+    assert any("We are leaving. Now" in text for text in turns[6])
+    assert everything.count("We are leaving. Now") == 1
