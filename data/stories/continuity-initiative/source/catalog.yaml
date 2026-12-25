@@ -227,6 +227,11 @@ characters:
     - man behind the window
     - man at the window
     - official at the window
+    - grey-haired man
+    - grey-haired captive
+    - grey-haired official
+    - captive official
+    - imprisoned man
     narrator_bio: A senior government official whom $antagonist.first has publicly blamed for the catastrophe. He is exhausted and observant.
   officer:
     name: Officer Reyes

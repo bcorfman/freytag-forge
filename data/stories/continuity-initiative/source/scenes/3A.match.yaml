@@ -220,6 +220,11 @@ claims:
       - check
       - examine
       - trace
+      - inspect
+      - look at
+      - tune in
+      - tune in to
+      - turn on
     - - $secret_channel.noun
       - the $secret_channel.noun
       - radio
@@ -324,6 +329,69 @@ claims:
       - captive official $evidence_case.noun
       - $evidence_case.noun to imprisoned senior official
       - steel $evidence_case.noun to captive official
+      - grey haired man $evidence_case.noun
+      - $evidence_case.noun to grey haired man
+      - steel $evidence_case.noun to grey haired man
+      - grey haired man steel $evidence_case.noun
+      - $evidence_case.noun for grey haired man
+      - his entry to grey haired man
+      - his own entry to grey haired man
+      - grey haired captive $evidence_case.noun
+      - $evidence_case.noun to grey haired captive
+      - steel $evidence_case.noun to grey haired captive
+      - grey haired captive steel $evidence_case.noun
+      - $evidence_case.noun for grey haired captive
+      - his entry to grey haired captive
+      - his own entry to grey haired captive
+      - grey haired official $evidence_case.noun
+      - $evidence_case.noun to grey haired official
+      - steel $evidence_case.noun to grey haired official
+      - grey haired official steel $evidence_case.noun
+      - $evidence_case.noun for grey haired official
+      - his entry to grey haired official
+      - his own entry to grey haired official
+      - grey haired prisoner $evidence_case.noun
+      - $evidence_case.noun to grey haired prisoner
+      - steel $evidence_case.noun to grey haired prisoner
+      - grey haired prisoner steel $evidence_case.noun
+      - $evidence_case.noun for grey haired prisoner
+      - his entry to grey haired prisoner
+      - his own entry to grey haired prisoner
+      - imprisoned man $evidence_case.noun
+      - $evidence_case.noun to imprisoned man
+      - steel $evidence_case.noun to imprisoned man
+      - imprisoned man steel $evidence_case.noun
+      - $evidence_case.noun for imprisoned man
+      - his entry to imprisoned man
+      - his own entry to imprisoned man
+      - man in treatment wing $evidence_case.noun
+      - $evidence_case.noun to man in treatment wing
+      - steel $evidence_case.noun to man in treatment wing
+      - man in treatment wing steel $evidence_case.noun
+      - $evidence_case.noun for man in treatment wing
+      - his entry to man in treatment wing
+      - his own entry to man in treatment wing
+      - captive in treatment wing $evidence_case.noun
+      - $evidence_case.noun to captive in treatment wing
+      - steel $evidence_case.noun to captive in treatment wing
+      - captive in treatment wing steel $evidence_case.noun
+      - $evidence_case.noun for captive in treatment wing
+      - his entry to captive in treatment wing
+      - his own entry to captive in treatment wing
+      - man behind glass $evidence_case.noun
+      - $evidence_case.noun to man behind glass
+      - steel $evidence_case.noun to man behind glass
+      - man behind glass steel $evidence_case.noun
+      - $evidence_case.noun for man behind glass
+      - his entry to man behind glass
+      - his own entry to man behind glass
+      - man behind window $evidence_case.noun
+      - $evidence_case.noun to man behind window
+      - steel $evidence_case.noun to man behind window
+      - man behind window steel $evidence_case.noun
+      - $evidence_case.noun for man behind window
+      - his entry to man behind window
+      - his own entry to man behind window
     must_convey:
     - - keeping count
       - own entry
@@ -589,6 +657,105 @@ claims:
       - official for his authorization code
       - senior official for surface gate codes
       - imprisoned senior official for authorization
+      - grey haired man
+      - grey haired man for surface gate authorization
+      - grey haired man for authorization
+      - grey haired man about surface gate authorization
+      - grey haired man about authorization
+      - grey haired man for authorization code
+      - grey haired man for gate codes
+      - surface gate authorization from grey haired man
+      - authorization from grey haired man
+      - to grey haired man
+      - with grey haired man
+      - grey haired captive
+      - grey haired captive for surface gate authorization
+      - grey haired captive for authorization
+      - grey haired captive about surface gate authorization
+      - grey haired captive about authorization
+      - grey haired captive for authorization code
+      - grey haired captive for gate codes
+      - surface gate authorization from grey haired captive
+      - authorization from grey haired captive
+      - to grey haired captive
+      - with grey haired captive
+      - grey haired official
+      - grey haired official for surface gate authorization
+      - grey haired official for authorization
+      - grey haired official about surface gate authorization
+      - grey haired official about authorization
+      - grey haired official for authorization code
+      - grey haired official for gate codes
+      - surface gate authorization from grey haired official
+      - authorization from grey haired official
+      - to grey haired official
+      - with grey haired official
+      - grey haired prisoner
+      - grey haired prisoner for surface gate authorization
+      - grey haired prisoner for authorization
+      - grey haired prisoner about surface gate authorization
+      - grey haired prisoner about authorization
+      - grey haired prisoner for authorization code
+      - grey haired prisoner for gate codes
+      - surface gate authorization from grey haired prisoner
+      - authorization from grey haired prisoner
+      - to grey haired prisoner
+      - with grey haired prisoner
+      - imprisoned man
+      - imprisoned man for surface gate authorization
+      - imprisoned man for authorization
+      - imprisoned man about surface gate authorization
+      - imprisoned man about authorization
+      - imprisoned man for authorization code
+      - imprisoned man for gate codes
+      - surface gate authorization from imprisoned man
+      - authorization from imprisoned man
+      - to imprisoned man
+      - with imprisoned man
+      - man in treatment wing
+      - man in treatment wing for surface gate authorization
+      - man in treatment wing for authorization
+      - man in treatment wing about surface gate authorization
+      - man in treatment wing about authorization
+      - man in treatment wing for authorization code
+      - man in treatment wing for gate codes
+      - surface gate authorization from man in treatment wing
+      - authorization from man in treatment wing
+      - to man in treatment wing
+      - with man in treatment wing
+      - captive in treatment wing
+      - captive in treatment wing for surface gate authorization
+      - captive in treatment wing for authorization
+      - captive in treatment wing about surface gate authorization
+      - captive in treatment wing about authorization
+      - captive in treatment wing for authorization code
+      - captive in treatment wing for gate codes
+      - surface gate authorization from captive in treatment wing
+      - authorization from captive in treatment wing
+      - to captive in treatment wing
+      - with captive in treatment wing
+      - man behind glass
+      - man behind glass for surface gate authorization
+      - man behind glass for authorization
+      - man behind glass about surface gate authorization
+      - man behind glass about authorization
+      - man behind glass for authorization code
+      - man behind glass for gate codes
+      - surface gate authorization from man behind glass
+      - authorization from man behind glass
+      - to man behind glass
+      - with man behind glass
+      - man behind window
+      - man behind window for surface gate authorization
+      - man behind window for authorization
+      - man behind window about surface gate authorization
+      - man behind window about authorization
+      - man behind window for authorization code
+      - man behind window for gate codes
+      - surface gate authorization from man behind window
+      - authorization from man behind window
+      - to man behind window
+      - with man behind window
     must_convey: []
     leak_terms: []
   k_sl_3a_m_r2:
@@ -617,6 +784,187 @@ claims:
       - word on radio
       - uprising
       - revolt
+    must_convey: []
+    leak_terms: []
+  k_sl_3a_p_r1:
+    aliases:
+    - authorization not spent on a door
+    action_evidence:
+    - - use
+      - insert
+      - swipe
+      - present
+      - try
+      - feed
+      - scan
+    - - authorization on treatment wing door
+      - authorization on treatment wing reader
+      - authorization on door
+      - authorization on reader
+      - authorization on door reader
+      - authorization on treatment wing door reader
+      - authorization at reader
+      - authorization at door reader
+      - authorization at treatment wing reader
+      - authorization in reader
+      - authorization in treatment wing reader
+      - authorization on detention block reader
+      - authorization at detention block reader
+      - authorization on checkpoint reader
+      - authorization at checkpoint reader
+      - authorization on detention cells
+      - authorization on cells
+      - authorization to open detention cells
+      - authorization to open treatment wing door
+      - authorization to open door
+      - one use authorization on treatment wing door
+      - one use authorization on treatment wing reader
+      - one use authorization on door
+      - one use authorization on reader
+      - one use authorization on door reader
+      - one use authorization on treatment wing door reader
+      - one use authorization at reader
+      - one use authorization at door reader
+      - one use authorization at treatment wing reader
+      - one use authorization in reader
+      - one use authorization in treatment wing reader
+      - one use authorization on detention block reader
+      - one use authorization at detention block reader
+      - one use authorization on checkpoint reader
+      - one use authorization at checkpoint reader
+      - one use authorization on detention cells
+      - one use authorization on cells
+      - one use authorization to open detention cells
+      - one use authorization to open treatment wing door
+      - one use authorization to open door
+      - surface gate authorization on treatment wing door
+      - surface gate authorization on treatment wing reader
+      - surface gate authorization on door
+      - surface gate authorization on reader
+      - surface gate authorization on door reader
+      - surface gate authorization on treatment wing door reader
+      - surface gate authorization at reader
+      - surface gate authorization at door reader
+      - surface gate authorization at treatment wing reader
+      - surface gate authorization in reader
+      - surface gate authorization in treatment wing reader
+      - surface gate authorization on detention block reader
+      - surface gate authorization at detention block reader
+      - surface gate authorization on checkpoint reader
+      - surface gate authorization at checkpoint reader
+      - surface gate authorization on detention cells
+      - surface gate authorization on cells
+      - surface gate authorization to open detention cells
+      - surface gate authorization to open treatment wing door
+      - surface gate authorization to open door
+      - gate authorization on treatment wing door
+      - gate authorization on treatment wing reader
+      - gate authorization on door
+      - gate authorization on reader
+      - gate authorization on door reader
+      - gate authorization on treatment wing door reader
+      - gate authorization at reader
+      - gate authorization at door reader
+      - gate authorization at treatment wing reader
+      - gate authorization in reader
+      - gate authorization in treatment wing reader
+      - gate authorization on detention block reader
+      - gate authorization at detention block reader
+      - gate authorization on checkpoint reader
+      - gate authorization at checkpoint reader
+      - gate authorization on detention cells
+      - gate authorization on cells
+      - gate authorization to open detention cells
+      - gate authorization to open treatment wing door
+      - gate authorization to open door
+      - paper on treatment wing door
+      - paper on treatment wing reader
+      - paper on door
+      - paper on reader
+      - paper on door reader
+      - paper on treatment wing door reader
+      - paper at reader
+      - paper at door reader
+      - paper at treatment wing reader
+      - paper in reader
+      - paper in treatment wing reader
+      - paper on detention block reader
+      - paper at detention block reader
+      - paper on checkpoint reader
+      - paper at checkpoint reader
+      - paper on detention cells
+      - paper on cells
+      - paper to open detention cells
+      - paper to open treatment wing door
+      - paper to open door
+      - folded paper on treatment wing door
+      - folded paper on treatment wing reader
+      - folded paper on door
+      - folded paper on reader
+      - folded paper on door reader
+      - folded paper on treatment wing door reader
+      - folded paper at reader
+      - folded paper at door reader
+      - folded paper at treatment wing reader
+      - folded paper in reader
+      - folded paper in treatment wing reader
+      - folded paper on detention block reader
+      - folded paper at detention block reader
+      - folded paper on checkpoint reader
+      - folded paper at checkpoint reader
+      - folded paper on detention cells
+      - folded paper on cells
+      - folded paper to open detention cells
+      - folded paper to open treatment wing door
+      - folded paper to open door
+      - authorization into reader
+      - authorization into door reader
+      - authorization into treatment wing reader
+      - authorization into detention block reader
+      - authorization into checkpoint reader
+      - authorization into door
+      - authorization through reader
+      - authorization through door
+      - one use authorization into reader
+      - one use authorization into door reader
+      - one use authorization into treatment wing reader
+      - one use authorization into detention block reader
+      - one use authorization into checkpoint reader
+      - one use authorization into door
+      - one use authorization through reader
+      - one use authorization through door
+      - surface gate authorization into reader
+      - surface gate authorization into door reader
+      - surface gate authorization into treatment wing reader
+      - surface gate authorization into detention block reader
+      - surface gate authorization into checkpoint reader
+      - surface gate authorization into door
+      - surface gate authorization through reader
+      - surface gate authorization through door
+      - gate authorization into reader
+      - gate authorization into door reader
+      - gate authorization into treatment wing reader
+      - gate authorization into detention block reader
+      - gate authorization into checkpoint reader
+      - gate authorization into door
+      - gate authorization through reader
+      - gate authorization through door
+      - paper into reader
+      - paper into door reader
+      - paper into treatment wing reader
+      - paper into detention block reader
+      - paper into checkpoint reader
+      - paper into door
+      - paper through reader
+      - paper through door
+      - folded paper into reader
+      - folded paper into door reader
+      - folded paper into treatment wing reader
+      - folded paper into detention block reader
+      - folded paper into checkpoint reader
+      - folded paper into door
+      - folded paper through reader
+      - folded paper through door
     must_convey: []
     leak_terms: []
 deliveries:
