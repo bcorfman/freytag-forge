@@ -202,7 +202,8 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
         ),
         "k_sl_3a_k_route_effects": (("signal_window_missed",), ("detention_uprising_started", "blocks_sealed_late")),
         "k_sl_3a_l_r1": (("military_override_codes_available",), ("authorization_kept_3a",)),
-        "k_sl_3a_m_r1": (("military_override_codes_available",), ("signal_refusal_heard",)),
+        "k_sl_3a_m_r1": (("friend_reached", "military_override_codes_available"), ("signal_refusal_heard",)),
+        "k_sl_3a_m_r2": (("friend_reached",), ("signal_refusal_heard",)),
         "k_sl_3a_n_r1": (
             ("official_believes",),
             (
