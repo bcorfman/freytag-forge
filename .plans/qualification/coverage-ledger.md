@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 25, 3B: 12, 3C: 16.
+Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 25, 3B: 12, 3C: 17.
 
 ## 1A
 
@@ -380,6 +380,7 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 25, 3B: 1
 - `k_sl_3c_i_r1`: **reachable_by_nightly_journey**
 - `k_sl_3c_j_r1`: **reachable_by_nightly_journey**
 - `k_sl_3c_j_r2`: **reachable_by_nightly_journey**
+- `k_sl_3c_k_r1`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -406,7 +407,7 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 25, 3B: 1
 
 ### ENTRY-STATE CLASSES
 
-- facts: archive_copies_distributed, broadcast_started, captives_reaching_surface, evacuation_complete, evacuation_window_missed, executive_captured, executive_taken_by_prisoners_3c, exposure_answered_by_friend_3c, truth_no_longer_containable; journeys: 0
+- facts: archive_copies_distributed, broadcast_started, captives_reaching_surface, evacuation_complete, evacuation_window_missed, executive_captured, executive_taken_by_prisoners_3c, exposure_answered_by_friend_3c, gate_authorization_with_friend, truth_no_longer_containable; journeys: 0
 
 ### ACTION CLASSES
 
