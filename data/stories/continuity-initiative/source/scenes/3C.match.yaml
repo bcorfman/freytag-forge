@@ -166,9 +166,7 @@ claims:
       - the truth
       - $antagonist.first's claim
       - his claim
-      - $antagonist.first
       - $antagonist.first on air
-      - him
       - him on air
     must_convey: []
   k_sl_3c_a_r3:
@@ -265,9 +263,7 @@ claims:
       - the truth
       - $antagonist.first's claim
       - his claim
-      - $antagonist.first
       - $antagonist.first on air
-      - him
       - him on air
     must_convey: []
   k_sl_3c_b_r1:
