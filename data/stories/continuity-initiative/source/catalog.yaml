@@ -1061,6 +1061,8 @@ names:
     name: Continuity Initiative
   designation_group:
     name: C-118
+  stumbler_number_legible:
+    name: 118-06
   friend_designation:
     name: C-118-07
   officer2:

@@ -15,8 +15,6 @@ KNOWN_UNBOUND = frozenset(
         # The reveal names the magnet without listing it among the reveal entities.
         ("k_sl_1a_l_r2", "refrigerator_magnet"),
         ("k_sl_1c_c_secure_route", "route_clue"),
-        ("k_sl_1c_b_r1", "player_watch"),
-        ("k_sl_1c_b_r2", "player_watch"),
         ("k_sl_1c_f_r1", "player_watch"),
         ("k_sl_3a_a_r1", "player_watch"),
         ("k_sl_3a_a_r2", "player_watch"),

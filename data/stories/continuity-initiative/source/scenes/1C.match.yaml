@@ -168,8 +168,18 @@ claims:
       - slip
       - put
       - whisper to
+      - pass
+      - show
+      - toss
+      - hold out
     - - hooded woman
       - woman
+      - hooded prisoner
+      - hooded captive
+      - woman behind her
+      - watch to hooded prisoner
+      - watch to $friend.first
+      - $friend.first watch
       - hooded woman and press watch into her hand
       - hooded woman and give her watch
       - watch into her hand
