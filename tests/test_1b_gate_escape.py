@@ -126,3 +126,17 @@ def test_a_player_who_never_held_the_gate_also_leaves_on_the_gate_turn() -> None
     state, _engine, _result = _play(GATE_CODE, (*NAMED, "bench_clues_recovered"), 2, "SL-1B-C")
 
     assert state.current_scene_id == "1C"
+
+
+def test_the_gate_hold_does_not_spend_the_storylet_that_opens_the_gate() -> None:
+    from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
+
+    state, _engine = scene_engine(PACKAGE, "1B", true_facts=(*NAMED, "bench_clues_recovered"), turn_index=7)
+    index = PACKAGE.knowledge_indexes.by_id
+    hold_claim = "k_sl_1b_i_r1" if "k_sl_1b_i_r1" in index else "k_sl_1b_c_r3"
+    hold_storylet = index[hold_claim].source.storylet_id
+    state.fired_event_ids.add(hold_storylet)
+    state.active_event_ids.update({"SL-1B-C", hold_storylet})
+
+    for claim in ("k_sl_1b_c_r1", "k_sl_1b_c_r2"):
+        assert explain_reveal(state, PLAYER_AUDIENCE, index[claim]).eligible, claim
