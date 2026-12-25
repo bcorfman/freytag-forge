@@ -1489,7 +1489,7 @@ class RuntimeEngine(CanonicalEventMixin):
             incident = next(
                 (item for item in self.state.package.incidents if item.scene_id == transition.source_scene_id), None
             )
-            completes_now = (
+            completes_now = transition.leaves_when_ready or (
                 incident is not None
                 and incident.completes_scene
                 and transition.id == incident.successor_transition_id

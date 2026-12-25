@@ -92,6 +92,7 @@ _SYNONYM_CLASSES = (
 )
 _LOOK_OPERATIONS = frozenset({"flip over", "turn over"})
 _CLAUSE_BREAKS = re.compile(r"[,;.]+|\b(?:and|but|then|yet|without)\b", re.IGNORECASE)
+_WHOLE_COMMAND_DROPPED_WORDS = frozenset({"a", "an", "the", "my"})
 _NEGATION_IGNORED_WORDS = frozenset(
     {"anything", "something", "yet", "it", "that", "this", "them", "again", "actually", "just", "now"}
 )
@@ -239,10 +240,13 @@ def _matches_whole_command(groups: tuple[tuple[str, ...], ...], player_input: st
     words = _words(player_input)
     if words[:1] == ("please",):
         words = words[1:]
-    words = tuple(word for word in words if word not in {"a", "an", "the"})
+    words = tuple(word for word in words if word not in _WHOLE_COMMAND_DROPPED_WORDS)
     offsets = {0}
     for group in groups:
-        forms = _phrase_forms(group)
+        forms = tuple(
+            tuple(word for word in phrase if word not in _WHOLE_COMMAND_DROPPED_WORDS)
+            for phrase in _phrase_forms(group)
+        )
         offsets = {
             offset + len(phrase)
             for offset in offsets

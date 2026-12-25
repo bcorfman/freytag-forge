@@ -65,14 +65,18 @@ CODE_PHRASES = [
 
 @pytest.mark.parametrize("command", CODE_PHRASES)
 def test_asking_the_theorist_for_the_gate_code_lands(command: str) -> None:
-    state, result = _run(command, ("theorist_identified", "missing_may_be_alive"), 6, "SL-1B-C")
+    state, result = _run(
+        command, ("theorist_identified", "missing_may_be_alive", "bench_clues_recovered"), 6, "SL-1B-C"
+    )
     assert "glances around" not in result.published
     assert _has(state, "park_pursuit_resolved")
 
 
 @pytest.mark.parametrize("command", ["Follow Brandon.", "Open the gate.", "Go through the storm drain."])
 def test_the_follow_forms_still_land_on_their_own_claim(command: str) -> None:
-    state, result = _run(command, ("theorist_identified", "missing_may_be_alive"), 6, "SL-1B-C")
+    state, result = _run(
+        command, ("theorist_identified", "missing_may_be_alive", "bench_clues_recovered"), 6, "SL-1B-C"
+    )
     assert "glances around" not in result.published
     assert _has(state, "park_pursuit_resolved")
 

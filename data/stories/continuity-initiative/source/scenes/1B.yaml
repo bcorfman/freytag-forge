@@ -119,6 +119,8 @@ outline:
   - gate keypad
   prose: "A tactical team arrives, proving $player was tracked from $friend's house. $player and $theorist escape through a storm-drain system, but $theorist is forced to use specialized codes to unlock a secured service gate.\n\nAt the secured service gate $theorist does not look at the keypad. His fingers know it. The storm-drain grate lifts without a sound, its latch freshly oiled, as if someone prepared this way out ahead of time.\n\n$player realizes $theorist retains access to government systems and may be more deeply involved than he admits."
 facts:
+  gate_held_for_bench_1b:
+    purpose: $theorist has refused to open the service gate until $player has what $friend left under the bench.
   bench_underside_pointed_out:
     purpose: $player has been pointed toward the shadowed space beneath the park bench.
   bench_clues_recovered:
@@ -262,6 +264,8 @@ beats:
     verbatim: true
 - id: park_lockdown_1b
   at_turn: 8
+  when:
+    park_pursuit_resolved: false
   sets:
     park_lockdown_spreading: true
   say:
@@ -295,6 +299,11 @@ beats:
     stranger_took_over_1b: true
     player_marked_by_patrol: true
   say:
+  - text: Boots pound up the service path. $theorist gives up waiting. He strides back to the bench, reaches under it without looking, and comes up with what $friend left there, which he presses into $player's hands. "When I say not yet, I mean hurry." He punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
+    verbatim: true
+    when:
+      gate_held_for_bench_1b: true
+      bench_clues_recovered: false
   - text: Boots pound up the service path. The man is suddenly at $player's elbow, reaching under the bench without looking and coming up with what $friend left there, which he presses into her hands. "You walked right past it," he says. "$lines.theorist_introduction_1b Whatever you think of me, the missing are alive." He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
     verbatim: true
     when:
@@ -371,6 +380,14 @@ reveals:
       voiceable: false
       repeatable: false
       text: $player reaches under the bench and comes up with a $route_clue.noun, a handwritten $coded_clue.noun and $friend's photograph. Three square notches bite into the token's edge. On the paper, a pencil rubbing of that edge sits beside a row of numbers. Below it, $friend has underlined $friend_designation twice. $player pockets all three. Across the path the man takes one step toward the bench and stops.
+      text_when:
+      - when:
+        - gate_held_for_bench_1b
+        - theorist_identified
+        text: $player reaches under the bench and comes up with a $route_clue.noun, a handwritten $coded_clue.noun and $friend's photograph. Three square notches bite into the token's edge. On the paper, a pencil rubbing of that edge sits beside a row of numbers. Below it, $friend has underlined $friend_designation twice. $player pockets all three. At the gate, $theorist already has the keypad cover up. "Now we go," he says.
+      - when:
+        - theorist_identified
+        text: $player reaches under the bench and comes up with a $route_clue.noun, a handwritten $coded_clue.noun and $friend's photograph. Three square notches bite into the token's edge. On the paper, a pencil rubbing of that edge sits beside a row of numbers. Below it, $friend has underlined $friend_designation twice. $player pockets all three. $theorist watches her pocket them and lets out a breath he seems to have been holding all morning.
       earn_when: looks, searches, inspects or checks beneath the park bench
       draft_exact_handoff: true
     r2:
@@ -669,6 +686,7 @@ reveals:
       when:
         theorist_identified: true
         missing_may_be_alive: true
+        bench_clues_recovered: true
       text: As patrols close in, $theorist opens a secured service gate without looking at its keypad. The storm-drain grate lifts without a sound, its latch freshly oiled. "I oil it every week," he whispers. "Nobody else does. That's how you know a door is yours." He leads $player through it.
       earn_when: follows $theorist, flees or escapes through the service gate, opens or unlocks the gate, or goes into the storm drain or the tunnel
       draft_exact_handoff: true
@@ -696,8 +714,65 @@ reveals:
       when:
         theorist_identified: true
         missing_may_be_alive: true
+        bench_clues_recovered: true
       text: $theorist enters a code no civilian should know without a glance at the keypad, and it gets them clear toward the freight route. $player does not like how fast his fingers know it.
       earn_when: asks or tells $theorist to use the gate code or to open the gate
+      draft_exact_handoff: true
+    r3:
+      realization_id: SL-1B-C-R3
+      intent: $theorist will not open the service gate until $player has recovered what $friend left under the bench.
+      commits:
+        gate_held_for_bench_1b: true
+      helps_exit: []
+      claim_id: k_sl_1b_c_r3
+      says: $theorist stops at the service gate and sends $player back to the bench first.
+      entities:
+      - theorist
+      - park_bench
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        theorist_identified: true
+        missing_may_be_alive: true
+        bench_clues_recovered: false
+      text: $lines.gate_held_1b
+      earn_when: follows $theorist toward the service gate, or tries to open or go through it, before the bench clues are found
+      draft_exact_handoff: true
+    r4:
+      realization_id: SL-1B-C-R4
+      intent: $theorist will not open the service gate until $player has recovered what $friend left under the bench.
+      commits:
+        gate_held_for_bench_1b: true
+      helps_exit: []
+      claim_id: k_sl_1b_c_r4
+      says: $theorist stops at the service gate and sends $player back to the bench first.
+      entities:
+      - theorist
+      - park_bench
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        theorist_identified: true
+        missing_may_be_alive: true
+        bench_clues_recovered: false
+      text: $lines.gate_held_1b
+      earn_when: asks $theorist for the gate code or to open the gate before the bench clues are found
       draft_exact_handoff: true
 - id: sl_1b_f
   storylet_id: SL-1B-F
@@ -930,6 +1005,7 @@ exit:
   id: t_1b_1c
   to: 1C
   priority: 10
+  leaves_when_ready: true
   when_all:
   - transport_route_departure_ready
   needs:
@@ -956,6 +1032,7 @@ order:
 wants:
   theorist: To find out whether $player can be trusted, and to keep them both out of the patrols' sight.
 lines:
+  gate_held_1b: '$theorist has the keypad cover up, then stops with his thumb over the first key. "Not yet." He tips his head back at the bench. "She didn''t send you to a park for the scenery. Whatever she left is still under that bench, and I only get to open this gate once before somebody notices." Boots scrape somewhere down the service path.'
   objective_pressure_1b: Find what $friend left at the bench before the patrol closes in
   bench_search_pending_1b: '- $player has not recovered the clues under the park bench.'
   tactical_team_closing_1b: A tactical team is closing across the park.

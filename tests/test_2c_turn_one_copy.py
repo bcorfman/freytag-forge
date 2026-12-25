@@ -53,7 +53,12 @@ def test_brandon_ledger_colours_the_single_rebecca_observation_delivery(
 
     command = "Tell Rebecca my answer to her offer."
     projection = engine.projector.project(state, PLAYER_AUDIENCE, command)
-    matched = uniquely_matched_authored_handoff(command, projection.candidates)
+    exact_ids = frozenset(
+        candidate.id
+        for candidate in projection.candidates
+        if state.package.knowledge_indexes.by_id[candidate.id].draft_exact_handoff
+    )
+    matched = uniquely_matched_authored_handoff(command, projection.candidates, whole_command_ids=exact_ids)
 
     observation_ids = tuple(
         candidate.id for candidate in projection.candidates if candidate.id.startswith("k_sl_2c_c_r")
