@@ -24,6 +24,8 @@ Brandon (owner) said "keep all the new Brandon lines" on 2026-12-24: every line 
 - 3C, pumps and barrier out of reach from the broadcast chamber: "The pumps and the watertight barrier are two levels down in the maintenance network. From the broadcast chamber, all Kristin can do is watch the water seep under the outer doors."
 - 3C, Kristin's own answer on air: "Kristin leans into the microphone and holds up her own photograph from the data case, stamped RETAINED. "This is what he calls a terrorist," she says. "Everything you just saw came out of his own files." Charles keeps talking, but the country is watching the files now."
 
+- Brandon's bio (lasting trait, new sentence after "goes quiet about his own past"): "He knows the freight terminal's service entrance and the transfer route below it, and he will not say how." It stops the model from having him say he does not know the route in 1C, then open the entrance one turn later.
+
 Brandon's pump-and-barrier call itself is unchanged: its words now live once in the 3C `lines:` and play before the choice when the call has not come yet.
 
 ## Proposed changes to existing Brandon lines
