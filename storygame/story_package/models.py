@@ -695,6 +695,7 @@ class SceneMetadata(_Model):
     entry_text: str = Field(min_length=1)
     entry_variants: tuple[EntryTextVariant, ...] = ()
     scripted_opening: bool = False
+    route_walk: StrictBool = Field(default=True, exclude_if=lambda value: value is True)
     transition_ids: tuple[str, ...] = ()
     bridge_text: Mapping[str, str] = {}
     item_placements: Mapping[str, str | ItemPlacement] = {}

@@ -320,6 +320,8 @@ def _scene_doc(
         "incidents": incidents,
         "entry_claims": entry_claims,
     }
+    if not scene.metadata.route_walk:
+        document["route_walk"] = False
     for spec in PER_CHARACTER_FIELDS:
         value = getattr(scene.metadata, spec.name)
         if value:
