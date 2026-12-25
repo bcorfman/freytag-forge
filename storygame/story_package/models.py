@@ -305,6 +305,7 @@ class Entity(_Model):
     name: str = Field(min_length=1)
     aliases: tuple[str, ...] = ()
     scoped_aliases: tuple[str, ...] = ()
+    blocks_passage: StrictBool = False
     disclosure: Literal["legacy", "public"] = "legacy"
     fallback_ids: tuple[str, ...] = ()
     unnamed_label: str | None = None
