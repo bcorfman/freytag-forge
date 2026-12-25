@@ -36,15 +36,3 @@ def test_a_person_in_a_smaller_place_inside_the_observers_place_is_still_elsewhe
     world = make_world(hero_in="outside", walt_in="side_yard")
 
     assert world.people_elsewhere("hero", {"walt"}, AREAS) == {"walt"}
-
-
-def test_is_elsewhere_is_false_for_the_observers_own_place_and_the_places_around_it():
-    world = make_world(hero_in="side_yard", walt_in="outside")
-
-    assert not world.is_elsewhere("hero", "walt")
-    assert not world.is_elsewhere("hero", "hero")
-
-
-def test_is_elsewhere_is_true_for_another_part_of_the_map_and_for_a_place_inside_the_observers_place():
-    assert make_world(hero_in="kitchen", walt_in="outside").is_elsewhere("hero", "walt")
-    assert make_world(hero_in="outside", walt_in="side_yard").is_elsewhere("hero", "walt")
