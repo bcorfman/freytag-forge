@@ -868,8 +868,10 @@ reveals:
       repeatable: false
       when:
         inspection_window_missed: false
-      text: $player cups a hand to her mouth and calls down the fence that the shift supervisor wants the pump tech at pump three, now. He pulls out one earbud, takes in her hi-vis jacket, and believes her. He peels the lanyard over his head so it will not snag the fence, drops it on the dash of the county pickup, and jogs off into the dark. $player has the county badge in her fist before his footsteps fade.
+      text: $player cups a hand to her mouth and calls down the fence that the shift supervisor wants the pump tech at pump three, now. He pulls out one earbud, takes in her hi-vis jacket, and believes her. He peels the lanyard over his head so it will not snag the fence, drops it on the dash of the county pickup, and jogs off into the dark. $player has the county badge in her fist before his footsteps fade. $lines.side_gate_through_2a
       earn_when: tells the pump tech the shift supervisor wants him somewhere else, or sends the pump tech away
+      draft_exact_handoff: true
+      authored_only: true
     r2:
       realization_id: SL-2A-I-R2
       intent: $player asks the pump tech for a hand and lifts his badge while he is being helpful.
@@ -896,8 +898,10 @@ reveals:
       repeatable: false
       when:
         inspection_window_missed: false
-      text: $player walks up to the pump tech with the work order in her hand and asks him to read her the number stamped on the pump, because the light is bad and her eyes are tired. He is glad to help. He bends over the housing, and she lifts the lanyard over his head in one easy motion, the way a supply sergeant lifts a key from a hook. "Forty-one," he says, and never looks around.
+      text: $player walks up to the pump tech with the work order in her hand and asks him to read her the number stamped on the pump, because the light is bad and her eyes are tired. He is glad to help. He bends over the housing, and she lifts the lanyard over his head in one easy motion, the way a supply sergeant lifts a key from a hook. "Forty-one," he says, and never looks around. $lines.side_gate_through_2a
       earn_when: asks the pump tech for a hand, or lifts the badge off him while he is busy
+      draft_exact_handoff: true
+      authored_only: true
     r3:
       realization_id: SL-2A-I-R3
       intent: $player knocks the pump tech out, hides him in the pump shed, and takes his badge.
@@ -926,8 +930,10 @@ reveals:
       repeatable: false
       when:
         inspection_window_missed: false
-      text: The pump tech has his back to her, bent over a pump. $player does not have time to be good at this. One hard blow behind his ear and he folds without a sound. She drags him by the jacket into the pump shed, shuts the door on his earbuds still playing, and lifts the badge from his neck. $theorist stands very still at the fence. "I didn't come here to hurt anyone," he says, and he does not look at her again until the badge is in the reader.
+      text: The pump tech has his back to her, bent over a pump. $player does not have time to be good at this. One hard blow behind his ear and he folds without a sound. She drags him by the jacket into the pump shed, shuts the door on his earbuds still playing, and lifts the badge from his neck. $theorist stands very still at the fence. "I didn't come here to hurt anyone," he says, and he does not look at her again until the badge is in the reader. $lines.side_gate_through_2a
       earn_when: hides the pump tech in the pump shed or the pickup, or knocks him out and hides him
+      draft_exact_handoff: true
+      authored_only: true
     r4:
       realization_id: SL-2A-I-R4
       intent: $player knocks the pump tech out, takes his badge, and leaves him where he fell.
@@ -956,8 +962,10 @@ reveals:
       repeatable: false
       when:
         inspection_window_missed: false
-      text: One hard blow behind his ear and the pump tech drops beside the county pickup. There is no time to move him. $player takes the badge off his neck and does not look at his face. $theorist stares at the man on the ground. "I didn't come here to hurt anyone," he says, and it is not an argument. It is a note for later.
+      text: One hard blow behind his ear and the pump tech drops beside the county pickup. There is no time to move him. $player takes the badge off his neck and does not look at his face. $theorist stares at the man on the ground. "I didn't come here to hurt anyone," he says, and it is not an argument. It is a note for later. $lines.side_gate_through_2a
       earn_when: knocks out the pump tech and takes his badge
+      draft_exact_handoff: true
+      authored_only: true
 bridge:
 - id: bridge_2a_restricted_access
   kind: bridge
@@ -1075,3 +1083,4 @@ lines:
   logs_followup_2a: The shift supervisor logs them for a follow-up audit.
   scene_ends_2a: '- The scene is no longer `2A`.'
   console_cannot_open_2a: It cannot open detention cells or change the main flood controls.
+  side_gate_through_2a: The card plate by the side gate takes the county badge, and $player and $theorist are through before the shift supervisor looks up from the work order.

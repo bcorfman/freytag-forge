@@ -222,15 +222,17 @@ claims:
     - placeholder
     action_evidence:
     - - tell
-      - call
       - send
-      - shout
-      - warn
-      - lie
-      - say
-    - - pump tech
-      - tech
-      - supervisor wants
+      - call to
+      - shout to
+      - lie to
+    - - pump tech supervisor wants him
+      - pump tech that supervisor wants him
+      - pump tech away
+      - pump tech to go to pump three
+      - tech supervisor wants him
+      - pump tech shift supervisor wants him
+      - supervisor wants him at pump three
     must_convey:
     - - pump three
     - - dash
@@ -240,27 +242,29 @@ claims:
     - placeholder
     action_evidence:
     - - ask
-      - help
+      - ask pump tech to
+      - get pump tech to
       - lift
       - swipe
       - steal
       - pickpocket
-      - trick
-      - distract
       - take
       - grab
       - snatch
       - borrow
-    - - badge
-      - lanyard
-      - pump tech
-      - tech
-    - - number
-      - hand
-      - help
+    - - pump tech for hand
+      - pump tech for help
+      - pump tech to help me
+      - pump tech to read number
+      - read number
+      - help me with his badge lanyard
       - badge
+      - his badge
+      - county badge
       - lanyard
-      - read
+      - badge lanyard
+      - pump tech's badge
+      - badge off pump tech
     must_convey:
     - - read her the number
       - number
@@ -272,15 +276,15 @@ claims:
     - - hide
       - drag
       - stash
-      - stow
       - shove
-      - haul
-      - carry
+      - knock out and hide
     - - pump tech
-      - tech
-      - shed
-      - pickup
       - him
+      - pump tech in pump shed
+      - pump tech in shed
+      - pump tech in pickup
+      - him in pump shed
+      - pump tech into pump shed
     must_convey:
     - - shed
     - - hurt anyone
@@ -288,15 +292,15 @@ claims:
     aliases:
     - placeholder
     action_evidence:
-    - - knock
+    - - knock out
       - hit
       - punch
       - strike
       - clobber
       - slug
-      - club
     - - pump tech
       - tech
+      - pump tech and take his badge
     must_convey:
     - - pickup
     - - hurt anyone

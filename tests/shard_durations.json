@@ -582,6 +582,7 @@
     "tests/test_place_reached_through.py": 1.12,
     "tests/test_route_walk.py": 3.08,
     "tests/test_route_boarding.py": 3.88,
-    "tests/test_walt_from_the_side_yard.py": 0.99
+    "tests/test_walt_from_the_side_yard.py": 0.99,
+    "tests/test_final_playthrough_fixes.py": 1.75
   }
 }
