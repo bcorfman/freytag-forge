@@ -395,6 +395,7 @@ reveals:
         text: $player reaches under the bench and comes up with a $route_clue.noun, a handwritten $coded_clue.noun and $friend's photograph. Three square notches bite into the token's edge. On the paper, a pencil rubbing of that edge sits beside a row of numbers. Below it, $friend has underlined $friend_designation twice. $player pockets all three. $theorist watches her pocket them and lets out a breath he seems to have been holding all morning.
       earn_when: looks, searches, inspects or checks beneath the park bench
       draft_exact_handoff: true
+      authored_only: true
     r2:
       realization_id: SL-1B-D-R2
       intent: The stranger takes the bench clues himself when the player has not found them.
