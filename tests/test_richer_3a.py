@@ -386,6 +386,7 @@ def test_3a_reveal_ids_and_dependencies_match_the_three_decision_paths() -> None
         "k_sl_3a_j_r3",
         "k_sl_3a_l_r1",
         "k_sl_3a_m_r1",
+        "k_sl_3a_m_r2",
         "k_sl_3a_n_r1",
         "k_sl_3a_o_r1",
         "k_sl_3a_o_r2",
@@ -453,7 +454,14 @@ def test_3a_reveal_ids_and_dependencies_match_the_three_decision_paths() -> None
             (("detention_uprising_started", True),),
         ),
         "k_sl_3a_m_r1": (
-            (("military_override_codes_available", False),),
+            (
+                ("friend_reached", True),
+                ("military_override_codes_available", False),
+            ),
+            (("signal_refusal_heard", True),),
+        ),
+        "k_sl_3a_m_r2": (
+            (("friend_reached", False),),
             (("signal_refusal_heard", True),),
         ),
         "k_sl_3a_n_r1": (
