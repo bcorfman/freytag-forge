@@ -559,7 +559,9 @@ def _run_piece(
     if isinstance(first, PendingReview):
         return first.transport_result
     record = first.records[-1]
-    missing_player_move = bool(missing_player_move_names(record.parsed_reply, prepared.state))
+    missing_player_move = bool(
+        missing_player_move_names(record.parsed_reply, prepared.state, command=first_request.payload.get("command"))
+    )
     if _no_repair(record, repair_used) and not missing_player_move:
         return DraftLineResult(
             _published_record(first.records[-1], first.published), first.records, question=first.question
@@ -727,6 +729,7 @@ def _repair_once(
         offered_ids=tuple(record.offered.values()),
         earlier=earlier,
         record=record,
+        command=first_request.payload.get("command"),
     )
     repair_request = DraftRequest(
         kind="draft", piece=first_request.piece, payload=payload, handles=first_request.handles
