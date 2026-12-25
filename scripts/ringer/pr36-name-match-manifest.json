@@ -1,0 +1,28 @@
+{
+  "run_name": "pr36-world-name-match",
+  "workdir": "/home/bcorfman/dev/ringer-work/pr36-names",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-middle",
+  "tasks": [
+    {
+      "key": "a-name-match",
+      "task_type": "code-fix",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=high"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 3000,
+      "check_timeout_s": 1800,
+      "spec": "Your current working directory IS a git worktree of the freytag-forge repository. Edit files here directly and only here. Never git commit, never run `uv`, never call a model or the network, never pass --cov to pytest, never use repository indexing (codebase-memory-mcp is off); Serena read tools are fine, Serena write and onboarding tools are not used. FIRST run: [ -e .venv ] || ln -s \"$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd)/.venv\" .venv   (shared virtualenv only; do not edit it). Run tests as `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp .venv/bin/python -m pytest -q -p no:cacheprovider -n 5 <files>`. Leave changes uncommitted; the check exports the diff. Before finishing run `.venv/bin/python -m ruff check --fix` and `.venv/bin/python -m ruff format` on the changed .py files only. Do not edit anything under data/, docs/, scripts/ or .plans/. Do not edit the red test files named below; they define the behaviour.TASK world-extended-name-match. Add a method `extended_name_match(self, name, candidate_ids)` to the `World` class in packages/worldkeeper/src/worldkeeper/model.py (next to matching_ids_loose). It returns the one entity id among `candidate_ids` that a shortened or re-worded name refers to, else None. Rules: (1) normalise `name` and each entity name or alias from `self.names(entity_id)`: casefold, drop a leading article (a, an, the) and a leading possessive word ending in 's, replace hyphens with spaces, split on spaces; (2) the player's name must have at least 2 words (one-word names are handled by other lookups, so return None); (3) its last word must equal the last word of one of the entity's names, where the two last words may differ only by a final plural s (same idea as matching_ids_loose); (4) every word of the player's name must appear, in the same order, among the words of that same entity name (an in-order subsequence; extra words in the entity name may be skipped; an exact match also qualifies); (5) return the id only if exactly one candidate matches; if two or more match, or none, return None. It must not search entities outside `candidate_ids`, and must not mutate anything. It is world-model logic with no story ids. The red tests are packages/worldkeeper/tests/test_extended_name_match.py; do not edit them. Files you may change: packages/worldkeeper/src/worldkeeper/model.py only. Do not run the whole suite.",
+      "check": "set -eo pipefail\nstart=$(date +%s)\nmkdir -p /home/bcorfman/dev/ringer-work/pr36-names/out\n[ -e .venv ] || ln -s \"$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd)/.venv\" .venv\ngit add -A\ngit diff --cached HEAD > /home/bcorfman/dev/ringer-work/pr36-names/out/a-name-match.patch\nchanged=$(git diff --cached --name-only --diff-filter=ACMR HEAD)\ndeleted=$(git diff --cached --name-only --diff-filter=D HEAD)\n[ -z \"$deleted\" ] || { echo \"files were deleted: $deleted\"; exit 1; }\n[ -n \"$changed\" ] || { echo \"no changes made\"; exit 1; }\nfor f in $changed; do\n  case \"$f\" in\n    packages/worldkeeper/src/worldkeeper/model.py) ;;\n    packages/worldkeeper/tests/test_extended_name_match.py) echo \"red test file must not be edited: $f\"; exit 1;;\n    packages/worldkeeper/tests/*.py) ;;\n    tests/*.py) ;;\n    *) echo \"file not allowed: $f\"; exit 1;;\n  esac\ndone\ngit diff --cached HEAD --stat -- packages/worldkeeper/tests/test_extended_name_match.py | grep . && { echo \"red tests were edited\"; exit 1; }\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\npyfiles=$(git diff --cached --name-only --diff-filter=ACMR HEAD | grep '\\.py$')\n.venv/bin/python -m ruff format --check $pyfiles\n.venv/bin/python -m ruff check $pyfiles\n.venv/bin/python -m pytest -q -p no:cacheprovider -n 5 --tb=short -rs packages/worldkeeper/tests/test_extended_name_match.py > /home/bcorfman/dev/ringer-work/pr36-names/out/a-name-match-new.txt 2>&1 || { tail -60 /home/bcorfman/dev/ringer-work/pr36-names/out/a-name-match-new.txt; exit 1; }\ngrep -i \"skipped\" /home/bcorfman/dev/ringer-work/pr36-names/out/a-name-match-new.txt && { echo \"a new test was skipped\"; exit 1; }\n.venv/bin/python -m pytest -q -p no:cacheprovider -n 5 --tb=short -rs packages/worldkeeper/tests > /home/bcorfman/dev/ringer-work/pr36-names/out/a-name-match-reg.txt 2>&1 || { tail -80 /home/bcorfman/dev/ringer-work/pr36-names/out/a-name-match-reg.txt; exit 1; }\nelapsed=$(( $(date +%s) - start ))\n[ \"$elapsed\" -le 600 ] || { echo \"check took $elapsed s, budget 600 s\"; exit 1; }\necho \"ok in $elapsed s\"\n",
+      "expect_files": [
+        "/home/bcorfman/dev/ringer-work/pr36-names/out/a-name-match.patch"
+      ],
+      "verified": "Red tests pass, regression files pass, only allowed files changed, ruff clean."
+    }
+  ]
+}
