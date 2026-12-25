@@ -79,7 +79,7 @@ def test_the_crawl_cost_follows_from_a_guard_looking_at_the_pallets() -> None:
 def test_the_wait_path_withdraws_a_turn_sooner() -> None:
     beat = next(item for item in SCENE["beats"] if item["id"] == "transfer_withdrawal_1c")
 
-    assert beat["at_turn"] == 7
+    assert beat["at_turn"] == 8
 
 
 PRE_VAN_COMMANDS = (
@@ -112,11 +112,11 @@ def test_the_wait_path_withdrawal_and_the_2a_opening_share_one_turn() -> None:
 
     state = _state()
     engine = RuntimeEngine(state, _provider)
-    turns = [[s.text for s in engine.turn("Inspect the loading docks for a safe route.").segments] for _ in range(7)]
+    turns = [[s.text for s in engine.turn("Inspect the loading docks for a safe route.").segments] for _ in range(8)]
     everything = " ".join(text for turn in turns for text in turn)
 
     assert state.current_scene_id == "2A"
-    assert any("We are leaving. Now" in text for text in turns[6])
+    assert any("We are leaving. Now" in text for text in turns[7])
     assert everything.count("We are leaving. Now") == 1
 
 

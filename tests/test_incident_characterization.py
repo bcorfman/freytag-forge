@@ -115,13 +115,13 @@ def test_loader_rejects_pacing_event_beyond_scene_min_turns(tmp_path: Path) -> N
     root = compiled_story_copy(tmp_path)
     patch_source(root, "source/scenes/1C.yaml", "beats[transfer_window_1c].at_turn", 9)
 
-    with pytest.raises(SourceError, match="transfer_window_1c.*min_turns floor 7"):
+    with pytest.raises(SourceError, match="transfer_window_1c.*min_turns floor 8"):
         load_compiled_copy(root)
 
 
 def test_rejected_turn_restores_security_pacing_then_accepted_turn_fires_it() -> None:
     state = _scene_1c_state()
-    state.turn_index = 4
+    state.turn_index = 5
     RuntimeEngine(state, lambda _: {"segments": []})._activate_pacing()
     before = state.snapshot()
 

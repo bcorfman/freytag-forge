@@ -125,6 +125,7 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 18, 3B: 1
 
 - `van_arrives_1c`: not exercised
 - `crossing_signal_1c`: not exercised
+- `ramp_clock_1c`: not exercised
 - `heard_closes_window_1c`: not exercised
 - `transfer_window_1c`: not exercised
 - `transfer_nudge_1c`: not exercised
