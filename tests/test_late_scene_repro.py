@@ -552,13 +552,13 @@ def test_2b_case_aliases_resolve_to_the_same_audit_item() -> None:
 
 EXPECTED_HANDOFF_PLACEMENTS = {
     "2B": {
-        "audit_desk": ("secret_system_archive", "in"),
-        "evidence_case": ("audit_desk", "in"),
-        "binder_cart": ("secret_system_archive", "in"),
-        "sweep_reader": ("secret_system_archive", "in"),
-        "audit_photo": ("audit_desk", "in"),
-        "case_plate": ("evidence_case", "in"),
-        "audit_radio": ("audit_desk", "in"),
+        "audit_desk": ("secret_system_archive", "on"),
+        "evidence_case": ("audit_desk", "on"),
+        "binder_cart": ("secret_system_archive", "on"),
+        "sweep_reader": ("secret_system_archive", "on"),
+        "audit_photo": ("audit_desk", "on"),
+        "case_plate": ("evidence_case", "on"),
+        "audit_radio": ("audit_desk", "on"),
     },
     "2C": {
         "evidence_case": ("player", "carried_by"),
