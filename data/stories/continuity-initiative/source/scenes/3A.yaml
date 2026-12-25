@@ -230,6 +230,8 @@ facts:
     purpose: The scene has already shown the block still listening moment.
   radio_offer_shown:
     purpose: The scene has already shown $friend.first offering the radio once the authorization is held.
+  authorization_door_refused_3a:
+    purpose: The scene has already shown $theorist.first refusing to spend the one-use authorization on a door.
 placements:
   override_codes:
     parent: senior_official
@@ -1524,6 +1526,62 @@ reveals:
         military_override_codes_available: true
       text: "$friend pushes it back into $player's hand. \"The gates are yours. I have the radio.\""
       earn_when: gives or hands the one-use authorization to $friend
+      draft_exact_handoff: true
+      authored_only: true
+- id: sl_3a_p
+  storylet_id: SL-3A-P
+  title: Not on a Door
+  guidance:
+    pressure_role: Stop $player spending the one-use authorization on a door, and point her back to the gates.
+    window:
+      earliest_turn: 0
+      target_turn: 9
+      latest_turn: 12
+    available_while:
+      military_override_codes_available: true
+      detention_uprising_started: false
+    boundaries:
+    - secret_system_phase_two
+  from_outline:
+  - 3A.4
+  notes:
+    available_when: '- $player holds the senior official''s one-use authorization.'
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last"
+    dramatic_purpose: '- Keep the authorization with $player so the gate escape later in the story is hers to use.'
+    possible_realizations: '- $friend pushes the authorization back into $player''s hand.'
+    effects: '- Sets `authorization_kept_3a`.'
+    completion: '- $player still holds the authorization.'
+    abort: '- None.'
+    protected_boundary: '- The authorization still opens the emergency surface gates once.'
+  variants:
+    r1:
+      realization_id: SL-3A-P-R1
+      intent: $theorist stops $player spending the authorization on a door.
+      commits:
+        authorization_door_refused_3a: true
+      helps_exit: []
+      from_outline:
+      - 3A.4
+      claim_id: k_sl_3a_p_r1
+      says: $theorist says the authorization opens the surface gates once and must not be spent on a door.
+      entities:
+      - theorist
+      - override_codes
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: true
+      when:
+        military_override_codes_available: true
+        detention_uprising_started: false
+      text: "$theorist stops $player with two fingers on the paper before it reaches the reader. \"That opens the surface gates, once,\" he says. \"Do not spend it on a door. I can do the door.\""
+      earn_when: tries to spend the one-use authorization on a door or reader
       draft_exact_handoff: true
       authored_only: true
 bridge:
