@@ -7,6 +7,7 @@ from collections.abc import Callable
 from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.draft_types import DraftLineResult, DraftTransportError
+from storygame.runtime.paragraphing import split_long_narration
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import REJECTED_TURN_MESSAGE
 from storygame.story_package.models import scene_entry_texts
@@ -54,7 +55,7 @@ def turn_payload(state: RuntimeState, line: str, model: Callable, *, trace: bool
         raise DraftTransportError("model call failed")
     if state.pending_draft is not None:
         pending = state.pending_draft
-        text = _published(result)
+        text = split_long_narration(_published(result))
         return {
             "segments": [{"kind": "narration", "text": text}] if text else [],
             "lines": [text] if text else [],
@@ -63,7 +64,7 @@ def turn_payload(state: RuntimeState, line: str, model: Callable, *, trace: bool
         }
     if not result.published and result.records[-1].stop == "composed_rejected":
         raise ValueError(REJECTED_TURN_MESSAGE)
-    text = _published(result) or result.published
+    text = split_long_narration(_published(result) or result.published)
     payload = {
         "segments": [{"kind": "narration", "text": text}],
         "lines": [text] if text else [],
@@ -84,7 +85,7 @@ def turn_payload(state: RuntimeState, line: str, model: Callable, *, trace: bool
 
 def resolve_payload(state: RuntimeState, decision: str) -> dict[str, object]:
     result = resolve_draft_warning(state, decision)
-    text = result.published
+    text = split_long_narration(result.published)
     return {
         "segments": [{"kind": "narration", "text": text}],
         "lines": [text],

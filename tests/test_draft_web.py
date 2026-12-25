@@ -483,7 +483,9 @@ def test_staging_scene_crossing_shows_bridge_and_entry_text(tmp_path):
     assert response.status_code == 200
     text = "\n\n".join(item["text"] for item in response.json()["segments"])
     assert PACKAGE.scenes[0].metadata.bridge_text["t_1a_1b"] in text
-    assert next(item.metadata for item in PACKAGE.scenes if item.metadata.scene_id == "1B").entry_text.strip() in text
+    assert " ".join(
+        next(item.metadata for item in PACKAGE.scenes if item.metadata.scene_id == "1B").entry_text.split()
+    ) in " ".join(text.split())
     assert "The route opens." in text
 
 
