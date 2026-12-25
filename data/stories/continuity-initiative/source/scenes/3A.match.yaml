@@ -229,6 +229,13 @@ claims:
       - secret message
       - secret messages
       - loop
+      - radio message
+      - radio messages
+      - message
+      - messages
+      - radio loop
+      - the loop
+      - loop message
     must_convey:
     - - code words
       - secret messages
