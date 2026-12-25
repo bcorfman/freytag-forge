@@ -125,3 +125,16 @@ def test_only_the_last_two_scenes_opt_out_of_the_walk() -> None:
     opted_out = {item.metadata.scene_id for item in PACKAGE.scenes if not item.metadata.route_walk}
 
     assert opted_out == {"3B", "3C"}
+
+
+def test_the_model_is_told_she_walked_to_the_back_yard_this_turn() -> None:
+    _state_after, fake, _result = _play("Go into the back yard.")
+
+    lines = fake.log[0]["payload"]["instructions"]
+    assert any("walked from the kitchen to the side yard" in line and "already" in line for line in lines)
+
+
+def test_the_model_is_told_nothing_about_a_walk_for_a_command_that_is_not_walked() -> None:
+    _state_after, fake, _result = _play("Look at the back yard.")
+
+    assert not any("walked from" in line for line in fake.log[0]["payload"]["instructions"])

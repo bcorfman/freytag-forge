@@ -238,10 +238,12 @@ def _place_phrase(world, place_id: str) -> str:
     return f"the {place_name}"
 
 
-def _prepare_route_walk(setup_state: RuntimeState, command: str, setup_engine: RuntimeEngine) -> tuple[str, str | None]:
+def _prepare_route_walk(
+    setup_state: RuntimeState, command: str, setup_engine: RuntimeEngine
+) -> tuple[str, str | None, str | None]:
     scene = next(item for item in setup_state.package.scenes if item.metadata.scene_id == setup_state.current_scene_id)
     if not scene.metadata.route_walk:
-        return command, None
+        return command, None, None
 
     world = world_for(setup_state.package, setup_state.facts)
     protagonist = setup_state.package.world.protagonist_id
@@ -249,17 +251,17 @@ def _prepare_route_walk(setup_state: RuntimeState, command: str, setup_engine: R
     vehicle_id = _command_vehicle(command, world, protagonist)
     target = go_command_target(setup_state, command)
     if target is None and vehicle_id is None:
-        return command, None
+        return command, None, None
     reached_through = reached_through_map(setup_state.package)
     if vehicle_id is not None:
         if world.vehicle_aboard(protagonist) is not None or any(
             world.is_a(place, "vehicle") for place in (protagonist, *world.chain(protagonist))
         ):
-            return command, None
+            return command, None, None
         reachable, _ = reachable_places(setup_state)
         vehicle_area = world.area(vehicle_id)
         if vehicle_area not in reachable:
-            return command, None
+            return command, None, None
         area_hops = () if origin == vehicle_area else world.route(origin, vehicle_area, reached_through)
         hops = (*area_hops, vehicle_id)
     else:
@@ -267,9 +269,9 @@ def _prepare_route_walk(setup_state: RuntimeState, command: str, setup_engine: R
             world.is_a(place, "vehicle")
             for place in (target, *world.chain(target), protagonist, *world.chain(protagonist))
         ):
-            return command, None
+            return command, None, None
         if target not in reached_through:
-            return command, None
+            return command, None, None
         hops = world.route(origin, target, reached_through)
     last_place, reason, stopped_place = world.walk_stop(
         origin,
@@ -295,7 +297,24 @@ def _prepare_route_walk(setup_state: RuntimeState, command: str, setup_engine: R
             ),
         )
         if applied.refusals:
-            return command, None
+            return command, None, None
+
+    route_walk_instruction = None
+    if last_place != origin:
+        origin_phrase = _place_phrase(world, origin)
+        origin_name = origin.replace("_", " ")
+        if origin_phrase.casefold().endswith(origin_name.casefold()):
+            origin_phrase = f"the {origin_name}"
+        destination_phrase = (
+            world.name(vehicle_id)
+            if vehicle_id is not None and last_place == vehicle_id
+            else _place_phrase(world, last_place)
+        )
+        route_walk_instruction = (
+            f"{fixed_actor_name(setup_state, protagonist)} walked from {origin_phrase} "
+            f"to {destination_phrase} on this command. Show the walk and her arrival in the story text, "
+            "and do not say she was already there."
+        )
 
     last_phrase = _place_phrase(world, last_place)
     if vehicle_id is not None and last_place == vehicle_id:
@@ -325,7 +344,7 @@ def _prepare_route_walk(setup_state: RuntimeState, command: str, setup_engine: R
         )
     else:
         sentence = None
-    return prepared_command, sentence
+    return prepared_command, sentence, route_walk_instruction
 
 
 def _names_thing(command: str, names: tuple[str, ...]) -> bool:
@@ -365,7 +384,9 @@ def _prepare_piece(
     )
     piece = _prepare_held_use(setup_state, line)
     piece = _prepare_seated_use(setup_state, piece)
-    piece, route_walk_text = _prepare_route_walk(setup_state, piece, setup_engine)
+    route_walk_result = _prepare_route_walk(setup_state, piece, setup_engine)
+    piece, route_walk_text = route_walk_result[:2]
+    route_walk_instruction = route_walk_result[2] if len(route_walk_result) > 2 else None
     setup_engine.last_projection = setup_engine.projector.project(setup_state, PLAYER_AUDIENCE, "")
     handles = offered_opportunities(setup_engine.last_projection)
     forced_discovery = _seated_use_discovery(setup_state, piece, setup_engine.last_projection)
@@ -404,6 +425,13 @@ def _prepare_piece(
             kind=request.kind,
             piece=request.piece,
             payload={**request.payload, "instructions": [*request.payload["instructions"], *cue_lines]},
+            handles=request.handles,
+        )
+    if route_walk_instruction is not None:
+        request = DraftRequest(
+            kind=request.kind,
+            piece=request.piece,
+            payload={**request.payload, "instructions": [*request.payload["instructions"], route_walk_instruction]},
             handles=request.handles,
         )
     base = _base_record(

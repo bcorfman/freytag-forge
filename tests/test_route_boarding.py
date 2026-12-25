@@ -123,3 +123,16 @@ def test_a_reply_that_lists_a_move_the_walk_already_made_needs_no_repair() -> No
     assert _parent(state) == "truck_driver_seat"
     assert result.records[0].repair is None
     assert len(fake.log) == 1
+
+
+def test_the_model_is_told_she_walked_to_the_truck_this_turn() -> None:
+    _state_after, fake, _result = _play()
+
+    lines = fake.log[0]["payload"]["instructions"]
+    assert any("walked from the kitchen to" in line and "already" in line for line in lines)
+
+
+def test_the_model_is_told_nothing_about_a_walk_when_she_does_not_move() -> None:
+    _state_after, fake, _result = _play(before=_put("corridor_guards", "outside_house"))
+
+    assert not any("walked from" in line for line in fake.log[0]["payload"]["instructions"])
