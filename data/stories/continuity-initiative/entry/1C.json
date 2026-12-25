@@ -475,13 +475,13 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "captive_numbers",
-        "value": "dock_ramp"
+        "value": "service_level"
       },
       {
         "object": null,
         "predicate": "wk_parent",
         "subject": "captives",
-        "value": "dock_ramp"
+        "value": "service_level"
       },
       {
         "object": null,
@@ -493,7 +493,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "corridor_guards",
-        "value": "dock_ramp"
+        "value": "service_level"
       },
       {
         "object": null,
@@ -691,7 +691,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "transfer_van",
-        "value": "loading_docks"
+        "value": "service_level"
       },
       {
         "object": null,
@@ -739,7 +739,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "captives",
-        "value": "in long-sleeved grey uniforms and grey blankets, hoods up, walked down the ramp by guards"
+        "value": "held below the dock, out of sight"
       },
       {
         "object": null,
@@ -751,7 +751,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "corridor_guards",
-        "value": "walking the captives down the ramp"
+        "value": "on watch below the dock, out of sight"
       },
       {
         "object": null,
@@ -823,7 +823,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "transfer_van",
-        "value": "backed up to the top of the dock ramp, engine idling"
+        "value": "parked out of sight below the dock"
       },
       {
         "object": null,

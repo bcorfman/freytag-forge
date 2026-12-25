@@ -154,9 +154,9 @@ def test_the_dock_and_line_things_are_declared_plainly_and_placed_in_1c():
     assert placements["tire_tracks"].parent == "loading_docks"
     assert placements["air_vents"].parent == "loading_docks"
     assert placements["water_pallets"].parent == "loading_docks"
-    assert placements["captive_numbers"].parent == "dock_ramp"
+    assert placements["captive_numbers"].parent == "service_level"
     assert placements["overhead_speaker"].parent == "dock_ramp"
-    assert placements["transfer_van"].parent == "loading_docks"
+    assert placements["transfer_van"].parent == "service_level"
     assert all(placements[item_id].text for item_id in NEW_THINGS)
     assert {"dock_water_matched", "theorist_watches_door", "line_broadcast_heard"} <= set(PACKAGE.world.facts)
 

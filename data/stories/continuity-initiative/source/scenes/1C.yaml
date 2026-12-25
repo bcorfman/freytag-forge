@@ -121,7 +121,19 @@ facts:
       text: crouched behind the water pallets
     - move: hooded_woman
       parent: loading_docks
-      text: at the top of the dock ramp, right behind the stumbling captive
+      text: at the top of the dock ramp, right behind the stumbling captive, waiting her turn to go down
+    - move: transfer_van
+      parent: loading_docks
+      text: backed up to the top of the dock ramp, engine idling
+    - move: captives
+      parent: dock_ramp
+      text: in long-sleeved grey uniforms and grey blankets, hoods up, walked down the ramp by guards
+    - move: corridor_guards
+      parent: dock_ramp
+      text: walking the captives down the ramp
+    - move: captive_numbers
+      parent: dock_ramp
+      text: on each captive's $number_carrier.one, $number_carrier.marking, $number_carrier.cover
   transfer_window_missed:
     purpose: The ramp door closed before $player resolved the incident.
     on_assert:
@@ -186,22 +198,22 @@ placements:
     parent: loading_docks
     text: in a row along the dock edge, ending a few steps from the top of the ramp
   captive_numbers:
-    parent: dock_ramp
+    parent: service_level
     text: on each captive's $number_carrier.one, $number_carrier.marking, $number_carrier.cover
   overhead_speaker:
     parent: dock_ramp
     text: on a bracket above the ramp
   captives:
-    parent: dock_ramp
-    text: in long-sleeved grey uniforms and grey blankets, hoods up, walked down the ramp by guards
+    parent: service_level
+    text: held below the dock, out of sight
   truck_center_console:
     parent: player_truck
   transfer_van:
-    parent: loading_docks
-    text: backed up to the top of the dock ramp, engine idling
+    parent: service_level
+    text: parked out of sight below the dock
   corridor_guards:
-    parent: dock_ramp
-    text: walking the captives down the ramp
+    parent: service_level
+    text: on watch below the dock, out of sight
 beats:
 - id: van_arrives_1c
   at_turn: 2
@@ -264,7 +276,7 @@ beats:
     transfer_window_missed: true
     facility_infiltration_needed: false
 - id: transfer_withdrawal_1c
-  at_turn: 8
+  at_turn: 7
   sets:
     facility_infiltration_needed: true
     withdrawal_spotted: true
@@ -484,7 +496,7 @@ reveals:
         captives_confirmed_alive: true
         transfer_window_missed: false
         crossing_heard: false
-      text: While the guard looks toward the van, $player crawls along the pallets and makes the last few steps in the open. She presses her birthday watch, engraved on the back, into the hooded woman's hand. The fingers close. The woman slips it up her sleeve without looking up. A guard shouts. $player drops back behind the pallets and $theorist catches her by the elbow. "She's got it. They're watching the service entrance now. Come on. We'll find another way in."
+      text: While the guard looks toward the van, $player crawls along the pallets and makes the last few steps in the open. She presses her birthday watch, engraved on the back, into the hooded woman's hand. The fingers close. The woman slips it up her sleeve without looking up. A guard shouts. $player drops back behind the pallets and $theorist catches her by the elbow. "She's got it. And now they're looking at the pallets, which are right next to our door. Come on. We'll find another way in."
       earn_when: crosses to the hooded woman, reaches or touches her, or puts something into her hand
       text_when:
       - when:
@@ -966,4 +978,4 @@ lines:
   warning_1c: 'Off to the side, the steel service entrance sits dark and unwatched; every guard is on the ramp, and one sweeps his flashlight along the pallets each time the line stalls. "No faces. No names. No clipboard," $theorist breathes. "Either those guards are psychic, or every one of those people was picked out long before tonight. I''ve met guards. They''re not psychic."'
   van_unload_1c: 'A transfer van backs up to the top of the dock ramp. Guards walk captives out of it and down toward the service level: long grey sleeves, grey blankets, hoods up, groggy but alive. Each $number_carrier.one has a number $number_carrier.marking, $number_carrier.cover. At the top of the ramp one captive stumbles; $number_carrier.reveal under the floodlight. Her number is half worn away: the letter and the first dash have faded past reading, and only $stumbler_number_legible is left. A guard hauls her up, and the number is hidden again. Right behind her walks a hooded woman, head down, her own number hidden the same way.'
   stumble_06_1c: one stumbling captive's $number_carrier.one shows a half-worn number, only $stumbler_number_legible legible
-  crossing_open_1c: The van's back doors bang shut. The nearer guard looks toward the driver. "Here's a long shot," $theorist whispers. "You knew people in this city. I knew a database. Have you got anything on you that could tell one of them from another? No? Then that door is looking better every minute."
+  crossing_open_1c: The van's back doors bang shut. The nearer guard looks toward the driver. "Here's a long shot," $theorist whispers. "You knew people in this city. I knew a database. Have you got anything on you that could tell one of them from another? Think. Otherwise that door is looking better every minute."
