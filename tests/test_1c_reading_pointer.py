@@ -150,15 +150,14 @@ def test_crossing_signal_shows_the_clue_before_either_choice(choose_watch: bool)
 
     play("Inspect the tire tracks.", "$player.first studies the tire tracks.")
     arrival = play("Look at the van.", "$player.first looks toward the van.")
-    assert "C-118-06" in arrival
+    assert "118-06" in arrival
+    assert "C-118-06" not in arrival
     assert "C-118-07" not in arrival
 
     signal = play("Read the transit token.", "$player.first turns the token over.")
-    assert "C-118-06" in signal
-    assert "C-118-07" in signal
-    assert "your watch in her hand" in signal
-    assert "Keep quiet or they'll hurry her down the ramp." in signal
-    assert "follow me through the service entrance" in signal
+    assert "C-118-07" not in signal
+    assert "Here's a long shot" in signal
+    assert "that door is looking better every minute" in signal
     assert not state.facts.matching("friend_reached", subject="story")
 
     if choose_watch:

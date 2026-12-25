@@ -72,7 +72,7 @@ def test_nothing_in_the_beat_text_before_the_last_hint_names_the_watch_plan() ->
     van = SCENE["lines"]["van_unload_1c"]
 
     assert "checks her watch" not in van
-    assert "watch" not in SCENE["lines"]["warning_1c"].casefold().replace("watching", "")
+    assert not re.search(r"\bwatch\b", SCENE["lines"]["warning_1c"].casefold())
 
 
 @pytest.mark.parametrize(
