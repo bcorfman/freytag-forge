@@ -287,3 +287,4 @@ is a new reading, with no pass bar until the owner sets one.
 | 3A radio word reachable (2026-12-25) | SL-3A-G authored + wider evidence; staged word path was unreachable | pending PR |
 | 3A cue after win + wider data-case words (2026-12-25) | Blind players won the official then tried the reader; added Michelle's radio offer beat; 'Show the senior official my steel data case' now hands off | pending PR |
 | 3A free-him line, unreached signal, wider official evidence (2026-12-25) | Blind-2 "Open the treatment-wing door" was rejected (guarded words "card", "lock gives" in the authored line); added signal-before-Michelle line; question/demand/show-to evidence widened | pending PR |
+| 3A blind-run 4/5 fixes (2026-12-25) | Opus rescore ~7: grey-haired names, authorization spent on a door improvised, radio verbs; added aliases, SL-3A-P refusal, widened evidence | pending PR |

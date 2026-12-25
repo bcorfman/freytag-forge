@@ -229,3 +229,60 @@ def test_a_signal_after_the_authorization_but_before_reaching_michelle_still_say
 
     assert "Here first" in text[-1]
     assert state.current_scene_id == "3A"
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Question the grey-haired man about the surface-gate authorization.",
+        "Ask the grey-haired captive for the surface-gate authorization.",
+        "Question the grey-haired captive.",
+        "Talk to the grey-haired man.",
+        "Demand the authorization from the man behind the glass.",
+    ],
+)
+def test_naming_the_official_by_how_he_looks_gets_the_refusal(command: str) -> None:
+    state, text = _play([command])
+
+    assert "Show me something they did not write for me" in text[0]
+    assert not _has(state, "military_override_codes_available")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Show my data case to the grey-haired man.",
+        "Show the grey-haired captive my data case.",
+        "Show his entry to the grey-haired man.",
+    ],
+)
+def test_showing_the_case_to_the_official_by_how_he_looks_wins_him(command: str) -> None:
+    state, text = _play([command])
+
+    assert "keeping count" in text[0]
+    assert _has(state, "official_believes")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Use my authorization on the treatment-wing door reader.",
+        "Use the one-use authorization on the treatment-wing door.",
+        "Insert my surface-gate authorization into the reader.",
+        "Swipe the authorization at the detention block reader.",
+    ],
+)
+def test_spending_the_authorization_on_a_door_is_refused_by_brandon_not_improvised(command: str) -> None:
+    state, text = _play([VOUCH, command])
+
+    assert "Do not spend it on a door" in text[1]
+    assert state.current_scene_id == "3A"
+    assert _has(state, "military_override_codes_available")
+
+
+@pytest.mark.parametrize("command", ["Inspect the stolen radio.", "Look at the stolen radio.", "Tune in to the radio."])
+def test_looking_closely_at_the_radio_teaches_the_loop(command: str) -> None:
+    state, text = _play([command])
+
+    assert "same calm message" in text[0]
+    assert _has(state, "radio_loop_known")

@@ -75,3 +75,8 @@ Why: both blind players won the official, then spent four turns trying the autho
 Scene 3A, free-him line (SL-3A-N): "a swipe of a card he should not have" became "a swipe of a pass he should not have", and "the lock gives at once" became "the reader's light goes green". The old words are guarded by earlier scenes, so the game threw the whole line away and the player saw a refusal on staging.
 New line, signal tried before Michelle is reached (SL-3A-M, second version): "The stolen radio is in Michelle's hand, across the floor. She meets Kristin's eyes over the captives' heads, shakes her head once, and points at the ground in front of her. "Here first," she mouths."
 Why: a blind player who called for the signal before walking to Michelle got model improvisation; now the story answers.
+
+## 3A Brandon stops the authorization being spent on a door (2026-12-25, Opus finding)
+
+New line, Scene 3A (SL-3A-P), when Kristin tries to use the one-use authorization on a door or reader: "Brandon stops Kristin with two fingers on the paper before it reaches the reader. "That opens the surface gates, once," he says. "Do not spend it on a door. I can do the door.""
+Why: on staging the model invented the paper opening the detention door, which contradicted later text in 3B and 3C. The senior official can also now be called "the grey-haired man" or "grey-haired captive" (his own description), so those commands reach his authored lines.
