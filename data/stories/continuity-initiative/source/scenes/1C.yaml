@@ -6,7 +6,7 @@ freytag_phase: rising_action
 situation: The freight terminal has loading docks above a service level. A dock ramp runs down from the loading docks to the service level, with a roll-up door at the bottom. A row of shrink-wrapped water pallets runs along the dock edge and ends a few steps from the top of the ramp. A steel service entrance is set in the dock wall behind the pallets.
 pressure: Observe the transfer and choose what to secure
 turns:
-  min: 7
+  min: 8
   nudge: 8
   handoff: 11
 scripted_opening: false
@@ -81,7 +81,7 @@ outline:
   - water pallets as cover
   - service entrance
   - $theorist with his back to the ramp, watching the door
-  prose: "A transfer van backs up to the top of the dock ramp. Guards walk sedated captives out of it and down the ramp to the service level. The captives wear long-sleeved grey uniforms and grey blankets with the hoods up. They are groggy, but they are alive and walking. Each $number_carrier.one has a number $number_carrier.marking, $number_carrier.cover, so from behind the water pallets $player can read none of them. At the top of the ramp one captive stumbles. $number_carrier.reveal.cap under the floodlight. Her number is half worn away; only $stumbler_number_legible is legible. A guard hauls her up, and the number is hidden again. Right behind her walks a hooded woman with her head down. Her own number stays hidden the same way, and her face never shows.\n\nIf $player reads the sequence from the bench, its twice-underlined line reads $friend_designation. Nothing on the ramp tells her whether the numbers run in order, and nothing may: not $theorist, not narration. The narration may show her noticing, never concluding. Whether the woman behind the worn number is 07 is $player's own guess. $player cannot be sure.\n\nWhile the guards work the ramp, $theorist keeps his back to it and watches the guards. He gives exactly three hints, one per turn, and nothing else about the puzzle: first he wonders how the guards tell hooded prisoners apart; then, a long shot, he asks whether $player carries anything that could identify one of them; last, as the engine starts, he tells her to give one of them something that names her. He never names the watch, her hand, the pallets, or the crossing. The steel service entrance stays dark and unwatched while the guards work the ramp, and a guard's flashlight sweeping the pallets shows what a seen crossing would cost. There is time for one choice before the last captive is down and the ramp door closes.\n\nIf $player goes to the hooded woman, she presses her watch into the woman's hand. If she calls out, the guards hurry the line down, the ramp door shuts early, and only $theorist's riskier route is left. The fingers close on it, and it slides up the long sleeve. A guard sees movement, and the entrance is lost. If she follows $theorist instead, he shows her the service approach, and the woman goes down the ramp unreached. Either choice gives them a reason to pull back and prepare their entry into the facility.\n\nIf the ramp door closes first, $theorist offers to lead $player through the service entrance at greater risk. His offer does not open the entrance, establish the route, or move $player. Following him earns the service approach. The sweep closes in. They then withdraw to prepare their entry.\n\nIf $player still does not act, $theorist urges her to take the service entrance. If she waits three turns after the door closes, the sweep reaches the loading docks and $theorist pulls her out. They leave with no route, and they must find another way in. Behind them a guard's flashlight finds the pallets where they crouched. Someone now knows someone was there, and in 2A the facility is logging every unscheduled visitor. The withdrawal grants no route or trust.\n\nThe closure alone grants no confirmed sighting, route, or decision to infiltrate. $friend's identity remains uncertain. $theorist says nothing about his past work or the wider conspiracy."
+  prose: "A transfer van backs up to the top of the dock ramp. Guards walk sedated captives out of it and down the ramp to the service level. The captives wear long-sleeved grey uniforms and grey blankets with the hoods up. They are groggy, but they are alive and walking. Each $number_carrier.one has a number $number_carrier.marking, $number_carrier.cover, so from behind the water pallets $player can read none of them. At the top of the ramp one captive stumbles. $number_carrier.reveal.cap under the floodlight. Her number is half worn away; only $stumbler_number_legible is legible. A guard hauls her up, and the number is hidden again. Right behind her walks a hooded woman with her head down. Her own number stays hidden the same way, and her face never shows.\n\nIf $player reads the sequence from the bench, its twice-underlined line reads $friend_designation. Nothing on the ramp tells her whether the numbers run in order, and nothing may: not $theorist, not narration. The narration may show her noticing, never concluding. Whether the woman behind the worn number is 07 is $player's own guess. $player cannot be sure.\n\nWhile the guards work the ramp, $theorist keeps his back to it and watches the guards. He gives exactly three hints and nothing else about the puzzle, with one urgent beat between the second and third (he whispers that the clock is ticking and points to his own watch, with no word about hers): first he wonders how the guards tell hooded prisoners apart; then, a long shot, he asks whether $player carries anything that could identify one of them; last, as the engine starts, he tells her to give one of them something that names her. He never names the watch, her hand, the pallets, or the crossing. The steel service entrance stays dark and unwatched while the guards work the ramp, and a guard's flashlight sweeping the pallets shows what a seen crossing would cost. There is time for one choice before the last captive is down and the ramp door closes.\n\nIf $player goes to the hooded woman, she presses her watch into the woman's hand. If she calls out, the guards hurry the line down, the ramp door shuts early, and only $theorist's riskier route is left. The fingers close on it, and it slides up the long sleeve. A guard sees movement, and the entrance is lost. If she follows $theorist instead, he shows her the service approach, and the woman goes down the ramp unreached. Either choice gives them a reason to pull back and prepare their entry into the facility.\n\nIf the ramp door closes first, $theorist offers to lead $player through the service entrance at greater risk. His offer does not open the entrance, establish the route, or move $player. Following him earns the service approach. The sweep closes in. They then withdraw to prepare their entry.\n\nIf $player still does not act, $theorist urges her to take the service entrance. If she waits three turns after the door closes, the sweep reaches the loading docks and $theorist pulls her out. They leave with no route, and they must find another way in. Behind them a guard's flashlight finds the pallets where they crouched. Someone now knows someone was there, and in 2A the facility is logging every unscheduled visitor. The withdrawal grants no route or trust.\n\nThe closure alone grants no confirmed sighting, route, or decision to infiltrate. $friend's identity remains uncertain. $theorist says nothing about his past work or the wider conspiracy."
 facts:
   facility_proof:
     purpose: $player has confirmed that the supposedly abandoned terminal conceals an active underground detention facility.
@@ -164,6 +164,8 @@ facts:
     purpose: The terminal sweep is reaching the upper level.
   designation_compared:
     purpose: $player compared the $number_carrier.one numbers on the ramp with the last line of $friend's sequence.
+  ramp_clock_warned:
+    purpose: $theorist whispered urgently that time is running out and pointed to his own watch.
   ramp_closing_warned:
     purpose: The last captives are on the ramp and the ramp door is about to close.
   crossing_signal_given:
@@ -243,8 +245,21 @@ beats:
     service_level_access_known: false
     transfer_window_missed: false
     crossing_heard: false
-- id: heard_closes_window_1c
+- id: ramp_clock_1c
   at_turn: 4
+  when:
+    captives_confirmed_alive: true
+    possible_friend_reached: false
+    service_level_access_known: false
+    transfer_window_missed: false
+    crossing_heard: false
+  sets:
+    ramp_clock_warned: true
+  say:
+  - text: $theorist whispers urgently, "$player, the clock is ticking." He points to his watch.
+    verbatim: true
+- id: heard_closes_window_1c
+  at_turn: 5
   sets:
     transfer_window_missed: true
   say: []
@@ -254,7 +269,7 @@ beats:
     possible_friend_reached: false
     service_level_access_known: false
 - id: transfer_window_1c
-  at_turn: 5
+  at_turn: 6
   sets:
     transfer_window_missed: true
   say:
@@ -266,7 +281,7 @@ beats:
     service_level_access_known: false
     transfer_window_missed: false
 - id: transfer_nudge_1c
-  at_turn: 6
+  at_turn: 7
   sets:
     theorist_urges_retreat: true
   say:
@@ -276,7 +291,7 @@ beats:
     transfer_window_missed: true
     facility_infiltration_needed: false
 - id: transfer_withdrawal_1c
-  at_turn: 7
+  at_turn: 8
   sets:
     facility_infiltration_needed: true
     withdrawal_spotted: true
@@ -289,7 +304,7 @@ beats:
   delivers:
   - k_bridge_1c_infiltration
 - id: ramp_closing_1c
-  at_turn: 4
+  at_turn: 5
   when:
     captives_confirmed_alive: true
     possible_friend_reached: false
@@ -382,7 +397,7 @@ reveals:
     effects: "- May set `captives_confirmed_alive`.\n- May make rescue more urgent.\n- May set `friend_possible_sighting` without confirming $friend's location."
     completion: '- $player accepts that living captives are being held here.'
     abort: '- Observation becomes impossible because of security movement or scene progression.'
-    protected_boundary: "- Narrate only what $player can see: one half-worn $number_carrier.one, legible only as $stumbler_number_legible. Never read the hooded woman's number, never say the $number_carrier.many run in order, never show her face, and never have $theorist name the watch, her hand, the pallets or the crossing."
+    protected_boundary: "- Narrate only what $player can see: one half-worn $number_carrier.one, legible only as $stumbler_number_legible. Never read the hooded woman's number, never say the $number_carrier.many run in order, never show her face, and never have $theorist name her watch, her hand, the pallets or the crossing (he may point to his own watch to say time is short)."
   variants:
     r1:
       realization_id: SL-1C-B-R1

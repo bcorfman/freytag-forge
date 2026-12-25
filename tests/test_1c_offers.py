@@ -50,7 +50,7 @@ def test_1c_offer_contract_is_gated_and_the_miss_is_visible() -> None:
     provider = _ScriptedProvider(PACKAGE, state)
     engine = RuntimeEngine(state, provider)
     missed_result = None
-    for _ in range(5):
+    for _ in range(6):
         missed_result = engine.turn("Inspect the loading docks for signs of activity.")
 
     assert missed_result is not None

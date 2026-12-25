@@ -36,6 +36,8 @@ Brandon (owner) said "keep all the new Brandon lines" on 2026-12-24: every line 
 
 - 1C polish after Opus scored the three-hint beat (2026-12-25): (a) hint 2 now ends "Think. Otherwise that door is looking better every minute." (the "No?" that answered for her is gone); (b) crawl success line "She's got it. And now they're looking at the pallets, which are right next to our door. Come on. We'll find another way in." replaces "They're watching the service entrance now."; (c) the wait path's withdrawal text moves from turn 8 to turn 7, so the repeated filler turn is gone and the hand-off to 2A follows on turn 8.
 
+- 1C clock beat (owner-directed, 2026-12-25): a new turn-4 beat between the long shot and the last chance: Brandon whispers urgently, "Kristin, the clock is ticking." He points to his watch. (Skipped if she has already acted or called out.) The last-chance hint, the door shutting, the nudge and the withdrawal each move one turn later; 1C minimum turns is back to 8.
+
 Brandon's pump-and-barrier call itself is unchanged: its words now live once in the 3C `lines:` and play before the choice when the call has not come yet.
 
 ## Proposed changes to existing Brandon lines
