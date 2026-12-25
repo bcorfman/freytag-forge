@@ -317,7 +317,8 @@ def _prepare_route_walk(
                 seat_phrase = f"the {seat_phrase}"
             route_walk_instruction = (
                 f"{fixed_actor_name(setup_state, protagonist)} walked from {origin_phrase} to {destination_phrase} "
-                f"on this command and is now in {seat_phrase}. Show the walk and her getting in, "
+                f"on this command and is now in {seat_phrase}. Show the walk to the vehicle. "
+                "Do not describe her getting in or sitting down, because the game adds that line, "
                 "and do not say she was already there or that she gets out."
             )
         else:
