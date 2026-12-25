@@ -100,7 +100,7 @@ def test_scene_3a_applies_detention_group_and_codes_placements() -> None:
     world = world_for(package, state.facts)
     for entity_id in ("player", "theorist", "friend", "captives", "secret_channel", "gate_status_panel"):
         assert world.parent(entity_id) == "detention_level"
-    assert world.parent("senior_official") == "medical_level"
+    assert world.parent("senior_official") == "detention_level"
     assert world.members("captives") == ()
     assert world.parent("override_codes") == "senior_official"
     assert world.is_hidden("override_codes")
@@ -176,7 +176,7 @@ def test_scene_3c_places_captives_in_maintenance_network() -> None:
     assert refusals == ()
     world = world_for(package, state.facts)
     assert world.parent("captives") == "maintenance_network"
-    assert world.parent("senior_official") == "medical_level"
+    assert world.parent("senior_official") == "detention_level"
     assert world.parent("broadcast_mast") == "broadcast_chamber"
 
 
@@ -712,8 +712,7 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_3a_b_r2",
         "k_sl_3a_c_r1",
         "k_sl_3a_c_r2",
-        "k_sl_3a_d_r1",
-        "k_sl_3a_d_r2",
+        "k_sl_3a_c_r3",
         "k_sl_3a_f_r1",
         "k_sl_3a_g_r1",
         "k_sl_3a_h_r1",
@@ -722,6 +721,10 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_3a_j_r2",
         "k_sl_3a_j_r3",
         "k_sl_3a_l_r1",
+        "k_sl_3a_m_r1",
+        "k_sl_3a_n_r1",
+        "k_sl_3a_o_r1",
+        "k_sl_3a_o_r2",
         "k_sl_3b_a_r1",
         "k_sl_3b_a_r2",
         "k_sl_3b_a_r3",

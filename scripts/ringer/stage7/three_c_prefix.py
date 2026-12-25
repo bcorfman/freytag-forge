@@ -21,6 +21,8 @@ SESSION_ID = "stage7-3c-prefix"
 PACKAGE_ROOT = Path(__file__).resolve().parents[3] / "data/stories/continuity-initiative"
 
 JOURNEY_COMMANDS = {
+    "k_sl_3a_b_r2": "Read the transfer slip.",
+    "k_sl_3a_c_r2": "Give the signal on the radio.",
     "k_sl_2b_a_r1": "Call the audit clerk on her radio.",
     "k_sl_2b_b_r5": "Let the theorist scrape his name off the plate.",
     "k_sl_2b_c_r3": "Write one word back on the note.",

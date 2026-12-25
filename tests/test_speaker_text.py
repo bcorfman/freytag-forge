@@ -143,8 +143,7 @@ def test_real_package_has_exact_speaker_text_and_unchanged_canonical_material() 
         "k_sl_3a_b_r2",
         "k_sl_3a_c_r1",
         "k_sl_3a_c_r2",
-        "k_sl_3a_d_r1",
-        "k_sl_3a_d_r2",
+        "k_sl_3a_c_r3",
     }
     actual = {item.id: item.speaker_text for item in PACKAGE.knowledge.knowledge if item.speaker_text}
     assert set(actual) == expected_ids

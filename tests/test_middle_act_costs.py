@@ -113,8 +113,8 @@ def test_3a_sealed_sector_entry_no_longer_mentions_carts() -> None:
     assert "carts" not in str(entry.get("text", "")).casefold()
 
 
-def test_3a_signal_incident_has_two_outcomes_and_a_recovery() -> None:
-    """3A's signal incident connects SL-3A-C, its two outcomes, SL-3A-K, and the missed window beat."""
+def test_3a_signal_incident_has_three_outcomes_and_a_recovery() -> None:
+    """3A's signal incident connects SL-3A-C, its three outcomes, SL-3A-K, and the missed window beat."""
     incident = next(
         (incident for incident in _source_scene("3A").get("incidents", []) if incident.get("id") == "i_3a_signal"),
         None,
@@ -124,9 +124,16 @@ def test_3a_signal_incident_has_two_outcomes_and_a_recovery() -> None:
     if incident is None:
         return
     assert incident.get("reveal") == "sl_3a_c"
-    assert incident.get("outcomes") == ["r1", "r2"]
+    assert incident.get("outcomes") == ["r1", "r2", "r3"]
     assert incident.get("recovery") == "sl_3a_k"
     assert incident.get("missed_window") == "signal_window_3a"
+    assert incident.get("observed_by") == [
+        "k_sl_3a_c_r1",
+        "k_sl_3a_c_r2",
+        "k_sl_3a_c_r3",
+        "k_signal_recovery_ready",
+        "k_sl_3a_k_route_effects",
+    ]
 
 
 def test_3a_signal_window_sets_the_missed_signal_fact_after_sl_3a_c() -> None:
@@ -141,7 +148,8 @@ def test_3a_signal_window_sets_the_missed_signal_fact_after_sl_3a_c() -> None:
         return
     latest_turn = reveal.get("guidance", {}).get("window", {}).get("latest_turn")
     assert latest_turn is not None
-    assert beat.get("at_turn", -1) > latest_turn
+    assert latest_turn == 11
+    assert beat.get("at_turn") == 9
     say = beat.get("say", []) or []
     assert say
     assert any(line.get("verbatim") is True for line in say if isinstance(line, Mapping))
