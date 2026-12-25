@@ -87,11 +87,7 @@ def test_2b_outcome_blocks_late_audit_recovery(selection: str, expected_fact: st
         None,
         "k_sl_1b_d_r1",
         "k_sl_1b_b_r2",
-        "k_sl_1b_c_r1",
-        None,
-        None,
-        None,
-        None,
+        "k_sl_1b_c_r1",  # 1B now ends on the gate turn, so fewer filler turns are needed in 1C.
         None,
         None,
         None,

@@ -81,21 +81,28 @@ def people_elsewhere_line(state, entity_ids: Sequence[str]) -> str:
         return min(article_aliases, key=len) if article_aliases else bearing_name(state, entity_id)
 
     names_by_area: dict[str | None, list[str]] = {}
+    entity_ids_by_area: dict[str | None, list[str]] = {}
     place_by_area: dict[str | None, str | None] = {}
     area_order: list[str | None] = []
     for entity_id in entity_ids:
         area_id = world.area(entity_id)
         if area_id not in names_by_area:
             names_by_area[area_id] = []
+            entity_ids_by_area[area_id] = []
             place_by_area[area_id] = world.place_text(entity_id)
             area_order.append(area_id)
         names_by_area[area_id].append(subject_name(entity_id))
+        entity_ids_by_area[area_id].append(entity_id)
 
     clauses = []
     for area_id in area_order:
         names = names_by_area[area_id]
         subject = " and ".join(name[:1].upper() + name[1:] for name in names)
-        verb = "is" if len(names) == 1 else "are"
+        verb = (
+            "are"
+            if len(names) > 1 or any(world.is_a(entity_id, "group") for entity_id in entity_ids_by_area[area_id])
+            else "is"
+        )
         area_name = world.name(area_id)
         place_text = place_by_area[area_id]
         if area_name and area_name.casefold().split(maxsplit=1)[0] not in {
@@ -111,7 +118,26 @@ def people_elsewhere_line(state, entity_ids: Sequence[str]) -> str:
             "under",
             "over",
         }:
-            area_name = f"in {area_name}"
+            leading_word = area_name.casefold().split(maxsplit=1)[0]
+            if leading_word not in {
+                "the",
+                "a",
+                "an",
+                "this",
+                "that",
+                "these",
+                "those",
+                "her",
+                "his",
+                "their",
+                "its",
+                "my",
+                "your",
+                "our",
+            } and not leading_word.endswith(("'s", "’s", "'", "’")):
+                area_name = f"in the {area_name}"
+            else:
+                area_name = f"in {area_name}"
         location = area_name if place_text is None else f"{area_name}, {place_text}"
         clauses.append(f"{subject} {verb} {location}")
 

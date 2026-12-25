@@ -220,13 +220,16 @@ def _exit_record(transition: Any) -> dict[str, Any] | None:
 
     if transition is None:
         return None
-    return {
+    result = {
         "id": transition.id,
         "to": transition.target_scene_id,
         "priority": transition.priority,
         "when_all": [trigger.fact_id for trigger in transition.triggers],
         "needs": [{"item": item, "relation": "exists"} for item in transition.required_dependencies],
     }
+    if transition.leaves_when_ready:
+        result["leaves_when_ready"] = True
+    return result
 
 
 def _ending_record(ending: Any) -> dict[str, Any]:

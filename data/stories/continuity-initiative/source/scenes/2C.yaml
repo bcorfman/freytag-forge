@@ -519,7 +519,15 @@ reveals:
       voiceable: true
       repeatable: false
       text: $player tightens her arms around the $evidence_case.noun. "No." $executive's mouth thins. She lifts two fingers, and the guard at the first cart hauls the latch back. The carts roll through the far doors in a line, loaded and strapped, and somewhere below them the detention sectors seal with a thud felt through the floor. $executive does not watch them go. She watches $player. $lines.route_ticket_2c $lines.office_plan_2c
+      text_when:
+      - when:
+        - theorist_name_kept
+        text: $player tightens her arms around the $evidence_case.noun. "No." $executive's mouth thins. She lifts two fingers, and the guard at the first cart hauls the latch back. The carts roll through the far doors in a line, loaded and strapped, and somewhere below them the detention sectors seal with a thud felt through the floor. $executive does not watch them go. She watches $player. $lines.route_ticket_2c $lines.office_plan_2c $theorist's jaw sets, and he watches the latch.
+      - when:
+        - theorist_name_erased
+        text: $player tightens her arms around the $evidence_case.noun. "No." $executive's mouth thins. She lifts two fingers, and the guard at the first cart hauls the latch back. The carts roll through the far doors in a line, loaded and strapped, and somewhere below them the detention sectors seal with a thud felt through the floor. $executive does not watch them go. She watches $player. $lines.route_ticket_2c $lines.office_plan_2c $theorist looks at $player, and some of the stiffness goes out of his shoulders.
       earn_when: refuses $executive's price and keeps the $evidence_case.noun, or refuses to hand it over
+      draft_exact_handoff: true
     r4:
       realization_id: SL-2C-D-R4
       intent: $player gives $executive the $evidence_case.noun for the carts staying put.
@@ -573,7 +581,15 @@ reveals:
       voiceable: true
       repeatable: false
       text: $player puts the $evidence_case.noun into $executive's hands. She weighs it, tips her head at the guard at the first cart, and the guard takes his hand off the latch. "They stay where they are," she says. "I do not waste what I hold." $theorist does not look at $player. $lines.route_ticket_2c $lines.office_plan_2c
+      text_when:
+      - when:
+        - theorist_name_kept
+        text: $player puts the $evidence_case.noun into $executive's hands. She weighs it, tips her head at the guard at the first cart, and the guard takes his hand off the latch. "They stay where they are," she says. "I do not waste what I hold." $theorist does not look at $player. $lines.route_ticket_2c $lines.office_plan_2c $theorist's jaw sets. He does not look at $player.
+      - when:
+        - theorist_name_erased
+        text: $player puts the $evidence_case.noun into $executive's hands. She weighs it, tips her head at the guard at the first cart, and the guard takes his hand off the latch. "They stay where they are," she says. "I do not waste what I hold." $theorist does not look at $player. $lines.route_ticket_2c $lines.office_plan_2c $theorist glances at $player and away again, as if he had expected nothing else.
       earn_when: hands the $evidence_case.noun to $executive, or gives her what she asked for
+      draft_exact_handoff: true
     r5:
       realization_id: SL-2C-D-R5
       intent: $player lets $theorist give $executive the empty twin while she keeps the real $evidence_case.noun.
@@ -632,7 +648,15 @@ reveals:
       voiceable: true
       repeatable: false
       text: $player turns to $executive as if to hand the $evidence_case.noun across, and $theorist slides the empty twin from his strap into $executive's hands instead. She takes it without opening it, tips her head at the guard, and the guard takes his hand off the latch. "I will see it opened in my office," she says. The real $evidence_case.noun stays against $player's ribs. $lines.route_ticket_2c $lines.office_plan_2c
+      text_when:
+      - when:
+        - theorist_name_kept
+        text: $player turns to $executive as if to hand the $evidence_case.noun across, and $theorist slides the empty twin from his strap into $executive's hands instead. She takes it without opening it, tips her head at the guard, and the guard takes his hand off the latch. "I will see it opened in my office," she says. The real $evidence_case.noun stays against $player's ribs. $lines.route_ticket_2c $lines.office_plan_2c $theorist's jaw sets, and he says nothing.
+      - when:
+        - theorist_name_erased
+        text: $player turns to $executive as if to hand the $evidence_case.noun across, and $theorist slides the empty twin from his strap into $executive's hands instead. She takes it without opening it, tips her head at the guard, and the guard takes his hand off the latch. "I will see it opened in my office," she says. The real $evidence_case.noun stays against $player's ribs. $lines.route_ticket_2c $lines.office_plan_2c $theorist looks at $player a beat too long, then drops his eyes.
       earn_when: swaps the real $evidence_case.noun for the empty twin, or has $theorist give $executive the empty twin
+      draft_exact_handoff: true
 - id: sl_2c_e
   storylet_id: SL-2C-E
   title: $friend’s Route Arrives

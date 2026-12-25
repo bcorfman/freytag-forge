@@ -4,9 +4,8 @@
     "storylets_delivered": [
       "SL-1A-E",
       "SL-1B-B",
-      "SL-1B-C",
       "SL-1B-D",
-      "SL-1B-A",
+      "SL-1B-C",
       "SL-1C-A",
       "SL-1C-B",
       "SL-1C-C",
@@ -15,7 +14,7 @@
       "SL-2B-B",
       "SL-2B-C"
     ],
-    "turns": 28
+    "turns": 23
   },
   "runtime": {
     "active_event_ids": [
@@ -29,7 +28,6 @@
     "delivered_cue_ids": [],
     "fired_event_ids": [
       "SL-1A-E",
-      "SL-1B-A",
       "SL-1B-B",
       "SL-1B-C",
       "SL-1B-D",
@@ -51,7 +49,6 @@
       "friend_tea_noticed_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
-      "park_lockdown_1b",
       "patrol_arrives_1a",
       "patrol_enters_1a",
       "patrol_leaves_1a",
@@ -60,12 +57,12 @@
       "tech_found_hidden_2b"
     ],
     "phase": "crisis",
-    "scene_entered_at_turn": 28,
+    "scene_entered_at_turn": 23,
     "staged_cue_fact_id": null,
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 28
+    "turn_index": 23
   },
   "scene_id": "2C",
   "schema": 1,
@@ -217,12 +214,6 @@
     {
       "object": null,
       "predicate": "knowledge_narrated",
-      "subject": "k_sl_1b_a_r2",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "knowledge_narrated",
       "subject": "k_sl_1b_b_r2",
       "value": "true"
     },
@@ -295,12 +286,6 @@
     {
       "object": null,
       "predicate": "officer_entered_house",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "park_lockdown_spreading",
       "subject": "story",
       "value": "true"
     },
@@ -404,7 +389,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "1680"
+      "value": "1380"
     },
     {
       "object": null,
@@ -427,12 +412,6 @@
     {
       "object": null,
       "predicate": "theorist_claimed_reform_motive",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "theorist_face_known",
       "subject": "story",
       "value": "true"
     },
