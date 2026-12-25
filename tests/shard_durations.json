@@ -568,6 +568,8 @@
     "tests/test_possessive_name_binding.py": 0.14,
     "tests/test_authored_find_turns.py": 2.05,
     "tests/test_draft_owner_aware_command.py": 2.13,
-    "tests/test_draft_place_move_repair.py": 0.98
+    "tests/test_draft_place_move_repair.py": 0.98,
+    "tests/test_missing_name_line_grammar.py": 0.21,
+    "tests/test_people_elsewhere_scoped_names.py": 1.63
   }
 }
