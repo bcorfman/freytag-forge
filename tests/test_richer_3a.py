@@ -203,6 +203,10 @@ def test_3a_a_statements_change_together_without_changing_their_contracts() -> N
                     "speak to",
                     "go to",
                     "call to",
+                    "open",
+                    "release",
+                    "unlock",
+                    "let out",
                 ),
                 (
                     sw("$friend.first"),
@@ -222,6 +226,11 @@ def test_3a_a_statements_change_together_without_changing_their_contracts() -> N
                     "prisoner escape",
                     "the prisoner escape",
                     "detention block",
+                    "detention cells",
+                    "cells",
+                    "holding cells",
+                    "cell doors",
+                    "the detention cells",
                 ),
             ),
             "earn_when": sw(
@@ -388,6 +397,8 @@ def test_3a_reveal_ids_and_dependencies_match_the_three_decision_paths() -> None
         "k_sl_3a_m_r1",
         "k_sl_3a_m_r2",
         "k_sl_3a_p_r1",
+        "k_sl_3a_p_r2",
+        "k_sl_3a_p_r3",
         "k_sl_3a_n_r1",
         "k_sl_3a_o_r1",
         "k_sl_3a_o_r2",
@@ -468,6 +479,20 @@ def test_3a_reveal_ids_and_dependencies_match_the_three_decision_paths() -> None
         "k_sl_3a_p_r1": (
             (
                 ("military_override_codes_available", True),
+                ("detention_uprising_started", False),
+            ),
+            (("authorization_door_refused_3a", True),),
+        ),
+        "k_sl_3a_p_r2": (
+            (
+                ("military_override_codes_available", True),
+                ("detention_uprising_started", False),
+            ),
+            (("authorization_door_refused_3a", True),),
+        ),
+        "k_sl_3a_p_r3": (
+            (
+                ("official_freed_3a", True),
                 ("detention_uprising_started", False),
             ),
             (("authorization_door_refused_3a", True),),
