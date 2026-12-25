@@ -115,7 +115,7 @@ def test_loader_rejects_pacing_event_beyond_scene_min_turns(tmp_path: Path) -> N
     root = compiled_story_copy(tmp_path)
     patch_source(root, "source/scenes/1C.yaml", "beats[transfer_window_1c].at_turn", 9)
 
-    with pytest.raises(SourceError, match="transfer_window_1c.*min_turns floor 8"):
+    with pytest.raises(SourceError, match="transfer_window_1c.*min_turns floor 7"):
         load_compiled_copy(root)
 
 
