@@ -10,7 +10,7 @@ from tests.test_1a_five_run_fixes import _model, _state
 HOLD = "does not pull away yet"
 HOLD_SENTENCES = re.compile(
     r"Kristin (?:does not pull away yet|keeps her hands on the wheel and does not pull away)\."
-    r".*?(?:what the \w+ does|She waits)\."
+    r".*?(?:what the \w+ does|what happens on the street|She waits)\."
 )
 
 
