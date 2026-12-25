@@ -1,0 +1,127 @@
+{
+ "run_name": "3a-rewrite-multipath",
+ "workdir": "/home/bcorfman/dev/ringer-work/3a-multipath-work",
+ "max_parallel": 2,
+ "tasks": [
+  {
+   "key": "3a-s1",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1200,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check plays fixed commands in the 3A scene on staging and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_3a.sh 3A-s1 3a-s1",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough-2/3a-s1/scripted.json"
+   ],
+   "verified": "report written"
+  },
+  {
+   "key": "3a-s2",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1200,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check plays fixed commands in the 3A scene on staging and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_3a.sh 3A-s2 3a-s2",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough-2/3a-s2/scripted.json"
+   ],
+   "verified": "report written"
+  },
+  {
+   "key": "3a-s3",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1200,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check plays fixed commands in the 3A scene on staging and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_3a.sh 3A-s3 3a-s3",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough-2/3a-s3/scripted.json"
+   ],
+   "verified": "report written"
+  },
+  {
+   "key": "3a-s4",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1200,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check plays fixed commands in the 3A scene on staging and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_3a.sh 3A-s4 3a-s4",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough-2/3a-s4/scripted.json"
+   ],
+   "verified": "report written"
+  },
+  {
+   "key": "3a-s5",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1200,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check plays fixed commands in the 3A scene on staging and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_3a.sh 3A-s5 3a-s5",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough-2/3a-s5/scripted.json"
+   ],
+   "verified": "report written"
+  },
+  {
+   "key": "3a-s6",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1200,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check plays fixed commands in the 3A scene on staging and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_3a.sh 3A-s6 3a-s6",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough-2/3a-s6/scripted.json"
+   ],
+   "verified": "report written"
+  },
+  {
+   "key": "3a-s7",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1200,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check plays fixed commands in the 3A scene on staging and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_3a.sh 3A-s7 3a-s7",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough-2/3a-s7/scripted.json"
+   ],
+   "verified": "report written"
+  },
+  {
+   "key": "3a-s9",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1200,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check plays fixed commands in the 3A scene on staging and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_3a.sh 3A-s9 3a-s9",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough-2/3a-s9/scripted.json"
+   ],
+   "verified": "report written"
+  }
+ ]
+}

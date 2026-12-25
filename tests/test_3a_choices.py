@@ -137,3 +137,14 @@ def test_the_old_medical_level_habits_cannot_strand_the_player() -> None:
 
     assert state.current_scene_id == "3A"
     assert all(line.startswith("Kristin waits and listens.") for line in text)
+
+
+def test_listening_to_the_radio_teaches_the_word_that_wins_the_official() -> None:
+    state, text = _play(
+        ["Wait."] * 4 + ["Listen to the radio message.", "Say the changed word to the senior official."]
+    )
+
+    assert "code words ride inside it and change one word" in text[4]
+    assert _has(state, "radio_loop_known")
+    assert "through the wall" in text[5]
+    assert _has(state, "official_believes")

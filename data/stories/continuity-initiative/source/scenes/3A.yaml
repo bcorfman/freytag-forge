@@ -907,12 +907,14 @@ reveals:
       repeatable: false
       when:
         friend_reached: true
-      text: $friend's code words ride inside the message and change one word. $lines.captives_know_loop_3a $lines.friend_stops_loop_3a
+      text: $player tunes in to the $secret_channel.noun. It is the same calm message, looped. $friend's code words ride inside it and change one word. $lines.captives_know_loop_3a $lines.friend_stops_loop_3a
       text_when:
       - when:
         - broadcast_loop_confirmed
         text: It is the same ninety seconds $player timed on the truck radio. $friend's code words ride inside it and change one word. $lines.captives_know_loop_3a $lines.friend_stops_loop_3a
       earn_when: listens to the $secret_channel.noun
+      draft_exact_handoff: true
+      authored_only: true
 - id: sl_3a_h
   storylet_id: SL-3A-H
   title: $friend's Proof

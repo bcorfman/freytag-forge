@@ -1,0 +1,22 @@
+{
+ "run_name": "3a-rewrite-multipath-s4b",
+ "workdir": "/home/bcorfman/dev/ringer-work/3a-multipath-work",
+ "max_parallel": 2,
+ "tasks": [
+  {
+   "key": "3a-s4b",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1200,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check plays fixed commands in the 3A scene on staging and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_3a.sh 3A-s4b 3a-s4b",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough-2/3a-s4b/scripted.json"
+   ],
+   "verified": "report written"
+  }
+ ]
+}
