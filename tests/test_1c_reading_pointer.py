@@ -50,11 +50,12 @@ def test_1c_reading_pointer_matches_real_matcher() -> None:
     )
     candidates = {item_id: knowledge[item_id].action_evidence for item_id in ids}
     cases = {
-        "k_sl_1c_b_r1": (
+        # A and B share these words on purpose: A is only open before the van, B only once A has fired.
+        "k_sl_1c_a_r1,k_sl_1c_b_r1": (
             "Study the prisoners at the dock ramp.",
             "Inspect the dock ramp and look for a way down into the service level.",
         ),
-        "k_sl_1c_b_r1,k_sl_1c_b_r2": (sw("Watch $friend.first on the ramp."),),
+        "k_sl_1c_a_r1,k_sl_1c_b_r1,k_sl_1c_b_r2": (sw("Watch $friend.first on the ramp."),),
         "k_sl_1c_c_reach_her": ("Give the hooded woman my watch.",),
         "k_sl_1c_c_secure_route": (
             sw("Ask $theorist.first about the transfer route."),
