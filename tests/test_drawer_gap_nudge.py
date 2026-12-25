@@ -157,6 +157,7 @@ def test_real_package_repeatable_flags_are_only_on_the_nudges_the_departure_hold
         DEPARTURE_HOLD,
         PHONE_CALL,
         "k_sl_3a_m_r1",
+        "k_sl_3a_m_r2",
         "k_sl_3a_o_r1",
         "k_sl_3c_j_r1",
         "k_sl_3c_j_r2",
