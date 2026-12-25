@@ -1311,7 +1311,7 @@ reveals:
       repeatable: false
       when:
         official_believes: true
-      text: $theorist steps up to the treatment-wing reader. "Same make as the one at the top of the block," he murmurs. "Good bones." Two taps and a swipe of a card he should not have, and the lock gives at once. Then the alarm goes, loud enough to shake the glass. Down the row two holding block doors boom shut, one after the other, and the armored teams come running. $lines.lockdown_in_order_3a The senior official walks out of the treatment wing, straight-backed, and takes his place among $friend's people. $friend looks at the two shut doors, then at him. "You had better be worth them," she says. He does not answer. He looks at the stairs.
+      text: $theorist steps up to the treatment-wing reader. "Same make as the one at the top of the block," he murmurs. "Good bones." Two taps and a swipe of a pass he should not have, and the reader's light goes green. Then the alarm goes, loud enough to shake the glass. Down the row two holding block doors boom shut, one after the other, and the armored teams come running. $lines.lockdown_in_order_3a The senior official walks out of the treatment wing, straight-backed, and takes his place among $friend's people. $friend looks at the two shut doors, then at him. "You had better be worth them," she says. He does not answer. He looks at the stairs.
       earn_when: has $theorist open the treatment-wing door or its reader, or frees the senior official after he believes her
       draft_exact_handoff: true
       authored_only: true
@@ -1325,8 +1325,6 @@ reveals:
       target_turn: 4
       latest_turn: 10
     available_while:
-      friend_reached: true
-      military_override_codes_available: false
       detention_uprising_started: false
     boundaries:
     - secret_system_phase_two
@@ -1365,9 +1363,38 @@ reveals:
       voiceable: false
       repeatable: true
       when:
+        friend_reached: true
         military_override_codes_available: false
       text: $friend covers the key with her palm before $player can reach it. "Not into a sealed building," she says. "They rise, they reach the gates, and the gates stay shut. Get me that authorization first." Her eyes go to the treatment-wing door.
       earn_when: tries to give the signal before $player holds the authorization
+      draft_exact_handoff: true
+      authored_only: true
+    r2:
+      realization_id: SL-3A-M-R2
+      intent: $friend keeps the radio until $player comes to her.
+      commits:
+        signal_refusal_heard: true
+      helps_exit: []
+      claim_id: k_sl_3a_m_r2
+      says: $friend will not let $player take the radio from across the floor.
+      entities:
+      - friend
+      - secret_channel
+      - override_codes
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: true
+      when:
+        friend_reached: false
+      text: The $secret_channel.noun is in $friend's hand, across the floor. She meets $player's eyes over the captives' heads, shakes her head once, and points at the ground in front of her. "Here first," she mouths.
+      earn_when: tries to give the signal before reaching $friend
       draft_exact_handoff: true
       authored_only: true
 - id: sl_3a_k

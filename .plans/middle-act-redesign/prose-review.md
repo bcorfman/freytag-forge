@@ -69,3 +69,9 @@ New text: "Kristin tunes in to the stolen radio. It is the same calm message, lo
 
 New beat, 3A, first quiet turn after Kristin holds the authorization and before the count: "Michelle holds the stolen radio out between them, her thumb off the key. "You have the paper," she says. "Whatever else you mean to try first, the word is yours to give.""
 Why: both blind players won the official, then spent four turns trying the authorization on the door reader instead of giving the signal.
+
+## 3A free-him line and unreached signal (2026-12-25, blind-player fix)
+
+Scene 3A, free-him line (SL-3A-N): "a swipe of a card he should not have" became "a swipe of a pass he should not have", and "the lock gives at once" became "the reader's light goes green". The old words are guarded by earlier scenes, so the game threw the whole line away and the player saw a refusal on staging.
+New line, signal tried before Michelle is reached (SL-3A-M, second version): "The stolen radio is in Michelle's hand, across the floor. She meets Kristin's eyes over the captives' heads, shakes her head once, and points at the ground in front of her. "Here first," she mouths."
+Why: a blind player who called for the signal before walking to Michelle got model improvisation; now the story answers.

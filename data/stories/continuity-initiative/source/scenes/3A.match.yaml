@@ -320,6 +320,10 @@ claims:
       - steel $evidence_case.noun to senior official
       - steel $evidence_case.noun to official
       - official steel $evidence_case.noun
+      - $evidence_case.noun to captive official
+      - captive official $evidence_case.noun
+      - $evidence_case.noun to imprisoned senior official
+      - steel $evidence_case.noun to captive official
     must_convey:
     - - keeping count
       - own entry
@@ -546,6 +550,12 @@ claims:
       - talk to
       - speak to
       - request
+      - question
+      - demand
+      - interrogate
+      - press
+      - beg
+      - plead with
     - - treatment wing door
       - treatment wing reader
       - door reader
@@ -565,6 +575,48 @@ claims:
       - to senior official
       - with senior official
       - senior official for help
+      - imprisoned senior official
+      - captive official
+      - imprisoned official
+      - senior official for surface gate authorization
+      - captive official for surface gate authorization
+      - surface gate authorization from senior official
+      - surface gate authorization from captive official
+      - senior official for authorization code
+      - captive official for his authorization code
+      - senior official for his authorization code
+      - official for surface gate authorization
+      - official for his authorization code
+      - senior official for surface gate codes
+      - imprisoned senior official for authorization
+    must_convey: []
+    leak_terms: []
+  k_sl_3a_m_r2:
+    aliases:
+    - friend keeps the radio
+    action_evidence:
+    - - give
+      - send
+      - key
+      - say
+      - start
+      - use radio to give
+      - use $secret_channel.noun to give
+      - tell $friend.first to give
+      - tell $friend.first to start
+      - have $friend.first give
+      - have $friend.first start
+    - - signal
+      - signal on radio
+      - signal on $secret_channel.noun
+      - signal over radio
+      - signal to prisoners
+      - signal on radio to prisoners
+      - word
+      - go word
+      - word on radio
+      - uprising
+      - revolt
     must_convey: []
     leak_terms: []
 deliveries:
