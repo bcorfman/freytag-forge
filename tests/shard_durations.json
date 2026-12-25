@@ -576,6 +576,7 @@
     "tests/test_exit_leaves_when_ready.py": 0.82,
     "tests/test_people_elsewhere_group_grammar.py": 0.04,
     "tests/test_whole_command_possessive.py": 0.01,
-    "tests/test_2c_2b_forced_choices.py": 14.73
+    "tests/test_2c_2b_forced_choices.py": 14.73,
+    "tests/test_draft_short_move_repair.py": 3.8
   }
 }
