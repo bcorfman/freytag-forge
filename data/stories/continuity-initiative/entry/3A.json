@@ -60,7 +60,6 @@
       "patrol_leaves_1a",
       "patrol_returns_1a",
       "player_steadies_1a",
-      "pursuit_1b",
       "tech_found_hidden_2b",
       "watch_with_friend_3a"
     ],
@@ -408,12 +407,6 @@
     {
       "object": null,
       "predicate": "purge_clock_started",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "pursuit_closing_in",
       "subject": "story",
       "value": "true"
     },

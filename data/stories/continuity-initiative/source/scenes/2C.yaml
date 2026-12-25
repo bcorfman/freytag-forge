@@ -313,6 +313,7 @@ beats:
   at_turn: 6
   when:
     case_decided: true
+    bench_clues_recovered: true
     transfer_door_opened: false
     transfer_door_forced: false
   say:

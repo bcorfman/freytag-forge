@@ -57,7 +57,6 @@
       "patrol_leaves_1a",
       "patrol_returns_1a",
       "player_steadies_1a",
-      "pursuit_1b",
       "tech_found_hidden_2b"
     ],
     "phase": "crisis",
@@ -344,12 +343,6 @@
     {
       "object": null,
       "predicate": "possible_friend_reached",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "pursuit_closing_in",
       "subject": "story",
       "value": "true"
     },
