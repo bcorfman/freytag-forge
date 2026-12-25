@@ -43,3 +43,5 @@ Brandon's pump-and-barrier call itself is unchanged: its words now live once in 
 ## Proposed changes to existing Brandon lines
 
 None so far.
+
+- 2B entry (owner-directed, 2026-12-25): the last sentence "His hand is already moving the way a man's does for a lock he drew himself." became "His fingers are already moving, tracing the motions that open that kind of lock." The old line claimed Brandon made the lock, which the story never says.
