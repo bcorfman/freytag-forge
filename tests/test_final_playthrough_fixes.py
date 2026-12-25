@@ -97,3 +97,18 @@ def test_every_way_to_give_up_the_lower_levels_lands_the_costly_outcome(command:
 
     assert _has(state, "lower_levels_lost")
     assert "lower levels" in result.published
+
+
+def test_letting_him_scrape_off_his_nameplate_reaches_the_scrape_outcome() -> None:
+    from storygame.runtime.candidate_matcher import ActionEvidenceCandidate, uniquely_matched_candidate
+
+    item = PACKAGE.knowledge_indexes.by_id["k_sl_2b_b_r5"]
+    candidate = ActionEvidenceCandidate(id=item.id, required_groups=item.action_evidence)
+
+    assert uniquely_matched_candidate("Let Brandon scrape off his nameplate.", (candidate,)) is candidate
+
+
+def test_the_bench_find_is_authored_only() -> None:
+    item = PACKAGE.knowledge_indexes.by_id["k_sl_1b_d_r1"]
+
+    assert item.draft_exact_handoff and item.authored_only
