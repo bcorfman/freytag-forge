@@ -159,11 +159,12 @@ def elsewhere_entity(state: RuntimeState, name: str) -> str | None:
         return None
     world = world_for(state.package, state.facts)
     places = reachable_places(state)[0]
-    here = world.area(state.package.world.protagonist_id)
     ids = {
         entity_id
         for entity_id in world.entity_ids()
-        if (area := world.area(entity_id)) is not None and area in places and area != here
+        if (area := world.area(entity_id)) is not None
+        and area in places
+        and world.is_elsewhere(state.package.world.protagonist_id, entity_id)
     }
     matches = _short_name_ids(state, world, ids, name)
     matches.update(

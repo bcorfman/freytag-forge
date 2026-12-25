@@ -741,18 +741,20 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
 
     def people_elsewhere(self, observer_id, ids, areas) -> frozenset[str]:
         """Return visible people in the given areas other than the observer's area."""
-        observer_area = self.area(observer_id)
-        observer_ancestors = self.chain(observer_area)
         return frozenset(
             entity_id
             for entity_id in ids
             if self.exists(entity_id)
             and (self._is_a(entity_id, "character") or self._is_a(entity_id, "group"))
             and not self.is_hidden(entity_id)
-            and (area := self.area(entity_id)) in areas
-            and area != observer_area
-            and area not in observer_ancestors
+            and self.area(entity_id) in areas
+            and self.is_elsewhere(observer_id, entity_id)
         )
+
+    def is_elsewhere(self, observer_id, entity_id) -> bool:
+        area = self.area(entity_id)
+        observer_area = self.area(observer_id)
+        return area is not None and area != observer_area and area not in self.chain(observer_area)
 
     def with_contents(self, ids, among) -> frozenset[str]:
         """Return IDs and members of ``among`` nested inside any of them."""
