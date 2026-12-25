@@ -387,6 +387,7 @@ def test_3a_reveal_ids_and_dependencies_match_the_three_decision_paths() -> None
         "k_sl_3a_l_r1",
         "k_sl_3a_m_r1",
         "k_sl_3a_m_r2",
+        "k_sl_3a_p_r1",
         "k_sl_3a_n_r1",
         "k_sl_3a_o_r1",
         "k_sl_3a_o_r2",
@@ -463,6 +464,13 @@ def test_3a_reveal_ids_and_dependencies_match_the_three_decision_paths() -> None
         "k_sl_3a_m_r2": (
             (("friend_reached", False),),
             (("signal_refusal_heard", True),),
+        ),
+        "k_sl_3a_p_r1": (
+            (
+                ("military_override_codes_available", True),
+                ("detention_uprising_started", False),
+            ),
+            (("authorization_door_refused_3a", True),),
         ),
         "k_sl_3a_n_r1": (
             (("official_believes", True),),
@@ -576,7 +584,21 @@ def test_the_new_reveals_are_quiet_short_and_exact():
             "radio_loop_known",
             {("friend_reached", True)},
             (
-                ["listen to", "listen", "hear", "tune", "study", "check", "examine", "trace"],
+                [
+                    "listen to",
+                    "listen",
+                    "hear",
+                    "tune",
+                    "study",
+                    "check",
+                    "examine",
+                    "trace",
+                    "inspect",
+                    "look at",
+                    "tune in",
+                    "tune in to",
+                    "turn on",
+                ],
                 [
                     sw("$secret_channel.noun"),
                     sw("the $secret_channel.noun"),
