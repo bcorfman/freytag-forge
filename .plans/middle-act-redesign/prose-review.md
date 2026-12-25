@@ -28,6 +28,12 @@ Daniel (owner) said "keep all the new Daniel lines" on 2026-12-24: every line ab
 
 - 3A, giving the one-use authorization to Josephine (new storylet SL-3A-L, approved with the fix on 2026-12-25): "Josephine pushes it back into Claire's hand. \"The gates are yours. I have the radio.\"" It keeps the authorization with Claire, as the 3B and 3C text assumes. Not written (backlog): the same for handing it to Daniel.
 
+- 1C, three hints about the hooded woman (owner-directed redesign, owner picked 1c, 2c, 3b, 2026-12-25). The blanket now shows only "118-06" (letter and first dash faded). Daniel gives exactly three hints on turns 2, 3 and 4 and never names the watch, a hand, the pallets or the crossing:
+  1. Turn 2: "No faces. No names. No clipboard," Daniel breathes. "Either those guards are psychic, or every one of those people was picked out long before tonight. I've met guards. They're not psychic." (after: the steel service entrance sits dark and unwatched; a guard's flashlight sweeps the pallets each time the line stalls.)
+  2. Turn 3: "Here's a long shot," Daniel whispers. "You knew people in this city. I knew a database. Have you got anything on you that could tell one of them from another? No? Then that door is looking better every minute."
+  3. Turn 4: Daniel breathes, "Turn it around. We can't name them. So give one of them something that names you. Last chance, and the engine's loud."
+  Also: the bench-clues path no longer reads C-118-07 aloud or turns the watch over for her (she only finds the folded paper in her pocket); "Claire checks her watch without thinking" is removed. Dropped from Daniel: the offer to give the guard something to look at (can return as a line on hint 3).
+
 Daniel's pump-and-barrier call itself is unchanged: its words now live once in the 3C `lines:` and play before the choice when the call has not come yet.
 
 ## Proposed changes to existing Daniel lines

@@ -57,7 +57,7 @@ def test_the_door_stance_lives_in_the_scene_details() -> None:
         "transfer van at the dock ramp",
         "sedated captives in grey blankets",
         "numbers stenciled a hand high across the upper back, under the fold of the raised hood",
-        "a stumbling captive whose blanket reads C-118-06 and a hooded woman right behind her",
+        "a stumbling captive whose blanket is worn down to 118-06, and a hooded woman right behind her",
         "water pallets as cover",
         "service entrance",
         sw("$theorist.first with his back to the ramp, watching the door"),

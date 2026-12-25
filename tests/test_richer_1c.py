@@ -73,12 +73,14 @@ def test_1c_hide_and_show_texts_read_as_approved():
     assert (
         "Each blanket has a number stenciled a hand high across the upper back, under the fold of the raised hood. "
         "At the top of the ramp one captive stumbles; her hood slides off, and her blanket spreads flat across her "
-        "shoulders under the floodlight: C-118-06. Right behind her walks a hooded woman, head down, her own number "
-        "hidden the same way."
+        "shoulders under the floodlight. Her number is half worn away: the letter and the first dash have faded past "
+        "reading, and only 118-06 is left. A guard hauls her up, and the number is hidden again. Right behind her "
+        "walks a hooded woman, head down, her own number hidden the same way."
     ) in v_text
     assert (
         "Each number sits under the fold of the raised hood. Near the top one captive stumbles. For a moment her "
-        "hood slides off, and her blanket spreads flat across her shoulders under the floodlight: C-118-06."
+        "hood slides off, and her blanket spreads flat across her shoulders under the floodlight. The number is half "
+        "worn away; only 118-06 is left."
     ) in b_r2_text
     assert placement_text == (
         "on each captive's blanket, stenciled a hand high across the upper back, under the fold of the raised hood"
@@ -280,8 +282,8 @@ def test_sl_1c_b_names_only_the_ramp_designation() -> None:
     entries = _entries()
     for entry_id in ("k_sl_1c_b_r1", "k_sl_1c_b_r2"):
         text = _one_c_entry_text(entries[entry_id])
-        assert "C-118-06" in text
-        assert set(designation_pattern.findall(text)) == {"C-118-06"}
+        assert "118-06" in text
+        assert set(designation_pattern.findall(text)) == set()
 
 
 def test_friend_designation_appears_only_in_sl_1c_h() -> None:
