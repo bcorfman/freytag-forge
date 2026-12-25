@@ -333,3 +333,24 @@ def test_following_the_freed_official_before_the_signal_is_answered_in_the_story
 
     assert "Not without the word" in text[2]
     assert state.current_scene_id == "3A"
+
+
+@pytest.mark.parametrize("win", ["Show my data case to the captive official.", VOUCH])
+def test_winning_the_official_shows_the_choice_to_free_him_on_the_win_turn(win: str) -> None:
+    state, text = _play([win])
+
+    assert "If that door ever opens" in text[0]
+    assert "what it costs" in text[0]
+    assert not _has(state, "official_freed_3a")
+
+
+def test_the_choice_to_free_him_is_shown_once() -> None:
+    _, text = _play(["Show my data case to the captive official."] + ["Wait."] * 8, facts=("friend_reached",))
+
+    assert sum("If that door ever opens" in line for line in text) == 1
+
+
+def test_a_player_who_has_not_won_the_official_still_gets_the_turn_seven_beat() -> None:
+    _, text = _play(["Wait."] * 7, facts=("friend_reached",))
+
+    assert "If that door ever opens" in text[6] or "He doesn't trust you" in text[6]

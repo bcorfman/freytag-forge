@@ -386,6 +386,7 @@ beats:
   when:
     detention_lockdown_spreading: false
     detention_uprising_started: false
+    official_believes: false
   say:
   - when:
       official_believes: true
@@ -1741,5 +1742,5 @@ lines:
   reader_opens_3a: It clears on the first pass and the door opens.
   people_watch_reader_3a: $friend's people watch $theorist instead of the door.
   watch_closes_3a: '"I knew you were close."'
-  authorization_through_door_3a: "The senior official crouches and pushes a folded paper through the gap under the door: a one-use authorization for the emergency surface gates. \"It opens them once,\" he says. \"It expires the moment $antagonist.first's new authority goes live. Spend it well.\""
+  authorization_through_door_3a: "The senior official crouches and pushes a folded paper through the gap under the door: a one-use authorization for the emergency surface gates. \"It opens them once,\" he says. \"It expires the moment $antagonist.first's new authority goes live. Spend it well.\" He presses one hand flat to the glass. \"If that door ever opens, I am walking up those stairs beside you,\" he says, \"and I am saying my own name to the first camera I see.\" $theorist eyes the panel beside the door. \"Doors like that one have alarms like that one,\" he mutters. \"Just so we're all clear on what it costs.\""
   lockdown_in_order_3a: $theorist is counting too. "In order," he says under his breath. "Nobody does anything in order unless somebody wrote it down first."

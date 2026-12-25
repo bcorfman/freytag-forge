@@ -89,3 +89,11 @@ Scene 3A, three new authored lines (SL-3A-P) and one changed line:
 - Michelle's radio offer, changed: "You have the paper," she says. "The word goes first, and the paper goes up with us. Whatever else you mean to try before then, the word is yours to give."
 - "Free the captives", "Open the detention cells" and "Release the prisoners" now play the real reunion with Michelle (the embrace, the tag) instead of model text. Michelle's radio offer and "the authorization stays" line now wait until she has been reached.
 Why: blind players won the official then tried to walk the paper to the gates; Michelle acted before the player had met her.
+
+## 3A free-him choice on the win turn; 3C not-yet; 3B valves (2026-12-25, Opus finding from blind runs 8 and 9)
+
+Scene 3A, win turn (the shared hand-over line) now ends with the choice, said at the moment the official is won: "He presses one hand flat to the glass. "If that door ever opens, I am walking up those stairs beside you," he says, "and I am saying my own name to the first camera I see." Brandon eyes the panel beside the door. "Doors like that one have alarms like that one," he mutters. "Just so we're all clear on what it costs.""
+Why: both players won the official on turn 2 and signalled on turn 3, so the turn-7 beat that offers the choice never played. The turn-7 beat now only plays for players who have not won him.
+Scene 3C, new line (SL-3C-K), for trying to use the one-use authorization on the surface gates before the water is handled: "Michelle catches Kristin's wrist before the paper reaches the controls. "Not yet," she says. "The gates open once, for the last captive through. The water first: the pumps, the barrier.""
+Why: the model invented "needs a specific terminal" and "the way to the Los Angeles surface is shut". The ending text is unchanged.
+Scene 3B: "Open the water-main relief valves" and "Turn the red valve wheels" now reach the authored valve line; the model had refused them.

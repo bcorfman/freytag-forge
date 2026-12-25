@@ -838,6 +838,193 @@ claims:
     - escape route
     - exposure
     leak_terms: []
+  k_sl_3c_k_r1:
+    aliases:
+    - gates wait until the water is handled
+    action_evidence:
+    - - use
+      - open
+      - unlock
+      - release
+      - try
+      - present
+      - insert
+      - swipe
+      - scan
+      - carry
+      - take
+    - - authorization on surface gates
+      - authorization on gates
+      - authorization at surface gates
+      - authorization at surface controls
+      - authorization on surface controls
+      - authorization at gates
+      - authorization on emergency surface gates
+      - authorization at emergency surface gates
+      - authorization to surface gates
+      - authorization to gates
+      - authorization to open surface gates
+      - authorization to open gates
+      - authorization on gate reader
+      - authorization at gate reader
+      - authorization on surface gate reader
+      - authorization at surface gate reader
+      - my authorization on surface gates
+      - my authorization on gates
+      - my authorization at surface gates
+      - my authorization at surface controls
+      - my authorization on surface controls
+      - my authorization at gates
+      - my authorization on emergency surface gates
+      - my authorization at emergency surface gates
+      - my authorization to surface gates
+      - my authorization to gates
+      - my authorization to open surface gates
+      - my authorization to open gates
+      - my authorization on gate reader
+      - my authorization at gate reader
+      - my authorization on surface gate reader
+      - my authorization at surface gate reader
+      - gate authorization on surface gates
+      - gate authorization on gates
+      - gate authorization at surface gates
+      - gate authorization at surface controls
+      - gate authorization on surface controls
+      - gate authorization at gates
+      - gate authorization on emergency surface gates
+      - gate authorization at emergency surface gates
+      - gate authorization to surface gates
+      - gate authorization to gates
+      - gate authorization to open surface gates
+      - gate authorization to open gates
+      - gate authorization on gate reader
+      - gate authorization at gate reader
+      - gate authorization on surface gate reader
+      - gate authorization at surface gate reader
+      - my gate authorization on surface gates
+      - my gate authorization on gates
+      - my gate authorization at surface gates
+      - my gate authorization at surface controls
+      - my gate authorization on surface controls
+      - my gate authorization at gates
+      - my gate authorization on emergency surface gates
+      - my gate authorization at emergency surface gates
+      - my gate authorization to surface gates
+      - my gate authorization to gates
+      - my gate authorization to open surface gates
+      - my gate authorization to open gates
+      - my gate authorization on gate reader
+      - my gate authorization at gate reader
+      - my gate authorization on surface gate reader
+      - my gate authorization at surface gate reader
+      - one use authorization on surface gates
+      - one use authorization on gates
+      - one use authorization at surface gates
+      - one use authorization at surface controls
+      - one use authorization on surface controls
+      - one use authorization at gates
+      - one use authorization on emergency surface gates
+      - one use authorization at emergency surface gates
+      - one use authorization to surface gates
+      - one use authorization to gates
+      - one use authorization to open surface gates
+      - one use authorization to open gates
+      - one use authorization on gate reader
+      - one use authorization at gate reader
+      - one use authorization on surface gate reader
+      - one use authorization at surface gate reader
+      - emergency gate authorization on surface gates
+      - emergency gate authorization on gates
+      - emergency gate authorization at surface gates
+      - emergency gate authorization at surface controls
+      - emergency gate authorization on surface controls
+      - emergency gate authorization at gates
+      - emergency gate authorization on emergency surface gates
+      - emergency gate authorization at emergency surface gates
+      - emergency gate authorization to surface gates
+      - emergency gate authorization to gates
+      - emergency gate authorization to open surface gates
+      - emergency gate authorization to open gates
+      - emergency gate authorization on gate reader
+      - emergency gate authorization at gate reader
+      - emergency gate authorization on surface gate reader
+      - emergency gate authorization at surface gate reader
+      - surface gate authorization on surface gates
+      - surface gate authorization on gates
+      - surface gate authorization at surface gates
+      - surface gate authorization at surface controls
+      - surface gate authorization on surface controls
+      - surface gate authorization at gates
+      - surface gate authorization on emergency surface gates
+      - surface gate authorization at emergency surface gates
+      - surface gate authorization to surface gates
+      - surface gate authorization to gates
+      - surface gate authorization to open surface gates
+      - surface gate authorization to open gates
+      - surface gate authorization on gate reader
+      - surface gate authorization at gate reader
+      - surface gate authorization on surface gate reader
+      - surface gate authorization at surface gate reader
+      - paper on surface gates
+      - paper on gates
+      - paper at surface gates
+      - paper at surface controls
+      - paper on surface controls
+      - paper at gates
+      - paper on emergency surface gates
+      - paper at emergency surface gates
+      - paper to surface gates
+      - paper to gates
+      - paper to open surface gates
+      - paper to open gates
+      - paper on gate reader
+      - paper at gate reader
+      - paper on surface gate reader
+      - paper at surface gate reader
+      - codes on surface gates
+      - codes on gates
+      - codes at surface gates
+      - codes at surface controls
+      - codes on surface controls
+      - codes at gates
+      - codes on emergency surface gates
+      - codes at emergency surface gates
+      - codes to surface gates
+      - codes to gates
+      - codes to open surface gates
+      - codes to open gates
+      - codes on gate reader
+      - codes at gate reader
+      - codes on surface gate reader
+      - codes at surface gate reader
+      - gate codes on surface gates
+      - gate codes on gates
+      - gate codes at surface gates
+      - gate codes at surface controls
+      - gate codes on surface controls
+      - gate codes at gates
+      - gate codes on emergency surface gates
+      - gate codes at emergency surface gates
+      - gate codes to surface gates
+      - gate codes to gates
+      - gate codes to open surface gates
+      - gate codes to open gates
+      - gate codes on gate reader
+      - gate codes at gate reader
+      - gate codes on surface gate reader
+      - gate codes at surface gate reader
+      - surface gates
+      - gates
+      - emergency surface gates
+      - surface gates with my authorization
+      - surface gates with authorization
+      - surface gates with my gate authorization
+      - gates with my authorization
+      - gates with authorization
+      - emergency surface gates with my authorization
+      - surface gates with my one use authorization
+    must_convey: []
+    leak_terms: []
 deliveries:
   truth_no_longer_containable:
     must_convey:
