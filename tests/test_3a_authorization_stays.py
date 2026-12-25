@@ -19,7 +19,7 @@ PACKAGE = load_story_package(STORY)
 LINE = "pushes it back into Claire's hand"
 
 
-def _hand_over(command: str, *, holds_codes: bool = True):
+def _hand_over(command: str, *, holds_codes: bool = True, moves: bool = True):
     state = state_from_snapshot(PACKAGE, load_entry_snapshot(STORY, "3A"), STORY)
     if holds_codes:
         state.facts.assert_fact(Fact(predicate="military_override_codes_available", subject="story", value="true"))
@@ -29,6 +29,8 @@ def _hand_over(command: str, *, holds_codes: bool = True):
         attempt={"about": ["one-use authorization"], "relocates": []},
         changes=[{"op": "place", "thing": "one-use authorization", "to": "Josephine", "by": "Claire"}],
     )
+    if not moves:
+        moved = reply("Claire gives Josephine a nod.", attempt={"about": [], "relocates": []})
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": moved}])
     result = run_draft_line(state, command, model, earlier=[], line_index=1)
     return state, result
@@ -50,6 +52,6 @@ def test_giving_josephine_the_authorization_returns_it_to_claire(command: str) -
 
 
 def test_giving_josephine_something_else_is_not_this_claim() -> None:
-    _state, result = _hand_over("Give Josephine the signal.")
+    _state, result = _hand_over("Give Josephine the signal.", moves=False)
 
     assert LINE not in result.published
