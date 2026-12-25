@@ -48,7 +48,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "front hall",
     ),
     "1B": ("Los Angeles park",),
-    "1C": ("dock ramp", "loading docks", "freight terminal", "abandoned freight terminal"),
+    "1C": ("dock ramp", "loading docks", "freight terminal", "abandoned freight terminal", "service level"),
     "2A": (
         "Facility perimeter",
         sw("$theorist.first's hideout"),

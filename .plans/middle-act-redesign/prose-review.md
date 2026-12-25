@@ -34,6 +34,8 @@ Brandon (owner) said "keep all the new Brandon lines" on 2026-12-24: every line 
   3. Turn 4: Brandon breathes, "Turn it around. We can't name them. So give one of them something that names you. Last chance, and the engine's loud."
   Also: the bench-clues path no longer reads C-118-07 aloud or turns the watch over for her (she only finds the folded paper in her pocket); "Kristin checks her watch without thinking" is removed. Dropped from Brandon: the offer to give the guard something to look at (can return as a line on hint 3).
 
+- 1C polish after Opus scored the three-hint beat (2026-12-25): (a) hint 2 now ends "Think. Otherwise that door is looking better every minute." (the "No?" that answered for her is gone); (b) crawl success line "She's got it. And now they're looking at the pallets, which are right next to our door. Come on. We'll find another way in." replaces "They're watching the service entrance now."; (c) the wait path's withdrawal text moves from turn 8 to turn 7, so the repeated filler turn is gone and the hand-off to 2A follows on turn 8.
+
 Brandon's pump-and-barrier call itself is unchanged: its words now live once in the 3C `lines:` and play before the choice when the call has not come yet.
 
 ## Proposed changes to existing Brandon lines

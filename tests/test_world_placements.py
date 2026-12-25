@@ -129,7 +129,7 @@ def test_scene_replacement_clears_stale_character_placement_text():
 
     apply_scene_placements(package, state.facts, "1C")
     world = world_for(package, state.facts)
-    placement_text = "in long-sleeved grey uniforms and grey blankets, hoods up, walked down the ramp by guards"
+    placement_text = "held below the dock, out of sight"
     assert world.place_text("captives") == placement_text
 
     scene_2c = next(scene for scene in package.scenes if scene.metadata.scene_id == "2C").metadata
@@ -142,7 +142,7 @@ def test_scene_replacement_clears_stale_character_placement_text():
     assert world.place_label("captives") == "detention level"
 
     apply_scene_placements(package, state.facts, "1C")
-    assert world.parent("captives") == "dock_ramp"
+    assert world.parent("captives") == "service_level"
     assert world.place_text("captives") == placement_text
     assert world.place_label("captives") == placement_text
     apply_scene_placements(package, state.facts, "1C")
