@@ -265,6 +265,11 @@ claims:
       - badge lanyard
       - pump tech's badge
       - badge off pump tech
+      - number on pump
+      - read me number
+      - pump tech to read me number
+      - number
+      - help
     must_convey:
     - - read her the number
       - number

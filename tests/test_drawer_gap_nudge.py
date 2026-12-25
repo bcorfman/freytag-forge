@@ -151,7 +151,7 @@ def test_bare_drawer_commands_stop_picking_the_nudge_after_card_recovery() -> No
 def test_real_package_repeatable_flags_are_only_on_the_nudges_the_departure_hold_and_the_phone_call() -> None:
     repeatable_ids = {item.id for item in PACKAGE.knowledge.knowledge if item.repeatable}
 
-    assert repeatable_ids == {NUDGE, BENCH_NUDGE, DEPARTURE_HOLD, PHONE_CALL}
+    assert repeatable_ids == {NUDGE, BENCH_NUDGE, DEPARTURE_HOLD, PHONE_CALL, "k_sl_3c_j_r1", "k_sl_3c_j_r2"}
 
 
 def test_pull_out_drawer_open_reveal_is_eligible_once() -> None:

@@ -777,7 +777,6 @@ reveals:
         text: $lines.pumps_call_3c $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier. She holds it while the captives file past, wet to the knees, until the last one is through. At the gates $friend uses the authorization $player gave her, and the surface gates release once. The lower levels still stand.
       earn_when: restores power to the drainage pumps, starts them, or holds the watertight barrier
       draft_exact_handoff: true
-      authored_only: true
     r2:
       realization_id: SL-3C-C-R2
       intent: Give up the lower levels so the captives can pass, then release the surface gates.
@@ -825,7 +824,6 @@ reveals:
         text: $lines.pumps_call_3c $lines.lower_levels_water_3c At the surface gates $friend uses the authorization $player gave her, and the gates release once. $theorist remains at the relay.
       earn_when: gives up or seals off the lower levels, or lets the water have them so the captives can pass
       draft_exact_handoff: true
-      authored_only: true
 - id: sl_3c_h
   storylet_id: SL-3C-H
   title: The Surge Takes the Choice
