@@ -59,9 +59,10 @@ _ENTITY_KEYS = {
     "named_by",
     "narrator_bio",
 }
-_PLACE_KEYS = _ENTITY_KEYS | {"parent", "owner", "description", "closes_when", "closed_text"}
-_CHARACTER_KEYS = _ENTITY_KEYS | {"bio", "axes", "unavailable"}
+_PLACE_KEYS = _ENTITY_KEYS | {"parent", "owner", "description", "closes_when", "reached_through", "closed_text"}
+_CHARACTER_KEYS = _ENTITY_KEYS | {"bio", "axes", "unavailable", "blocks_passage"}
 _CHARACTER_KEYS = _CHARACTER_KEYS | {"nickname", "kept_promise_line"}
+_GROUP_KEYS = _ENTITY_KEYS | {"blocks_passage"}
 _ITEM_KEYS = _ENTITY_KEYS | {
     "noun",
     "plural",
@@ -359,7 +360,7 @@ def _validate_catalog(file: str, value: dict[object, object], diagnostics: list[
             fields = {
                 "places": _PLACE_KEYS,
                 "characters": _CHARACTER_KEYS,
-                "groups": _ENTITY_KEYS,
+                "groups": _GROUP_KEYS,
                 "items": _ITEM_KEYS,
             }[section]
             for identifier, record in records.items():
@@ -548,10 +549,22 @@ def _validate_entity(
         "notice_text",
     ):
         _field(diagnostics, file, address, record, name, str)
-    for name in ("named_by", "parent", "owner", "unavailable", "kind", "enter_pole", "seat_for", "closes_when"):
+    for name in (
+        "named_by",
+        "parent",
+        "owner",
+        "unavailable",
+        "kind",
+        "enter_pole",
+        "seat_for",
+        "closes_when",
+        "reached_through",
+    ):
         _field(diagnostics, file, address, record, name, str, pattern=_ID)
     if section == "characters":
         _validate_axes(file, address, record, diagnostics)
+    if section in {"characters", "groups"}:
+        _field(diagnostics, file, address, record, "blocks_passage", bool)
     if section == "items":
         for name in (
             "fixed",

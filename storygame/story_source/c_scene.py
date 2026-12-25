@@ -158,6 +158,7 @@ def _metadata(
         entry_text=scene["entry"],
         entry_variants=additions,
         scripted_opening=scene.get("scripted_opening", False),
+        route_walk=scene.get("route_walk", True),
         transition_ids=transition_ids,
         bridge_text=bridge_text,
         item_placements=item_placements,

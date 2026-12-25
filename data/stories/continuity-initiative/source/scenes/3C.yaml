@@ -10,6 +10,7 @@ turns:
   nudge: 16
   handoff: 19
 scripted_opening: false
+route_walk: false
 companions:
 - friend
 participants:
