@@ -171,4 +171,11 @@ def test_real_1b_does_not_stage_storm_drain_cue_before_brandon_is_identified() -
     state.staged_cue_fact_id = None
     engine._activate_pacing()
 
+    # The gate only opens once the bench clues are taken, so the cue waits for them.
+    assert state.staged_cue_fact_id != "park_pursuit_resolved"
+
+    state.facts.assert_fact(Fact(predicate="bench_clues_recovered", subject="story", value="true"))
+    state.staged_cue_fact_id = None
+    engine._activate_pacing()
+
     assert state.staged_cue_fact_id == "park_pursuit_resolved"
