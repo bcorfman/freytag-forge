@@ -61,13 +61,13 @@ def test_2c_theorist_does_not_list_both_options() -> None:
     assert "pick one" not in lowered
 
 
-def test_3a_override_deadline_is_guarded() -> None:
-    """The 3A override deadline beat requires the military override codes fact."""
-    beats = [beat for beat in _source_scene("3A")["beats"] if beat.get("id") == "override_deadline_3a"]
+def test_3a_override_deadline_is_committed_with_each_authorization_path() -> None:
+    """The removed deadline beat is replaced by J's three authorization paths, each carrying the expiry fact."""
+    reveal = next(item for item in _source_scene("3A")["reveals"] if item.get("storylet_id") == "SL-3A-J")
+    variants = reveal.get("variants", {})
 
-    assert len(beats) == 1
-    when = beats[0].get("when")
-    assert isinstance(when, dict) and when.get("military_override_codes_available") is True
+    assert set(variants) == {"r1", "r2", "r3"}
+    assert all(variant.get("commits", {}).get("override_codes_deadline_known") is True for variant in variants.values())
 
 
 def test_no_story_text_in_the_span_says_two_minutes() -> None:

@@ -23,13 +23,19 @@ IDLE_PROSE = "Kristin waits."
 IDLE = reply(IDLE_PROSE, attempt={"about": [], "relocates": []})
 REACHED = ("friend_reached", "watch_with_friend")
 IDLE_ORDER = [
-    "tag_hidden_3a",
+    "official_window_3a",
     "runner_report_3a",
     "loop_word_3a",
-    "blocks_numbered_3a",
+    "lockdown_called_3a",
     "theorist_eyes_reader_3a",
-    "teams_done_counting_3a",
+    "trust_or_door_3a",
+    "lockdown_unwon_3a",
+    "block_still_listening_3a",
+    "signal_window_3a",
+    "signal_nudge_3a",
+    "signal_recovery_3a",
 ]
+PRE_SIGNAL_IDLE_ORDER = IDLE_ORDER[:7]
 
 
 def _idle(true_facts, turn_index: int = 0, limit: int = 20):
@@ -57,8 +63,8 @@ def test_an_idle_player_who_reached_michelle_gets_a_line_every_turn() -> None:
             assert by_turn[turn][1], f"turn {turn} printed nothing authored"
     fired = [event for _, events, _ in rows for event in events]
     assert [event for event in fired if event in IDLE_ORDER] == IDLE_ORDER
-    assert fired.index("detention_lockdown_3a") > fired.index("teams_done_counting_3a")
-    assert "sealed_block_listening_3a" in fired
+    assert fired.index("lockdown_unwon_3a") > fired.index("trust_or_door_3a")
+    assert "block_still_listening_3a" in fired
     texts = [text for _, _, text in rows if text]
     assert len(texts) == len(set(texts))
     assert all("$" not in text for text in texts)
@@ -95,7 +101,7 @@ def test_one_timed_line_per_turn_wherever_the_player_reaches_michelle(reach_turn
         timed = [event for event in new if event.endswith("_3a")]
         extra = result.published.replace(IDLE_PROSE, "", 1).strip()
         assert extra.count("\n\n") == 0 or len(timed) <= 1
-        if "detention_lockdown_3a" in new:
+        if "lockdown_unwon_3a" in new or "lockdown_won_3a" in new:
             lockdown_turn = state.turn_index
     assert lockdown_turn == 8
 
@@ -108,7 +114,7 @@ def test_no_idle_line_fires_after_the_signal_is_given() -> None:
         if state.current_scene_id != "3A":
             break
         run_draft_line(state, "Wait.", FakeModel([{"kind": "draft", "piece": 1, "reply": IDLE}] * 3), earlier=[])
-    assert not (set(state.fired_event_ids) - seen) & set(IDLE_ORDER + ["sealed_block_listening_3a"])
+    assert not (set(state.fired_event_ids) - seen) & set(PRE_SIGNAL_IDLE_ORDER)
 
 
 def test_an_early_line_does_not_print_once_the_lockdown_is_spreading() -> None:
@@ -119,13 +125,13 @@ def test_an_early_line_does_not_print_once_the_lockdown_is_spreading() -> None:
         if state.current_scene_id != "3A":
             break
         run_draft_line(state, "Wait.", FakeModel([{"kind": "draft", "piece": 1, "reply": IDLE}] * 3), earlier=[])
-    assert not (set(state.fired_event_ids) - seen) & set(IDLE_ORDER)
+    assert not (set(state.fired_event_ids) - seen) & set(PRE_SIGNAL_IDLE_ORDER)
 
 
 def test_every_idle_line_is_clean_of_blocked_terms_and_variables() -> None:
     blocked = blocked_terms_for_scene(PACKAGE, "3A")
-    events = [event for event in PACKAGE.pacing.events if event.id in {*IDLE_ORDER, "sealed_block_listening_3a"}]
-    assert len(events) == 7
+    events = [event for event in PACKAGE.pacing.events if event.id in set(IDLE_ORDER)]
+    assert len(events) == len(IDLE_ORDER)
     for event in events:
         for realization in event.realizations:
             assert not any(term.lower() in realization.text.lower() for term in blocked), realization.text

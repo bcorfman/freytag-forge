@@ -82,10 +82,11 @@ def test_2c_brandons_yes_is_answered_to_her_offer() -> None:
 def test_3a_michelle_cues_what_the_official_will_believe() -> None:
     text = _text("3A")
     cue = (
-        "He says he will listen to one piece of paper that proves he is not the man they say he is, "
-        "or to a voice he trusts."
+        "They will rise on your word. But not into a sealed building. The surface gates need an authorization, "
+        "and the one man down here who has it will not give it to me."
     )
-    assert text.count(cue) == 2
+    assert text.count(cue) == 1
+    assert text.count("He is behind that window. He thinks I am another of their tests.") == 1
 
 
 # Run 2, 1A command 10: "Reach under the workstation drawer for the white corner" found nothing.

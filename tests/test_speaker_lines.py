@@ -5,7 +5,7 @@ from storygame.runtime.facts import Fact
 from tests.story_words import sw
 from tests.test_richer_3a import _engine, _entries
 
-COMMITTED = ("k_sl_3a_a_r1", "k_sl_3a_b_r2", "k_sl_3a_d_r1", "k_sl_3a_c_r1")
+COMMITTED = ("k_sl_3a_a_r1", "k_sl_3a_b_r2", "k_sl_3a_j_r1", "k_sl_3a_c_r1")
 
 
 def _commit(state, entry_ids: tuple[str, ...]) -> None:

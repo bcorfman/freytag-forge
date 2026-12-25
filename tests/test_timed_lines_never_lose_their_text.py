@@ -1,8 +1,7 @@
 """Two timed lines due on the same turn print on consecutive turns; neither fires silently.
 
-Run 3 of the whole game: at 3A turn 10 `override_deadline_3a` fired but "The emergency-gate authorization will expire
-soon." never printed, because another line already held the turn's single text slot. A timed line with text that cannot
-be shown now waits for the next turn instead of firing without it.
+3A's post-signal movement beats have text and a quiet-turn location, so an effect-only watch payoff can fire beside a
+timed line without consuming that line's text slot.
 """
 
 from __future__ import annotations
@@ -60,9 +59,11 @@ def test_two_timed_lines_due_together_print_on_consecutive_turns(scene, facts, t
 
 def test_a_timed_line_with_no_text_still_fires_beside_a_line_with_text() -> None:
     """Effect-only beats have no text to lose, so they never wait."""
-    state, _engine = scene_engine(PACKAGE, "3A", true_facts=("friend_reached",), turn_index=9)
+    state, _engine = scene_engine(PACKAGE, "3A", true_facts=("friend_reached", "possible_friend_reached"), turn_index=9)
+    before = set(state.fired_event_ids)
     _idle_turn(state)
-    assert "detention_lockdown_3a" in state.fired_event_ids or "friend_sees_player_3a" in state.fired_event_ids
+    assert "watch_with_friend_3a" in state.fired_event_ids - before
+    assert "official_window_3a" in state.fired_event_ids - before
 
 
 def _events_with_text() -> set[str]:
@@ -94,10 +95,10 @@ def test_3c_pumps_call_is_not_lost_beside_the_collapse() -> None:
 
 
 def test_3a_idle_player_still_leaves_3a_in_time_with_one_line_per_turn() -> None:
-    fired, _published, state = _idle_run("3A", ("friend_reached", "uprising_prepared"), 8, 10)
+    fired, _published, state = _idle_run("3A", ("friend_reached", "uprising_prepared"), 8, 11)
     assert all(len(turn) <= 1 for turn in fired), fired
     assert state.current_scene_id != "3A"
-    assert state.turn_index <= 15
+    assert state.turn_index <= 20
 
 
 def test_3b_idle_player_still_leaves_3b_at_the_same_turn() -> None:
@@ -110,7 +111,7 @@ def test_3b_idle_player_still_leaves_3b_at_the_same_turn() -> None:
 def test_a_bare_pacing_call_outside_a_turn_still_fires_a_due_line_with_text() -> None:
     state, engine = scene_engine(PACKAGE, "3A", true_facts=("friend_reached", "uprising_prepared"), turn_index=10)
     engine._activate_pacing()
-    assert "treatment_wing_sealed_3a" in state.fired_event_ids
+    assert "signal_window_3a" in state.fired_event_ids
 
 
 def test_a_waiting_line_is_shown_before_later_scheduled_lines() -> None:

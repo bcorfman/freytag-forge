@@ -83,11 +83,13 @@ def test_no_middle_claim_text_carries_a_guarded_term_owned_by_a_same_scene_sibli
             }
             if owners and claim.id not in owners and siblings == owners:
                 found.append((claim.id, term))
-    # These four passed the live staging replays (2A and 3A both exit), so their owners are earned by then.
+    # These six passed the live staging replays (2A and 3A both exit), so their owners are earned by then.
     proven_live = {
         ("k_sl_2a_b_r1", "return line"),
         ("k_sl_2a_g_r1", "return line"),
         ("k_sl_3a_c_r1", "broadcast levels"),
         ("k_sl_3a_c_r1", "command and broadcast levels"),
+        ("k_sl_3a_c_r2", "broadcast levels"),
+        ("k_sl_3a_c_r2", "command and broadcast levels"),
     }
     assert not set(found) - proven_live
