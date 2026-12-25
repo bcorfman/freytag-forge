@@ -32,7 +32,8 @@ DEPARTED_TEXT = (
     sw(
         "$player.first does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she "  # noqa: E501
     )
-    + "drives to the park now, she may lead it straight to the bench. She waits to see what the street does."
+    + "drives to the park now, she may lead it straight to the bench. "
+    "She waits instead to see what happens on the street."
 )
 
 
