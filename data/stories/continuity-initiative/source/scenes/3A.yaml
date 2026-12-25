@@ -228,6 +228,8 @@ facts:
     purpose: The scene has already shown the trust or door moment.
   block_still_listening_shown:
     purpose: The scene has already shown the block still listening moment.
+  radio_offer_shown:
+    purpose: The scene has already shown $friend.first offering the radio once the authorization is held.
 placements:
   override_codes:
     parent: senior_official
@@ -296,6 +298,17 @@ beats:
   waits_for_quiet_turn: true
   sets:
     cameras_dark_shown: true
+- id: radio_offer_3a
+  at_turn: 2
+  when:
+    military_override_codes_available: true
+    detention_uprising_started: false
+    detention_lockdown_spreading: false
+  sets:
+    radio_offer_shown: true
+  say:
+  - text: $friend holds the $secret_channel.noun out between them, her thumb off the key. "You have the paper," she says. "Whatever else you mean to try first, the word is yours to give."
+    verbatim: true
 - id: official_window_3a
   at_turn: 2
   when:
