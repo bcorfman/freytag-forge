@@ -372,7 +372,13 @@ def _people_elsewhere_ids(state: RuntimeState, prepared: PreparedPiece) -> froze
 
     places, place_ids = _places(state)
     shown, _reachable_ids, _scene_ids, extra_names, replaced_names = _request_scope(state, world, places, place_ids)
-    named_in_scope = world.named_in(prepared.piece, shown, extra_names=extra_names, replaced_names=replaced_names)
+    scoped_people_names = dict(extra_names)
+    for person in (*state.package.world.npcs, *state.package.world.groups):
+        if person.id in shown and person.scoped_aliases:
+            scoped_people_names[person.id] = (*scoped_people_names.get(person.id, ()), *person.scoped_aliases)
+    named_in_scope = world.named_in(
+        prepared.piece, shown, extra_names=scoped_people_names, replaced_names=replaced_names
+    )
     other_named = named_in_scope - named_elsewhere
     elsewhere_areas = frozenset(world.area(entity_id) for entity_id in named_elsewhere)
     named_in_scope = frozenset(
