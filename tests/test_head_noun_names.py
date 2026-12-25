@@ -62,3 +62,24 @@ def test_a_dropped_addition_that_is_a_shortened_name_keeps_the_models_prose() ->
     assert "turns the red-penned pages over" in result.published
     assert not any(phrase in result.published for phrase in DENIALS)
     assert world_for(PACKAGE, state.facts).area("player") == "kitchen"
+
+
+def test_a_dropped_addition_of_the_wrong_kind_is_not_rescued() -> None:
+    state = _state(6, "kitchen")
+    model = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    prose=sw("$player.first turns the red-penned pages over, one by one."),
+                    attempt={"about": ["manuscript pages"], "relocates": []},
+                    additions=[addition("red pages", parent="manuscript_pages", kind="character")],
+                ),
+            }
+        ]
+    )
+
+    result = run_draft_line(state, sw("Study the red pages."), model, earlier=[], line_index=1)
+
+    assert "turns the red-penned pages over" not in result.published
