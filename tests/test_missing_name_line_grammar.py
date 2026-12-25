@@ -21,3 +21,11 @@ def test_the_middle_form_names_the_search() -> None:
     line = fallback_line(_state(4, "side_yard"), (), missing_name="reading glasses", command="Pick up the glasses.")
 
     assert line.startswith("Kristin searches, but finds no reading glasses.")
+
+
+@pytest.mark.parametrize("turn", [3, 4, 5])
+@pytest.mark.parametrize("name", ["Rebecca", "Charles"])
+def test_a_person_who_has_not_appeared_is_not_searched_for(turn: int, name: str) -> None:
+    line = fallback_line(_state(turn, "side_yard"), (), missing_name=name, command=f"Ask {name} about Michelle.")
+
+    assert line == f"{name} is not here."
