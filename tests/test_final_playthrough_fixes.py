@@ -32,7 +32,7 @@ def _play(command: str, facts: tuple[str, ...], *, fired: tuple[str, ...] = (), 
     state.fired_event_ids.update(fired)
     for claim in narrated:
         state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject=claim, value="true"))
-    model = FakeModel([{"kind": "draft", "piece": 1, "reply": IGNORED}] * 3)
+    model = FakeModel([{"kind": "draft", "piece": piece, "reply": IGNORED} for piece in (1, 2)])
     return state, run_draft_line(state, command, model, earlier=[], line_index=1)
 
 
@@ -73,3 +73,27 @@ def test_every_way_to_get_the_badge_ends_at_the_side_gate(claim: str) -> None:
     text = " ".join(str(part) for part in (item.delivery_text, item.delivery_variants, item.statement))
 
     assert "The card plate by the side gate takes the county badge" in text
+
+
+def test_a_compound_command_delivers_a_repeatable_authored_line_once() -> None:
+    _state, result = _play("Power the pumps and hold the barrier.", ("truth_no_longer_containable",))
+
+    assert result.published.count("two levels down") == 1
+
+
+def test_two_pieces_on_one_line_still_run_the_second_piece() -> None:
+    _state, result = _play("Power the pumps. Look at the floor.", ("truth_no_longer_containable",))
+
+    assert result.published.count("two levels down") == 1
+    assert len(result.records) == 2
+
+
+@pytest.mark.parametrize(
+    "command",
+    ["Give the lower levels to the water.", "Let the water have the lower levels.", "Seal off the lower levels."],
+)
+def test_every_way_to_give_up_the_lower_levels_lands_the_costly_outcome(command: str) -> None:
+    state, result = _play(command, ("truth_no_longer_containable", "executive_captured", "pumps_call_given_3c"))
+
+    assert _has(state, "lower_levels_lost")
+    assert "lower levels" in result.published
