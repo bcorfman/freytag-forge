@@ -37,8 +37,7 @@
       "patrol_enters_1a",
       "patrol_leaves_1a",
       "patrol_returns_1a",
-      "player_steadies_1a",
-      "pursuit_1b"
+      "player_steadies_1a"
     ],
     "phase": "rising_action",
     "scene_entered_at_turn": 21,
@@ -198,12 +197,6 @@
     {
       "object": null,
       "predicate": "patrol_return_pressure",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "pursuit_closing_in",
       "subject": "story",
       "value": "true"
     },

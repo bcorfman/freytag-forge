@@ -249,6 +249,8 @@ placements:
 beats:
 - id: pursuit_1b
   at_turn: 4
+  when:
+    park_pursuit_resolved: false
   sets:
     pursuit_closing_in: true
   say:
