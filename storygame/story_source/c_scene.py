@@ -292,6 +292,7 @@ def build_transition(scene: Mapping[str, Any]) -> Transition | None:
         priority=record["priority"],
         triggers=tuple(predicates(record["when_all"])),
         required_dependencies=needs,
+        leaves_when_ready=record.get("leaves_when_ready", False),
     )
 
 

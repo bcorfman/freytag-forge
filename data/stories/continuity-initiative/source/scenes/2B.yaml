@@ -566,6 +566,7 @@ reveals:
         case_taken: true
       text: "The brass plate on the front of the case names $theorist.first $theorist.last as the system's architect, and the system is called $secret_system. Her photograph lies face up on the blotter where the case sat. $lines.theorist_writes_2b $lines.theorist_stops_2b $player shakes her head: leave the plate where it is. The case is hers now, and so is his name. $lines.note_from_runner_2b Only $player uses that name. $lines.note_window_2b"
       earn_when: tells $theorist to leave his name on the brass plate, or walks off with the case before he can scrape it
+      draft_exact_handoff: true
     r5:
       realization_id: SL-2B-B-R5
       intent: $player lifts the case, learns she was bait, and lets $theorist scrape his name off the plate.
@@ -618,6 +619,7 @@ reveals:
         case_taken: true
       text: The brass plate on the front of the case names $theorist.first $theorist.last as the system's architect, and the system is called $secret_system. Her photograph lies face up on the blotter where the case sat. $lines.theorist_writes_2b $lines.theorist_stops_2b $player lets him scrape it off. $lines.plate_gap_2b $player carries the case with the bare steel facing her. $lines.note_from_runner_2b Only $player uses that name. $lines.note_window_2b
       earn_when: lets $theorist scrape his name off the brass plate
+      draft_exact_handoff: true
 - id: sl_2b_c
   storylet_id: SL-2B-C
   title: The Note

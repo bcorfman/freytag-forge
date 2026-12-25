@@ -570,6 +570,12 @@
     "tests/test_draft_owner_aware_command.py": 2.13,
     "tests/test_draft_place_move_repair.py": 0.98,
     "tests/test_missing_name_line_grammar.py": 0.21,
-    "tests/test_people_elsewhere_scoped_names.py": 1.63
+    "tests/test_people_elsewhere_scoped_names.py": 1.63,
+    "tests/test_1b_gate_escape.py": 0.73,
+    "tests/test_2c_door_cue_gate.py": 0.76,
+    "tests/test_exit_leaves_when_ready.py": 0.82,
+    "tests/test_people_elsewhere_group_grammar.py": 0.04,
+    "tests/test_whole_command_possessive.py": 0.01,
+    "tests/test_2c_2b_forced_choices.py": 14.73
   }
 }

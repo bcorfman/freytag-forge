@@ -44,12 +44,7 @@ UNCLOCKED_JOURNEY = [
     (None, "1B"),
     ("k_sl_1b_d_r1", "1B"),
     ("k_sl_1b_b_r2", "1B"),
-    ("k_sl_1b_c_r1", "1B"),
-    (None, "1B"),
-    (None, "1B"),
-    (None, "1B"),
-    (None, "1B"),
-    (None, "1C"),
+    ("k_sl_1b_c_r1", "1C"),
     (None, "1C"),
     (None, "1C"),
     (None, "1C"),
@@ -230,6 +225,19 @@ def test_committed_triggers_never_outrun_the_authored_pacing_floor() -> None:
     """A committed transition trigger must wait for the source scene's minimum turns."""
 
     package = legacy_package(PACKAGE, {"k_sl_1a_a_r1"})
+    # 1B opts out of the floor (its exit leaves when ready), so pin the floor with that opt-in turned off.
+    package = package.model_copy(
+        update={
+            "pacing": package.pacing.model_copy(
+                update={
+                    "transitions": tuple(
+                        item.model_copy(update={"leaves_when_ready": False}) if item.id == "t_1b_1c" else item
+                        for item in package.pacing.transitions
+                    )
+                }
+            )
+        }
+    )
     state = RuntimeState.bootstrap(package)
     provider = _ScriptedProvider(package)
     engine = RuntimeEngine(state, provider)

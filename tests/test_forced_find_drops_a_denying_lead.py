@@ -92,7 +92,7 @@ CASES = [
     ),
     (
         "1B",
-        ("theorist_identified", "missing_may_be_alive"),
+        ("theorist_identified", "missing_may_be_alive", "bench_clues_recovered"),
         6,
         "SL-1B-C",
         "Ask Brandon for the gate code.",

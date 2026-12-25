@@ -745,6 +745,7 @@ class Transition(_Model):
     priority: int = Field(ge=0)
     triggers: tuple[FactPredicate, ...] = Field(min_length=1)
     required_dependencies: tuple[str, ...] = ()
+    leaves_when_ready: StrictBool = False
 
 
 class StoryEnding(_Model):

@@ -4,9 +4,8 @@
     "storylets_delivered": [
       "SL-1A-E",
       "SL-1B-B",
-      "SL-1B-C",
       "SL-1B-D",
-      "SL-1B-A",
+      "SL-1B-C",
       "SL-1C-A",
       "SL-1C-B",
       "SL-1C-C",
@@ -17,7 +16,7 @@
       "SL-2C-D",
       "SL-2C-I"
     ],
-    "turns": 30
+    "turns": 25
   },
   "runtime": {
     "active_event_ids": [
@@ -28,7 +27,6 @@
     "delivered_cue_ids": [],
     "fired_event_ids": [
       "SL-1A-E",
-      "SL-1B-A",
       "SL-1B-B",
       "SL-1B-C",
       "SL-1B-D",
@@ -54,23 +52,21 @@
       "friend_tea_noticed_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
-      "park_lockdown_1b",
       "patrol_arrives_1a",
       "patrol_enters_1a",
       "patrol_leaves_1a",
       "patrol_returns_1a",
       "player_steadies_1a",
-      "pursuit_1b",
       "tech_found_hidden_2b",
       "watch_with_friend_3a"
     ],
     "phase": "crisis",
-    "scene_entered_at_turn": 30,
+    "scene_entered_at_turn": 25,
     "staged_cue_fact_id": null,
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 30
+    "turn_index": 25
   },
   "scene_id": "3A",
   "schema": 1,
@@ -264,12 +260,6 @@
     {
       "object": null,
       "predicate": "knowledge_narrated",
-      "subject": "k_sl_1b_a_r2",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "knowledge_narrated",
       "subject": "k_sl_1b_b_r2",
       "value": "true"
     },
@@ -359,12 +349,6 @@
     },
     {
       "object": null,
-      "predicate": "park_lockdown_spreading",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "park_pursuit_resolved",
       "subject": "story",
       "value": "true"
@@ -408,12 +392,6 @@
     {
       "object": null,
       "predicate": "purge_clock_started",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "pursuit_closing_in",
       "subject": "story",
       "value": "true"
     },
@@ -487,7 +465,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "1800"
+      "value": "1500"
     },
     {
       "object": null,
@@ -510,12 +488,6 @@
     {
       "object": null,
       "predicate": "theorist_claimed_reform_motive",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "theorist_face_known",
       "subject": "story",
       "value": "true"
     },

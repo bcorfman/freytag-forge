@@ -133,27 +133,43 @@ claims:
     - $player was bait
     - $secret_system evidence
     action_evidence:
-    - - keep
-      - leave
-      - refuse
-      - preserve
-      - tell
-      - walk out
-      - walk off
-      - walk away
-      - head out
-      - go
-    - - $theorist's name
-      - $theorist.first $theorist.last
-      - his name
-      - name on the plate
-      - the plate
-      - brass plate
-      - plate
-      - your name
-      - my name
-      - with the case
-      - with the steel case
+    - - "keep"
+      - "leave"
+      - "preserve"
+      - "walk out"
+      - "walk off"
+      - "walk away"
+      - "head out"
+      - "leave $theorist.first"
+      - "tell $theorist.first to leave"
+      - "tell him to leave"
+      - "tell $theorist.first to keep"
+      - "tell him to keep"
+      - "let $theorist.first keep"
+      - "let him keep"
+    - - "his name"
+      - "$theorist.first's name"
+      - "$theorist.first $theorist.last"
+      - "plate"
+      - "brass plate"
+      - "name on plate"
+      - "his name on plate"
+      - "$theorist.first's name on plate"
+      - "his name on case"
+      - "$theorist.first's name on case"
+      - "his name where it is"
+      - "plate alone"
+      - "name alone"
+      - "with case"
+      - "with steel case"
+      - "with $evidence_case.noun"
+      - "with the case"
+      - "with the steel case"
+      - "with the $evidence_case.noun"
+      - "the plate"
+      - "name on the plate"
+      - "his name on the plate"
+      - "$theorist.first's name on the plate"
     must_convey:
     - - $secret_system
       - architect
@@ -182,25 +198,54 @@ claims:
     - $player was bait
     - $secret_system evidence
     action_evidence:
-    - - let
-      - allow
-      - permit
-      - agree
-      - erase
-      - scrape
-      - remove
-      - peel
-    - - $theorist's name
-      - $theorist.first $theorist.last
-      - his name
-      - name on the plate
-      - the plate
-      - brass plate
-      - plate
-      - your name
-      - scrape it off
-      - pry it off
-      - take it off
+    - - "let"
+      - "allow"
+      - "erase"
+      - "scrape"
+      - "remove"
+      - "peel"
+      - "pry"
+      - "scrape off"
+      - "pry off"
+      - "peel off"
+      - "let $theorist.first scrape"
+      - "let him scrape"
+      - "let $theorist.first erase"
+      - "let him erase"
+      - "let $theorist.first remove"
+      - "let him remove"
+      - "tell $theorist.first to scrape"
+      - "tell him to scrape"
+      - "tell $theorist.first to erase"
+      - "have $theorist.first scrape"
+      - "help $theorist.first scrape"
+    - - "his name"
+      - "$theorist.first's name"
+      - "$theorist.first $theorist.last"
+      - "plate"
+      - "brass plate"
+      - "his name off"
+      - "$theorist.first's name off"
+      - "name off"
+      - "it off"
+      - "plate off"
+      - "his name off plate"
+      - "$theorist.first's name off plate"
+      - "his name from plate"
+      - "$theorist.first's name from plate"
+      - "his name from case"
+      - "$theorist.first's name from case"
+      - "$theorist.first's name from steel case"
+      - "his name from steel case"
+      - "$theorist.first scrape it off"
+      - "him scrape it off"
+      - "$theorist.first scrape his name off"
+      - "him scrape his name off"
+      - "$theorist.first do it"
+      - "him do it"
+      - "the plate"
+      - "his name off the plate"
+      - "$theorist.first's name off the plate"
     must_convey:
     - - $secret_system
       - architect

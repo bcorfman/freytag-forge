@@ -241,6 +241,91 @@ claims:
       - to unlock gate
       - to open service gate
     must_convey: []
+  k_sl_1b_c_r3:
+    aliases:
+    - gate held for the bench
+    action_evidence:
+    - - follow
+      - flee
+      - escape
+      - run
+      - run through
+      - head into
+      - go into
+      - climb into
+      - descend into
+      - go through the gate
+      - go through the storm drain
+      - go through the drain
+      - go through the tunnel
+      - enter the gate
+      - enter the storm drain
+      - enter the drain
+      - enter the tunnel
+      - take the tunnel
+      - take the storm drain
+      - open
+      - unlock
+      - pick
+      - go through
+      - enter
+      - escape through
+      - flee through
+      - slip through
+      - head through
+      - run into
+      - duck into
+      - dive into
+      - follow him through
+      - follow him into
+    - - service gate
+      - secured gate
+      - gate
+      - storm drain
+      - drain
+      - tunnel
+      - $theorist
+      - lock
+      - him
+      - man
+      - gate door
+      - storm drain grate
+      - grate
+      - service gate door
+    must_convey: []
+  k_sl_1b_c_r4:
+    aliases:
+    - gate held for the bench
+    action_evidence:
+    - - ask
+      - tell
+      - get
+      - request
+    - - $theorist
+    - - gate code
+      - access code
+      - the code
+      - open the gate
+      - unlock the gate
+      - for the gate code
+      - for the access code
+      - for the code
+      - to use the gate code
+      - to use the access code
+      - to use the code
+      - to open the gate
+      - to unlock the gate
+      - to open the service gate
+      - for gate code
+      - for access code
+      - for code
+      - to use gate code
+      - to use access code
+      - to use code
+      - to open gate
+      - to unlock gate
+      - to open service gate
+    must_convey: []
   k_sl_1b_f_r1:
     aliases:
     - park left behind read
