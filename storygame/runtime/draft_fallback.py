@@ -192,6 +192,19 @@ def fallback_line(
         located = elsewhere_line(state, missing_name)
         if located is not None:
             return located
+        world = world_for(state.package, state.facts)
+        person_ids = (
+            tuple(entity.id for entity in state.package.world.npcs)
+            + tuple(entity.id for entity in state.package.world.groups)
+            + tuple(world.companions(state.package.world.protagonist_id))
+        )
+        missing_name_folded = missing_name.casefold()
+        if any(
+            missing_name_folded in {name.casefold(), name.split(maxsplit=1)[0].casefold()}
+            for entity_id in person_ids
+            for name in world.names(entity_id)
+        ):
+            return f"{missing_name} is not here."
         prefix = (
             f"{protagonist_name(state.package)} finds no {missing_name} here."
             if state.turn_index % 3 == 0
