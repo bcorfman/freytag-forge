@@ -34,7 +34,7 @@ setting:
 - $player has already reached the records archive.
 - The audit office at the end of the stacks holds a steel $evidence_case.noun chained to the audit desk under an audit clerk's eye.
 prop_pool: []
-entry: "$player and $theorist come through the cooling-service panel into the records archive just as the lights come up at the far end. An audit sweep has started. Voices and footsteps are working their way down the aisles toward them. At the end of the stacks, behind a glass wall, a steel case is chained to the audit desk, and a clerk sits beside it with a radio at her elbow. $theorist looks at the case and nowhere else. His hand is already moving the way a man's does for a lock he drew himself."
+entry: "$player and $theorist come through the cooling-service panel into the records archive just as the lights come up at the far end. An audit sweep has started. Voices and footsteps are working their way down the aisles toward them. At the end of the stacks, behind a glass wall, a steel case is chained to the audit desk, and a clerk sits beside it with a radio at her elbow. $theorist looks at the case and nowhere else. His fingers are already moving, tracing the motions that open that kind of lock."
 entry_additions:
 - when:
   - cover_suspected
