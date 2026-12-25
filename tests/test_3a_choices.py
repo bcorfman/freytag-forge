@@ -385,3 +385,46 @@ def test_natural_ways_of_giving_the_signal_after_the_authorization_start_the_upr
 
     assert _has(state, "detention_uprising_started"), text[1]
     assert state.current_scene_id != "3A"
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Give the rise signal to the captives.",
+        "Broadcast my rise signal over the stolen radio.",
+        "Tell Michelle to start the rise.",
+    ],
+)
+def test_more_ways_of_giving_the_signal_are_answered_too_early_in_the_story(command: str) -> None:
+    state, text = _play([command])
+
+    assert "Not into a sealed building" in text[0]
+    assert not _has(state, "detention_uprising_started")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Give the rise signal to the captives.",
+        "Broadcast my rise signal over the stolen radio.",
+    ],
+)
+def test_more_ways_of_giving_the_signal_start_the_uprising_after_the_authorization(command: str) -> None:
+    state, text = _play([VOUCH, command])
+
+    assert _has(state, "detention_uprising_started"), text[1]
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Introduce Michelle to the senior official.",
+        "Bring Michelle to the senior official.",
+        "Present Michelle to the captive official.",
+        "Ask Michelle to speak for me to the captive official.",
+    ],
+)
+def test_more_ways_of_having_michelle_vouch_win_the_official(command: str) -> None:
+    state, text = _play([command])
+
+    assert _has(state, "official_believes"), text[0]

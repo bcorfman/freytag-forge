@@ -34,15 +34,15 @@ def test_scoped_alias_counts_but_plain_alias_does_not() -> None:
 @pytest.mark.nightly
 def test_answers_match_full_name_distinguishing_word_and_ordinal() -> None:
     state = _state("2B")
-    command = "Read the terminal."
+    command = "Read the photo."
 
-    full_name = resolve_references(state, "medical terminal", clarifies=command)
-    distinguishing = resolve_references(state, "the archive one", clarifies=command)
+    full_name = resolve_references(state, "pinned photo", clarifies=command)
+    distinguishing = resolve_references(state, "unknown person", clarifies=command)
     ordinal = resolve_references(state, "second", clarifies=command)
 
-    assert full_name.command == "Read the medical terminal."
-    assert distinguishing.command == "Read the archive terminals."
-    assert ordinal.command == "Read the medical terminal."
+    assert full_name.command == "Read the pinned photo."
+    assert distinguishing.command == "Read the photograph of an unknown person."
+    assert ordinal.command == "Read the pinned photo."
     assert all(result.outcome == "answered" for result in (full_name, distinguishing, ordinal))
 
 
