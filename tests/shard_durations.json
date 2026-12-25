@@ -587,6 +587,7 @@
     "tests/test_3a_authorization_stays.py": 2.19,
     "tests/test_head_noun_names.py": 1.1,
     "tests/test_1c_three_hints.py": 0.05,
-    "tests/test_1c_polish.py": 0.08
+    "tests/test_1c_polish.py": 0.08,
+    "tests/test_1c_clock_beat.py": 1.5
   }
 }
