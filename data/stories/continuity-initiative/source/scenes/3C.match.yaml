@@ -779,10 +779,16 @@ claims:
       - give
       - release
       - accept
+      - let water have
+      - let water take
+      - seal off
     - - lower levels
       - lower level
       - detention levels
       - detention level
+      - lower levels to water
+      - lower level to water
+      - lower levels to floodwater
   k_sl_3c_j_r2:
     aliases:
     - evacuation route open
@@ -799,10 +805,16 @@ claims:
       - give
       - release
       - accept
+      - let water have
+      - let water take
+      - seal off
     - - lower levels
       - lower level
       - detention levels
       - detention level
+      - lower levels to water
+      - lower level to water
+      - lower levels to floodwater
   k_resolution_escape:
     aliases:
     - captives reach the surface
