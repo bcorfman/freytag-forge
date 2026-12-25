@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import json
-import re
-import string
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
 
@@ -155,47 +153,7 @@ def _bind_place_name(state, name: str):
     return bind_name(state, name)
 
 
-_GO_COMMAND_PHRASES = (
-    "go through to ",
-    "go out to ",
-    "go into ",
-    "go to ",
-    "go in ",
-    "walk into ",
-    "walk to ",
-    "head into ",
-    "head for ",
-    "head to ",
-    "step into ",
-    "enter ",
-)
-
-
-def go_command_target(state, command) -> str | None:
-    if not isinstance(command, str):
-        return None
-    normalized = command.strip().casefold().rstrip(string.punctuation).rstrip()
-    if normalized.startswith("please "):
-        normalized = normalized[7:].lstrip()
-    phrase = next((phrase for phrase in _GO_COMMAND_PHRASES if normalized.startswith(phrase)), None)
-    if phrase is None:
-        return None
-    target_name = re.sub(r"^(?:a|an|the)\s+", "", normalized[len(phrase) :])
-    binding = _bind_place_name(state, target_name)
-    if binding.status != "bound":
-        return None
-    world = world_for(state.package, state.facts)
-    if not world.is_a(binding.entity_id, "area"):
-        return None
-    reachable, _ = reachable_places(state)
-    if binding.entity_id not in reachable or binding.entity_id == world.area(state.package.world.protagonist_id):
-        return None
-    return binding.entity_id
-
-
-def missing_player_move_names(
-    reply: Mapping | None, state, *, command: str | None = None
-) -> tuple[tuple[str, int], ...]:
+def missing_player_move_names(reply: Mapping | None, state) -> tuple[tuple[str, int], ...]:
     if not isinstance(reply, Mapping):
         return ()
     attempt = reply.get("attempt")
@@ -229,34 +187,6 @@ def missing_player_move_names(
     reachable, _ = reachable_places(state)
     reachable_places_by_id = set(reachable) - {current_place}
     about = attempt.get("about", ()) if isinstance(attempt, Mapping) else ()
-    target = go_command_target(state, command) if command is not None else None
-    target_index = next(
-        (
-            index
-            for index, name in enumerate(about)
-            if isinstance(name, str)
-            and (binding := _bind_place_name(state, name)).status == "bound"
-            and binding.entity_id == target
-        ),
-        0,
-    )
-
-    def command_target_missing() -> tuple[tuple[str, int], ...]:
-        return ((world.name(target), target_index),)
-
-    final_destination = current_place
-    for change in changes:
-        if (
-            isinstance(change, Mapping)
-            and change.get("op") == "place"
-            and (thing := bind_name(state, change.get("thing"))).status == "bound"
-            and thing.entity_id == protagonist_id
-            and isinstance(change.get("to"), str)
-            and (destination_binding := bind_name(state, change.get("to"))).status == "bound"
-            and world.is_a(destination_binding.entity_id, "area")
-        ):
-            final_destination = destination_binding.entity_id
-
     if protagonist_id in moved:
         destination = next(
             (
@@ -272,14 +202,12 @@ def missing_player_move_names(
             ),
             None,
         )
-        if destination is None:
-            return command_target_missing() if target is not None and final_destination != target else ()
-        if any(
+        if destination is None or any(
             (binding := _bind_place_name(state, name)).status == "bound" and binding.entity_id == destination
             for name in about
             if isinstance(name, str)
         ):
-            return command_target_missing() if target is not None and final_destination != target else ()
+            return ()
         for index, name in enumerate(about):
             if not isinstance(name, str):
                 continue
@@ -290,12 +218,7 @@ def missing_player_move_names(
                 and binding.entity_id != destination
             ):
                 return ((name, index),)
-        if target is not None and final_destination != target:
-            return command_target_missing()
         return ()
-
-    if target is not None and final_destination != target:
-        return command_target_missing()
 
     for index, name in enumerate(about):
         if not isinstance(name, str):
@@ -463,7 +386,6 @@ def repair_payload(
     offered_ids: Sequence[str] = (),
     earlier=(),
     record=None,
-    command: str | None = None,
 ) -> dict:
     payload = deepcopy(dict(first_payload))
     travel = (
@@ -534,7 +456,7 @@ def repair_payload(
                 problem = DAMAGE_REPAIR_PROBLEM
             row = {"field": field, "problem": problem}
             problems.append(row)
-    for name, index in missing_player_move_names(first_reply, state, command=command):
+    for name, index in missing_player_move_names(first_reply, state):
         binding = bind_name(state, name)
         if binding.status == "bound" and binding.entity_id == state.package.world.protagonist_id:
             field = f"attempt.relocates.{index}"
@@ -579,9 +501,6 @@ def repair_payload(
                         }
                     )
                     continue
-            command_target_is_about = (
-                command is not None and go_command_target(state, command) == place_binding.entity_id
-            )
             is_about_signal = (
                 isinstance(about, Sequence)
                 and not isinstance(about, (str, bytes))
@@ -590,8 +509,7 @@ def repair_payload(
             )
             is_addition_signal = False
             if (
-                not command_target_is_about
-                and not is_about_signal
+                not is_about_signal
                 and isinstance(additions, Sequence)
                 and not isinstance(additions, (str, bytes))
                 and index < len(additions)
