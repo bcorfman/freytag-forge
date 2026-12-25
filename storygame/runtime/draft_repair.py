@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import re
+import string
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
 
@@ -151,6 +153,44 @@ def _bind_place_name(state, name: str):
         if marker in name:
             return bind_name(state, name.split(marker, 1)[1])
     return bind_name(state, name)
+
+
+_GO_COMMAND_PHRASES = (
+    "go through to ",
+    "go out to ",
+    "go into ",
+    "go to ",
+    "go in ",
+    "walk into ",
+    "walk to ",
+    "head into ",
+    "head for ",
+    "head to ",
+    "step into ",
+    "enter ",
+)
+
+
+def go_command_target(state, command) -> str | None:
+    if not isinstance(command, str):
+        return None
+    normalized = command.strip().casefold().rstrip(string.punctuation).rstrip()
+    if normalized.startswith("please "):
+        normalized = normalized[7:].lstrip()
+    phrase = next((phrase for phrase in _GO_COMMAND_PHRASES if normalized.startswith(phrase)), None)
+    if phrase is None:
+        return None
+    target_name = re.sub(r"^(?:a|an|the)\s+", "", normalized[len(phrase) :])
+    binding = _bind_place_name(state, target_name)
+    if binding.status != "bound":
+        return None
+    world = world_for(state.package, state.facts)
+    if not world.is_a(binding.entity_id, "area"):
+        return None
+    reachable, _ = reachable_places(state)
+    if binding.entity_id not in reachable or binding.entity_id == world.area(state.package.world.protagonist_id):
+        return None
+    return binding.entity_id
 
 
 def missing_player_move_names(reply: Mapping | None, state) -> tuple[tuple[str, int], ...]:

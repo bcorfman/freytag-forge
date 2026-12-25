@@ -9,6 +9,7 @@ from copy import deepcopy
 
 from storygame.runtime import draft_line
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
+from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_cue_wiring import build_draft_cue
 from storygame.runtime.draft_fallback import fallback_line, people_elsewhere_line
 from storygame.runtime.draft_history import append_records, records_from_log
@@ -28,6 +29,7 @@ from storygame.runtime.draft_records import (
 from storygame.runtime.draft_remembered import remembered_detail
 from storygame.runtime.draft_repair import (
     MAX_LINE_CALLS,
+    go_command_target,
     last_retry_payload,
     missing_player_move_names,
     missing_player_named_name,
@@ -35,6 +37,7 @@ from storygame.runtime.draft_repair import (
     repair_payload,
 )
 from storygame.runtime.draft_reply import (
+    Change,
     DraftReply,
     parse_draft_reply,
 )
@@ -63,7 +66,13 @@ from storygame.runtime.engine_text import (
 from storygame.runtime.reference_resolution import Clarification, answer_option, rewrite_owner_aware_command
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import PendingReferenceQuestion, RuntimeState, RuntimeStateError, TurnDelivery
-from storygame.runtime.world_model import world_for, world_schema_for
+from storygame.runtime.world_model import (
+    closed_place_ids,
+    passage_blockers,
+    reached_through_map,
+    world_for,
+    world_schema_for,
+)
 
 _TAKE_VERBS = ("take", "grab", "pick up", "lift", "get", "collect", "hold")
 _LAPTOP_USE_VERBS = ("read", "plug", "insert", "open", "check", "view", "search", "load", "play")
@@ -191,6 +200,112 @@ def _prepare_seated_use(state: RuntimeState, command: str) -> str:
     return command
 
 
+def _place_phrase(world, place_id: str) -> str:
+    place_name = world.name(place_id)
+    leading_word = place_name.casefold().split(maxsplit=1)[0]
+    if leading_word in {
+        "outside",
+        "at",
+        "in",
+        "on",
+        "by",
+        "near",
+        "inside",
+        "behind",
+        "beside",
+        "under",
+        "over",
+    }:
+        return place_name
+    if leading_word in {
+        "the",
+        "a",
+        "an",
+        "this",
+        "that",
+        "these",
+        "those",
+        "her",
+        "his",
+        "their",
+        "its",
+        "my",
+        "your",
+        "our",
+    } or leading_word.endswith(("'s", "’s", "'", "’")):
+        return place_name
+    return f"the {place_name}"
+
+
+def _prepare_route_walk(setup_state: RuntimeState, command: str, setup_engine: RuntimeEngine) -> tuple[str, str | None]:
+    scene = next(item for item in setup_state.package.scenes if item.metadata.scene_id == setup_state.current_scene_id)
+    if not scene.metadata.route_walk:
+        return command, None
+    target = go_command_target(setup_state, command)
+    if target is None:
+        return command, None
+
+    world = world_for(setup_state.package, setup_state.facts)
+    protagonist = setup_state.package.world.protagonist_id
+    origin = world.area(protagonist)
+    reached_through = reached_through_map(setup_state.package)
+    if target not in reached_through:
+        return command, None
+    hops = world.route(origin, target, reached_through)
+    last_place, reason, stopped_place = world.walk_stop(
+        origin,
+        hops,
+        closed=closed_place_ids(setup_state.package, setup_state.facts),
+        blockers=passage_blockers(setup_state.package),
+    )
+    if reason is None and last_place == target and len(hops) > 1 and setup_engine.text_beat_due():
+        last_place, reason, stopped_place = hops[0], "event", None
+    if last_place != origin:
+        applied = apply_changes(
+            setup_state,
+            (
+                Change(
+                    "place",
+                    world.name(protagonist),
+                    world.name(protagonist),
+                    world.name(last_place),
+                    False,
+                    None,
+                ),
+            ),
+        )
+        if applied.refusals:
+            return command, None
+
+    last_phrase = _place_phrase(world, last_place)
+    if last_place != origin:
+        prepared_command = f"Go to {last_phrase}."
+    elif reason in {"person", "closed"}:
+        prepared_command = f"Stay in {last_phrase}."
+    else:
+        prepared_command = command
+
+    if reason == "event":
+        sentence = None
+    elif reason == "person":
+        person = fixed_actor_name(setup_state, stopped_place)
+        if last_place == origin:
+            protagonist_name = fixed_actor_name(setup_state, protagonist)
+            sentence = f"{person} is in the way, so {protagonist_name} stays in {last_phrase}."
+        else:
+            protagonist_name = fixed_actor_name(setup_state, protagonist)
+            sentence = f"{protagonist_name} gets as far as {last_phrase}, where {person} is in the way."
+    elif reason == "closed":
+        location = next(item for item in setup_state.package.world.locations if item.id == stopped_place)
+        sentence = (
+            f"{fixed_actor_name(setup_state, protagonist)} gets as far as {last_phrase}. "
+            f"{location.closed_text or 'That way is closed.'}"
+        )
+    else:
+        sentence = None
+    return prepared_command, sentence
+
+
 def _names_thing(command: str, names: tuple[str, ...]) -> bool:
     command = command.replace("’", "'").casefold()
     return any(re.search(rf"(?<!\w){re.escape(name.casefold())}(?!\w)", command) for name in names)
@@ -228,6 +343,7 @@ def _prepare_piece(
     )
     piece = _prepare_held_use(setup_state, line)
     piece = _prepare_seated_use(setup_state, piece)
+    piece, route_walk_text = _prepare_route_walk(setup_state, piece, setup_engine)
     setup_engine.last_projection = setup_engine.projector.project(setup_state, PLAYER_AUDIENCE, "")
     handles = offered_opportunities(setup_engine.last_projection)
     forced_discovery = _seated_use_discovery(setup_state, piece, setup_engine.last_projection)
@@ -279,6 +395,7 @@ def _prepare_piece(
     base["_fallback_state"] = state
     base["request_trimmed"] = trimmed
     base["listed_names"] = list(listed_names_in(payload))
+    base["_route_walk_text"] = route_walk_text
     base["offered"] = dict(handles)
     base["cues"] = [cue] if cue is not None else []
     _remembered, remembered_id = remembered_detail(setup_state, earlier)
@@ -294,6 +411,22 @@ def _prepare_piece(
         source_state=state,
         forced_discovery=forced_discovery,
     )
+
+
+def _append_route_walk_text(prepared: PreparedPiece, result: DraftLineResult) -> DraftLineResult:
+    sentence = prepared.base.get("_route_walk_text")
+    if not sentence or not result.records or result.records[-1].outcome != "committed":
+        return result
+    record = result.records[-1]
+    updated = record_update(record, {"text": f"{record.text.rstrip()} {sentence}"})
+    return DraftLineResult(updated.text, (*result.records[:-1], updated), question=result.question)
+
+
+def _route_walk_repair_state(prepared: PreparedPiece):
+    protagonist = prepared.state.package.world.protagonist_id
+    current = world_for(prepared.state.package, prepared.state.facts).area(protagonist)
+    original = world_for(prepared.source_state.package, prepared.source_state.facts).area(protagonist)
+    return prepared.source_state if current != original else prepared.state
 
 
 def _seated_use_discovery(state, command, projection):
@@ -559,28 +692,39 @@ def _run_piece(
     if isinstance(first, PendingReview):
         return first.transport_result
     record = first.records[-1]
-    missing_player_move = bool(missing_player_move_names(record.parsed_reply, prepared.state))
+    repair_state = _route_walk_repair_state(prepared)
+    missing_player_move = bool(missing_player_move_names(record.parsed_reply, repair_state))
     if _no_repair(record, repair_used) and not missing_player_move:
-        return DraftLineResult(
-            _published_record(first.records[-1], first.published), first.records, question=first.question
+        return _append_route_walk_text(
+            prepared,
+            DraftLineResult(
+                _published_record(first.records[-1], first.published), first.records, question=first.question
+            ),
         )
     if repair_used:
-        return DraftLineResult(_published_record(record, first.published), first.records, question=first.question)
+        return _append_route_walk_text(
+            prepared,
+            DraftLineResult(_published_record(record, first.published), first.records, question=first.question),
+        )
     if calls_used + len(record.model_calls) >= MAX_LINE_CALLS:
         if missing_player_move:
             return DraftLineResult(_published_record(record, first.published), first.records, question=first.question)
         return _line_limit_after_repair(state, record, first)
-    return _repair_once(
+    return _append_route_walk_text(
         prepared,
-        record,
-        first_request,
-        model,
-        earlier,
-        line_index,
-        calls_used,
-        answered_entity_id,
-        missing_move_only=not record.refusals,
-        first_result=first,
+        _repair_once(
+            prepared,
+            record,
+            first_request,
+            model,
+            earlier,
+            line_index,
+            calls_used,
+            answered_entity_id,
+            missing_move_only=not record.refusals,
+            first_result=first,
+            repair_state=repair_state,
+        ),
     )
 
 
@@ -715,6 +859,7 @@ def _repair_once(
     *,
     missing_move_only,
     first_result,
+    repair_state,
 ):
     near_lines, near_cue = _near_miss(prepared, record, earlier, line_index)
     payload = repair_payload(
@@ -722,7 +867,7 @@ def _repair_once(
         previous_reply=record.raw_replies[0] if record.raw_replies else "",
         refusals=[item.model_dump(mode="json") for item in record.refusals],
         near_miss=near_lines,
-        state=prepared.state,
+        state=repair_state,
         first_reply=record.parsed_reply,
         offered_ids=tuple(record.offered.values()),
         earlier=earlier,

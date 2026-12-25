@@ -1579,12 +1579,7 @@ class RuntimeEngine(CanonicalEventMixin):
             )
         )
         for event in events:
-            if (
-                event.scene_id == self.state.current_scene_id
-                and event.id not in self.state.fired_event_ids
-                and turns_since_entry >= event.at_turn
-                and all(self._predicate_matches(predicate) for predicate in event.when)
-            ):
+            if self._pacing_event_is_due(event, turns_since_entry):
                 # The pre-narration pass also defers authored trailing events.
                 if defer_guarded_events and (
                     event.trailing or any(predicate.equals is False for predicate in event.when)
@@ -1710,6 +1705,21 @@ class RuntimeEngine(CanonicalEventMixin):
     def _beat_has_text_now(self, event) -> bool:
         return event.where is None and any(
             all(self._predicate_matches(p) for p in candidate.when) for candidate in event.realizations
+        )
+
+    def _pacing_event_is_due(self, event, turns_since_entry: int) -> bool:
+        return (
+            event.scene_id == self.state.current_scene_id
+            and event.id not in self.state.fired_event_ids
+            and turns_since_entry >= event.at_turn
+            and all(self._predicate_matches(predicate) for predicate in event.when)
+        )
+
+    def text_beat_due(self) -> bool:
+        turns_since_entry = self.state.turn_index - self.state.scene_entered_at_turn
+        return any(
+            self._pacing_event_is_due(event, turns_since_entry) and self._beat_has_text_now(event)
+            for event in self.state.package.pacing.events
         )
 
     def _earlier_text_beat_due(self, event, turns_since_entry: int) -> bool:
