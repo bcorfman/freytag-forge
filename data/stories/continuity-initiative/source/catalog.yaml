@@ -224,7 +224,7 @@ characters:
     narrator_bio: A senior government official whom $antagonist.first has publicly blamed for the catastrophe. He is exhausted and observant.
   officer:
     name: Officer Reyes
-    blocks_passage: true
+    blocks_passage_when: patrol_in_house
     aliases:
     - federal patrol officer
     - patrol officer

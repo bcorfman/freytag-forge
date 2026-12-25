@@ -40,7 +40,7 @@ from storygame.runtime.draft_records import (
     record_update,
     refusal,
 )
-from storygame.runtime.draft_repair import missing_player_named_name
+from storygame.runtime.draft_repair import _command_vehicle, missing_player_named_name
 from storygame.runtime.draft_reply import Change, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_review import review_payload
 from storygame.runtime.draft_route import return_to_route
@@ -59,28 +59,6 @@ from storygame.runtime.reference_binding import _explicit_names
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import world_for
-
-
-def _command_vehicle(command, world, protagonist):
-    bare = command.strip().casefold()
-    if bare.startswith("please "):
-        bare = bare[7:].lstrip()
-    match = re.match(r"^(?:go|head|walk|run|get|climb|return|step|hop)(?: out)? (?:back to|to|into|in) (.+)$", bare)
-    if match is None:
-        return None
-    target = match.group(1).rstrip(".!?")
-    for vehicle_id in world.entity_ids():
-        if not world.is_a(vehicle_id, "vehicle") or world.owner(vehicle_id) != protagonist:
-            continue
-        vehicle_name = world.name(vehicle_id)
-        names = (
-            *world.names(vehicle_id),
-            *((vehicle_name.rsplit("'s ", 1)[-1],) if "'s " in vehicle_name else ()),
-            *(name for seat in world.vehicle_seats(vehicle_id) for name in world.names(seat)),
-        )
-        if any(re.search(rf"(?<!\w){re.escape(name.casefold())}(?!\w)", target) for name in names):
-            return vehicle_id
-    return None
 
 
 def judge_draft(
@@ -607,7 +585,23 @@ def _apply_reply_changes(
     fixed_set = fixed_ids(starting)
     before_changes = deepcopy(starting)
     auto_board = _automatic_boarding_change(starting, reply, prepared.request.payload["command"])
-    changes = (*reply.changes, auto_board) if auto_board is not None else reply.changes
+    boarded_vehicle = base.get("_route_walk_boarded")
+    if boarded_vehicle is not None:
+        world = world_for(starting.package, starting.facts)
+        protagonist = starting.package.world.protagonist_id
+        vehicle_places = {boarded_vehicle, *world.vehicle_seats(boarded_vehicle)}
+        changes = tuple(
+            change
+            for change in reply.changes
+            if not (
+                change.op == "place"
+                and bind_name(starting, change.thing).entity_id == protagonist
+                and bind_name(starting, change.to).entity_id not in vehicle_places
+            )
+        )
+    else:
+        changes = reply.changes
+    changes = (*changes, auto_board) if auto_board is not None else changes
     change_snapshot = starting.snapshot()
 
     def apply(applied):
