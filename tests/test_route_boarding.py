@@ -111,3 +111,15 @@ def test_the_walk_does_not_decide_a_command_that_only_names_the_truck_in_passing
 
     assert _parent(state) == "kitchen"
     assert fake.log[0]["payload"]["command"] == "Look at the truck."
+
+
+def test_a_reply_that_lists_a_move_the_walk_already_made_needs_no_repair() -> None:
+    state = _state(2, "kitchen")
+    first = _reply(STAYS, relocates=("Kristin",))
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": first}])
+
+    result = run_draft_line(state, "Walk to the truck.", fake)
+
+    assert _parent(state) == "truck_driver_seat"
+    assert result.records[0].repair is None
+    assert len(fake.log) == 1

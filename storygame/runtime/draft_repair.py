@@ -193,6 +193,28 @@ def go_command_target(state, command) -> str | None:
     return binding.entity_id
 
 
+def _command_vehicle(command, world, protagonist):
+    bare = command.strip().casefold()
+    if bare.startswith("please "):
+        bare = bare[7:].lstrip()
+    match = re.match(r"^(?:go|head|walk|run|get|climb|return|step|hop)(?: out)? (?:back to|to|into|in) (.+)$", bare)
+    if match is None:
+        return None
+    target = match.group(1).rstrip(".!?")
+    for vehicle_id in world.entity_ids():
+        if not world.is_a(vehicle_id, "vehicle") or world.owner(vehicle_id) != protagonist:
+            continue
+        vehicle_name = world.name(vehicle_id)
+        names = (
+            *world.names(vehicle_id),
+            *((vehicle_name.rsplit("'s ", 1)[-1],) if "'s " in vehicle_name else ()),
+            *(name for seat in world.vehicle_seats(vehicle_id) for name in world.names(seat)),
+        )
+        if any(re.search(rf"(?<!\w){re.escape(name.casefold())}(?!\w)", target) for name in names):
+            return vehicle_id
+    return None
+
+
 def missing_player_move_names(reply: Mapping | None, state) -> tuple[tuple[str, int], ...]:
     if not isinstance(reply, Mapping):
         return ()

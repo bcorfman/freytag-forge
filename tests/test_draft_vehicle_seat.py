@@ -110,14 +110,14 @@ def test_naming_the_drivers_seat_from_indoors_seats_her():
     assert result.records[0].outcome == "committed"
 
 
-def test_a_walk_to_the_truck_with_no_listed_move_is_added():
+def test_route_walk_already_boards_before_the_model_reply():
     state = _state()
     result = _run(
         state,
         "Go to the truck.",
         _reply("Kristin goes to her truck.", about=("truck",), relocates=("Kristin",), changes=()),
     )
-    assert result.records[0].changes
+    assert not result.records[0].changes
 
 
 def test_going_to_the_truck_seats_her_when_the_reply_reports_no_move():
