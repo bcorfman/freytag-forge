@@ -227,7 +227,7 @@ def test_dropped_umbrella_keeps_the_calendar_and_drawer_cue(state):
         about=("umbrella",),
     )
 
-    assert "There is no umbrella" in published
+    assert "Kristin searches, but finds no umbrella." in published
     assert "finds an umbrella" not in published
     assert published.index("lemon cake") < published.index(DRAWER_CUE)
     assert _has(state, "lemon_cake_calendar_read")

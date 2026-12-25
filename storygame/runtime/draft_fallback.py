@@ -169,7 +169,7 @@ def fallback_line(
         prefix = (
             f"{protagonist_name(state.package)} finds no {missing_name} here."
             if state.turn_index % 3 == 0
-            else f"There is no {missing_name} anywhere {protagonist_name(state.package)} looks."
+            else f"{protagonist_name(state.package)} searches, but finds no {missing_name}."
             if state.turn_index % 3 == 1
             else f"{protagonist_name(state.package)} looks for the {missing_name} and comes up empty."
         )
