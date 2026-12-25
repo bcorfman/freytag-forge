@@ -37,7 +37,7 @@ items:
 setting:
 - Dry leaves skitter across the empty paths.
 prop_pool: []
-entry: "The park is quiet enough for $player to hear the loudspeaker take a breath. A bicycle stands on its kickstand. At the fence, an empty leash pulls tight in the wind. The bench where $friend met her source is just off the service path. Across the path a man looks up when $player stops at it. There is nobody else left for him to be watching.\n\n"
+entry: "The park is quiet enough for $player to hear the loudspeaker clearly. A bicycle stands on its kickstand. At the fence, an empty leash pulls tight in the wind. The bench where $friend met her source is just off the service path. Across the path a man looks up when $player stops at it. There is nobody else left for him to be watching.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_1b_entry
