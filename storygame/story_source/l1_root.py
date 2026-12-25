@@ -60,9 +60,9 @@ _ENTITY_KEYS = {
     "narrator_bio",
 }
 _PLACE_KEYS = _ENTITY_KEYS | {"parent", "owner", "description", "closes_when", "reached_through", "closed_text"}
-_CHARACTER_KEYS = _ENTITY_KEYS | {"bio", "axes", "unavailable", "blocks_passage"}
+_CHARACTER_KEYS = _ENTITY_KEYS | {"bio", "axes", "unavailable", "blocks_passage", "blocks_passage_when"}
 _CHARACTER_KEYS = _CHARACTER_KEYS | {"nickname", "kept_promise_line"}
-_GROUP_KEYS = _ENTITY_KEYS | {"blocks_passage"}
+_GROUP_KEYS = _ENTITY_KEYS | {"blocks_passage", "blocks_passage_when"}
 _ITEM_KEYS = _ENTITY_KEYS | {
     "noun",
     "plural",
@@ -558,6 +558,7 @@ def _validate_entity(
         "enter_pole",
         "seat_for",
         "closes_when",
+        "blocks_passage_when",
         "reached_through",
     ):
         _field(diagnostics, file, address, record, name, str, pattern=_ID)
