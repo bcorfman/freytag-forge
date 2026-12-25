@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import pytest
+
 from storygame.runtime.engine import RuntimeEngine
-from tests.test_1c_stall_exit import _provider, _state
+from tests.test_1c_stall_exit import PACKAGE, _provider, _state
+from tests.test_continuity_1c_incident import _facts
 
 
 def _wait_path(turns: int) -> list[str]:
@@ -40,3 +43,26 @@ def test_the_wait_path_still_leaves_for_2a_on_the_withdrawal_turn() -> None:
 
     assert state.current_scene_id == "2A"
     assert "We are leaving. Now" in turns[7]
+
+
+def _pass_provider(_command: str) -> dict[str, object]:
+    from storygame.story_source.lookup import story_text
+
+    text = story_text("claim:k_sl_1c_c_reach_her.text", package=PACKAGE)
+    return {
+        "segments": [{"kind": "narration", "text": text}],
+        "selected_knowledge_ids": ["k_sl_1c_c_reach_her"],
+    }
+
+
+@pytest.mark.parametrize("turn", [3, 4, 5, 6])
+def test_passing_the_watch_works_through_the_turn_after_the_last_chance_line(turn: int) -> None:
+    state = _state()
+    engine = RuntimeEngine(state, _provider)
+    for _ in range(turn - 1):
+        engine.turn("Inspect the loading docks for a safe route.")
+    RuntimeEngine(state, _pass_provider).turn("Pass my watch to the hooded woman.")
+
+    assert "possible_friend_reached" in _facts(state)
+    assert "transfer_window_missed" not in _facts(state)
+    assert state.current_scene_id == "2A"
