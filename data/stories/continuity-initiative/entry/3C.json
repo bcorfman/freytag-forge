@@ -20,11 +20,10 @@
       "SL-3A-C",
       "SL-3B-A",
       "SL-3B-E",
-      "SL-3B-B",
       "SL-3B-D",
       "SL-3B-C"
     ],
-    "turns": 38
+    "turns": 32
   },
   "runtime": {
     "active_event_ids": [
@@ -53,7 +52,6 @@
       "SL-3A-C",
       "SL-3A-J",
       "SL-3B-A",
-      "SL-3B-B",
       "SL-3B-C",
       "SL-3B-D",
       "SL-3B-E",
@@ -78,19 +76,17 @@
       "patrol_returns_1a",
       "player_steadies_1a",
       "radio_offer_3a",
-      "relay_aftermath_radio_3b",
-      "relay_aftermath_water_3b",
-      "relay_power_3b",
+      "swap_site_list_lost_3b",
       "tech_found_hidden_2b",
       "watch_with_friend_3a"
     ],
     "phase": "resolution",
-    "scene_entered_at_turn": 38,
+    "scene_entered_at_turn": 32,
     "staged_cue_fact_id": "truth_no_longer_containable",
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 38
+    "turn_index": 32
   },
   "scene_id": "3C",
   "schema": 1,
@@ -116,12 +112,6 @@
     {
       "object": null,
       "predicate": "back_door_examined",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "badge_burned",
       "subject": "story",
       "value": "true"
     },
@@ -212,6 +202,12 @@
     {
       "object": null,
       "predicate": "evidence_gap_development_record",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "evidence_gap_marked_site_list",
       "subject": "story",
       "value": "true"
     },
@@ -446,13 +442,7 @@
     {
       "object": null,
       "predicate": "knowledge_narrated",
-      "subject": "k_sl_3b_a_r4",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "knowledge_narrated",
-      "subject": "k_sl_3b_b_r3",
+      "subject": "k_sl_3b_a_r3",
       "value": "true"
     },
     {
@@ -571,25 +561,25 @@
     },
     {
       "object": null,
-      "predicate": "relay_aftermath_radio_given",
+      "predicate": "records_chime_given",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "relay_aftermath_water_given",
+      "predicate": "relay_call_given_3b",
       "subject": "story",
       "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "relay_call_pending_3b",
+      "subject": "story",
+      "value": "false"
     },
     {
       "object": null,
       "predicate": "relay_open",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "relay_power_failing",
       "subject": "story",
       "value": "true"
     },
@@ -681,7 +671,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "2280"
+      "value": "1920"
     },
     {
       "object": null,
@@ -710,6 +700,18 @@
     {
       "object": null,
       "predicate": "theorist_confession_available",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "theorist_flagged",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "theorist_hurt_at_relay",
       "subject": "story",
       "value": "true"
     },
@@ -1122,12 +1124,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "corridor_diagnostics_box",
-        "value": "security_corridors"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "corridor_guards",
         "value": "executive_office"
       },
@@ -1512,12 +1508,6 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "corridor_diagnostics_box",
-        "value": "on the wall at the junction, the same county make as the gate reader"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
         "subject": "decoy_case",
         "value": "under Rebecca's arm"
       },
@@ -1730,12 +1720,6 @@
         "predicate": "wk_relation",
         "subject": "coded_clue",
         "value": "carried_by"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "corridor_diagnostics_box",
-        "value": "in"
       },
       {
         "object": null,

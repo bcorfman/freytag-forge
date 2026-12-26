@@ -107,7 +107,6 @@ def test_3b_catalog_declares_the_route_objects_and_grounding_names() -> None:
     places = catalog.get("places", {})
     required = {
         "relief_valves": ("relief valves", "valves", "valve wheels"),
-        "corridor_diagnostics_box": ("diagnostics box", "wall box", "console"),
         "executive_screen": ("executive screen", "screen"),
         "marked_site_list": ("marked site list", "site list"),
     }
@@ -127,6 +126,7 @@ def test_3b_catalog_declares_the_route_objects_and_grounding_names() -> None:
     assert "office" in _names(world, "executive_office")
     assert places.get("executive_office", {}).get("owner") == "executive"
     assert items.get("tech_badge", {}).get("owner") == "pump_tech"
+    assert "corridor_diagnostics_box" not in items
     assert "A label, not a lock" in str(items.get("case_plate", {}).get("description", ""))
 
 
@@ -135,7 +135,6 @@ def test_3b_scene_items_and_placements_expose_the_safe_route() -> None:
     scene = _source_scene("3B")
     expected_items = {
         "relief_valves",
-        "corridor_diagnostics_box",
         "executive_screen",
         "marked_site_list",
         "national_broadcast_controls",
@@ -143,11 +142,11 @@ def test_3b_scene_items_and_placements_expose_the_safe_route() -> None:
     placements = scene.get("placements", {}) or {}
 
     assert expected_items <= set(scene.get("items", []))
+    assert "corridor_diagnostics_box" not in scene.get("items", [])
     assert "inspection_console" not in scene.get("items", [])
     assert "cooling_service_archive_panel" not in scene.get("items", [])
     for item_id, parent in {
         "relief_valves": "security_corridors",
-        "corridor_diagnostics_box": "security_corridors",
         "executive_screen": "executive_office",
         "marked_site_list": "executive_desk",
         "national_broadcast_controls": "broadcast_chamber",
@@ -162,73 +161,59 @@ def test_3b_text_shows_all_route_options_and_bans_old_dead_end_terms() -> None:
     entry = str(scene.get("entry", "")).casefold()
 
     assert all(term not in text for term in ("inspection console", "access panel", "intercom"))
-    assert all(
-        term in entry for term in ("relief valves", "radio", "diagnostics box", "broadcast controls", "executive")
-    )
+    assert all(term in entry for term in ("login", "radio", "broadcast controls", "executive"))
 
 
 def test_3b_pacing_and_ladder_beats_have_the_new_turn_contract() -> None:
-    """3B gives the stall ladder enough time and uses exactly the redesigned beats at their authored turns."""
+    """3B is a five-to-eight turn scene whose beats carry the player from the corridors to the relay call."""
     scene = _source_scene("3B")
     expected = {
-        "friend_valve_look_3b": 2,
-        "theorist_login_offer_3b": 3,
-        "theorist_login_used_3b": 4,
-        "office_cue_3b": 5,
-        "records_chime_3b": 6,
-        "relay_aftermath_radio_3b": 6,
-        "relay_aftermath_water_3b": 7,
-        "bargain_fallback_3b": 7,
-        "relay_power_3b": 8,
-        "charles_speaks_3b": 9,
-        "relay_cost_3b": 9,
-        "theorist_goes_3b": 10,
+        "theorist_login_used_3b": 2,
+        "office_auto_3b": 2,
+        "swap_site_list_lost_3b": 2,
+        "charles_speaks_3b": 3,
+        "theorist_goes_3b": 5,
     }
     beats = scene.get("beats", []) or []
 
-    assert scene.get("turns") == {"min": 10, "nudge": 11, "handoff": 15}
+    assert scene.get("turns") == {"min": 5, "nudge": 6, "handoff": 8}
     assert {beat.get("id"): beat.get("at_turn") for beat in beats} == expected
     assert _beat(scene, "destruction_3b") is None
     assert _beat(scene, "relay_drop_3b") is None
 
 
 def test_3b_ladder_beats_guard_costs_and_set_their_route_facts() -> None:
-    """The ladder records route facts, while the relay cost only fires before the relay opens."""
+    """The ladder records route facts, and the idle relay beat only fires while his call is unanswered."""
     scene = _source_scene("3B")
     login = _beat(scene, "theorist_login_used_3b")
-    office = _beat(scene, "office_cue_3b")
-    relay_cost = _beat(scene, "relay_cost_3b")
+    office = _beat(scene, "office_auto_3b")
+    charles = _beat(scene, "charles_speaks_3b")
     goes = _beat(scene, "theorist_goes_3b")
-    bargain = _beat(scene, "bargain_fallback_3b")
 
-    assert all(beat is not None for beat in (login, office, relay_cost, goes, bargain))
-    if any(beat is None for beat in (login, office, relay_cost, goes, bargain)):
+    assert all(beat is not None for beat in (login, office, charles, goes))
+    if any(beat is None for beat in (login, office, charles, goes)):
         return
     assert {"human_security_control", "theorist_flagged"} <= set(login.get("sets", {}))
     assert office.get("sets", {}).get("executive_office_reached") is True
-    assert relay_cost.get("sets", {}).get("theorist_hurt_at_relay") is True
-    assert (relay_cost.get("when") or {}).get("relay_open") is False
-    assert not relay_cost.get("say") and "text" not in relay_cost
-    assert {"relay_open", "theorist_confession_available"} <= set(goes.get("sets", {}))
-    assert {"detention_locations_offer_known", "detention_locations_secured", "case_recovered"} <= set(
-        bargain.get("sets", {})
-    )
+    assert {"detention_locations_secured", "case_recovered", "relay_call_pending_3b"} <= set(charles.get("sets", {}))
+    assert goes.get("when") == {"relay_call_pending_3b": True}
+    assert {"relay_open", "theorist_confession_available", "theorist_hurt_at_relay"} <= set(goes.get("sets", {}))
 
 
-def test_3b_decoy_reveals_offer_four_grounded_ways_to_take_control() -> None:
-    """SL-3B-A has four distinct player-visible decoys, each committing control and exactly one stated cost."""
+def test_3b_decoy_reveals_offer_three_grounded_ways_to_take_control() -> None:
+    """SL-3B-A has three distinct player-visible decoys, each committing control and exactly one stated cost."""
     scene = _source_scene("3B")
     reveal = next((item for item in scene.get("reveals", []) if item.get("storylet_id") == "SL-3B-A"), None)
     facts = scene.get("facts", {}) or {}
-    expected_costs = {"false_flood_set", "radio_feint_used", "theorist_flagged", "badge_burned"}
+    expected_costs = {"false_flood_set", "radio_feint_used", "theorist_flagged"}
 
     assert reveal is not None
     if reveal is None:
         return
     variants = reveal.get("variants", {}) or {}
-    assert len(variants) == 4
+    assert len(variants) == 3
     earn_text = " ".join(str(variant.get("earn_when", "")) for variant in variants.values()).casefold()
-    assert all(term in earn_text for term in ("relief valve", "radio", "old login", "diagnostics box"))
+    assert all(term in earn_text for term in ("relief valve", "radio", "old login"))
     assert all(variant.get("commits", {}).get("human_security_control") is True for variant in variants.values())
     committed_costs = [
         cost for variant in variants.values() for cost in expected_costs if variant.get("commits", {}).get(cost) is True
@@ -303,19 +288,19 @@ def test_3b_case_handed_over_at_entry_is_recovered_before_exit() -> None:
     assert _fact(state, "case_recovered")
 
 
-def test_3b_fast_path_uses_the_decoy_then_the_four_canonical_storylets() -> None:
-    """Selecting the decoy and four canonical storylets exits at the scene minimum (turn ten) without relay injury."""
+def test_3b_fast_path_uses_the_decoy_then_the_canonical_storylets() -> None:
+    """Charles speaks on his own after the bargain, so decoy, arrival, bargain and relay exit in the minimum."""
     selections = tuple(
         _knowledge_id(storylet_id, variant)
         for storylet_id, variant in (
-            ("sl_3b_a", "r1"),
+            ("sl_3b_a", "r3"),
             ("sl_3b_e", "r1"),
-            ("sl_3b_b", "r1"),
-            ("sl_3b_d", "r1"),
+            ("sl_3b_b", "r2"),
             ("sl_3b_c", "r1"),
         )
     )
     state, engine, provider = _start_3b()
+    state.facts.assert_fact(Fact(predicate="executive_expects_decoy", subject="story", value="false"))
     assert all(selection is not None for selection in selections)
     if any(selection is None for selection in selections):
         return
@@ -323,13 +308,13 @@ def test_3b_fast_path_uses_the_decoy_then_the_four_canonical_storylets() -> None
     for selection in selections:
         provider.selected = (selection,)
         engine.turn("Act on the strongest available lead.")
-    while state.current_scene_id == "3B" and state.turn_index - started < 10:
+    while state.current_scene_id == "3B" and state.turn_index - started < 5:
         provider.selected = ()
         engine.turn(STALL_COMMAND)
 
     assert state.current_scene_id != "3B"
-    assert state.turn_index - started <= 10
-    assert not _fact(state, "theorist_hurt_at_relay")
+    assert state.turn_index - started <= 5
+    assert _fact(state, "theorist_hurt_at_relay")
 
 
 def test_3b_typed_route_commands_are_accepted_without_rejection() -> None:

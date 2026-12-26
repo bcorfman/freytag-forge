@@ -32,6 +32,14 @@ ALLOWED = {
     # After the guard on `detention_uprising_started` it waits for the turn's changes and rules out the signal find;
     # it shares only the background facts of the reunion and codes finds, which the engine treats as already known.
     ("3A", "signal_recovery_3a"),
+    # The office is reached here only while `executive_office_reached` is false, so the earned arrival cannot repeat it;
+    # it shares `case_recovered` with the bargain, which can only open after this beat has put the player in the office.
+    ("3B", "office_auto_3b"),
+    # It writes no text and fires only on the swapped-case path, where the bargain is closed to the player on purpose.
+    ("3B", "swap_site_list_lost_3b"),
+    # Charles's call is the escalation, not a recovery: its say variants hand over the site list only while
+    # `detention_locations_secured` is false, so an earned bargain is never narrated a second time.
+    ("3B", "charles_speaks_3b"),
 }
 
 

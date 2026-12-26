@@ -6,9 +6,9 @@ freytag_phase: climax
 situation: $secret_system is tracking $player's moves.
 pressure: Reach the broadcast controls
 turns:
-  min: 10
-  nudge: 11
-  handoff: 15
+  min: 5
+  nudge: 6
+  handoff: 8
 scripted_opening: false
 route_walk: false
 companions:
@@ -24,7 +24,6 @@ items:
 - evidence_case
 - executive_desk
 - relief_valves
-- corridor_diagnostics_box
 - executive_screen
 - marked_site_list
 - national_broadcast_controls
@@ -33,7 +32,7 @@ items:
 - executive_office_door
 setting: []
 prop_pool: []
-entry: "Doors slam shut a moment before they reach them. A camera swings to the next junction and waits. $theorist watches it settle. \"It isn't following us. It's waiting for us.\"\n\n$friend looks at the red valve wheels on the wall, then at the radio on $player's belt. \"Then give it somewhere else to wait.\"\n\n$player counts what she has: the relief valves on the water mains, the radio and $friend's people below, the diagnostics box on the wall (the same county make as the gate reader), and $theorist, who keeps watching the door readers. The broadcast controls are in the executive office at the end of these corridors. $secret_system holds every door between.\n\n"
+entry: "Doors slam shut a moment before they reach them. A camera swings to the next junction and waits. $theorist watches it settle. \"It isn't following us. It's waiting for us.\"\n\nThe broadcast controls are in the executive office at the end of these corridors, and the broadcast starts there. $secret_system holds every door between. $theorist is already looking at the door reader. \"I left a key under the mat years ago. I'm a little insulted nobody found it. I still have a login it trusts. One ghost route, and it chases me instead of you. After that it will know exactly who I am.\" $friend nods at the radio on $player's belt. \"Or my people make noise in the wrong wing. They are very good at noise.\"\n\n"
 entry_additions:
 - when:
   - theorist_name_erased
@@ -59,6 +58,9 @@ entry_additions:
 - when:
   - official_left_behind
   text: The one-use authorization in $player's pocket came through a door that has not opened since.
+- when:
+  - executive_expects_decoy
+  text: Somewhere above them $executive has opened an empty box. Every guard she owns is between them and her office.
 entry_claims:
 - claim_id: k_scene_3b_entry
   says: $secret_system is tracking $player's group through the security corridors.
@@ -85,8 +87,7 @@ outline:
   - security corridors
   - cameras
   - doors
-  - limited diagnostics box
-  prose: "$secret_system begins predicting the resistance group’s movements by analyzing doors opened, cameras disabled, and power systems disrupted.\n\n$player realizes the only way to defeat the system is to feed it a convincing lie. Using the diagnostics box she accessed under the false cover, she creates false water-pressure and ventilation alarms in empty outer service corridors, then cycles unused doors and lights to support the deception. She does not damage the detention levels or the escape path.\n\nThese actions overload $secret_system with conflicting emergencies and force human operators to take control. $executive’s executive office waits beyond the security corridors."
+  prose: "$secret_system begins predicting the resistance group’s movements by analyzing doors opened, cameras disabled, and power systems disrupted.\n\n$player realizes the only way past the system is to give it something else to chase: $theorist's old login feeds it a ghost route, or $friend's people make noise in the wrong wing. If the relief valves were opened, false water warnings fire across the facility.\n\nThese actions overload $secret_system with conflicting emergencies and force human operators to take control. $executive’s executive office waits beyond the security corridors."
 - id: 3B.2
   anchor: scene-3b2--executives-office
   title: $executive’s Office
@@ -96,7 +97,7 @@ outline:
   - false emergency reports
   - approved experiments
   - detention site locations
-  prose: "$player and $friend enter $executive’s office while $theorist holds off security forces.\n\n$executive claims that she never supported $antagonist.first’s plan to kill the captives. She argues that surrendering to her is the only way to regain control before the false emergency exposes the breach.\n\n$friend reveals that $executive personally approved the experiments and selected which prisoners would be used.\n\n$executive attempts to bargain by offering the locations of every detention site. $executive’s experiment approvals lie near the marked site list. The executive screen carries a remote channel marked $antagonist.first."
+  prose: "$player and $friend enter $executive’s office while $theorist holds off security forces.\n\n$executive claims that she never supported $antagonist.first’s plan to kill the captives. She argues that surrendering to her is the only way to regain control before the false emergency exposes the breach.\n\n$friend reveals that $executive personally approved the experiments and selected which prisoners would be used.\n\n$executive attempts to bargain: if $player leaves her name out of the broadcast, $friend gets the locations of every detention site. $executive’s experiment approvals lie near the marked site list. The executive screen carries a remote channel marked $antagonist.first."
 - id: 3B.3
   anchor: scene-3b3--antagonists-betrayal
   title: $antagonist.first’s Betrayal
@@ -118,7 +119,7 @@ outline:
   - security lockdown
   - $secret_system confession
   - manual bypass
-  prose: "The broadcast system cannot operate while $antagonist.first controls the external communications relay. $theorist reaches the relay chamber and manually disconnects it from $secret_system.\n\nDoing so leaves him isolated in a relay chamber that security can lock down and flood once $antagonist.first understands what he has done.\n\nBefore completing the override, $theorist transmits a confession describing his role in creating $secret_system. His statement authenticates $friend’s evidence and prevents $antagonist.first from dismissing it as fabricated.\n\n$player's choice in 2B shapes this moment. If she refused to let him scrape his name off the plate, the case already proves his role, and his confession confirms it; he tells her she was right not to let him hide. If she let him erase it, his confession is the only proof of his role, and he tells her he is giving back what she let him take.\n\n$theorist remains behind to keep the relay open while $player and $friend begin the broadcast. $theorist waits beside the broadcast controls."
+  prose: "The broadcast system cannot operate while $antagonist.first controls the external communications relay. $theorist reaches the relay chamber and manually disconnects it from $secret_system.\n\nDoing so leaves him isolated in a relay chamber that security can lock down and flood once $antagonist.first understands what he has done.\n\nBefore completing the override, $theorist transmits a confession describing his role in creating $secret_system. His statement authenticates $friend’s evidence and prevents $antagonist.first from dismissing it as fabricated.\n\n$player's choice in 2B shapes this moment. If she refused to let him scrape his name off the plate, the case already proves his role, and his confession confirms it; he tells her she was right not to let him hide. If she let him erase it, his confession is the only proof of his role, and he tells her he is giving back what she let him take.\n\n$player tells him to go, or tries to stop him; he goes either way.\n\n$theorist remains behind to keep the relay open while $player and $friend begin the broadcast. $theorist waits beside the broadcast controls."
 facts:
   relay_open:
     purpose: $theorist has manually disconnected the external communications relay from $secret_system so the emergency broadcast can proceed.
@@ -139,8 +140,8 @@ facts:
       source_kind: observation
       source_entity: player
       fallback_text: $player overloads $secret_system with conflicting emergencies until human operators take control. Human security control replaces the system's predictions in the corridors.
-      cue_text: The cameras track $player move by move. The relief valves along the corridor wall could give them something else to chase.
-      nudge_text: The cameras follow $player's every move. The diagnostics box or the relief valves could give them something else to chase.
+      cue_text: The cameras track $player move by move. $theorist's old login or $friend's runners could give them something else to chase.
+      nudge_text: The cameras follow $player's every move. $theorist's old login or $friend's runners could give them something else to chase.
   executive_office_reached:
     purpose: $player and $friend have reached $executive’s office.
     on_assert:
@@ -182,8 +183,6 @@ facts:
     purpose: $antagonist.first has turned $player's false water emergency into a real deluge, making escape urgent.
   executive_experiment_approval_confronted:
     purpose: $executive's personal approval of the experiments has been confronted before her capture.
-  relay_power_failing:
-    purpose: The relay's power path is failing under $antagonist.first's countermeasures, shortening the time available to begin the broadcast.
   case_recovered:
     purpose: The $evidence_case.noun is back in $player's hands after her time in $executive's office.
     on_assert:
@@ -203,20 +202,18 @@ facts:
     purpose: $player used the radio to send $friend's people to draw the guards into the wrong wing.
   theorist_flagged:
     purpose: $theorist used his old login to feed $secret_system a ghost route, and the system now knows his identity and where he is.
-  badge_burned:
-    purpose: $player used the county badge at the diagnostics box, and the facility logged whose badge it was.
-  theorist_login_offered:
-    purpose: $theorist has offered his old login to give $secret_system a false route to chase.
-  friend_valve_look_given:
-    purpose: The scene has shown $friend and $theorist looking at the valve wheels and the diagnostics box, so the player's options are on the screen.
   records_chime_given:
     purpose: The scene has shown the treatment files under $executive's signature and the chime on the executive screen.
   bargain_fallback_given_3b:
     purpose: The scene has shown $executive pushing the marked site list across the desk without being pressed.
-  relay_aftermath_radio_given:
-    purpose: The scene has shown $theorist still speaking over the radio after he opened the relay.
-  relay_aftermath_water_given:
-    purpose: The scene has shown the water reaching the executive office door.
+  executive_name_withheld_3b:
+    purpose: $player agreed to leave $executive's name out of the broadcast, and $executive gave $friend her list of every site.
+  executive_list_shredded_3b:
+    purpose: $executive fed the marked site list into her shredder when $player read her name aloud.
+  relay_call_given_3b:
+    purpose: The scene has shown $theorist on the radio telling $player the relay chamber is beside him and asking her to tell him to go.
+  relay_call_pending_3b:
+    purpose: $theorist's radio call is still waiting for $player's answer; it clears when she tells him to go or tries to stop him.
 placements:
   executive_desk:
     parent: executive_office
@@ -232,9 +229,6 @@ placements:
   relief_valves:
     parent: security_corridors
     text: red valve wheels on the water mains along the wall
-  corridor_diagnostics_box:
-    parent: security_corridors
-    text: on the wall at the junction, the same county make as the gate reader
   executive_screen:
     parent: executive_office
   marked_site_list:
@@ -246,140 +240,121 @@ placements:
     parent: security_corridors
     text: at the corridor's end, its badge reader dark
 beats:
-- id: friend_valve_look_3b
+- id: theorist_login_used_3b
   at_turn: 2
   when:
     human_security_control: false
-  sets:
-    friend_valve_look_given: true
-  say:
-  - text: Another door slams ahead. $player's radio hisses with $friend's people below, waiting for a word, and $theorist is looking at the diagnostics box on the wall.
-    verbatim: true
-- id: theorist_login_offer_3b
-  at_turn: 3
-  when:
-    human_security_control: false
-  sets:
-    theorist_login_offered: true
-  say:
-  - text: $theorist watches a door reader cycle and speaks low. "I left a key under the mat years ago. I'm a little insulted nobody found it. I still have a login it trusts. One ghost route, and it chases me instead of you. After that it will know exactly who I am."
-    verbatim: true
-- id: theorist_login_used_3b
-  at_turn: 4
-  when:
-    human_security_control: false
-    theorist_login_offered: true
   sets:
     human_security_control: true
     theorist_flagged: true
   say:
   - text: $theorist keys the old login into the door reader before anyone can stop him, and every camera at the junction swings after the ghost he has made. Human operators scramble to cover the doors. $lines.executive_office_waits_beyond_corridors_in_3b
     verbatim: true
-- id: office_cue_3b
-  at_turn: 5
+- id: office_auto_3b
+  at_turn: 2
   when:
+    human_security_control: true
     executive_office_reached: false
   sets:
     executive_office_reached: true
-  say:
-  - text: Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. "Go." $friend pulls $player through $executive's door, and the corridor closes behind them.
-    verbatim: true
-- id: records_chime_3b
-  at_turn: 6
-  when:
-    executive_office_reached: true
-    detention_locations_secured: false
-  sets:
     records_chime_given: true
-  say:
-  - text: $friend stops at the desk. The treatment files lie open under $executive's signature. On the wall the executive screen chimes, a channel marked $antagonist.first. $executive goes pale and puts herself between the screen and $player.
-    verbatim: true
-- id: relay_power_3b
-  at_turn: 8
-  sets:
-    relay_power_failing: true
+    case_recovered: true
   say:
   - when:
-      relay_open: false
-    text: The relay lights flicker on the executive screen. Over $player's radio $theorist is breathing hard. "The relay chamber is right beside me. They will call it fake, unless the man who built it says it isn't."
+      executive_expects_decoy: true
+    text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You gave me an empty box,\" $executive says. \"You get nothing from me.\" The treatment files lie open under her signature, and $friend has picked one up, but the marked site list is locked under $executive's hand. $friend opens the real $evidence_case.noun on the desk instead: every place a prisoner is held is still in it, and finding them will take the slow way, one door at a time. On the wall the executive screen chimes: a channel marked $antagonist.first."
     verbatim: true
-  - text: $antagonist.first's countermeasures make the relay lights flicker. The open connection will not hold much longer.
+  - when:
+      case_kept: true
+    text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You let thirty people roll out those doors for that case,\" she says. \"Now my half.\" The treatment files lie open under her signature, and $friend has already picked one up. \"Leave my name out of your broadcast. This is $antagonist.first's story. Do that, and $friend gets my list: every site, every transfer. Thousands of people you will never find without it.\" $friend reads the signature at the bottom of the page and looks at $player. On the wall the executive screen chimes: a channel marked $antagonist.first."
     verbatim: true
-- id: relay_cost_3b
-  at_turn: 9
-  when:
-    relay_open: false
-  sets:
-    theorist_hurt_at_relay: true
-- id: relay_aftermath_radio_3b
-  at_turn: 6
-  when:
-    relay_open: true
-  sets:
-    relay_aftermath_radio_given: true
-  say:
-  - text: 'Over the radio $theorist is still talking: his name, what he built, what it was for.'
+  - when:
+      case_handed_over: true
+    text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You came up. Good. Now my half.\" The treatment files lie open under her signature, and $friend has already picked one up. \"Leave my name out of your broadcast. This is $antagonist.first's story. Do that, and $friend gets my list: every site, every transfer. Thousands of people you will never find without it.\" $friend reads the signature at the bottom of the page and looks at $player. On the blotter the $evidence_case.noun is waiting where $player left it. \"Take it,\" $executive says. \"Then see what it buys you.\" $player lifts it from the desk and puts it back under her arm. On the wall the executive screen chimes: a channel marked $antagonist.first."
     verbatim: true
-- id: relay_aftermath_water_3b
-  at_turn: 7
-  when:
-    relay_open: true
-    antagonist_abandoned_executive: true
-  sets:
-    relay_aftermath_water_given: true
-  say:
-  - text: Water slides under the executive office door. $executive watches it reach her shoes.
+  - text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You came up. Good. Now my half.\" The treatment files lie open under her signature, and $friend has already picked one up. \"Leave my name out of your broadcast. This is $antagonist.first's story. Do that, and $friend gets my list: every site, every transfer. Thousands of people you will never find without it.\" $friend reads the signature at the bottom of the page and looks at $player. On the wall the executive screen chimes: a channel marked $antagonist.first."
     verbatim: true
-- id: bargain_fallback_3b
-  at_turn: 7
+- id: swap_site_list_lost_3b
+  at_turn: 2
   when:
-    detention_locations_secured: false
-    executive_office_reached: true
+    executive_expects_decoy: true
   sets:
     detention_locations_offer_known: true
     detention_locations_secured: true
-    case_recovered: true
-    bargain_fallback_given_3b: true
-  say:
-  - when:
-      case_handed_over: true
-    text: $executive pushes the marked site list across the desk at $friend. "Every site. Every transfer. Get me out of this." On the blotter the $evidence_case.noun is waiting where $player left it. "Take it," $executive says. "Then see what it buys you." $player lifts it from the desk and puts it back under her arm. $friend takes the list without trusting her.
-    verbatim: true
-  - text: $executive pushes the marked site list across the desk at $friend. "Every site. Every transfer. Get me out of this." $friend takes it without trusting her.
-    verbatim: true
+    evidence_gap_marked_site_list: true
 - id: charles_speaks_3b
-  at_turn: 9
+  at_turn: 3
   when:
+    executive_office_reached: true
     antagonist_abandoned_executive: false
   sets:
     antagonist_abandoned_executive: true
     facility_destruction_threat: true
+    relay_call_given_3b: true
+    detention_locations_offer_known: true
+    detention_locations_secured: true
+    case_recovered: true
+    relay_call_pending_3b: true
   say:
   - when:
       false_flood_set: true
-    text: The executive screen lights, and nobody answers it. $antagonist.first speaks anyway. "Saboteurs opened the water mains," he says. "That is what the country will hear by morning." He locks down the executive office and opens the false flood $player started until it is real. $executive stops pretending to bargain.
+      detention_locations_secured: false
+    text: The executive screen lights, and nobody answers it. $antagonist.first speaks anyway. "Saboteurs opened the water mains," he says. "That is what the country will hear by morning." He locks down the executive office and opens the false flood $player started until it is real. $executive stops pretending to bargain. $lines.rebecca_hands_list_3b $lines.relay_call_3b
+    verbatim: true
+  - when:
+      false_flood_set: true
+    text: The executive screen lights, and nobody answers it. $antagonist.first speaks anyway. "Saboteurs opened the water mains," he says. "That is what the country will hear by morning." He locks down the executive office and opens the false flood $player started until it is real. $executive stops pretending to bargain. $lines.relay_call_3b
     verbatim: true
   - when:
       loop_voice_named: true
-    text: "The executive screen lights, and nobody answers it. Before $antagonist.first's face settles on the executive screen, $player knows the voice: the calm voice of the emergency statement, live this time. He locks down the executive office and floods the outer access level. $executive stops pretending to bargain."
+      detention_locations_secured: false
+    text: "The executive screen lights, and nobody answers it. Before $antagonist.first's face settles on the executive screen, $player knows the voice: the calm voice of the emergency statement, live this time. He locks down the executive office and floods the outer access level. $executive stops pretending to bargain. $lines.rebecca_hands_list_3b $lines.relay_call_3b"
     verbatim: true
-  - text: The executive screen lights, and nobody answers it. $antagonist.first speaks anyway. He locks down the executive office and floods the outer access level. $executive stops pretending to bargain.
+  - when:
+      loop_voice_named: true
+    text: "The executive screen lights, and nobody answers it. Before $antagonist.first's face settles on the executive screen, $player knows the voice: the calm voice of the emergency statement, live this time. He locks down the executive office and floods the outer access level. $executive stops pretending to bargain. $lines.relay_call_3b"
+    verbatim: true
+  - when:
+      detention_locations_secured: false
+    text: The executive screen lights, and nobody answers it. $antagonist.first speaks anyway. He locks down the executive office and floods the outer access level. $executive stops pretending to bargain. $lines.rebecca_hands_list_3b $lines.relay_call_3b
+    verbatim: true
+  - text: The executive screen lights, and nobody answers it. $antagonist.first speaks anyway. He locks down the executive office and floods the outer access level. $executive stops pretending to bargain. $lines.relay_call_3b
     verbatim: true
 - id: theorist_goes_3b
-  at_turn: 10
+  at_turn: 5
   when:
-    relay_open: false
+    relay_call_pending_3b: true
   sets:
     relay_open: true
     theorist_confession_available: true
+    theorist_hurt_at_relay: true
+    relay_call_pending_3b: false
   say:
   - when:
-      theorist_hurt_at_relay: true
+      theorist_name_kept: true
       theorist_flagged: true
-    text: "$theorist stands at the relay chamber door with his hand flat on the housing. He has already decided. He opens the door and throws the external relay loose, and over $player's radio his own voice goes out first: his name, what he built, what it was for. The lockdown finds him in seconds, because $antagonist.first knows exactly where to look. The housing drops once, and a thin smoke starts off the hot metal as $theorist forces it back open with his bare hand. He does not say that it burned."
+    text: He doesn't wait for an answer. "Don't argue. I'm already gone." $lines.relay_goes_3b $lines.relay_name_kept_3b $lines.relay_found_3b $lines.relay_housing_3b
     verbatim: true
-  - text: "$theorist stands at the relay chamber door with his hand flat on the housing. He has already decided. He opens the door and throws the external relay loose, and over $player's radio his own voice goes out first: his name, what he built, what it was for. The housing drops once, and a thin smoke starts off the hot metal as $theorist forces it back open with his bare hand. He does not say that it burned."
+  - when:
+      theorist_name_kept: true
+    text: He doesn't wait for an answer. "Don't argue. I'm already gone." $lines.relay_goes_3b $lines.relay_name_kept_3b $lines.relay_housing_3b
     verbatim: true
+  - when:
+      theorist_name_erased: true
+      theorist_flagged: true
+    text: He doesn't wait for an answer. "Don't argue. I'm already gone." $lines.relay_goes_3b $lines.relay_name_erased_3b $lines.relay_found_3b $lines.relay_housing_3b
+    verbatim: true
+  - when:
+      theorist_name_erased: true
+    text: He doesn't wait for an answer. "Don't argue. I'm already gone." $lines.relay_goes_3b $lines.relay_name_erased_3b $lines.relay_housing_3b
+    verbatim: true
+  - when:
+      theorist_flagged: true
+    text: He doesn't wait for an answer. "Don't argue. I'm already gone." $lines.relay_goes_3b $lines.relay_found_3b $lines.relay_housing_3b
+    verbatim: true
+  - text: He doesn't wait for an answer. "Don't argue. I'm already gone." $lines.relay_goes_3b $lines.relay_housing_3b
+    verbatim: true
+  trailing: true
 reveals:
 - id: sl_3b_a
   storylet_id: SL-3B-A
@@ -388,8 +363,8 @@ reveals:
     pressure_role: When predictive security blocks obvious routes, reward $player for feeding it harmless but convincing utility alarms; failed attempts can worsen local pressure without prescribing a single puzzle answer.
     window:
       earliest_turn: 0
-      target_turn: 3
-      latest_turn: 4
+      target_turn: 1
+      latest_turn: 3
     available_while: {}
     boundaries:
     - secret_system_phase_two
@@ -399,7 +374,7 @@ reveals:
     available_when: "- $secret_system is predicting resistance movement.\n- $player can affect facility infrastructure.\n- The group is trying to reach $executive’s office/broadcast controls."
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $theorist.first $theorist.last\n- $secret_system as system\n- Facility doors, cameras, diagnostic readings, and empty service corridors"
     dramatic_purpose: "- Make $player’s Army operations mindset the counter to predictive security.\n- Encourage creative free-form disruption rather than one prescribed puzzle solution."
-    possible_realizations: "- $player creates false water-pressure and ventilation alarms from the diagnostics box.\n- Harmless door and light cycles make the group’s true route less legible.\n- The group intentionally chooses tactically irrational movement.\n- A failed disruption can still raise pressure while teaching what $secret_system is using."
+    possible_realizations: "- $player creates false water-pressure and ventilation alarms from the relief valves.\n- Harmless door and light cycles make the group’s true route less legible.\n- The group intentionally chooses tactically irrational movement.\n- A failed disruption can still raise pressure while teaching what $secret_system is using."
     effects: "- May force `human_security_control` when enough conflicting emergencies overload $secret_system.\n- May increase local infrastructure pressure as a cost."
     completion: '- $secret_system can no longer reliably predict the group’s route and human operators take over.'
     abort: '- $secret_system is already disconnected or the group has reached $executive’s office.'
@@ -428,6 +403,7 @@ reveals:
       text: $player spins the relief valves open along the corridor wall, and every pressure warning in the facility fires at once. $secret_system cannot tell which emergency is real. Human operators take control. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
       earn_when: opens, turns or spins the relief valves
       draft_exact_handoff: true
+      authored_only: true
     r2:
       realization_id: SL-3B-A-R2
       intent: Use the radio to send $friend's people to make noise in the wrong wing, so security leaves $secret_system's guidance.
@@ -448,8 +424,10 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player keys the radio and sends $friend's people to make noise in the wrong wing. Guards run toward it, and $friend hears her own people draw fire. Security leaves $secret_system's guidance and takes the doors by hand. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
+      text: $player keys the radio and sends $friend's people to make noise in the wrong wing. Guards run toward it, and $friend hears her own people draw fire. "They're doing that for your door," $friend says. "Make it count." Security leaves $secret_system's guidance and takes the doors by hand. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
       earn_when: uses the radio to send $friend's people somewhere else
+      draft_exact_handoff: true
+      authored_only: true
     r3:
       realization_id: SL-3B-A-R3
       intent: Let $theorist feed $secret_system a ghost route with his old login, at the cost of the system learning who he is.
@@ -472,32 +450,8 @@ reveals:
       repeatable: false
       text: $theorist keys his old login into the door reader. Every camera swings after the ghost route he makes, and human operators scramble to cover the doors. The system now knows exactly who he is. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
       earn_when: asks $theorist to use his old login or old access
-    r4:
-      realization_id: SL-3B-A-R4
-      intent: Work the diagnostics box to send false alarms into empty service corridors.
-      commits:
-        human_security_control: true
-        badge_burned: true
-      helps_exit: []
-      claim_id: k_sl_3b_a_r4
-      says: $player sends false alarms from the diagnostics box, and the facility logs who opened it.
-      entities: []
-      reach: []
-      relevance:
-        entity_ids: []
-        priority: 0
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: true
-      repeatable: false
-      text: $player works the diagnostics box's test menu and fires one false alarm after another into the empty service corridors. $secret_system cannot tell which emergency is real. Human operators take control, and the box logs which hand opened it. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
-      earn_when: works the diagnostics box or sends false alarms from it
-      text_when:
-      - when:
-        - badge_taken
-        text: $player holds the county badge to the diagnostics box and triggers one false alarm after another in the empty service corridors. $secret_system cannot tell which emergency is real. Human operators take control, and the box logs whose badge opened it. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
+      draft_exact_handoff: true
+      authored_only: true
 - id: sl_3b_e
   storylet_id: SL-3B-E
   title: Reach $executive’s Office
@@ -505,8 +459,8 @@ reveals:
     pressure_role: If the player stalls in the corridors, bring $player and $friend into $executive’s office while $theorist holds off security forces.
     window:
       earliest_turn: 0
-      target_turn: 5
-      latest_turn: 6
+      target_turn: 2
+      latest_turn: 4
     available_while:
       human_security_control: true
     boundaries:
@@ -528,6 +482,8 @@ reveals:
       intent: $lines.group_enters_executive_office_in_3b
       commits:
         executive_office_reached: true
+        records_chime_given: true
+        case_recovered: true
       helps_exit: []
       claim_id: k_sl_3b_e_r1
       says: $player and $friend are in the executive office. $theorist stays in the security corridors and holds off the security forces.
@@ -544,8 +500,20 @@ reveals:
       repeatable: false
       when:
         human_security_control: true
-      text: $player and $friend enter the executive office. $theorist stays behind in the corridors and holds off the security forces. On the desk the treatment files lie open under $executive's signature, beside the marked site list.
+      text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You came up. Good. Now my half.\" The treatment files lie open under her signature, and $friend has already picked one up. \"Leave my name out of your broadcast. This is $antagonist.first's story. Do that, and $friend gets my list: every site, every transfer. Thousands of people you will never find without it.\" $friend reads the signature at the bottom of the page and looks at $player. On the wall the executive screen chimes: a channel marked $antagonist.first."
       earn_when: enters, reaches, goes or proceeds to, or makes their way to the office, opens or goes through $executive's door, or follows $friend there
+      text_when:
+      - when:
+        - executive_expects_decoy
+        text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You gave me an empty box,\" $executive says. \"You get nothing from me.\" The treatment files lie open under her signature, and $friend has picked one up, but the marked site list is locked under $executive's hand. $friend opens the real $evidence_case.noun on the desk instead: every place a prisoner is held is still in it, and finding them will take the slow way, one door at a time. On the wall the executive screen chimes: a channel marked $antagonist.first."
+      - when:
+        - case_kept
+        text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You let thirty people roll out those doors for that case,\" she says. \"Now my half.\" The treatment files lie open under her signature, and $friend has already picked one up. \"Leave my name out of your broadcast. This is $antagonist.first's story. Do that, and $friend gets my list: every site, every transfer. Thousands of people you will never find without it.\" $friend reads the signature at the bottom of the page and looks at $player. On the wall the executive screen chimes: a channel marked $antagonist.first."
+      - when:
+        - case_handed_over
+        text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You came up. Good. Now my half.\" The treatment files lie open under her signature, and $friend has already picked one up. \"Leave my name out of your broadcast. This is $antagonist.first's story. Do that, and $friend gets my list: every site, every transfer. Thousands of people you will never find without it.\" $friend reads the signature at the bottom of the page and looks at $player. On the blotter the $evidence_case.noun is waiting where $player left it. \"Take it,\" $executive says. \"Then see what it buys you.\" $player lifts it from the desk and puts it back under her arm. On the wall the executive screen chimes: a channel marked $antagonist.first."
+      draft_exact_handoff: true
+      authored_only: true
 - id: sl_3b_b
   storylet_id: SL-3B-B
   title: $executive Bargains With the Only Thing She Still Has
@@ -553,11 +521,12 @@ reveals:
     pressure_role: If the player stalls in $executive’s office, force the confrontation and her bargain into the open before $antagonist.first makes the facility emergency real.
     window:
       earliest_turn: 0
-      target_turn: 7
-      latest_turn: 8
+      target_turn: 3
+      latest_turn: 5
     available_while:
       human_security_control: true
       executive_office_reached: true
+      detention_locations_secured: false
     boundaries:
     - secret_system_phase_two
   from_outline:
@@ -580,9 +549,11 @@ reveals:
         detention_locations_offer_known: true
         detention_locations_secured: true
         case_recovered: true
+        evidence_gap_marked_site_list: true
+        executive_list_shredded_3b: true
       helps_exit: []
       claim_id: k_sl_3b_b_r1
-      says: $player hands $friend the signed treatment files, and $executive offers every detention-site location as leverage.
+      says: $player refuses $executive's terms, and $friend reads the signature on every treatment file aloud.
       entities: []
       reach: []
       relevance:
@@ -597,12 +568,14 @@ reveals:
       when:
         human_security_control: true
         executive_office_reached: true
-      text: $player lifts the treatment files from $executive's desk and puts them in $friend's hands. $friend reads the signature at the bottom of every page aloud. $executive offers the detention-site locations as leverage. $lines.executive_screen_remote_channel_in_3b
-      earn_when: picks up the records, hands them to $friend, or accepts $executive's offer
+      text: "$player puts the treatment files in $friend's hands. $friend reads the signature at the bottom of every page aloud, and $executive hears her own name read into the room. She feeds the marked site list into the shredder under her desk. \"Then nobody gets it,\" she says. $friend turns to the $evidence_case.noun: every place a prisoner is held is still in it, and finding them will take the slow way, one door at a time. $lines.executive_screen_remote_channel_in_3b"
+      earn_when: confronts $executive, reads her signature aloud, or refuses her terms
       text_when:
       - when:
         - case_handed_over
-        text: $player lifts the treatment files from $executive's desk and puts them in $friend's hands. $friend reads the signature at the bottom of every page aloud. $executive offers the detention-site locations as leverage. $lines.executive_screen_remote_channel_in_3b On the blotter the $evidence_case.noun is waiting where $player left it. $executive says, "Take it. Then see what it buys you." $player lifts it from the desk and puts it back under her arm.
+        text: "$player puts the treatment files in $friend's hands. $friend reads the signature at the bottom of every page aloud, and $executive hears her own name read into the room. She feeds the marked site list into the shredder under her desk. \"Then nobody gets it,\" she says. $friend turns to the $evidence_case.noun: every place a prisoner is held is still in it, and finding them will take the slow way, one door at a time. $lines.executive_screen_remote_channel_in_3b On the blotter the $evidence_case.noun is waiting where $player left it. $player lifts it from the desk and puts it back under her arm."
+      draft_exact_handoff: true
+      authored_only: true
     r2:
       realization_id: SL-3B-B-R2
       intent: $executive tries to bargain before the confrontation is complete, offering the national detention-site locations; $friend secures them without treating $executive as trustworthy.
@@ -610,9 +583,11 @@ reveals:
         detention_locations_offer_known: true
         detention_locations_secured: true
         case_recovered: true
+        executive_name_withheld_3b: true
+        bargain_fallback_given_3b: true
       helps_exit: []
       claim_id: k_sl_3b_b_r2
-      says: $executive offers the detention-site locations before the confrontation is complete, and $friend secures them without treating $executive as trustworthy.
+      says: $player agrees to leave $executive's name out of the broadcast, and $friend takes the marked site list.
       entities: []
       reach: []
       relevance:
@@ -627,12 +602,14 @@ reveals:
       when:
         human_security_control: true
         executive_office_reached: true
-      text: $executive offers the detention-site locations. $friend secures them without trusting $executive. $lines.executive_screen_remote_channel_in_3b
-      earn_when: examines, inspects, reads, checks, studies, or secures the marked site list
+      text: "$player nods. $friend hands $executive's file back without a word and takes the marked site list: every site, every transfer. The broadcast will not carry $executive's name. $lines.executive_screen_remote_channel_in_3b"
+      earn_when: accepts $executive's terms, takes her list, or agrees to leave her name out
       text_when:
       - when:
         - case_handed_over
-        text: $executive offers the detention-site locations. $friend secures them without trusting $executive. $lines.executive_screen_remote_channel_in_3b On the blotter the $evidence_case.noun is waiting where $player left it. $executive says, "Take it. Then see what it buys you." $player lifts it from the desk and puts it back under her arm.
+        text: "$player nods. $friend hands $executive's file back without a word and takes the marked site list: every site, every transfer. The broadcast will not carry $executive's name. $lines.executive_screen_remote_channel_in_3b On the blotter the $evidence_case.noun is waiting where $player left it. $player lifts it from the desk and puts it back under her arm."
+      draft_exact_handoff: true
+      authored_only: true
     r3:
       realization_id: SL-3B-B-R3
       intent: $player turns toward the chiming channel before $executive has bargained, and $executive trades the marked site list to keep $antagonist.first out of the room.
@@ -672,8 +649,8 @@ reveals:
     pressure_role: Give the group a beat to absorb $executive's exposure before $antagonist.first answers it by sacrificing the local facility and her with it.
     window:
       earliest_turn: 0
-      target_turn: 9
-      latest_turn: 10
+      target_turn: 3
+      latest_turn: 5
     available_while:
       human_security_control: true
       detention_locations_secured: true
@@ -697,6 +674,8 @@ reveals:
       commits:
         antagonist_abandoned_executive: true
         facility_destruction_threat: true
+        relay_call_given_3b: true
+        relay_call_pending_3b: true
       helps_exit: []
       claim_id: k_sl_3b_d_r1
       says: $lines.antagonist_turns_emergency_real_in_3b
@@ -714,14 +693,14 @@ reveals:
       when:
         human_security_control: true
         detention_locations_secured: true
-      text: The screen fills with $antagonist.first's face, as calm as the emergency statement. "You were always going to end up in her office," he says. He locks the office down around all of them and opens the outer access level to the water. $executive stops pretending to bargain.
+      text: The screen fills with $antagonist.first's face, as calm as the emergency statement. "You were always going to end up in her office," he says. He locks the office down around all of them and opens the outer access level to the water. $executive stops pretending to bargain. $lines.relay_call_3b
       text_when:
       - when:
         - false_flood_set
-        text: $antagonist.first speaks on the executive screen. "Saboteurs opened the water mains," he says. "That is what the country will hear by morning." He locks down $executive's office and opens the false flood $player started until it is real.
+        text: $antagonist.first speaks on the executive screen. "Saboteurs opened the water mains," he says. "That is what the country will hear by morning." He locks down $executive's office and opens the false flood $player started until it is real. $lines.relay_call_3b
       - when:
         - loop_voice_named
-        text: Before $antagonist.first's face settles on the executive screen, $player knows the voice. It is the calm voice of the emergency statement, live this time. He locks down $executive's office. He floods the outer access level.
+        text: Before $antagonist.first's face settles on the executive screen, $player knows the voice. It is the calm voice of the emergency statement, live this time. He locks down $executive's office. He floods the outer access level. $lines.relay_call_3b
       earn_when: answers, switches on, or listens to $antagonist.first's channel, or hears his remote voice
       draft_exact_handoff: true
     r2:
@@ -730,6 +709,8 @@ reveals:
       commits:
         antagonist_abandoned_executive: true
         facility_destruction_threat: true
+        relay_call_given_3b: true
+        relay_call_pending_3b: true
       helps_exit: []
       claim_id: k_sl_3b_d_r2
       says: A remote order shows $antagonist.first has chosen to flood the outer access level rather than lose control of the evidence, trapping $executive with the people she endangered.
@@ -747,11 +728,11 @@ reveals:
       when:
         human_security_control: true
         detention_locations_secured: true
-      text: $antagonist.first orders the outer access level flooded rather than lose control of the evidence. This traps $executive with the people she endangered.
+      text: $antagonist.first orders the outer access level flooded rather than lose control of the evidence. This traps $executive with the people she endangered. $lines.relay_call_3b
       text_when:
       - when:
         - loop_voice_named
-        text: $antagonist.first orders the outer access level flooded rather than lose control of the evidence. The order goes out in the calm voice of the emergency statement, live this time. This traps $executive with the people she endangered.
+        text: $antagonist.first orders the outer access level flooded rather than lose control of the evidence. The order goes out in the calm voice of the emergency statement, live this time. This traps $executive with the people she endangered. $lines.relay_call_3b
       earn_when: reads what $antagonist.first sends, or answers the chime
 - id: sl_3b_c
   storylet_id: SL-3B-C
@@ -760,8 +741,8 @@ reveals:
     pressure_role: When the broadcast is otherwise ready, make the relay the concrete final bottleneck; $theorist’s accountability and danger create climax pressure without scripting $player’s response.
     window:
       earliest_turn: 0
-      target_turn: 11
-      latest_turn: 12
+      target_turn: 4
+      latest_turn: 6
     available_while:
       human_security_control: true
       antagonist_abandoned_executive: true
@@ -786,10 +767,12 @@ reveals:
       commits:
         relay_open: true
         theorist_confession_available: true
+        theorist_hurt_at_relay: true
+        relay_call_pending_3b: false
       helps_exit:
       - t_3b_3c
       claim_id: k_sl_3b_c_r1
-      says: $theorist disconnects the external relay from $secret_system and sends a confession that authenticates $friend’s evidence.
+      says: $player tells $theorist to go, and he throws the external relay loose and confesses over the radio.
       entities: []
       reach: []
       relevance:
@@ -805,22 +788,40 @@ reveals:
         human_security_control: true
         antagonist_abandoned_executive: true
         detention_locations_secured: true
-      text: $theorist disconnects the external relay from $secret_system. "They will call it fake," he says over the radio. "Unless the man who built it says it isn't." He sends a confession that authenticates $friend's evidence.
-      earn_when: lets $theorist go, argues with him, or asks him to open the relay
+      text: '"Thank you for not arguing," $theorist says. "I would have won, and I would have been unbearable about it." $lines.relay_goes_3b $lines.relay_housing_3b'
+      earn_when: tells, lets or thanks $theorist for going to the relay
       text_when:
       - when:
-        - theorist_hurt_at_relay
-        text: $theorist disconnects the external relay from $secret_system and forces the housing open with his bare hand. "They will call it fake," he says over the radio. "Unless the man who built it says it isn't." He sends a confession that authenticates $friend's evidence.
+        - theorist_name_kept
+        - theorist_flagged
+        text: '"Thank you for not arguing," $theorist says. "I would have won, and I would have been unbearable about it." $lines.relay_goes_3b $lines.relay_name_kept_3b $lines.relay_found_3b $lines.relay_housing_3b'
+      - when:
+        - theorist_name_kept
+        text: '"Thank you for not arguing," $theorist says. "I would have won, and I would have been unbearable about it." $lines.relay_goes_3b $lines.relay_name_kept_3b $lines.relay_housing_3b'
+      - when:
+        - theorist_name_erased
+        - theorist_flagged
+        text: '"Thank you for not arguing," $theorist says. "I would have won, and I would have been unbearable about it." $lines.relay_goes_3b $lines.relay_name_erased_3b $lines.relay_found_3b $lines.relay_housing_3b'
+      - when:
+        - theorist_name_erased
+        text: '"Thank you for not arguing," $theorist says. "I would have won, and I would have been unbearable about it." $lines.relay_goes_3b $lines.relay_name_erased_3b $lines.relay_housing_3b'
+      - when:
+        - theorist_flagged
+        text: '"Thank you for not arguing," $theorist says. "I would have won, and I would have been unbearable about it." $lines.relay_goes_3b $lines.relay_found_3b $lines.relay_housing_3b'
+      draft_exact_handoff: true
+      authored_only: true
     r2:
       realization_id: SL-3B-C-R2
       intent: $theorist opens the relay and transmits his confession as authentication; $friend and $player immediately begin the broadcast while he keeps the path open.
       commits:
         relay_open: true
         theorist_confession_available: true
+        theorist_hurt_at_relay: true
+        relay_call_pending_3b: false
       helps_exit:
       - t_3b_3c
       claim_id: k_sl_3b_c_r2
-      says: $theorist holds the relay open against the security lockdown so $player and $friend can begin the broadcast.
+      says: $player tries to stop $theorist, and he throws the external relay loose and confesses over the radio anyway.
       entities: []
       reach: []
       relevance:
@@ -836,8 +837,28 @@ reveals:
         human_security_control: true
         antagonist_abandoned_executive: true
         detention_locations_secured: true
-      text: $theorist holds the relay open against the security lockdown. $player and $friend can begin the broadcast.
-      earn_when: begins the public broadcast
+      text: '"Somebody built this thing," $theorist says. "Somebody ought to have to stand in it." $lines.relay_goes_3b $lines.relay_housing_3b'
+      earn_when: tries to stop $theorist, argues, or asks him to wait or come back
+      draft_exact_handoff: true
+      authored_only: true
+      text_when:
+      - when:
+        - theorist_name_kept
+        - theorist_flagged
+        text: '"Somebody built this thing," $theorist says. "Somebody ought to have to stand in it." $lines.relay_goes_3b $lines.relay_name_kept_3b $lines.relay_found_3b $lines.relay_housing_3b'
+      - when:
+        - theorist_name_kept
+        text: '"Somebody built this thing," $theorist says. "Somebody ought to have to stand in it." $lines.relay_goes_3b $lines.relay_name_kept_3b $lines.relay_housing_3b'
+      - when:
+        - theorist_name_erased
+        - theorist_flagged
+        text: '"Somebody built this thing," $theorist says. "Somebody ought to have to stand in it." $lines.relay_goes_3b $lines.relay_name_erased_3b $lines.relay_found_3b $lines.relay_housing_3b'
+      - when:
+        - theorist_name_erased
+        text: '"Somebody built this thing," $theorist says. "Somebody ought to have to stand in it." $lines.relay_goes_3b $lines.relay_name_erased_3b $lines.relay_housing_3b'
+      - when:
+        - theorist_flagged
+        text: '"Somebody built this thing," $theorist says. "Somebody ought to have to stand in it." $lines.relay_goes_3b $lines.relay_found_3b $lines.relay_housing_3b'
 bridge:
 - id: bridge_3b_broadcast
   kind: bridge
@@ -884,6 +905,7 @@ exit:
   - broadcast_started
   needs: []
   bridge: $player and $friend open the national channel while $theorist holds the relay open.
+  leaves_when_ready: true
 order:
   deliveries:
   - relay_open
@@ -903,3 +925,10 @@ lines:
   human_security_takes_control_in_3b: $secret_system has been overloaded enough that human security has taken direct control.
   group_reaches_executive_office_in_3b: $player and $friend have reached $executive’s office.
   antagonist_turns_emergency_real_in_3b: $antagonist.first locks down $executive's office, abandons her, and floods the outer access level.
+  rebecca_hands_list_3b: $executive shoves the marked site list at $friend. "Take it. He means to drown it with me."
+  relay_call_3b: Over $player's radio $theorist is breathing hard. "Nothing goes out while he holds the relay, and the relay chamber is right beside me. They will call it fake, unless the man who built it says it isn't." A pause. "$player.first. Tell me to go."
+  relay_goes_3b: 'He opens the relay chamber door and throws the external relay loose, and over the radio his own voice goes out first, to everyone: "My name is $theorist.first. I built $secret_system. I told myself it was for finding people."'
+  relay_name_kept_3b: "\"$player wouldn't let me scrape it off the case. She was right not to let me hide.\""
+  relay_name_erased_3b: "\"I took my name off the case. I'm putting it back.\""
+  relay_housing_3b: The housing drops once, and a thin smoke starts off the hot metal as he forces it back open with his bare hand. He does not say that it burned. The office lock releases with a clunk as the relay drops off $secret_system. $friend watches the speaker. "Without him they'd have called my people terrorists, and everyone would have believed it."
+  relay_found_3b: The lockdown finds him in seconds, because $antagonist.first knows exactly where to look.
