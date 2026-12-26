@@ -334,7 +334,7 @@ beats:
   say:
   - when:
       evidence_gap_development_record: true
-    text: Water seeps under the outer doors. With $theorist's name scraped off the case, nothing in it says who built $secret_system.
+    text: Water seeps under the outer doors. With $theorist's name scraped off the case, nothing in it says whose hands built any of this.
     verbatim: true
   - text: Water seeps under the outer doors. $antagonist.first's emergency deluge is becoming real.
     verbatim: true

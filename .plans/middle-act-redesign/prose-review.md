@@ -110,3 +110,4 @@ Scene 3C, gate authorization (SL-3C-I): "Kristin presses the gate authorization 
 Why: Michelle frees the prisoners because they trust her; Kristin's part is the barrier and the case.
 Scene 3C, ending addition: "Michelle opened the surface gates with Kristin's paper while Kristin held the barrier, and she counted every one of them through out loud, so Kristin would hear."
 Scene 3C, friend's call at turn 5: "Michelle's voice comes over Kristin's radio, with water loud behind it. "Kristin, barrier or gates. I need you now.""
+Scene 3C, collapse line (gap variant) reworded so it no longer names the system: "Water seeps under the outer doors. With Brandon's name scraped off the case, nothing in it says whose hands built any of this." (was "...who built JANUS.")
