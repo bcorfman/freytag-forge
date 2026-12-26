@@ -28,9 +28,9 @@ FORCED_DELIVERIES = (("3B", "detention_locations_secured", "evidence_gap_marked_
 EARNED_DELIVERIES = (
     ("2B", "theorist_secret_system_role_known", "secret_system_evidence", "k_sl_2b_b_r4"),
     ("2C", "case_kept", "executive_offer_heard", "k_sl_2c_d_r3"),
-    ("3B", "detention_locations_secured", "human_security_control", "k_sl_3b_b_r1"),
+    ("3B", "detention_locations_secured", "human_security_control", "k_sl_3b_b_r2"),
 )
-EARNED_DELIVERY_INPUTS = {"k_sl_3b_b_r1": "Hand the records to my friend."}
+EARNED_DELIVERY_INPUTS = {"k_sl_3b_b_r2": "Accept her terms."}
 
 
 def _state(scene_id: str, *, turn_index: int = 0) -> RuntimeState:

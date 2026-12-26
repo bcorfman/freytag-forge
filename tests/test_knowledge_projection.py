@@ -239,6 +239,8 @@ def test_moving_3b_knowledge_hides_frame_and_scene_line_but_stays_projected() ->
     state = _scene_state("3B")
     _assert_story_fact(state, "human_security_control")
     _assert_story_fact(state, "executive_office_reached")
+    _assert_story_fact(state, "records_chime_given")
+    _assert_story_fact(state, "case_recovered")
     state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject="k_sl_3b_e_r1", value="true"))
 
     projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the executive office.")

@@ -63,6 +63,22 @@ claims:
       - feint
       - noise
       - draw them off
+      - the radio to send $friend's people to the wrong wing
+      - the radio to send her people to the wrong wing
+      - the radio to send her people away
+      - the radio to make noise in the wrong wing
+      - the radio to draw the guards off
+      - the radio to draw them off
+      - $friend's people to the wrong wing
+      - her people to the wrong wing
+      - her people to make noise
+      - her people to draw the guards off
+      - $friend's people to make noise
+      - the people below to make noise
+      - the people below to the wrong wing
+      - noise in the wrong wing
+      - a diversion
+      - the feint
     must_convey: []
   k_sl_3b_e_r1:
     aliases:
@@ -142,141 +158,98 @@ claims:
     - detention locations offer known
     - detention locations secured
     action_evidence:
-    - - show
+    - - refuse
+      - reject
+      - decline
       - confront
       - accuse
+      - expose
+      - read
+      - show
+      - press
       - challenge
       - question
-      - press
-      - explain
-      - present
       - reveal
-      - expose
-      - bring
-      - hand
-      - give
-      - read
+      - present
       - cite
-      - prove
-      - verify
-      - ask
-      - pick up
-      - picks up
-      - take
-      - lift
-      - accept
-      - agree to
-    - - experiments
-      - experiment approval
-      - experiment approvals
-      - approved experiment
-      - approved experiments
-      - approval form
-      - approval forms
-      - signed approval
-      - signed approvals
-      - approval signature
-      - approval signatures
-      - $executive's approval
-      - $executive's approvals
-      - $executive approval
-      - $executive approvals
-      - her approval
-      - her approvals
-      - $executive's signature
-      - $executive's signatures
+      - say no to
+      - turn down
+      - tell
+      - defy
+    - - $executive's name
+      - her name
       - her signature
-      - her signatures
-      - experiment file
-      - experiment files
-      - trial approval
-      - trial approvals
-      - human experiment
-      - human experiments
-      - test subject
-      - test subjects
-      - research approval
-      - research approvals
-      - project approval
-      - project approvals
-      - authorization form
-      - authorization forms
-      - records
-      - the records
-      - signed records
-      - treatment files
-      - medical records
-      - files
-      - offer
+      - $executive's signature
+      - her terms
+      - $executive's terms
+      - her deal
+      - the deal
       - her offer
       - $executive's offer
+      - the files
+      - the treatment files
+      - the records
+      - her records
+      - the signature
+      - the experiments
+      - her experiments
+      - her approval
+      - her approvals
+      - $executive
+      - her
     must_convey: []
   k_sl_3b_b_r2:
     aliases:
     - detention locations offer known
     - detention locations secured
     action_evidence:
-    - - ask
-      - request
-      - demand
-      - get
+    - - accept
+      - agree to
+      - agree with
       - take
-      - copy
-      - save
       - secure
-      - collect
-      - retrieve
-      - record
-      - photograph
-      - scan
-      - download
-      - write down
-      - verify
-      - send
-      - examine
-      - inspect
-      - read
-      - check
-      - study
-    - - detention site
-      - detention sites
-      - detention-site location
-      - detention-site locations
-      - site location
-      - site locations
-      - prison location
-      - prison locations
-      - prison address
-      - prison addresses
-      - holding site
-      - holding sites
-      - holding-site address
-      - holding-site addresses
-      - black site
-      - black sites
-      - black-site location
-      - black-site locations
-      - detention list
-      - detention lists
-      - $executive's list
-      - $executive's lists
+      - copy
+      - grab
+      - get
+      - promise
+      - swear
+      - give
+      - make
+      - strike
+      - shake on
+      - say yes to
+      - leave
+      - keep
+      - bargain with
+    - - her terms
+      - $executive's terms
+      - her deal
+      - the deal
+      - her offer
+      - $executive's offer
       - her list
-      - her lists
-      - $executive's locations
-      - her locations
-      - site directory
-      - site directories
-      - detention directory
-      - detention directories
-      - location sheet
-      - location sheets
-      - site map
-      - site maps
-      - site list
-      - marked site list
-      - $executive's marked site list
+      - $executive's list
+      - the list
       - the site list
-      - marked list
+      - the marked site list
+      - her marked site list
+      - $executive's marked site list
+      - her name out
+      - $executive's name out
+      - her name out of the broadcast
+      - $executive's name out of the broadcast
+      - her name out of it
+      - her out of it
+      - her out of the broadcast
+      - $executive out of the broadcast
+      - $executive out of it
+      - $executive's name out of it
+      - her sites
+      - the sites
+      - every site
+      - her word
+      - her bargain
+      - the bargain
     must_convey: []
   k_sl_3b_b_r3:
     aliases:
@@ -490,145 +463,131 @@ claims:
       - remote channel
     must_convey: []
   k_sl_3b_c_r1:
-    aliases:
-    - relay open
-    - $theorist.lower confession available
     action_evidence:
     - - tell
-      - ask
-      - order
-      - direct
-      - have
-      - get
-      - make
-      - cut
-      - cut off
-      - disconnect
-      - sever
-      - detach
-      - unlink
-      - isolate
-      - record
-      - confess
-      - write
-      - sign
-      - admit
-      - state
-      - send
       - let
-      - lets
-      - argue
-      - argues
+      - thank
+      - wish
+      - say goodbye to
+      - say goodbye
+      - say thanks to
+      - say thank you to
+      - nod to
+      - whisper to
+      - answer
+      - reply to
+      - urge
+      - send
+      - ask
+      - trust
       - allow
-      - open
       - go
-    - - the relay
-      - external relay
-      - Broadcast relay
-      - relay link
-      - relay links
-      - relay connection
-      - relay connections
-      - $secret_system link
-      - $secret_system links
-      - $secret_system connection
-      - $secret_system connections
-      - $secret_system tether
-      - $secret_system tethers
-      - $theorist's relay
-      - his relay
-      - $theorist's confession
-      - his confession
-      - confession
-      - signed confession
-      - signed confessions
-      - recorded confession
-      - recorded confessions
-      - video confession
-      - video confessions
-      - audio confession
-      - audio confessions
-      - builder confession
-      - builder confessions
-      - $secret_system confession
-      - $secret_system confessions
-      - creator confession
-      - creator confessions
-      - $theorist's statement
-      - $theorist's statements
-      - his statement
-      - his statements
-      - admission
-      - admissions
-      - relay chamber
-      - part in $secret_system
-      - role in $secret_system
-      - voice
-      - him
+      - go ahead
+      - do it
+      - goodbye
+      - farewell
+      - thank you
+      - thanks
+      - start the broadcast
+      - start broadcast
+      - begin the broadcast
+      - start the broadcast now
+    - - ''
       - $theorist
-      - go
-      - the relay chamber
-      - the relay chamber door
-      - relay chamber door
-    must_convey: []
-  k_sl_3b_c_r2:
+      - $theorist.first
+      - him
+      - $theorist to go
+      - $theorist.first to go
+      - him to go
+      - him go
+      - $theorist go
+      - $theorist.first go
+      - him to open the relay
+      - $theorist to open the relay
+      - $theorist to do it
+      - him to do it
+      - $theorist goodbye
+      - him goodbye
+      - now
+      - ahead
+      - it
+      - for everything
+      - for going
+      - for this
+      - to go
+      - to do it
+      - to open the relay
+      - to throw the relay
+      - the relay
+      - relay
     aliases:
     - relay open
     - $theorist.lower confession available
+    must_convey: []
+  k_sl_3b_c_r2:
     action_evidence:
-    - - start
-      - begin
-      - launch
-      - initiate
-      - broadcast
-      - air
-      - transmit
-      - stream
-      - send
-      - publish
-      - release
-      - share
-      - play
-      - turn on
-      - open
-      - activate
-      - go live
-    - - broadcast
-      - public broadcast
-      - live broadcast
-      - emergency broadcast
-      - open broadcast
-      - broadcast feed
-      - broadcast feeds
-      - broadcast channel
-      - broadcast channels
-      - public channel
-      - public channels
-      - live channel
-      - live channels
-      - broadcast signal
-      - broadcast signals
-      - public signal
-      - public signals
-      - broadcast stream
-      - broadcast streams
-      - live stream
-      - live streams
-      - transmission
-      - transmissions
-      - public transmission
-      - public transmissions
-      - to the world
-      - $friend's broadcast
-      - her broadcast
-      - $friend's evidence
-      - her evidence
-      - broadcast launch
-      - broadcast start
-      - open relay
-      - held relay
-      - $friend's transmission
-      - her transmission
+    - - stop
+      - wait
+      - hold
+      - tell
+      - beg
+      - ask
+      - order
+      - stay
+      - come back
+      - don't
+      - do not
+      - argue with
+      - argue
+      - refuse
+      - keep
+      - pull
+      - call back
+      - go after
+      - run after
+      - follow
+      - volunteer
+      - offer to go
+      - go instead
+      - i'll go
+      - i will go
+    - - $theorist
+      - $theorist.first
+      - him
+      - $theorist to stop
+      - him to stop
+      - $theorist to wait
+      - him to wait
+      - $theorist to come back
+      - him to come back
+      - $theorist to stay
+      - him to stay
+      - $theorist to come with us
+      - him to come with us
+      - go
+      - go!
+      - instead
+      - back
+      - there
+      - away
+      - the relay
+      - it
+      - this
+      - now
+      - for him
+      - in his place
+      - in his place instead
+      - him from going
+      - $theorist from going
+      - him from the relay
+      - $theorist from the relay
+      - him from opening the relay
+      - $theorist from opening the relay
+      - the relay chamber
+      - the relay chamber door
+    aliases:
+    - relay open
+    - $theorist.lower confession available
     must_convey: []
   k_bridge_3b_broadcast:
     aliases:
@@ -659,40 +618,25 @@ claims:
       - ghost route
       - false route
       - his credentials
-    must_convey: []
-  k_sl_3b_a_r4:
-    aliases:
-    - human security control
-    action_evidence:
-    - - work
-      - use
-      - open
-      - press
-      - pull
-      - trip
-      - send
-      - trigger
-      - set off
-      - run
-      - feed
-      - sound
-      - raise
-      - fake
-    - - diagnostics box
-      - diagnostic box
-      - wall box
-      - fault panel
-      - alarm trigger
-      - false alarm
-      - false alarms
-      - fake alarm
-      - fake alarms
-      - false alert
-      - false alerts
-      - false emergency
-      - false emergencies
-      - water-pressure alarms
-      - pressure warnings
+      - $theorist to use his old login
+      - $theorist.first to use his old login
+      - him to use his old login
+      - $theorist to use his old access
+      - $theorist.first to use his old access
+      - him to use his old access
+      - $theorist to use his login
+      - him to use his login
+      - $theorist to feed it a ghost route
+      - him to feed it a ghost route
+      - $theorist's old login
+      - $theorist.first's old login
+      - $theorist's login
+      - $theorist's old access
+      - the old login
+      - his old login to feed it a ghost route
+      - the ghost route
+      - a ghost route
+      - the login
     must_convey: []
 deliveries:
   relay_open:

@@ -31,7 +31,7 @@ def test_every_corridor_reveal_ends_on_an_open_door_the_player_can_try() -> None
         if storylet["storylet_id"] == "SL-3B-A"
         for variant in storylet["variants"].values()
     ]
-    assert len(texts) == 4
+    assert len(texts) == 3
     for text in texts:
         assert "open a hand's width" in text
         assert "stands unwatched, and" not in text
