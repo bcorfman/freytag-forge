@@ -253,31 +253,25 @@ def test_3a_exit_and_recovery_keep_the_assault_path_reachable() -> None:
     assert any("detention_uprising_started" in _asserted_facts(realization) for realization in route.realizations)
 
 
-def test_3b_relay_cost_and_opening_are_verbatim_theorist_costs() -> None:
-    """3B opens the relay after power failure and records the injury as a text-less cost."""
+def test_3b_relay_opening_is_a_verbatim_theorist_cost() -> None:
+    """When his call goes unanswered 3B opens the relay verbatim and records the injury with it."""
     beats = _source_scene("3B").get("beats", [])
-    relay_power = next((beat for beat in beats if beat.get("id") == "relay_power_3b"), None)
-    relay_cost = next((beat for beat in beats if beat.get("id") == "relay_cost_3b"), None)
     theorist_goes = next((beat for beat in beats if beat.get("id") == "theorist_goes_3b"), None)
 
-    assert relay_power is not None
-    assert relay_cost is not None
     assert theorist_goes is not None
-    if relay_power is None or relay_cost is None or theorist_goes is None:
+    if theorist_goes is None:
         return
-    assert theorist_goes.get("at_turn", -1) > relay_power.get("at_turn", -1)
     say = theorist_goes.get("say", []) or []
     assert say
     assert all(isinstance(line, Mapping) and line.get("verbatim") is True for line in say)
-    text = _say_text(theorist_goes)
-    assert "theorist" in text and "relay chamber" in text
-    assert (relay_cost.get("when") or {}).get("relay_open") is False
-    assert relay_cost.get("sets", {}).get("theorist_hurt_at_relay") is True
-    assert relay_cost.get("say", []) == []
+    assert "$lines.relay_goes_3b" in _say_text(theorist_goes)
+    assert theorist_goes.get("when") == {"relay_call_pending_3b": True}
+    assert theorist_goes.get("sets", {}).get("theorist_hurt_at_relay") is True
+    assert theorist_goes.get("sets", {}).get("relay_open") is True
 
 
 def test_3b_relay_cost_does_not_take_the_confession_with_it() -> None:
-    """The relay injury does not assert or unset confession availability, while SL-3B-C still does assert it."""
+    """The relay injury never unsets confession availability, and SL-3B-C still asserts it."""
     hurt_writers: list[tuple[str, Mapping[str, Any]]] = []
     scene = _source_scene("3B")
     for reveal in scene.get("reveals", []):
@@ -291,7 +285,7 @@ def test_3b_relay_cost_does_not_take_the_confession_with_it() -> None:
             hurt_writers.append((str(beat.get("id")), sets))
 
     assert hurt_writers
-    assert all("theorist_confession_available" not in operations for _, operations in hurt_writers)
+    assert all(operations.get("theorist_confession_available") is not False for _, operations in hurt_writers)
     confession = _reveal("3B", "SL-3B-C")
     assert confession is not None
     if confession is None:

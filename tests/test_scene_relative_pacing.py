@@ -127,7 +127,7 @@ def test_scene_windows_and_storylet_targets_leave_room_for_every_beat() -> None:
         "2B": (8, 10, 15),
         "2C": (8, 9, 16),
         "3A": (9, 11, 15),
-        "3B": (10, 11, 15),
+        "3B": (5, 6, 8),
         "3C": (10, 11, 12),
     }
     windows = {window.scene_id: window for window in PACKAGE.pacing.scenes}
@@ -217,7 +217,8 @@ def test_earned_forward_activation_never_crosses_scene_boundaries() -> None:
 
 def test_loader_rejects_handoff_sum_over_budget(tmp_path: Path) -> None:
     root = compiled_story_copy(tmp_path)
-    patch_source(root / "source", "story.yaml", "budget_seconds", 5399)
+    over = sum(window.handoff_after_turns for window in PACKAGE.pacing.scenes) * 45 - 1
+    patch_source(root / "source", "story.yaml", "budget_seconds", over)
 
     with pytest.raises((StoryPackageError, SourceError), match="handoff sum.*budget_seconds"):
         load_compiled_copy(root)

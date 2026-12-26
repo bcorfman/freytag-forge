@@ -880,14 +880,6 @@ items:
     - valve wheels
     fixed: true
     description: Red valve wheels on the water mains along the corridor wall, the kind that bleed pressure into the empty service corridors.
-  corridor_diagnostics_box:
-    name: diagnostics box
-    scoped_aliases:
-    - wall box
-    - console
-    - diagnostic box
-    fixed: true
-    description: A gray wall box at the corridor junction, the same county make as the gate reader, with a fault panel and a manual alarm trigger.
   executive_screen:
     name: executive screen
     scoped_aliases:

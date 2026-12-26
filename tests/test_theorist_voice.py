@@ -83,7 +83,7 @@ def test_3a_reader_says_still_three_for_players_who_heard_the_gate_line() -> Non
 
 
 def test_3b_login_offer_opens_with_the_key_under_the_mat() -> None:
-    text = _beat("3B", "theorist_login_offer_3b")["say"][0]["text"]
+    text = str(_scene("3B")["entry"])
     assert "\"I left a key under the mat years ago. I'm a little insulted nobody found it. I still have a login" in text
 
 
@@ -92,7 +92,7 @@ def test_the_relay_is_scorched_and_smoked_before_he_coughs() -> None:
     assert "its housing is scorched black, and the air around it is bitter" in entry
     assert "smoke" not in entry  # a smoking prop invites a put-it-out chore
     assert json.dumps(_scene("3C")).count("hoarse and coughing on the fumes from the scorched housing") == 3
-    relay = " ".join(s["text"] for s in _beat("3B", "theorist_goes_3b")["say"])
+    relay = str(_scene("3B")["lines"]["relay_housing_3b"])
     assert "smoke" in relay
 
 

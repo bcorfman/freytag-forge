@@ -26,6 +26,11 @@ KNOWN_UNBOUND = frozenset(
         ("k_sl_3b_e_r1", "detention_medical_records"),
         ("k_sl_3b_b_r3", "marked_site_list"),
         ("k_sl_3b_e_r1", "marked_site_list"),
+        # The bargain and the relay send-off name the list and the data case in passing while the player holds them.
+        ("k_sl_3b_b_r1", "marked_site_list"),
+        ("k_sl_3b_b_r2", "marked_site_list"),
+        ("k_sl_3b_c_r1", "evidence_case"),
+        ("k_sl_3b_c_r2", "evidence_case"),
         ("k_sl_3c_c_r2", "override_codes"),
         ("k_sl_2c_j_r1", "evidence_case"),
         ("k_sl_3c_a_r1", "evidence_case"),

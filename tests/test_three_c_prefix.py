@@ -71,7 +71,7 @@ def test_prefix_loaded_state_has_real_3b_reveals_and_facts(prefix_dir: Path) -> 
     state = RuntimeStateSqliteStore(prefix_dir / "checkpoint.sqlite").load(SESSION_ID, package)
     committed = {record_id for record in state.turn_records for record_id in record.reveal_ids}
     assert state.current_scene_id == "3B"
-    assert {"k_sl_3b_a_r1", "k_sl_3b_e_r1", "k_sl_3b_b_r1", "k_sl_3b_d_r1"} <= committed
+    assert {"k_sl_3b_a_r1", "k_sl_3b_e_r1", "k_sl_3b_b_r2"} <= committed
     assert "k_sl_3b_c_r1" not in committed
     # 1A laptop reach: the saved turn index is the prefix count after the fixture's truck setup.
     assert UNCLOCKED_JOURNEY[state.turn_index] == ("k_sl_3b_c_r1", "3C")
