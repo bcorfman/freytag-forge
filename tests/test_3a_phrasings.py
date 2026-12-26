@@ -37,6 +37,11 @@ def test_before_the_reunion_the_official_does_not_believe_a_stranger_and_points_
         "Show my data case to the senior official.",
         "Show the grey-haired captive my data case.",
         "Talk to the senior official.",
+        "Approach the man behind the window.",
+        "Question the man behind the window.",
+        "Request the surface-gate authorization.",
+        "Show my photograph to the senior official.",
+        "Go to the treatment-wing window.",
     ],
 )
 def test_after_the_reunion_any_natural_approach_to_the_official_gets_the_paper(command: str) -> None:
