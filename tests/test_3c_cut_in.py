@@ -12,6 +12,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
+from storygame.story_source.yamlio import load_document
 from tests.scene_harness import authored_handoff
 
 ROOT = Path(__file__).parents[1]
@@ -33,31 +34,21 @@ def _start(scene_id: str, facts: tuple[str, ...] = ()) -> tuple[RuntimeState, Ru
     return state, RuntimeEngine(state, provider), provider
 
 
-def test_the_antagonist_cuts_in_on_the_first_turn() -> None:
-    """The first neutral turn identifies the terrorists and keeps the national controls live."""
-    state, engine, provider = _start("3C")
+def test_the_antagonist_is_already_on_the_air_when_the_scene_opens() -> None:
+    """The cut-in lives in the entry, so the first turn is already the player's action."""
+    entry = load_document(STORY / "source" / "scenes" / "3C.yaml")["entry"].casefold()
+
+    assert "terrorists" in entry
+    assert "national broadcast controls" in entry
+
+
+def test_the_cut_in_is_never_repeated_by_a_later_turn() -> None:
+    """No beat re-announces the terrorist line after the entry has said it."""
+    _state, engine, provider = _start("3C")
     provider.selected = ()
+    turns = [join_narration(engine.turn(STALL_COMMAND).segments).casefold() for _ in range(3)]
 
-    narration = join_narration(engine.turn(STALL_COMMAND).segments).casefold()
-
-    assert "terrorists" in narration
-    assert "national broadcast controls" in narration
-    assert _fact(state, "antagonist_on_air_3c")
-
-
-def test_the_cut_in_plays_once_and_not_after_the_broadcast_is_credited() -> None:
-    """The cut-in is absent after broadcast credit and occurs no more than once on a fresh path."""
-    credited, credited_engine, credited_provider = _start("3C", ("truth_no_longer_containable",))
-    credited_provider.selected = ()
-    credited_narration = join_narration(credited_engine.turn(STALL_COMMAND).segments).casefold()
-    assert "terrorists" not in credited_narration
-
-    fresh, fresh_engine, fresh_provider = _start("3C")
-    fresh_provider.selected = ()
-    turns = [join_narration(fresh_engine.turn(STALL_COMMAND).segments).casefold() for _ in range(2)]
-    cut_in_turns = [text for text in turns if "terrorists" in text]
-    assert 0 < len(cut_in_turns) <= 1
-    assert not _fact(fresh, "truth_no_longer_containable")
+    assert not any("terrorists" in text for text in turns)
 
 
 def test_sending_the_evidence_through_the_national_controls_earns_the_first_credit() -> None:
@@ -83,7 +74,6 @@ def test_the_two_credit_commands_do_not_both_match_one_input() -> None:
     state, engine, provider = _start("3C")
     provider.selected = ()
     engine.turn(STALL_COMMAND)
-    assert _fact(state, "antagonist_on_air_3c")
 
     r1 = authored_handoff(engine, state, "Send the evidence through the national broadcast controls.")
     r2 = authored_handoff(engine, state, "Tell the country that Charles is lying.")

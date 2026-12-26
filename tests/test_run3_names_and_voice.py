@@ -100,9 +100,11 @@ def test_the_names_the_narration_uses_are_aliases() -> None:
 
 
 def test_3c_pumps_text_does_not_send_the_player_to_stairs_that_do_not_exist() -> None:
-    text = json.dumps(_scene("3C")["beats"])
+    scene = _scene("3C")
+    text = json.dumps(scene["beats"]) + json.dumps(scene["lines"])
     assert "maintenance stairs" not in text
-    assert "leading the first captives toward the barrier" in text
+    assert "flights down" not in text
+    assert "they run" in scene["lines"]["tunnel_run_3c"]
 
 
 def test_the_executive_lunges_for_the_case_before_the_player_pulls_it_away() -> None:

@@ -51,24 +51,22 @@ def _beat(beat_id: str) -> dict:
     return next(beat for beat in SCENE["beats"] if beat["id"] == beat_id)
 
 
-def test_a_player_who_stalls_is_warned_and_then_answered_for() -> None:
-    """The friend warns on turn 3 and answers the antagonist with the live revolts alone on turn 5."""
+def test_a_player_who_stalls_is_answered_for_on_turn_two() -> None:
+    """The entry already says to answer him, so a player who stalls has the friend answer on turn 2."""
     _, narration, facts = _idle_run()
-    assert "or i will" in narration[2].casefold()
-    assert "friend_warned_on_air_3c" in facts[2]
-    assert "live revolts alone" in narration[4].casefold()
-    assert "truth_no_longer_containable" in facts[4]
-    assert "exposure_answered_by_friend_3c" in facts[4]
+    assert "live revolts alone" in narration[1].casefold()
+    assert "truth_no_longer_containable" in facts[1]
+    assert "exposure_answered_by_friend_3c" in facts[1]
 
 
 def test_an_idle_run_still_gets_rebecca_at_the_case_then_the_prisoners_then_the_pump_call() -> None:
     _, narration, facts = _idle_run()
-    assert "executive_at_case_3c" in facts[5]
-    assert "her hand closes on the handle" in narration[5].casefold()
-    assert "take her by the arms" in narration[6].casefold()
-    assert "executive_captured" in facts[6]
-    assert "pumps_call_given_3c" in facts[7]
-    assert "power the pumps and hold the barrier" in narration[7].casefold()
+    assert "executive_at_case_3c" in facts[2]
+    assert "her hand closes on the handle" in narration[2].casefold()
+    assert "take her by the arms" in narration[3].casefold()
+    assert "executive_captured" in facts[3]
+    assert "pumps_call_given_3c" in facts[3]
+    assert "power the pumps and hold the barrier" in narration[3].casefold()
 
 
 def test_the_neutral_ending_says_who_answered_and_what_happened_to_the_case() -> None:
@@ -85,7 +83,6 @@ def test_after_the_broadcast_rebecca_reaches_the_case_and_asks_for_it() -> None:
     provider.selected = ("k_sl_3c_a_r1",)
     engine.turn("Send the evidence through the national broadcast controls.")
     provider.selected = ()
-    engine.turn(STALL_COMMAND)
     first = join_narration(engine.turn(STALL_COMMAND).segments).casefold()
     assert _fact(state, "executive_at_case_3c")
     assert "her hand closes on the handle" in first
@@ -98,11 +95,8 @@ def test_confronting_rebecca_closes_the_case_and_the_pump_call_names_both_choice
     provider.selected = ()
     engine.turn(STALL_COMMAND)
     provider.selected = ("k_sl_3c_b_r1",)
-    engine.turn("Confront Rebecca.")
+    joined = join_narration(engine.turn("Confront Rebecca.").segments).casefold()
     assert _fact(state, "executive_captured")
-    provider.selected = ()
-    texts = [join_narration(engine.turn(STALL_COMMAND).segments).casefold() for _ in range(3)]
-    joined = " ".join(texts)
     assert "pumps_call_given_3c" in {fact.predicate for fact in state.facts.asserted}
     assert "power the pumps and hold the barrier" in joined
     assert "seal off the lower levels" in joined
@@ -131,6 +125,7 @@ def test_giving_up_the_lower_levels_still_earns_the_costly_evacuation() -> None:
 )
 def test_the_two_rebecca_answers_stay_disjoint(command: str, expected: str) -> None:
     state, engine, _ = _start(("truth_no_longer_containable",))
+    state.fired_event_ids.add("SL-3C-A")
     handoff = authored_handoff(engine, state, command)
     assert handoff is not None
     assert handoff.candidate.id == expected
@@ -147,15 +142,14 @@ def test_the_speech_answer_also_sends_the_files() -> None:
 
 
 def test_the_new_beats_are_guarded_so_they_never_contradict_an_active_run() -> None:
-    assert _beat("friend_warns_on_air_3c")["when"] == {"truth_no_longer_containable": False}
     assert _beat("friend_answers_on_air_3c")["when"] == {"truth_no_longer_containable": False}
     assert _beat("executive_reaches_case_3c")["when"]["truth_no_longer_containable"] is True
     assert _beat("executive_reaches_case_3c")["when"]["exposure_answered_by_friend_3c"] is False
     assert _beat("executive_reaches_case_late_3c")["when"]["exposure_answered_by_friend_3c"] is True
-    assert _beat("pumps_call_3c")["when"]["executive_taken_by_prisoners_3c"] is False
-    assert _beat("pumps_call_late_3c")["when"]["executive_taken_by_prisoners_3c"] is True
     assert _beat("prisoners_take_executive_3c")["when"]["executive_captured"] is False
-    assert _beat("pumps_call_3c")["when"]["executive_captured"] is True
+    assert _beat("prisoners_take_executive_3c")["sets"]["at_barrier_3c"] is True
+    beat_ids = {beat["id"] for beat in SCENE["beats"]}
+    assert not beat_ids & {"friend_warns_on_air_3c", "pumps_call_3c", "pumps_call_late_3c"}
 
 
 def test_beat_set_facts_in_3c_still_get_their_cue_but_early_scenes_keep_deadline_facts_uncued() -> None:

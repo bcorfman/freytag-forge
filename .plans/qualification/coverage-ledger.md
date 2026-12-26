@@ -389,17 +389,11 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 25, 3B: 1
 
 ### PRESSURE RESPONSES
 
-- `antagonist_cuts_in_3c`: not exercised
-- `sealed_blocks_answer_3c`: not exercised
-- `friend_warns_on_air_3c`: not exercised
 - `friend_answers_on_air_3c`: not exercised
 - `executive_reaches_case_3c`: not exercised
 - `executive_reaches_case_late_3c`: not exercised
 - `prisoners_take_executive_3c`: not exercised
-- `pumps_call_3c`: not exercised
-- `pumps_call_late_3c`: not exercised
 - `collapse_3c`: not exercised
-- `flood_rising_reported_3c`: not exercised
 - `friend_calls_the_choice_3c`: not exercised
 - `evacuation_window_3c`: not exercised
 - `evacuation_recovery_3c`: not exercised

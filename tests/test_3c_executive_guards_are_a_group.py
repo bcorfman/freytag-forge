@@ -25,9 +25,12 @@ IDLE = reply("Nothing happens.", attempt={"about": [], "relocates": []})
 def _with_rebecca_at_the_case(turn: int):
     state, engine = scene_engine(PACKAGE, "3C", true_facts=("truth_no_longer_containable",), turn_index=turn)
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": IDLE}] * 6)
-    for _ in range(4):
-        run_draft_line(state, "Wait.", model, earlier=[], line_index=1)
     world = world_for(state.package, state.facts)
+    for _ in range(4):
+        if world.parent("executive") == "broadcast_chamber":
+            break
+        run_draft_line(state, "Wait.", model, earlier=[], line_index=1)
+        world = world_for(state.package, state.facts)
     assert world.parent("executive") == "broadcast_chamber"
     return state
 
