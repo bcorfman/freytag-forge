@@ -85,12 +85,12 @@ def _idle_run(scene, facts, turn, turns):
     return fired, published, state
 
 
-def test_3c_pumps_call_is_not_lost_beside_the_collapse() -> None:
-    facts = ("broadcast_started", "truth_no_longer_containable", "executive_captured")
-    fired, published, _state = _idle_run("3C", facts, 5, 6)
+def test_3c_tunnel_run_is_not_lost_beside_the_collapse() -> None:
+    facts = ("broadcast_started", "truth_no_longer_containable", "executive_at_case_3c")
+    fired, published, _state = _idle_run("3C", facts, 3, 2)
     assert all(len(turn) <= 1 for turn in fired), fired
-    pumps = next(event for event in PACKAGE.pacing.events if event.id == "pumps_call_3c")
-    texts = {sw(item.text) for item in pumps.realizations}
+    taken = next(event for event in PACKAGE.pacing.events if event.id == "prisoners_take_executive_3c")
+    texts = {sw(item.text) for item in taken.realizations}
     assert any(text in turn_text for text in texts for turn_text in published)
 
 

@@ -328,6 +328,7 @@ def test_shipped_package_declares_expected_world_effects() -> None:
         "case_recovered",
         "case_secured",
         "executive_at_case_3c",
+        "at_barrier_3c",
         "theorist_name_erased",
         "possible_friend_reached",
         "patrol_on_scene",

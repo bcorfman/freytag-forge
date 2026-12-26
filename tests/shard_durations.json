@@ -594,6 +594,7 @@
     "tests/test_3b_3c_unscripted_commands.py": 2.31,
     "tests/test_2c_natural_commands.py": 2.55,
     "tests/test_draft_stand_from_seat.py": 3.14,
-    "tests/test_2c_walk_away.py": 2.3
+    "tests/test_2c_walk_away.py": 2.3,
+    "tests/test_3c_last_one_out.py": 3.73
   }
 }

@@ -149,10 +149,11 @@ def test_the_active_voice_reveal_keeps_the_live_voice_line() -> None:
 def test_3c_prisoners_scene_answers_the_forced_bargain() -> None:
     beat = _beat("3C", "prisoners_take_executive_3c")
     forced = [item for item in beat["say"] if item.get("when", {}).get("bargain_fallback_given_3b") is True]
-    assert len(forced) == 1
-    assert '"You gave us a list," $friend says. "That was the deal."' in forced[0]["text"]
-    assert forced[0]["text"].startswith(beat["say"][-1]["text"].split(" $friend copies")[0][:60])
-    assert beat["say"].index(forced[0]) < len(beat["say"]) - 1  # the plain version stays as the fallback
+    assert len(forced) == 2  # with and without the sealed-blocks line that follows in the tunnel
+    for item in forced:
+        assert '"You gave us a list," $friend says. "That was the deal."' in item["text"]
+        assert item["text"].startswith(beat["say"][-1]["text"].split(" $friend copies")[0][:60])
+        assert beat["say"].index(item) < len(beat["say"]) - 1  # the plain version stays as the fallback
 
 
 def test_3c_prisoners_beat_still_sets_the_same_facts() -> None:
