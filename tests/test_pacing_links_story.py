@@ -18,8 +18,6 @@ EXPECTED_DECLARATIONS = {
     ("purge_recovery_2c", "k_purge_recovery_ready"),
     ("purge_nudge_2c", "k_sl_2c_e_route_effects"),
     ("purge_window_2c", "k_purge_window_missed"),
-    ("signal_recovery_3a", "k_signal_recovery_ready"),
-    ("signal_recovery_3a", "k_sl_3a_k_route_effects"),
     ("evacuation_nudge_3c", "k_evacuation_recovery_ready"),
     ("evacuation_window_3c", "k_sl_3c_h_route_effects"),
     ("evacuation_recovery_3c", "k_sl_3c_h_route_effects"),

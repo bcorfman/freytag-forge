@@ -61,6 +61,9 @@ entry_additions:
 - when:
   - executive_expects_decoy
   text: Somewhere above them $executive has opened an empty box. Every guard she owns is between them and her office.
+- when:
+  - theorist_flagged_3a
+  text: '"Scratch the login," $theorist adds. "I spent it on his door. Your turn, $friend.first."'
 entry_claims:
 - claim_id: k_scene_3b_entry
   says: $secret_system is tracking $player's group through the security corridors.
@@ -214,6 +217,10 @@ facts:
     purpose: The scene has shown $theorist on the radio telling $player the relay chamber is beside him and asking her to tell him to go.
   relay_call_pending_3b:
     purpose: $theorist's radio call is still waiting for $player's answer; it clears when she tells him to go or tries to stop him.
+  login_refused_3b:
+    purpose: $theorist refused to use his old login again because the system already knows him.
+  login_spent_3b:
+    purpose: $theorist already spent his one old login in 3A, so the system knows his name and he cannot use it again.
 placements:
   executive_desk:
     parent: executive_office
@@ -240,15 +247,33 @@ placements:
     parent: security_corridors
     text: at the corridor's end, its badge reader dark
 beats:
+- id: login_spent_3b_known
+  at_turn: 0
+  when:
+    theorist_flagged_3a: true
+  sets:
+    login_spent_3b: true
 - id: theorist_login_used_3b
   at_turn: 2
   when:
     human_security_control: false
+    login_spent_3b: false
   sets:
     human_security_control: true
     theorist_flagged: true
   say:
   - text: $theorist keys the old login into the door reader before anyone can stop him, and every camera at the junction swings after the ghost he has made. Human operators scramble to cover the doors. $lines.executive_office_waits_beyond_corridors_in_3b
+    verbatim: true
+- id: runners_draw_fire_3b
+  at_turn: 2
+  when:
+    human_security_control: false
+    login_spent_3b: true
+  sets:
+    human_security_control: true
+    radio_feint_used: true
+  say:
+  - text: $friend keys the radio before anyone can stop her, and somewhere in the wrong wing her people start making noise. Every camera at the junction swings toward it. Human operators scramble to cover the doors. $lines.executive_office_waits_beyond_corridors_in_3b
     verbatim: true
 - id: office_auto_3b
   at_turn: 2
@@ -452,6 +477,33 @@ reveals:
       earn_when: asks $theorist to use his old login or old access
       draft_exact_handoff: true
       authored_only: true
+      when:
+        login_spent_3b: false
+    r4:
+      realization_id: SL-3B-A-R4
+      intent: $theorist refuses to use his old login again, because the system already knows him.
+      commits:
+        login_refused_3b: true
+      helps_exit: []
+      claim_id: k_sl_3b_a_r4
+      says: $theorist refuses to use his old login again, because the system already knows him.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      text: $theorist shakes his head. "It already knows my name. Every reader on this level is waiting for me. $friend.first's people, then."
+      earn_when: asks $theorist to use his old login after it was spent in 3A
+      draft_exact_handoff: true
+      authored_only: true
+      when:
+        login_spent_3b: true
 - id: sl_3b_e
   storylet_id: SL-3B-E
   title: Reach $executive’s Office
