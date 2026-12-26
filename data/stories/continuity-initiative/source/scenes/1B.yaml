@@ -198,6 +198,8 @@ facts:
     purpose: $player has seen the stranger mouth two words toward the bench.
   stranger_took_over_1b:
     purpose: The stranger has taken over the park, taking the clues from under the bench and leading $player down the storm drain.
+  waiting_man_answered_with_glance:
+    purpose: The waiting man answered $player with a glance at the bench and nothing else.
 placements:
   park_bench:
     parent: los_angeles_park
@@ -554,6 +556,7 @@ reveals:
         bench_clues_recovered: false
       text: The bench is ordinary. The space beneath it is shadowed and deep enough for $player to reach under.
       earn_when: examines, inspects, searches or checks the park bench without going underneath it
+      draft_exact_handoff: true
 - id: sl_1b_j
   storylet_id: SL-1B-J
   title: The Waiting Man Says Nothing
@@ -586,7 +589,7 @@ reveals:
       realization_id: SL-1B-J-R1
       intent: The waiting man gives $player nothing and glances at the bench.
       commits:
-        bench_underside_pointed_out: true
+        waiting_man_answered_with_glance: true
       helps_exit: []
       from_outline:
       - 1B.1
@@ -612,6 +615,7 @@ reveals:
         bench_clues_recovered: false
       text: The man gives $player nothing. His eyes go to the bench, then back to her, and he says nothing at all.
       earn_when: questions, talks to, shows something to, or follows the waiting man without asking about $friend
+      draft_exact_handoff: true
 - id: sl_1b_b
   storylet_id: SL-1B-B
   title: Is $theorist Hunter or Rescuer?
