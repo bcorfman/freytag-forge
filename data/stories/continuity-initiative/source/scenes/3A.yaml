@@ -800,7 +800,7 @@ reveals:
       repeatable: false
       when:
         official_believes: true
-      text: $theorist runs a card through the treatment-wing reader before anyone can argue. "Do not tell anyone that was easy," he says. "Easy is how they find you." The reader clears on the first pass and the door swings wide, and an alarm starts somewhere above them, patient and electronic. "There it is," he says. "Somewhere upstairs a screen just learned my name. I'm told that's how fame works." The senior official steps out and stands at $friend's shoulder, watching the stairs.
+      text: $theorist runs a card through the treatment-wing reader before anyone can argue. The reader clears on the first pass and the door swings wide. "Do not tell anyone that was easy," he says. "Easy is how they find you." An alarm starts somewhere above them, patient and electronic. "There it is," he says. "Somewhere upstairs a screen just learned my name. I'm told that's how fame works." The senior official steps out and crosses to $friend.
       earn_when: has $theorist open the treatment-wing door or its reader, or frees the senior official
       draft_exact_handoff: true
       authored_only: true
@@ -995,7 +995,7 @@ lines:
   friend_greeting_3a: "\"You're here,\" she says, her voice breaking."
   friend_wipes_3a: Then $friend wipes her eyes, and she is in charge again.
   prisoners_ready_3a: "\"They move on my word. They've waited weeks for it. Six weeks I've had them ready, and six weeks of nowhere to go.\""
-  friend_points_3a: She tips her head toward the treatment-wing door at the far end of the floor. "But not into a sealed building. The surface gates need an authorization, and the man behind that window has it. He thinks I'm another of their tests. He has never seen you. Get me that paper, and I'll get them moving. Before that count."
+  friend_points_3a: She tips her head toward the treatment-wing door at the far end of the floor. "But not into a sealed building. The surface gates need an authorization, and the man behind that window has it. He thinks I'm another of their tests. He has never seen you. Get us that paper, and I'll get them moving. Before that count."
   network_speech_3a: $friend.last's been organizing everyone with secret announcements over the $secret_channel.plural.
   watch_above_tag_3a: $player's watch is on her wrist, above an intake tag stamped $friend_designation.
   unhurried_moment_3a: For one unhurried moment nobody asks anything of either of them.

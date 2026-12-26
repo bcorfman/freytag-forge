@@ -295,7 +295,7 @@ beats:
     verbatim: true
   - when:
       case_handed_over: true
-    text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You came up. Good. Now my half.\" The treatment files lie open under her signature, and $friend has already picked one up. \"Leave my name out of your broadcast. This is $antagonist.first's story. Do that, and $friend gets my list: every site, every transfer. Thousands of people you will never find without it.\" $friend reads the signature at the bottom of the page and looks at $player. On the blotter the $evidence_case.noun is waiting where $player left it. \"Take it,\" $executive says. \"Then see what it buys you.\" $player lifts it from the desk and puts it back under her arm. On the wall the executive screen chimes: a channel marked $antagonist.first."
+    text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You came up. Good. Now my half.\" The treatment files lie open under her signature, and $friend has already picked one up. \"Leave my name out of your broadcast. This is $antagonist.first's story. Do that, and $friend gets my list: every site, every transfer. Thousands of people you will never find without it.\" $friend reads the signature at the bottom of the page and looks at $player. On the blotter the $evidence_case.noun is waiting where $player left it. \"Take it,\" $executive says. \"That is my good faith. The list comes when my name is out of your broadcast.\" $player lifts it from the desk and puts it back under her arm. On the wall the executive screen chimes: a channel marked $antagonist.first."
     verbatim: true
   - text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You came up. Good. Now my half.\" The treatment files lie open under her signature, and $friend has already picked one up. \"Leave my name out of your broadcast. This is $antagonist.first's story. Do that, and $friend gets my list: every site, every transfer. Thousands of people you will never find without it.\" $friend reads the signature at the bottom of the page and looks at $player. On the wall the executive screen chimes: a channel marked $antagonist.first."
     verbatim: true
@@ -563,7 +563,7 @@ reveals:
         text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You let thirty people roll out those doors for that case,\" she says. \"Now my half.\" The treatment files lie open under her signature, and $friend has already picked one up. \"Leave my name out of your broadcast. This is $antagonist.first's story. Do that, and $friend gets my list: every site, every transfer. Thousands of people you will never find without it.\" $friend reads the signature at the bottom of the page and looks at $player. On the wall the executive screen chimes: a channel marked $antagonist.first."
       - when:
         - case_handed_over
-        text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You came up. Good. Now my half.\" The treatment files lie open under her signature, and $friend has already picked one up. \"Leave my name out of your broadcast. This is $antagonist.first's story. Do that, and $friend gets my list: every site, every transfer. Thousands of people you will never find without it.\" $friend reads the signature at the bottom of the page and looks at $player. On the blotter the $evidence_case.noun is waiting where $player left it. \"Take it,\" $executive says. \"Then see what it buys you.\" $player lifts it from the desk and puts it back under her arm. On the wall the executive screen chimes: a channel marked $antagonist.first."
+        text: "Boots ring at the far junction. $theorist plants himself in the corridor by the relay chamber door and does not look back. \"Go.\" $friend pulls $player through $executive's door. $executive is waiting behind her desk. \"You came up. Good. Now my half.\" The treatment files lie open under her signature, and $friend has already picked one up. \"Leave my name out of your broadcast. This is $antagonist.first's story. Do that, and $friend gets my list: every site, every transfer. Thousands of people you will never find without it.\" $friend reads the signature at the bottom of the page and looks at $player. On the blotter the $evidence_case.noun is waiting where $player left it. \"Take it,\" $executive says. \"That is my good faith. The list comes when my name is out of your broadcast.\" $player lifts it from the desk and puts it back under her arm. On the wall the executive screen chimes: a channel marked $antagonist.first."
       draft_exact_handoff: true
       authored_only: true
 - id: sl_3b_b
@@ -625,7 +625,7 @@ reveals:
       text_when:
       - when:
         - case_handed_over
-        text: "$player puts the treatment files in $friend's hands. $friend reads the signature at the bottom of every page aloud, and $executive hears her own name read into the room. She feeds the marked site list into the shredder under her desk. \"Then nobody gets it,\" she says. $friend turns to the $evidence_case.noun: every place a prisoner is held is still in it, and finding them will take the slow way, one door at a time. $lines.executive_screen_remote_channel_in_3b On the blotter the $evidence_case.noun is waiting where $player left it. $player lifts it from the desk and puts it back under her arm."
+        text: "$player puts the treatment files in $friend's hands. $friend reads the signature at the bottom of every page aloud, and $executive hears her own name read into the room. She feeds the marked site list into the shredder under her desk. \"Then nobody gets it,\" she says. $friend turns to the $evidence_case.noun: every place a prisoner is held is still in it, and finding them will take the slow way, one door at a time. $lines.executive_screen_remote_channel_in_3b"
       draft_exact_handoff: true
       authored_only: true
     r2:
@@ -659,7 +659,7 @@ reveals:
       text_when:
       - when:
         - case_handed_over
-        text: "$player nods. $friend hands $executive's file back without a word and takes the marked site list: every site, every transfer. The broadcast will not carry $executive's name. $lines.executive_screen_remote_channel_in_3b On the blotter the $evidence_case.noun is waiting where $player left it. $player lifts it from the desk and puts it back under her arm."
+        text: "$player nods. $friend hands $executive's file back without a word and takes the marked site list: every site, every transfer. The broadcast will not carry $executive's name. $lines.executive_screen_remote_channel_in_3b"
       draft_exact_handoff: true
       authored_only: true
     r3:
@@ -693,7 +693,7 @@ reveals:
       text_when:
       - when:
         - case_handed_over
-        text: $player turns to the executive screen. $executive catches her wrist. "Don't let him in. Not yet." She shoves the marked site list across the desk at $friend. "Every site. Every transfer. Just don't let him hear you're here." $friend takes the list without trusting her. On the blotter the $evidence_case.noun is waiting where $player left it. $executive says, "Take it. Then see what it buys you." $player lifts it from the desk and puts it back under her arm. On the wall the chime keeps going.
+        text: $player turns to the executive screen. $executive catches her wrist. "Don't let him in. Not yet." She shoves the marked site list across the desk at $friend. "Every site. Every transfer. Just don't let him hear you're here." $friend takes the list without trusting her. On the wall the chime keeps going.
 - id: sl_3b_d
   storylet_id: SL-3B-D
   title: $antagonist.first Makes the Deluge Real
