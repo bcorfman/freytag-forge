@@ -106,6 +106,22 @@ claims:
       - nod
       - nod to
       - tell
+      - signal $friend.first to start
+      - signal $friend.first to begin
+      - signal $friend.first to move
+      - signal $friend.first to go
+      - give $friend.first the go ahead
+      - cue $friend.first to start
+      - cue $friend.first to begin
+      - cue $friend.first
+      - motion to $friend.first to move
+      - motion to $friend.first to start
+      - motion to $friend.first to go
+      - wave $friend.first on
+      - cue $friend.first to
+      - give $friend.first the
+      - signal $friend.first to
+      - motion to $friend.first to
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -220,6 +236,15 @@ claims:
       - $friend.first to start
       - $friend.first to go
       - $friend
+      - evacuation
+      - the evacuation
+      - go ahead
+      - move the captives
+      - move the prisoners
+      - move them
+      - start
+      - begin
+      - go
     must_convey: []
     leak_terms: []
   k_sl_3a_c_r2:
@@ -263,6 +288,22 @@ claims:
       - nod
       - nod to
       - tell
+      - signal $friend.first to start
+      - signal $friend.first to begin
+      - signal $friend.first to move
+      - signal $friend.first to go
+      - give $friend.first the go ahead
+      - cue $friend.first to start
+      - cue $friend.first to begin
+      - cue $friend.first
+      - motion to $friend.first to move
+      - motion to $friend.first to start
+      - motion to $friend.first to go
+      - wave $friend.first on
+      - cue $friend.first to
+      - give $friend.first the
+      - signal $friend.first to
+      - motion to $friend.first to
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -377,6 +418,15 @@ claims:
       - $friend.first to start
       - $friend.first to go
       - $friend
+      - evacuation
+      - the evacuation
+      - go ahead
+      - move the captives
+      - move the prisoners
+      - move them
+      - start
+      - begin
+      - go
     must_convey: []
     leak_terms: []
   k_sl_3a_h_r1:
@@ -662,6 +712,22 @@ claims:
       - nod
       - nod to
       - tell
+      - signal $friend.first to start
+      - signal $friend.first to begin
+      - signal $friend.first to move
+      - signal $friend.first to go
+      - give $friend.first the go ahead
+      - cue $friend.first to start
+      - cue $friend.first to begin
+      - cue $friend.first
+      - motion to $friend.first to move
+      - motion to $friend.first to start
+      - motion to $friend.first to go
+      - wave $friend.first on
+      - cue $friend.first to
+      - give $friend.first the
+      - signal $friend.first to
+      - motion to $friend.first to
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -776,6 +842,15 @@ claims:
       - $friend.first to start
       - $friend.first to go
       - $friend
+      - evacuation
+      - the evacuation
+      - go ahead
+      - move the captives
+      - move the prisoners
+      - move them
+      - start
+      - begin
+      - go
     must_convey: []
     leak_terms: []
   k_sl_3a_m_r1:
@@ -818,6 +893,22 @@ claims:
       - sound
       - nod
       - nod to
+      - signal $friend.first to start
+      - signal $friend.first to begin
+      - signal $friend.first to move
+      - signal $friend.first to go
+      - give $friend.first the go ahead
+      - cue $friend.first to start
+      - cue $friend.first to begin
+      - cue $friend.first
+      - motion to $friend.first to move
+      - motion to $friend.first to start
+      - motion to $friend.first to go
+      - wave $friend.first on
+      - cue $friend.first to
+      - give $friend.first the
+      - signal $friend.first to
+      - motion to $friend.first to
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -932,6 +1023,15 @@ claims:
       - $friend.first to start
       - $friend.first to go
       - $friend
+      - evacuation
+      - the evacuation
+      - go ahead
+      - move the captives
+      - move the prisoners
+      - move them
+      - start
+      - begin
+      - go
     must_convey: []
     leak_terms: []
   k_sl_3a_n_r1:
@@ -1191,6 +1291,22 @@ claims:
       - command
       - call
       - sound
+      - signal $friend.first to start
+      - signal $friend.first to begin
+      - signal $friend.first to move
+      - signal $friend.first to go
+      - give $friend.first the go ahead
+      - cue $friend.first to start
+      - cue $friend.first to begin
+      - cue $friend.first
+      - motion to $friend.first to move
+      - motion to $friend.first to start
+      - motion to $friend.first to go
+      - wave $friend.first on
+      - cue $friend.first to
+      - give $friend.first the
+      - signal $friend.first to
+      - motion to $friend.first to
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -1301,6 +1417,15 @@ claims:
       - $friend.first to use radio
       - $friend.first to start uprising
       - $friend.first to begin uprising
+      - evacuation
+      - the evacuation
+      - go ahead
+      - move the captives
+      - move the prisoners
+      - move them
+      - start
+      - begin
+      - go
     must_convey: []
     leak_terms: []
   k_sl_3a_p_r1:
@@ -1314,6 +1439,14 @@ claims:
       - try
       - feed
       - scan
+      - give
+      - hand
+      - pass
+      - hand over
+      - give over
+      - offer
+      - bring
+      - show
     - - authorization on treatment wing door
       - authorization on treatment wing reader
       - authorization on door
@@ -1482,6 +1615,18 @@ claims:
       - folded paper into door
       - folded paper through reader
       - folded paper through door
+      - authorization to $friend.first
+      - paper to $friend.first
+      - $friend.first the authorization
+      - $friend.first my authorization
+      - $friend.first my surface gate authorization
+      - $friend.first the paper
+      - $friend.first the one use authorization
+      - $friend.first my one use authorization
+      - the authorization over to $friend.first
+      - authorization over to $friend.first
+      - $friend.first my paper
+      - $friend.first the surface gate authorization
     must_convey: []
     leak_terms: []
   k_sl_3a_c_r4:
@@ -1525,6 +1670,22 @@ claims:
       - nod
       - nod to
       - tell
+      - signal $friend.first to start
+      - signal $friend.first to begin
+      - signal $friend.first to move
+      - signal $friend.first to go
+      - give $friend.first the go ahead
+      - cue $friend.first to start
+      - cue $friend.first to begin
+      - cue $friend.first
+      - motion to $friend.first to move
+      - motion to $friend.first to start
+      - motion to $friend.first to go
+      - wave $friend.first on
+      - cue $friend.first to
+      - give $friend.first the
+      - signal $friend.first to
+      - motion to $friend.first to
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -1639,6 +1800,15 @@ claims:
       - $friend.first to start
       - $friend.first to go
       - $friend
+      - evacuation
+      - the evacuation
+      - go ahead
+      - move the captives
+      - move the prisoners
+      - move them
+      - start
+      - begin
+      - go
     must_convey: []
     leak_terms: []
 deliveries:

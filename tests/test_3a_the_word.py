@@ -112,7 +112,7 @@ def test_the_best_path_is_reunion_then_the_paper_then_the_word() -> None:
     state = _start()
     reunion = _say(state, "Go to Michelle.")
     assert "Six weeks I've had them ready, and six weeks of nowhere to go." in reunion
-    assert "Get me that paper, and I'll get them moving." in reunion
+    assert "Get us that paper, and I'll get them moving." in reunion
     assert _has(state, "friend_reached")
     paper = _say(state, "Ask the official for the gate authorization.")
     assert "folded paper" in paper

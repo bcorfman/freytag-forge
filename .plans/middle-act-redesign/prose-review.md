@@ -136,3 +136,11 @@ Why: an idle player still reaches 3B by turn 6 with the cost visible.
 Scene 3B, flagged login (new): if Brandon spent his login on the 3A door, 3B opens with "Scratch the login. I spent it on his door. Your turn, Michelle."; the login option is refused ("It already knows my name. Every reader on this level is waiting for me. ... people, then."); Michelle's runners draw fire. Scene 3C entry then adds "Michelle counts her runners at the barrier. Two are missing."
 Why: the 3A choice is paid off in 3B and 3C.
 Removed from the catalog and story with 3A: checkpoint_reader, records_transfer_slip, the wrist tags, radio-loop, records-follow-up and five other side finds (storylets B, F, G, I, K, L).
+
+Blind-15 polish (2026-12-25), for owner review:
+- 3A, Michelle's ask: "Get us that paper, and I'll get them moving. Before that count." (was "Get me that paper").
+- 3A, door opening: Brandon's "Do not tell anyone that was easy" now comes after the door swings wide; the senior official "crosses to" Michelle instead of standing at her shoulder. The "I'm told that's how fame works" joke is still live and unreviewed.
+- 3B, Rebecca returns the case as "good faith": "Take it. That is my good faith. The list comes when my name is out of your broadcast." The later duplicate "waiting where Kristin left it" sentences are removed.
+- 3C, "Michelle has counted her runners since the barrier. Two are missing." (she is in the broadcast chamber at that point).
+- 3C, the speakers' calm voice "for a while does not start again" (it returns for the farewell).
+- 3C, early gate refusal: "One of us holds the water and one of us holds the gates. Take the pumps and the barrier, and I'll take the paper."

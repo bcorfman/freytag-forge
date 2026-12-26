@@ -79,7 +79,7 @@ def test_3a_michelle_cues_what_the_official_will_believe() -> None:
     text = _text("3A")
     cue = (
         "But not into a sealed building. The surface gates need an authorization, and the man behind that window "
-        "has it. He thinks I'm another of their tests. He has never seen you. Get me that paper"
+        "has it. He thinks I'm another of their tests. He has never seen you. Get us that paper"
     )
     assert text.count(cue) == 1
 
