@@ -974,12 +974,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "corridor_diagnostics_box",
-        "value": "security_corridors"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "corridor_guards",
         "value": "detention_level"
       },
@@ -1334,12 +1328,6 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "corridor_diagnostics_box",
-        "value": "on the wall at the junction, the same county make as the gate reader"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
         "subject": "corridor_guards",
         "value": "posted in armored teams at the far doors of the block"
       },
@@ -1546,12 +1534,6 @@
         "predicate": "wk_relation",
         "subject": "coded_clue",
         "value": "carried_by"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "corridor_diagnostics_box",
-        "value": "in"
       },
       {
         "object": null,

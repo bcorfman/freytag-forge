@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from storygame.story_source.yamlio import load_document
+
 PACKAGE_ROOT = Path("data/stories/continuity-initiative/source/scenes")
 
 
@@ -16,6 +18,8 @@ def test_the_relay_beat_does_not_claim_he_was_never_told() -> None:
     assert "does not wait to be told" not in source
 
 
-def test_the_relay_beat_keeps_him_acting_on_his_own_decision() -> None:
-    source = (PACKAGE_ROOT / "3B.yaml").read_text()
-    assert source.count("He has already decided.") == 2
+def test_the_relay_beat_fires_only_while_his_call_is_unanswered() -> None:
+    scene = load_document(PACKAGE_ROOT / "3B.yaml")
+    beat = next(item for item in scene["beats"] if item["id"] == "theorist_goes_3b")
+    assert dict(beat["when"]) == {"relay_call_pending_3b": True}
+    assert all("doesn't wait for an answer" in str(item["text"]) for item in beat["say"])

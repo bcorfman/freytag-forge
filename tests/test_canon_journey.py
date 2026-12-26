@@ -80,13 +80,7 @@ UNCLOCKED_JOURNEY = [
     ("k_sl_3a_c_r2", "3B"),
     ("k_sl_3b_a_r1", "3B"),
     ("k_sl_3b_e_r1", "3B"),
-    ("k_sl_3b_b_r1", "3B"),
-    ("k_sl_3b_d_r1", "3B"),
-    (None, "3B"),
-    (None, "3B"),
-    (None, "3B"),
-    (None, "3B"),
-    (None, "3B"),
+    ("k_sl_3b_b_r2", "3B"),
     ("k_sl_3b_c_r1", "3C"),
     (None, "3C"),
     (None, "3C"),
@@ -117,9 +111,8 @@ JOURNEY_COMMANDS = {
     "k_sl_2c_d_r3": "Refuse the data case.",
     "k_sl_3b_a_r1": "Open the relief valves.",
     "k_sl_3b_e_r1": "Go to the office.",
-    "k_sl_3b_b_r1": "Hand the records to my friend.",
-    "k_sl_3b_d_r1": "Answer the executive screen.",
-    "k_sl_3b_c_r1": "Let the theorist open the relay chamber door.",
+    "k_sl_3b_b_r2": "Accept her terms.",
+    "k_sl_3b_c_r1": "Tell Brandon to go.",
 }
 
 

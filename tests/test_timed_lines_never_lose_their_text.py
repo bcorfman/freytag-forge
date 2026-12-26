@@ -23,7 +23,6 @@ IDLE = reply("Kristin waits.", attempt={"about": [], "relocates": []})
 
 # (scene, facts, turn, the two beats that are due together)
 PAIRS = [
-    ("3B", ("executive_office_reached", "relay_open"), 6, ("records_chime_3b", "relay_aftermath_radio_3b")),
     ("2B", ("case_taken", "loop_voice_heard", "tech_left_in_open"), 1, ("loop_voice_signed_2b", "tech_found_open_2b")),
 ]
 
@@ -44,8 +43,6 @@ def _idle_turn(state):
 @pytest.mark.parametrize(("scene", "facts", "turn", "pair"), PAIRS)
 def test_two_timed_lines_due_together_print_on_consecutive_turns(scene, facts, turn, pair) -> None:
     state, _engine = scene_engine(PACKAGE, scene, true_facts=facts, turn_index=turn)
-    if scene == "3B":
-        _fire_earlier_beats(state, "3B", 6)
     before = set(state.fired_event_ids)
     first = _idle_turn(state)
     fired_first = [event_id for event_id in pair if event_id in state.fired_event_ids - before]
@@ -115,17 +112,16 @@ def test_a_bare_pacing_call_outside_a_turn_still_fires_a_due_line_with_text() ->
 
 
 def test_a_waiting_line_is_shown_before_later_scheduled_lines() -> None:
-    """records_chime_3b (at_turn 6) waits for after the reply; lines scheduled later must not take its turn."""
-    state, _engine = scene_engine(PACKAGE, "3B", true_facts=("executive_office_reached", "relay_open"), turn_index=6)
-    _fire_earlier_beats(state, "3B", 6)
-    watched = ("records_chime_3b", "relay_aftermath_radio_3b", "bargain_fallback_3b", "relay_power_3b")
+    """office_auto_3b (at_turn 2) waits for after the reply; Charles's call, scheduled later, must not take its turn."""
+    state, _engine = scene_engine(PACKAGE, "3B", true_facts=("human_security_control",), turn_index=2)
+    watched = ("office_auto_3b", "charles_speaks_3b", "theorist_goes_3b")
     order = []
     for _ in range(4):
         before = set(state.fired_event_ids)
         _idle_turn(state)
         order += [event_id for event_id in watched if event_id in state.fired_event_ids - before]
-    assert order[0] == "records_chime_3b", order
-    assert order.index("records_chime_3b") < order.index("relay_power_3b"), order
+    assert order[0] == "office_auto_3b", order
+    assert order.index("office_auto_3b") < order.index("charles_speaks_3b"), order
 
 
 def test_an_idle_3c_still_reaches_the_ending_by_its_deadline() -> None:

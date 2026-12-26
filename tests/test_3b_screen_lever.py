@@ -40,9 +40,8 @@ def _variant(storylet_id: str, variant: str) -> dict:
 
 
 def test_the_chime_cue_names_charless_channel_and_rebeccas_fear() -> None:
-    text = _beat(_source_scene("3B"), "records_chime_3b")["say"][0]["text"]
-    assert "channel marked $antagonist.first" in text
-    assert "between the screen" in text
+    says = _beat(_source_scene("3B"), "office_auto_3b")["say"]
+    assert all("channel marked $antagonist.first" in item["text"] for item in says)
 
 
 def test_screen_lever_commits_the_bargain_without_charles() -> None:
@@ -67,7 +66,7 @@ def test_screen_lever_commits_the_bargain_without_charles() -> None:
     ],
 )
 def test_screen_commands_before_the_bargain_route_to_the_lever(command: str) -> None:
-    state, engine = scene_engine(PACKAGE, "3B", true_facts=OFFICE, turn_index=6)
+    state, engine = scene_engine(PACKAGE, "3B", true_facts=OFFICE, turn_index=1)
     handoff = authored_handoff(engine, state, command)
     assert handoff is not None
     assert handoff.candidate.id == "k_sl_3b_b_r3"
@@ -83,14 +82,14 @@ def test_screen_commands_before_the_bargain_route_to_the_lever(command: str) -> 
     ],
 )
 def test_screen_commands_after_the_bargain_route_to_charles(command: str) -> None:
-    state, engine = scene_engine(PACKAGE, "3B", true_facts=AFTER_FALLBACK, turn_index=8)
+    state, engine = scene_engine(PACKAGE, "3B", true_facts=AFTER_FALLBACK, turn_index=1)
     handoff = authored_handoff(engine, state, command)
     assert handoff is not None
     assert handoff.candidate.id.startswith("k_sl_3b_d_")
 
 
 def test_the_lever_is_delivered_by_the_live_draft_path() -> None:
-    state, _engine = scene_engine(PACKAGE, "3B", true_facts=OFFICE, turn_index=6)
+    state, _engine = scene_engine(PACKAGE, "3B", true_facts=OFFICE, turn_index=1)
     model_reply = reply("Kristin turns to the screen.", attempt={"about": [], "relocates": []})
     result = run_draft_line(
         state,
@@ -106,7 +105,7 @@ def test_the_lever_is_delivered_by_the_live_draft_path() -> None:
 
 
 def test_answering_after_the_lever_brings_charles_on() -> None:
-    state, _engine = scene_engine(PACKAGE, "3B", true_facts=AFTER_FALLBACK, turn_index=7)
+    state, _engine = scene_engine(PACKAGE, "3B", true_facts=AFTER_FALLBACK, turn_index=1)
     model_reply = reply("Kristin answers the screen.", attempt={"about": [], "relocates": []})
     result = run_draft_line(
         state,

@@ -729,7 +729,7 @@ reveals:
       when:
         truth_no_longer_containable: true
         executive_captured: true
-      text: $lines.pumps_call_3c "Then the gates are mine," $friend says, and takes the gate authorization from $player's fingers. $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier and holds it, wet to the knees. Over the radio $friend counts the captives through, one by one, out loud, so $player can hear every number. The last one is through, and the surface gates release once. The lower levels still stand.
+      text: $lines.pumps_call_3c "Then the gates are mine," $friend says, and takes the gate authorization from $player's fingers. $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier and holds it, wet to the knees. Over the radio $friend counts the captives through, one by one, out loud, so $player can hear every number. "...and that's the last one." A breath. "None of them got out without your paper and your door, $player.first. Remember that when they thank me." The last one is through, and the surface gates release once. The lower levels still stand.
       text_when:
       - when:
         - pumps_call_given_3c
@@ -737,7 +737,7 @@ reveals:
         text: $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier and holds it, wet to the knees. Over the radio $friend counts the captives through, one by one, out loud, so $player can hear every number. The last one. At the gates $friend uses the authorization $player gave her, and the surface gates release once. The lower levels still stand.
       - when:
         - pumps_call_given_3c
-        text: "\"Then the gates are mine,\" $friend says, and takes the gate authorization from $player's fingers. $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier and holds it, wet to the knees. Over the radio $friend counts the captives through, one by one, out loud, so $player can hear every number. The last one is through, and the surface gates release once. The lower levels still stand."
+        text: "\"Then the gates are mine,\" $friend says, and takes the gate authorization from $player's fingers. $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier and holds it, wet to the knees. Over the radio $friend counts the captives through, one by one, out loud, so $player can hear every number. \"...and that's the last one.\" A breath. \"None of them got out without your paper and your door, $player.first. Remember that when they thank me.\" The last one is through, and the surface gates release once. The lower levels still stand."
       - when:
         - gate_authorization_with_friend
         text: $lines.pumps_call_3c $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier and holds it, wet to the knees. Over the radio $friend counts the captives through, one by one, out loud, so $player can hear every number. The last one. At the gates $friend uses the authorization $player gave her, and the surface gates release once. The lower levels still stand.
@@ -1396,7 +1396,7 @@ ending:
     text: His burned hand had held the relay open long enough for that confession to go out.
   - when:
     - friend_counted_them_out_3c
-    text: $friend opened the surface gates with $player's paper while $player held the barrier, and she counted every one of them through out loud, so $player would hear.
+    text: "$friend opened the surface gates with $player's paper while $player held the barrier, and she counted every one of them through out loud, so $player would hear. The captives thanked $friend. $friend told them who to thank: a woman who walked in from outside, and a man who stayed at the relay."
   - when:
     - carts_gone
     text: The carts that rolled out of the command corridor never came back.
@@ -1435,6 +1435,12 @@ ending:
   - when:
     - exposure_answered_by_friend_3c
     text: On the air it was $friend, not $player, who answered $antagonist.first.
+  - when:
+    - executive_name_withheld_3b
+    text: Every site on $executive's list was opened within the week. Her name was never in the broadcast. The prisoners who held her said it for her.
+  - when:
+    - executive_list_shredded_3b
+    text: $executive's list went into her shredder. $friend is finding the sites the slow way, one door at a time.
   marker: The story ends here.
 order:
   deliveries:
@@ -1496,5 +1502,5 @@ lines:
   loop_silent_3c: Across the facility the emergency speakers cut off the calm voice of the emergency statement mid-sentence, and it does not start again.
   theorist_farewell_3c: "The emergency speakers crackle, and the calm voice of the emergency statement comes through, the one that signs off as the $loop_voice.office, breath in the same place and all. “Residents are reminded that the broadcast chamber is closed. Do not return to the broadcast chamber.” Then $theorist, hoarse, coughing on the fumes from the scorched relay housing: “That's not $antagonist.first... that's me. He breathes on schedule... I'm breathing whenever I can get it... I'm not kidding about the chamber, $player. Everyone does what that dumb voice says... so I made it say something decent once. $friend... hold on to her. Go up... Find out what home means now... and tell me about it someday.” Then his voice falls silent."
   pumps_call_3c: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse and coughing on the fumes from the scorched housing. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already leading the first captives toward the barrier.
-  tunnel_run_3c: $friend grabs $player's hand, and they run. Down in the maintenance tunnel the water is knee-deep and rising, the captives packed along the wall. $theorist's voice comes over the emergency speakers, hoarse and coughing on the fumes from the scorched housing. "The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." Someone has to hold that barrier, and someone has to get the surface gates open for the last one out.
-  tunnel_run_sealed_3c: $friend grabs $player's hand, and they run. Down in the maintenance tunnel the water is knee-deep and rising, the captives packed along the wall. $theorist's voice comes over the emergency speakers, hoarse and coughing on the fumes from the scorched housing. "The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." Someone has to hold that barrier, and someone has to get the surface gates open for the last one out. Two blocks never opened. "I know every name in there," $friend says. "We come back for them."
+  tunnel_run_3c: $friend looks at the screens, then at $player. "They put the guns down because of what you put on that screen." $friend grabs $player's hand, and they run. Down in the maintenance tunnel the water is knee-deep and rising, the captives packed along the wall. $theorist's voice comes over the emergency speakers, hoarse and coughing on the fumes from the scorched housing. "The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." Someone has to hold that barrier, and someone has to get the surface gates open for the last one out. "They'll go where I go," $friend says. "But I can't hold a door and open a gate."
+  tunnel_run_sealed_3c: $friend looks at the screens, then at $player. "They put the guns down because of what you put on that screen." $friend grabs $player's hand, and they run. Down in the maintenance tunnel the water is knee-deep and rising, the captives packed along the wall. $theorist's voice comes over the emergency speakers, hoarse and coughing on the fumes from the scorched housing. "The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." Someone has to hold that barrier, and someone has to get the surface gates open for the last one out. "They'll go where I go," $friend says. "But I can't hold a door and open a gate." Two blocks never opened. "I know every name in there," $friend says. "We come back for them."
