@@ -595,6 +595,7 @@
     "tests/test_3a_the_word.py": 6.29,
     "tests/test_3a_phrasings.py": 8.1,
     "tests/test_richer_3a.py": 0.85,
-    "tests/test_3a_3c_polish.py": 0.42
+    "tests/test_3a_3c_polish.py": 0.42,
+    "tests/test_batch4_phrasings.py": 0.16
   }
 }

@@ -127,7 +127,6 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "photo": "friend_photograph",
         "truck": "player_truck",
         "token": "route_clue",
-        sw("$friend.first's photograph"): "friend_photograph",
         sw("$friend.first's photo"): "friend_photograph",
     },
     "1C": {

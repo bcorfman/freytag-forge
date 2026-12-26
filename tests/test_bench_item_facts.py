@@ -1185,7 +1185,7 @@ def test_prepare_turn_gives_visible_contents_under_referred_park_bench(monkeypat
     names = provider._thing_names()
     assert all(
         name not in names
-        for name in (sw("handwritten $coded_clue.noun"), "photograph of an unknown person", sw("$route_clue.noun.cap"))
+        for name in (sw("handwritten $coded_clue.noun"), "Michelle's photograph", sw("$route_clue.noun.cap"))
     )
     assert sw("handwritten $coded_clue.noun") not in provider._things_block()
 
@@ -1207,7 +1207,7 @@ def test_prepare_turn_without_referred_park_bench_omits_its_contents(monkeypatch
 
     names = provider._thing_names()
     assert sw("handwritten $coded_clue.noun") not in names
-    assert "photograph of an unknown person" not in names
+    assert "Michelle's photograph" not in names
 
 
 def test_match_payload_only_lists_things_in_play_for_each_scene():

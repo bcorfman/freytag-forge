@@ -108,7 +108,7 @@ def test_bench_put_uses_recovered_photograph_without_retaking(monkeypatch):
     assert not any(
         sw("picked up $friend.first's photograph from the park bench") in request["user"] for request in requests
     )
-    assert turn["item_facts_before"]["photograph of an unknown person"]["place"] == sw("$player.first")
+    assert turn["item_facts_before"]["Michelle's photograph"]["place"] == sw("$player.first")
     assert providers[0].prior_steps == ()
 
 

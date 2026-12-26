@@ -539,11 +539,10 @@ items:
     noun: transit token
     description: Three square notches cut into one edge. Their outline matches the rubbing on the handwritten $coded_clue.noun.
   friend_photograph:
-    name: photograph of an unknown person
+    name: $friend's photograph
     scoped_aliases:
     - photograph
     - photo
-    - $friend's photograph
     - $friend's photo
     hidden: true
   coded_clue:

@@ -554,6 +554,64 @@ reveals:
         bench_clues_recovered: false
       text: The bench is ordinary. The space beneath it is shadowed and deep enough for $player to reach under.
       earn_when: examines, inspects, searches or checks the park bench without going underneath it
+- id: sl_1b_j
+  storylet_id: SL-1B-J
+  title: The Waiting Man Says Nothing
+  guidance:
+    pressure_role: Answer a question, a shown item or a follow with the man's silence and a glance at the bench, so the player is pointed at the bench instead of at nothing.
+    window:
+      earliest_turn: 0
+      target_turn: 3
+      latest_turn: 12
+    available_while:
+      bench_clues_recovered: false
+    boundaries:
+    - theorist_history
+    - secret_system_selection_system
+    - secret_system_phase_two
+  from_outline:
+  - 1B.1
+  notes:
+    available_when: '$lines.bench_search_pending_1b'
+    participants: "- $player.first $player.last\n- Park bench"
+    dramatic_purpose: "- Give any approach to the waiting man a short authored reply.\n- Point $player toward the bench without recovering the clues."
+    possible_realizations: '- The man does not answer; his eyes go to the bench.'
+    effects: "- Sets `bench_underside_pointed_out`."
+    completion: '- $player has been pointed toward the bench.'
+    abort: '- $player leaves scene 1B.'
+    protected_boundary: '- Does not name or reveal what is beneath the bench, and does not identify $theorist, trust, or the fate of the missing.'
+    non_coercion_note: Offer as a consequence of free-text investigation. Do not present it as a choice or required command; equivalent careful looks at the bench may validate the same operation.
+  variants:
+    r1:
+      realization_id: SL-1B-J-R1
+      intent: The waiting man gives $player nothing and glances at the bench.
+      commits:
+        bench_underside_pointed_out: true
+      helps_exit: []
+      from_outline:
+      - 1B.1
+      claim_id: k_sl_1b_j_r1
+      says: The waiting man answers nothing and glances at the park bench.
+      entities:
+      - player
+      - park_bench
+      reach:
+      - park_bench
+      relevance:
+        entity_ids:
+        - player
+        - park_bench
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        bench_clues_recovered: false
+      text: The man gives $player nothing. His eyes go to the bench, then back to her, and he says nothing at all.
+      earn_when: questions, talks to, shows something to, or follows the waiting man without asking about $friend
 - id: sl_1b_b
   storylet_id: SL-1B-B
   title: Is $theorist Hunter or Rescuer?
