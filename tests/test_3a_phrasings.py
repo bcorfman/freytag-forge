@@ -107,3 +107,35 @@ def test_giving_the_word_with_the_paper_in_hand_starts_the_uprising(command: str
     text = _say(state, command)
     assert _has(state, "detention_uprising_started"), text
     assert state.current_scene_id == "3B"
+
+
+def test_the_spent_login_is_paid_off_in_3b_and_counted_in_3c_on_one_continuous_play() -> None:
+    state = _start("friend_reached")
+    _say(state, ASK)
+    free = _say(state, "Have Brandon open the treatment-wing door.")
+    assert "swings wide" in free
+    texts = [_say(state, "Give my word to the captives.")]
+    assert state.current_scene_id == "3B"
+    assert "Scratch the login" in texts[0]
+    for _ in range(12):
+        if state.current_scene_id != "3B":
+            break
+        texts.append(_say(state, "Wait."))
+    joined = " ".join(texts)
+    assert _has(state, "radio_feint_used") and _has(state, "human_security_control")
+    assert "It already knows my name" not in joined
+    assert state.current_scene_id == "3C"
+    assert "Two are missing." in joined
+
+
+def test_without_freeing_him_3b_and_3c_do_not_mention_a_spent_login() -> None:
+    state = _start("friend_reached")
+    _say(state, ASK)
+    texts = [_say(state, "Give my word to the captives.")]
+    for _ in range(12):
+        if state.current_scene_id == "3C":
+            break
+        texts.append(_say(state, "Wait."))
+    joined = " ".join(texts)
+    assert "Scratch the login" not in joined and "Two are missing." not in joined
+    assert not _has(state, "login_spent_3b")
