@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 25, 3B: 12, 3C: 17.
+Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 25, 3B: 12, 3C: 17.
 
 ## 1A
 
@@ -229,6 +229,7 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 25, 3B: 1
 - `k_sl_2c_g_r1`: **reachable_by_nightly_journey**
 - `k_sl_2c_i_r1`: **reachable_by_nightly_journey**
 - `k_sl_2c_i_r2`: **reachable_by_nightly_journey**
+- `k_sl_2c_j_r1`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -247,7 +248,7 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 25, 3B: 1
 
 ### ENTRY-STATE CLASSES
 
-- facts: carts_gone, case_handed_over, case_kept, case_swapped, combined_broadcast_rescue_plan_known, purge_window_missed, transfer_door_forced, transfer_door_opened, transfer_stairs_reached; journeys: 0
+- facts: carts_gone, case_decided, case_handed_over, case_kept, case_swapped, combined_broadcast_rescue_plan_known, purge_window_missed, transfer_door_forced, transfer_door_opened, transfer_stairs_reached; journeys: 0
 
 ### ACTION CLASSES
 
