@@ -28,6 +28,7 @@ KNOWN_UNBOUND = frozenset(
         ("k_sl_3b_e_r1", "marked_site_list"),
         ("k_sl_3c_c_r1", "override_codes"),
         ("k_sl_3c_c_r2", "override_codes"),
+        ("k_sl_2c_j_r1", "evidence_case"),
         ("k_sl_3c_a_r1", "evidence_case"),
         ("k_sl_3c_a_r2", "evidence_case"),
         ("k_sl_3c_a_r3", "evidence_case"),
