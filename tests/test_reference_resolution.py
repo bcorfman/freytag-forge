@@ -37,11 +37,11 @@ def test_answers_match_full_name_distinguishing_word_and_ordinal() -> None:
     command = "Read the photo."
 
     full_name = resolve_references(state, "pinned photo", clarifies=command)
-    distinguishing = resolve_references(state, "unknown person", clarifies=command)
+    distinguishing = resolve_references(state, "Michelle", clarifies=command)
     ordinal = resolve_references(state, "second", clarifies=command)
 
     assert full_name.command == "Read the pinned photo."
-    assert distinguishing.command == "Read the photograph of an unknown person."
+    assert distinguishing.command == "Read Michelle's photograph."
     assert ordinal.command == "Read the pinned photo."
     assert all(result.outcome == "answered" for result in (full_name, distinguishing, ordinal))
 

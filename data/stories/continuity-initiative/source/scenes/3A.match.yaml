@@ -481,6 +481,8 @@ claims:
       - read
       - recite
       - open
+      - go up to
+      - step up to
     - - senior official
       - senior official for authorization
       - senior official for gate authorization
@@ -670,6 +672,30 @@ claims:
       - him about authorization
       - him about the gate authorization
       - him about the paper
+      - man behind window
+      - man behind the window
+      - man behind glass
+      - man at window
+      - window
+      - treatment wing window
+      - man in window
+      - surface gate authorization
+      - gate authorization
+      - authorization
+      - the paper
+      - paper
+      - photograph to senior official
+      - photograph to official
+      - photograph to him
+      - photo to senior official
+      - my photograph to senior official
+      - my photograph to official
+      - man behind window about authorization
+      - man behind window about the paper
+      - man behind window for authorization
+      - man behind window for the paper
+      - man behind the window about authorization
+      - man behind the window for authorization
     must_convey: []
   k_sl_3a_c_r3:
     aliases:

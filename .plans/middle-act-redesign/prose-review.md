@@ -144,3 +144,9 @@ Blind-15 polish (2026-12-25), for owner review:
 - 3C, "Michelle has counted her runners since the barrier. Two are missing." (she is in the broadcast chamber at that point).
 - 3C, the speakers' calm voice "for a while does not start again" (it returns for the farewell).
 - 3C, early gate refusal: "One of us holds the water and one of us holds the gates. Take the pumps and the barrier, and I'll take the paper."
+
+## Polish batch 4 (blind-17 fixes)
+
+- **1B, new line when the player questions, follows or shows the memory card to the waiting man:** "The man gives Kristin nothing. His eyes go to the bench, then back to her, and he says nothing at all." Points at the bench instead of model filler.
+- **1A, new line when the player answers the officer or the front door before he is in:** "Boots stop outside the front door. The knob turns, and Kristin has one breath to look like she belongs here." Leads into the existing "The front door opens" beat.
+- **Photograph name:** the catalog name is now "Michelle's photograph" (was "photograph of an unknown person"). The old descriptor is gone everywhere.

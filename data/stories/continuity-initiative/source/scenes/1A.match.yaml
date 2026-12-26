@@ -771,6 +771,36 @@ claims:
     action_evidence: []
     must_convey: []
     leak_terms: []
+  k_sl_1a_o_r1:
+    aliases:
+    - officer is at the door
+    action_evidence:
+    - - answer
+      - meet
+      - greet
+      - open
+      - go to
+      - walk to
+      - face
+      - talk to
+      - speak to
+      - approach
+      - let in
+      - wait for
+      - check
+      - look at
+      - open the front door for
+    - - officer
+      - federal officer
+      - patrol officer
+      - front door
+      - the door
+      - door for the officer
+      - door for officer
+      - him
+      - man at the door
+      - officer at the door
+    must_convey: []
 deliveries:
   federal_program_known:
     must_convey:

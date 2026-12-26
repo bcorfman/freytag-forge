@@ -44,7 +44,7 @@ def test_runtime_questions_post_same_input_through_jev_client() -> None:
         (
             ask_moves_thing,
             moves_thing,
-            ("Put Michelle's photograph in my pocket.", "photograph of an unknown person"),
+            ("Put Michelle's photograph in my pocket.", "Michelle's photograph"),
             "moves_thing",
         ),
         (

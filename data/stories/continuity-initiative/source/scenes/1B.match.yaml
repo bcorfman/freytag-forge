@@ -416,6 +416,37 @@ claims:
     action_evidence: []
     must_convey: []
     leak_terms: []
+  k_sl_1b_j_r1:
+    aliases:
+    - waiting man glances at the bench
+    action_evidence:
+    - - question
+      - talk to
+      - speak to
+      - follow
+      - tail
+      - trail
+      - approach
+      - ask
+      - interrogate
+      - press
+      - confront
+      - stop
+      - speak with
+      - talk with
+      - show my $key_evidence.noun to
+      - show $key_evidence.noun to
+      - show the $key_evidence.noun to
+    - - man
+      - waiting man
+      - watcher
+      - stranger
+      - him
+      - guy
+      - person
+      - man across the path
+      - man watching me
+    must_convey: []
 deliveries:
   park_pursuit_resolved:
     must_convey:
