@@ -72,3 +72,15 @@ def test_the_door_opens_before_brandon_says_it_was_easy_and_the_official_is_not_
     for text in texts:
         assert text.index("swings wide") < text.index("Do not tell anyone that was easy")
         assert "stands at $friend's shoulder" not in text
+
+
+def test_rebecca_trades_tonights_transfers_because_the_case_already_holds_every_site() -> None:
+    text = (SCENES / "3B.yaml").read_text()
+    assert "every site, every transfer" not in text
+    assert "every transfer under way tonight" in text
+
+
+def test_3b_entry_does_not_say_rebeccas_guards_wait_for_the_case_and_also_that_she_opened_an_empty_box() -> None:
+    additions = [item["text"] for item in load_document(SCENES / "3B.yaml")["entry_additions"]]
+    assert not any("waiting for the case she was promised" in text for text in additions)
+    assert any("opened an empty box" in text for text in additions)
