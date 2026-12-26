@@ -237,6 +237,8 @@ facts:
     purpose: $player has learned the patrol officer's name.
   friend_tea_noticed:
     purpose: $player has noticed that the tea on the workstation has stopped steaming.
+  officer_at_door_noted_1a:
+    purpose: $player has been shown that the officer is at the front door and about to come in.
 placements:
   key_evidence:
     parent: friend_drawer
@@ -1500,6 +1502,60 @@ reveals:
         - home_search_window_narrowing
         text: $player does not pull away yet. Down the block the patrols are checking parked cars one by one, and a truck pulling out now would be the only thing moving on the street. If she drives to the park now, she's sure to be followed. She waits instead to see what happens on the street.
       earn_when: tries to drive or head to the park before the street is clear
+      draft_exact_handoff: true
+- id: sl_1a_o
+  storylet_id: SL-1A-O
+  title: The Officer Is at the Door
+  guidance:
+    pressure_role: Answer a move toward the officer or the front door before he is in the house with the door about to open, instead of a denial.
+    window:
+      earliest_turn: 0
+      target_turn: 6
+      latest_turn: 8
+    available_while:
+      patrol_on_scene: true
+      patrol_in_house: false
+    boundaries:
+    - secret_system_selection_system
+    - theorist_history
+    - secret_system_phase_two
+  from_outline:
+  - 1A.4
+  notes:
+    available_when: "- $friend's lead is actionable."
+    participants: "- $player.first $player.last\n- $player's truck\n- Park bench"
+    dramatic_purpose: '- Keep the officer''s arrival unavoidable and visible.'
+    possible_realizations: '- Boots stop on the porch and the knob turns.'
+    effects: "- None."
+    completion: '- The front door is about to open.'
+    abort: '- None.'
+    protected_boundary: "- Does not reveal $secret_system, $theorist, detention, or dead-drop contents.\n- Does not set `key_evidence_recovered`, `friend_lead_actionable`, `patrol_return_pressure`, `patrol_departed`, or any transition trigger."
+    pacing_window: "- earliest: `turn 4`\n- target: `turn 10`\n- latest: `turn 12`"
+  variants:
+    r1:
+      realization_id: SL-1A-O-R1
+      intent: The officer is on the porch and the door is about to open.
+      commits:
+        officer_at_door_noted_1a: true
+      helps_exit: []
+      claim_id: k_sl_1a_o_r1
+      says: The officer is on the porch and the front door is about to open.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        patrol_on_scene: true
+        patrol_in_house: false
+      text: Boots stop outside the front door. The knob turns, and $player has one breath to look like she belongs here.
+      earn_when: answers, meets, greets, or goes to the officer or the front door before he is in the house
       draft_exact_handoff: true
 - id: sl_1a_d
   storylet_id: SL-1A-D

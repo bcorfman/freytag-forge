@@ -252,6 +252,17 @@ claims:
       - off his nameplate
       - his nameplate off
       - $theorist.first's nameplate
+      - $theorist.first's brass nameplate
+      - $theorist.first's brass plate
+      - $theorist.first's plate
+      - his brass nameplate
+      - his plate
+      - the brass nameplate
+      - the nameplate
+      - nameplate off
+      - brass nameplate off
+      - the nameplate off
+      - his brass plate
     must_convey:
     - - $secret_system
       - architect

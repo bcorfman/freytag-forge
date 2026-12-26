@@ -133,6 +133,11 @@ NAME_ERASED = [
     "Let Daniel do it.",
     "Let him do it.",
     "Erase his name.",
+    "Scrape off Daniel's brass nameplate.",
+    "Scrape off his nameplate.",
+    "Pry off the brass nameplate.",
+    "Peel off Daniel's nameplate.",
+    "Scrape the nameplate off.",
 ]
 PLATE_NOT_FORCED = [
     "Leave.",
