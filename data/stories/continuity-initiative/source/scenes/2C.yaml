@@ -28,7 +28,7 @@ items:
 - route_ticket
 setting: []
 prop_pool: []
-entry: "Guards close the command corridor at both ends, and behind them a line of transfer carts waits, captives strapped into every one. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. She looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first $executive.last. \"$antagonist.first means to kill everyone below us, my people too. Help me remove him, $theorist, and I will give you $friend.\" Her eyes drop to the $evidence_case.noun in $player's arms. \"And that is what he is afraid of,\" she says. \"I would like it on my desk. In return, the carts behind me stay exactly where they are.\""
+entry: "Guards close the command corridor at both ends, and behind them a line of transfer carts waits, captives strapped into every one. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. $theorist goes very still. \"$executive.first $executive.last,\" he breathes. \"$antagonist.first's wife. Her company built this place, and paid me to build $secret_system. I have never seen her keep a promise after it stopped paying.\"\n\nShe looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first. \"$antagonist.first means to kill everyone below us, my people too. He has decided I am a loose end.\" Her eyes drop to the $evidence_case.noun in $player's arms. \"That is everything he did, and everything I did for him, and every place a prisoner is held. On my desk, it keeps me alive. Give it to me, and the carts behind me go back down to the blocks instead of out those doors. Help me finish him, $theorist, and you get $friend.\""
 entry_additions:
 - when:
   - tech_found
@@ -240,6 +240,9 @@ facts:
     purpose: The purge alarm has sounded after $player decided about the $evidence_case.noun.
   door_cue_seen_2c:
     purpose: $player has seen the notched plate on the stair door past the carts.
+  walk_away_warned_2c:
+    purpose: $executive's guards have stopped $player from walking away before she chose what to do with the case.
+    on_assert: []
 placements:
   evidence_case:
     parent: player
@@ -270,7 +273,7 @@ beats:
   sets:
     case_options_seen_2c: true
   say:
-  - text: $player holds the $evidence_case.noun against her chest, and $executive's eyes never leave it. The guard at the first cart has his hand on the latch. If she hands it over, the latch stays shut and the carts wait loaded at the doors; the case will be on $executive's desk. If she refuses and keeps it, he hauls the latch back and the carts lurch forward. $theorist shifts a matching case on his shoulder strap and watches her face. A swap would buy the carts and keep the real case. She has seconds to decide.
+  - text: $player holds the $evidence_case.noun against her chest, and $executive's eyes never leave it. On the air it ends $antagonist.first. In $executive's safe it buries everything, her part too. The guard at the first cart has his hand on the latch. If she hands it over, the latch stays shut, the carts go back down to the blocks, and the case will be on $executive's desk. If she refuses and keeps it, he hauls the latch back and the carts lurch forward. $theorist shifts a matching case on his shoulder strap. "She won't open it until she's behind her own door," he murmurs. A swap would buy the carts and keep the real case. She has seconds to decide.
     verbatim: true
   when:
     case_kept: false
@@ -292,7 +295,7 @@ beats:
   sets:
     purge_window_missed: true
   say:
-  - text: The purge alarm sounds along the command corridor, and the guards fall back to the doors. At the far end the guard at the first cart hauls the latch back, and the carts lurch through the far doors.
+  - text: The purge alarm sounds along the command corridor, and the guards fall back to the doors. "I chose," $executive says. At the far end the guard at the first cart hauls the latch back, and the carts lurch through the far doors.
     verbatim: true
   delivers:
   - k_purge_window_missed
@@ -518,7 +521,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player tightens her arms around the $evidence_case.noun. "No." $executive's mouth thins. She lifts two fingers, and the guard at the first cart hauls the latch back. The carts roll through the far doors in a line, loaded and strapped, and somewhere below them the detention sectors seal with a thud felt through the floor. $executive does not watch them go. She watches $player. $lines.route_ticket_2c $lines.office_plan_2c
+      text: $player tightens her arms around the $evidence_case.noun. "No." $executive's mouth thins. She lifts two fingers, and the guard at the first cart hauls the latch back. The carts roll through the far doors in a line, loaded and strapped, and somewhere below them the detention sectors seal with a thud felt through the floor. $executive does not watch them go. She watches $player. "Then we are not partners," she says. "Go find $friend. I will find you." $lines.route_ticket_2c $lines.office_plan_2c
       text_when:
       - when:
         - theorist_name_kept
@@ -580,7 +583,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player puts the $evidence_case.noun into $executive's hands. She weighs it, tips her head at the guard at the first cart, and the guard takes his hand off the latch. "They stay where they are," she says. "I do not waste what I hold." $theorist does not look at $player. $lines.route_ticket_2c $lines.office_plan_2c
+      text: $player puts the $evidence_case.noun into $executive's hands. She weighs it, tips her head at the guard at the first cart, and the guard takes his hand off the latch. "They stay where they are," she says. "I do not waste what I hold." $theorist does not look at $player. The guard cuts the straps. The people strapped into the carts climb down and are walked back toward the lower blocks. "My office, when you have her," $executive says. "$antagonist.first goes on the air at dawn. So do we." $lines.route_ticket_2c $lines.office_plan_2c
       text_when:
       - when:
         - theorist_name_kept
@@ -647,7 +650,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player turns to $executive as if to hand the $evidence_case.noun across, and $theorist slides the empty twin from his strap into $executive's hands instead. She takes it without opening it, tips her head at the guard, and the guard takes his hand off the latch. "I will see it opened in my office," she says. The real $evidence_case.noun stays against $player's ribs. $lines.route_ticket_2c $lines.office_plan_2c
+      text: $player turns to $executive as if to hand the $evidence_case.noun across, and $theorist slides the empty twin from his strap into $executive's hands instead. She takes it without opening it, tips her head at the guard, and the guard takes his hand off the latch. "I will see it opened in my office," she says. The real $evidence_case.noun stays against $player's ribs. The guard cuts the straps, and the people strapped into the carts climb down and are walked back toward the lower blocks. $lines.route_ticket_2c $lines.office_plan_2c
       text_when:
       - when:
         - theorist_name_kept
@@ -860,6 +863,64 @@ reveals:
         carts_gone: false
       text: "A woman in the nearest cart whispers through the strap: they were held below for a week and told tonight's transfer is a release. Nobody believes it. The tag on the rail carries a date that has already passed."
       earn_when: asks the captives in the carts what they were told, or talks to the people in the transfer carts
+- id: sl_2c_j
+  storylet_id: SL-2C-J
+  title: Not Finished
+  guidance:
+    pressure_role: Stop $player from quietly walking out on $executive's offer before she has chosen, so the deal has a visible price for ignoring it.
+    window:
+      earliest_turn: 0
+      target_turn: 6
+      latest_turn: 6
+    available_while:
+      purge_window_missed: false
+      carts_gone: false
+      case_decided: false
+    boundaries:
+    - secret_system_phase_two
+  from_outline:
+  - 2C.3
+  notes:
+    available_when: '- `case_decided` and `purge_window_missed` are false.'
+    participants: "- $player.first $player.last\n- $executive.first $executive.last\n- The guards at the corridor ends"
+    dramatic_purpose: "- Show that walking away from $executive's offer has a visible answer."
+    possible_realizations: '- $player turns to leave, and the guards step into her way.'
+    effects: '- Sets `walk_away_warned_2c`.'
+    completion: '- $player knows $executive will choose for her.'
+    abort: '$lines.abort_2c'
+    protected_boundary: '$lines.protected_boundary_2c'
+  variants:
+    r1:
+      realization_id: SL-2C-J-R1
+      intent: The guards turn $player back toward $executive.
+      commits:
+        walk_away_warned_2c: true
+      helps_exit: []
+      from_outline:
+      - 2C.3
+      claim_id: k_sl_2c_j_r1
+      says: The guards stepped into $player's way, and $executive told her to choose the case or the carts, or she would choose for her.
+      entities:
+      - player
+      - executive
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: true
+      when:
+        purge_window_missed: false
+        carts_gone: false
+        case_decided: false
+      text: "Two guards step into $player's way. \"We were not finished,\" $executive.first says, without raising her voice. \"The case, or the carts. Choose, or I choose for you.\""
+      earn_when: walks away from $executive, heads for the doors, or tries to leave the corridor before deciding about the case
+      draft_exact_handoff: true
+      authored_only: true
 - id: sl_2c_i
   storylet_id: SL-2C-I
   title: The Notched Door
@@ -1040,6 +1101,7 @@ order:
   - SL-2C-D
   - SL-2C-E
   - SL-2C-I
+  - SL-2C-J
   deliveries:
   - purge_clock_started
   - purge_window_missed
@@ -1065,6 +1127,7 @@ order:
   - k_purge_window_missed
   - k_sl_2c_i_r1
   - k_sl_2c_i_r2
+  - k_sl_2c_j_r1
 wants:
   theorist: To hear exactly what is being offered while keeping the guards off $player.
   executive: To get the $evidence_case.noun and win help against the man in charge before he turns on her own people, while giving up little.

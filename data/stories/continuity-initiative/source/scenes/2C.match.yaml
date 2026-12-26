@@ -28,12 +28,29 @@ claims:
       - wait
       - stand
       - watch
+      - press
+      - release
+      - confront
+      - question
     - - $executive
       - $executive.first $executive.last
       - her
       - the guards
       - her offer
       - the offer
+      - $friend.first from $executive.first
+      - $friend.first from $executive.first $executive.last
+      - $friend.first from her
+      - $friend.first
+      - where $friend.first is
+      - $executive.first where $friend.first is
+      - $executive.first about $friend.first
+      - $executive.first to release $friend.first
+      - $executive.first for $friend.first
+      - $executive.first $executive.last for $friend.first
+      - $executive.first $executive.last where $friend.first is
+      - $executive.first $executive.last about $friend.first
+      - $executive.first $executive.last to release $friend.first
     must_convey:
     - - purge order
       - purge begins within hours
@@ -590,6 +607,63 @@ claims:
     - - broadcast
       - open the detention cells
       - combined plan
+  k_sl_2c_j_r1:
+    aliases:
+    - walk away warned
+    action_evidence:
+    - - walk
+      - walk away
+      - turn and walk
+      - turn and leave
+      - turn and go
+      - leave
+      - head
+      - run
+      - hurry
+      - step
+      - slip
+      - flee
+      - escape
+      - go
+      - move
+      - back away
+      - retreat
+      - depart
+      - exit
+      - follow
+      - sneak
+      - push
+    - - away
+      - away from $executive.first
+      - away from her
+      - away from the carts
+      - away from the guards
+      - away from $executive.first and the carts
+      - the corridor
+      - corridor
+      - out of the corridor
+      - for the doors
+      - toward the doors
+      - to the doors
+      - the doors
+      - doors
+      - past $executive.first
+      - past the guards
+      - past the carts
+      - past her
+      - out the far doors
+      - through the far doors
+      - for the stairs
+      - toward the stairs
+      - to the stairs
+      - $theorist.first away
+      - $theorist.first away from $executive.first
+      - $theorist.first out
+      - $theorist.first to the doors
+      - out
+    must_convey:
+    - - choose
+    - - $executive
 deliveries:
   purge_clock_started:
     must_convey:

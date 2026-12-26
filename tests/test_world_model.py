@@ -344,6 +344,7 @@ def test_shipped_package_declares_expected_world_effects() -> None:
         "camera_on_theorist_seen",
         "corridor_watch_lifted",
         "held_carts_known",
+        "walk_away_warned_2c",
         "wrist_tags_read",
         "radio_loop_known",
         "friend_private_proof",
