@@ -662,12 +662,6 @@ items:
     - tag
     - wrist tag
     fixed: true
-  checkpoint_reader:
-    name: checkpoint reader
-    scoped_aliases:
-    - reader
-    - card reader
-    fixed: true
   cooling_service_archive_panel:
     name: cooling-service archive panel
     scoped_aliases:
@@ -792,12 +786,6 @@ items:
     name: records cabinet
     scoped_aliases:
     - cabinet
-    kind: thing
-    fixed: true
-  records_transfer_slip:
-    name: transfer slip
-    scoped_aliases:
-    - slip
     kind: thing
     fixed: true
   tech_badge:

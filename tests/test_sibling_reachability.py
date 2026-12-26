@@ -108,13 +108,6 @@ def test_report_seeds_activation_conditions_before_firing_reveal() -> None:
     assert "SL-1A-X | k_x_r2 | k_x_r1 | storylet_spent | yes | -" in output
 
 
-def test_real_package_reports_medical_entry_sibling_fact_as_obtainable() -> None:
-    package = load_story_package(Path(__file__).parents[1] / "data/stories/continuity-initiative")
-    output = report(package)
-
-    assert "SL-3A-B | k_sl_3a_b_r2 | k_sl_3a_b_r1 | storylet_spent | no | conditioned_release_plan_known" in output
-
-
 def test_real_package_1a_state_places_protagonist_with_drawer() -> None:
     package = load_story_package(Path(__file__).parents[1] / "data/stories/continuity-initiative")
     state = _state(package, "1A")

@@ -21,10 +21,10 @@ def _reveal_source(storylet_id: str) -> dict:
     return next(reveal for reveal in SOURCE_3A["reveals"] if reveal["storylet_id"] == storylet_id)
 
 
-def test_u2_adds_fixed_treatment_wing_door_reader_and_transfer_slip_to_3a() -> None:
-    """The treatment-wing door, its reader, and the transfer slip are fixed in 3A."""
+def test_u2_adds_fixed_treatment_wing_door_and_reader_to_3a() -> None:
+    """The treatment-wing door and its reader are fixed in 3A."""
     items = {item.id: item for item in PACKAGE.world.items}
-    new_ids = {"treatment_wing_door", "treatment_wing_reader", "records_transfer_slip"}
+    new_ids = {"treatment_wing_door", "treatment_wing_reader"}
 
     assert new_ids <= items.keys()
     assert all(items[item_id].fixed is True for item_id in new_ids)

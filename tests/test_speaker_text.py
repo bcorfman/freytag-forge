@@ -138,22 +138,16 @@ def test_speaker_lines_fall_back_to_the_statement_without_authored_text() -> Non
 def test_real_package_has_exact_speaker_text_and_unchanged_canonical_material() -> None:
     expected_ids = {
         "k_sl_3a_a_r1",
-        "k_sl_3a_a_r2",
-        "k_sl_3a_b_r1",
-        "k_sl_3a_b_r2",
         "k_sl_3a_c_r1",
         "k_sl_3a_c_r2",
         "k_sl_3a_c_r3",
+        "k_sl_3a_c_r4",
     }
     actual = {item.id: item.speaker_text for item in PACKAGE.knowledge.knowledge if item.speaker_text}
     assert set(actual) == expected_ids
     assert all(
         set(actual[item_id])
-        == (
-            {"friend", "theorist"}
-            if item_id.startswith(("k_sl_3a_a", "k_sl_3a_b"))
-            else {"friend", "theorist", "senior_official"}
-        )
+        == ({"friend", "theorist"} if item_id == "k_sl_3a_a_r1" else {"friend", "theorist", "senior_official"})
         for item_id in expected_ids
     )
     assert all(

@@ -31,7 +31,10 @@ items:
 setting: []
 prop_pool: []
 entry: "The broadcast chamber lights are steady. The relay holds, but its housing is scorched black, and the air around it is bitter. Over the speakers $theorist's voice is still going out. Then the national feed stutters, and $antagonist.first's face takes it over, calm as ever. He tells the country that the people in this broadcast chamber are terrorists. The national broadcast controls are live under $player's hands. $friend grips $player's arm. \"Answer him. Everything is in that case.\"\n\n"
-entry_additions: []
+entry_additions:
+- when:
+  - radio_feint_used
+  text: $friend counts her runners at the barrier. Two are missing.
 entry_claims:
 - claim_id: k_scene_3c_entry
   says: Exposure and escape are both immediate under the collapsing operation.
@@ -1426,9 +1429,6 @@ ending:
   - when:
     - official_left_behind
     text: The man who pushed the gate authorization through the treatment-wing door was not at the surface gates when they opened. Nobody had a code for his door.
-  - when:
-    - reunion_deferred
-    text: At the surface gates $friend finally gives $player the longer one she promised, and this time neither of them lets go first.
   - when:
     - antagonist_framed_officials_known
     text: The framed senior official came up through the surface gates with the captives and gave the cameras his own name.

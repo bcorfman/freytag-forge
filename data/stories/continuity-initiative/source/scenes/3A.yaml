@@ -6,9 +6,9 @@ freytag_phase: crisis
 situation: 'The detention sector: rows of holding blocks, scattered $secret_channel.plural, and captives who are alert rather than passive. Security is tightening around the lower levels. $friend is beside the captives.'
 pressure: Give the signal that starts the uprising
 turns:
-  min: 9
-  nudge: 11
-  handoff: 15
+  min: 6
+  nudge: 7
+  handoff: 8
 scripted_opening: false
 companions:
 - theorist
@@ -25,15 +25,13 @@ items:
 - gate_status_panel
 - emergency_surface_gates
 - wrist_tags
-- checkpoint_reader
 - player_watch
 - route_clue
-- records_transfer_slip
 - treatment_wing_door
 - treatment_wing_reader
 setting: []
 prop_pool: []
-entry: "A partly unsecured detention sector opens onto rows of captives. Secret messages crackle through $secret_channel.plural, and the prisoners move with a discipline no captor has taught them - someone inside has been organizing this long before rescue arrived.\n\n"
+entry: "The stairs end on a long detention floor. Rows of captives sit in grey intake clothes under the floodlights, awake and watching. Armored teams hold the far doors. Halfway down the row a woman crouches among them with a radio to her mouth, and $player knows the set of her shoulders before she knows anything else. $friend.\n\nOverhead, the calm voice on the speakers says, \"Lockdown of the lower blocks begins at the next count.\" \"Roll call,\" $theorist murmurs. \"Except they are calling the doors, not the people. That is never good news for the people.\"\n\n"
 entry_additions:
 - when:
   - detention_sectors_sealed
@@ -44,6 +42,12 @@ entry_additions:
 - when:
   - transfer_door_forced
   text: The siren that started on the stairs is still sounding somewhere above. The captives have heard it too, and they are already looking toward the stairs.
+- when:
+  - case_handed_over
+  text: The captives from the corridor carts are in the front row. One of them lifts a hand to $player.
+- when:
+  - case_swapped
+  text: The captives from the corridor carts are in the front row. One of them lifts a hand to $player.
 entry_claims:
 - claim_id: k_scene_3a_entry
   says: Supporting the uprising is the immediate priority.
@@ -61,7 +65,7 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: "**Setting:** The detention sector, its holding blocks, and the sealed treatment-wing door at the far end of the floor.\n\n**Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n* $theorist.first $theorist.last\n* Imprisoned senior official\n\n**Plot:** $player and $theorist descend into the detention levels while $friend organizes the prisoners for an uprising."
+brief: "**Setting:** The detention sector, its holding blocks, and the sealed treatment-wing door at the far end of the floor.\n\n**Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n* $theorist.first $theorist.last\n* Imprisoned senior official\n\n**Plot:** $player and $theorist reach the detention floor, where $friend waits with the prisoners who will rise on her word. $player gets the gate paper and gives the word that frees them."
 outline:
 - id: 3A.1
   anchor: scene-3a1--the-detention-block
@@ -69,23 +73,12 @@ outline:
   details:
   - detention sector
   - rows of captives
-  - scattered radios
-  - secret messages
-  - tightening security
-  prose: "$player follows $friend's maintenance route into one partly unsecured detention sector, not a mass release. She expects rows of helpless captives. Instead, $friend speaks into $secret_channel.noun.a, coordinating prisoners through secret messages and sympathetic facility workers.\n\n$friend is beside the captives.\n\nThey are awake. The dose they were given is for the trip, and it wears off in the detention block. $friend says waking them was the easy part. Getting them to trust the announcements took longer.\n\nEach captive wears a plastic intake tag on the wrist, under the long sleeve, put on when they came down the ramp at the freight terminal. Every tag carries a designation and the same onward transfer date, already past. They were all due out before now. They are alive because $friend held them, one ticket at a time, from the medical terminal in the archive; she could reach nothing else. If $player has seen the held transfers, she knows the closing code on the tags, and she knows who wrote the tickets she could not place in 2B. If she freed a cart in 2C, the tags on the cart's captives are the same.\n\nThe $secret_channel.plural are tuned to the facility's own loop, the same ninety seconds that played in the park and at the freight terminal. $friend's secret messages ride inside it and change one word. The captives know the loop by heart, and the guards have stopped hearing it, so it is the one voice upstairs does not listen to. That is how she taught them to trust a voice they could not see. When the loop stops, $friend says, everyone will know.\n\nThe reunion gets one unhurried moment before the purge countdown takes over again. $player and $friend can speak to each other before anyone asks either of them for anything.\n\n$player's choice in 2C shows here. If she freed a cart of captives, they came down with her, and they join $friend's people. If she transmitted the evidence, the upload is still running, the other sectors are sealed, and $friend's route was the only way in.\n\n$friend explains that the facility contains only a fraction of the missing millions. Freeing them will matter only if the broadcast reveals the locations of the remaining sites. $friend lowers her voice: the surface gates need an authorization, and the one man who has it will not give it to her."
+  - the reunion
+  - the count
+  - the gate paper
+  prose: "The stairs end on a long detention floor. $friend coordinates the captives from a crouch, a radio at her mouth, and $player knows the set of her shoulders before she knows anything else.\n\nThe captives are awake. The dose they were given is for the trip, and it wears off in the detention block. They rise on $friend's word, and they have waited weeks for it: six weeks of being ready, and nowhere to go.\n\nThe reunion gets one unhurried moment before the count takes over again. $player's watch is on $friend's wrist.\n\n$player's choice in 2C shows here. If she handed over or swapped the case, the captives from the corridor carts are in the front row. If she freed a cart, they came down with her.\n\n$friend tells $player the surface gates need an authorization, and the one man who has it, the senior official behind the treatment-wing window, thinks she is another of their tests. He has never seen $player. If $player gets that paper, $friend gets the prisoners moving, before the count."
 - id: 3A.2
-  anchor: scene-3a2--the-experiments
-  title: The Experiments
-  details:
-  - medical level
-  - neurological experiments
-  - behavioral experiments
-  - short-term memory
-  - targeted stimulation
-  - false recollections
-  prose: "$friend leads $player through a medical level where prisoners have been subjected to neurological and behavioral experiments.\n\n$executive’s company has been testing methods for:\n\n* Erasing short-term memory\n* Increasing compliance through targeted stimulation\n* Creating convincing false recollections\n* Conditioning released captives to support official explanations\n* Predicting resistance before it occurs\n\nThe people $antagonist.first intends to “rescue” during his broadcast have already been conditioned to endorse his version of events. The senior official waits among the government prisoners.\n\n$player has just seen what the program can do to a memory, and she cannot be sure what was done to $friend. If she read the calendar in $friend's kitchen, she can ask for something no record holds. $friend answers without a pause: Saturday, circled, K, lemon cake. Then she says she is sorry she missed the birthday. The facility never saw that wall. $player stops watching her for a flaw."
-- id: 3A.3
-  anchor: scene-3a3--the-unexpected-prisoner
+  anchor: scene-3a2--the-unexpected-prisoner
   title: The Unexpected Prisoner
   details:
   - senior official
@@ -94,18 +87,16 @@ outline:
   - authorization codes
   - emergency surface gates
   - $antagonist.first’s broadcast
-  prose: "Among the captives is a senior official publicly blamed for causing the catastrophe. He reveals that $antagonist.first imprisoned members of his own government and fabricated evidence against them.\n\nHe gives $player authorization codes that can release the facility's emergency surface gates once, and she carries them from here. The codes will expire when $antagonist.first’s new authority is formally activated.\n\nThe rescue now has a strict deadline tied to $antagonist.first’s broadcast. $friend turns toward the prisoners at the checkpoints."
-- id: 3A.4
-  anchor: scene-3a4--the-uprising-begins
-  title: The Uprising Begins
+  prose: "The senior official, publicly blamed for the catastrophe, believes $player because she is the outsider: nobody writes a part for a woman who walked in from outside to find her friend. He passes the one-use authorization for the emergency surface gates under the door. It opens them once. $player keeps it for the last one out.\n\n$theorist can open the treatment-wing door at the price of his one old login, and the system learning his name. If he does, the official walks out and, at the end, gives the cameras his own name, which breaks $antagonist.first's story about who caused this."
+- id: 3A.3
+  anchor: scene-3a3--the-word
+  title: The Word
   details:
-  - coordinated disturbances
-  - disabled cameras
-  - isolated guards
-  - internal checkpoints
-  - sealed primary exits
+  - the word
+  - the checkpoint
+  - cameras dark
   - armed response teams
-  prose: "$friend hands $player the $secret_channel.noun. $player gives the signal. Coordinated disturbances break out across the detention sectors. Prisoners disable cameras, overwhelm isolated guards, and seize control of several internal checkpoints.\n\nThe uprising succeeds initially, but $antagonist.first seals the primary exits and redirects armed response teams toward the detention levels.\n\nAt the first checkpoint the door still answers to a guard's badge. $theorist does not wait for one. He runs a card through the reader, and the door opens on the first pass. $friend's people watch him instead of the door. It is the same ease he showed at the facility gate, when he said the readers check only three things.\n\n$player, $friend, and $theorist must fight upward toward $executive’s office while the prisoners hold the lower levels."
+  prose: "$player nods, and $friend keys the radio and says the word. Every captive on the floor stands, the block doors swing open, and the crowd piles against the checkpoint door at the top of the block. It does not open until $theorist runs a card through the reader. $friend presses a spare radio into $player's hand so she can find her.\n\nThe uprising seizes the checkpoints and the cameras go dark, but $antagonist.first seals the primary exits and redirects armed response teams toward the detention levels. $player, $friend, and $theorist must fight upward toward $executive's office while the prisoners hold the lower levels."
 facts:
   friend_reached:
     purpose: $player has reached $friend alive in the detention sector and joined her active prisoner resistance.
@@ -115,25 +106,11 @@ facts:
       fallback_text: $player reaches $friend among the holding blocks in the detention sector. They embrace and share one unhurried moment before $friend turns back to the radio and the rescue.
       cue_text: $friend speaks into $secret_channel.noun.a beside the captives.
       nudge_text: $friend's voice carries from the holding blocks over a $secret_channel.noun. She can't be far.
-  wrist_tags_read:
-    purpose: $player has read the wrist tags showing the captives' onward transfer date has already passed.
-    on_assert: []
-  radio_loop_known:
-    purpose: $player knows $friend's code words ride inside the facility's repeating message.
-    on_assert: []
   friend_private_proof:
     purpose: $friend has answered $player's private question about the kitchen calendar.
     on_assert: []
-  checkpoint_opened:
-    purpose: $player has watched $theorist open the checkpoint reader on the first pass.
-    on_assert: []
   uprising_prepared:
     purpose: $player knows $friend has organized an active prisoner resistance network.
-  conditioned_release_plan_known:
-    purpose: $player knows selected captives were being conditioned to support $antagonist.first’s public explanation.
-  behavioral_experiments_known:
-    purpose: $player knows the facility conducted the authored neurological/behavioral experiments.
-    on_assert: []
   military_override_codes_available:
     purpose: $player holds the senior official's one-use authorization codes that can release the emergency surface gates once.
     on_assert:
@@ -146,12 +123,6 @@ facts:
       fallback_text: $lines.authorization_through_door_3a
       cue_text: Through the wired window in the treatment-wing door, the senior official watches $player.
       nudge_text: The man behind the treatment-wing window is still watching $player. He has not looked away once.
-  authorization_kept_3a:
-    purpose: $friend pushed the one-use authorization back into $player's hand.
-    on_assert:
-    - move: override_codes
-      parent: player
-      text: in $player's hand
   detention_uprising_started:
     purpose: $friend’s resistance has openly begun coordinated action and the protagonists are committed to moving toward the command/broadcast levels.
     on_assert:
@@ -184,28 +155,16 @@ facts:
       text: on $friend's wrist, under her sleeve
   official_believes:
     purpose: The senior official believes $player is not another of the facility's tests, because she has shown him proof, $friend has vouched for her, or she has said the changed word from the loop.
-  signal_window_missed:
-    purpose: The last call for the signal came and went, and $friend gave it herself.
   blocks_sealed_late:
     purpose: Two detention blocks sealed at the count before the signal came, and the prisoners in them could not be freed.
   signal_given_by_player:
     purpose: $player gave the signal herself before the checkpoint window closed.
-  signal_recovery_ready:
-    purpose: The missed checkpoint window has lasted long enough for $friend to give the signal herself.
-  friend_sighted:
-    purpose: $friend has seen $player across the detention floor before they reached each other.
   official_left_behind:
     purpose: The senior official stayed bolted in behind the treatment-wing door when the uprising went up.
-  reunion_deferred:
-    purpose: $friend and $player met only in the last rush of the lockdown and owe each other a longer reunion.
-  signal_last_call_given:
-    purpose: $friend has made the last call for the signal and is waiting on $player.
   loop_word_noticed:
     purpose: The captives have all looked up at the same spot in the facility message, and $theorist saw it.
-  theorist_eyes_reader:
-    purpose: $theorist has been caught staring at the door reader at the top of the block.
   official_freed_3a:
-    purpose: $theorist opened the treatment-wing door and the senior official walked out to climb with $friend's people, at the price of two holding blocks.
+    purpose: $theorist opened the treatment-wing door and the senior official walked out to climb with $friend's people.
     on_assert:
     - move: senior_official
       parent: detention_level
@@ -214,24 +173,14 @@ facts:
     purpose: The senior official refused an early try through the glass and said what would change his mind.
   signal_refusal_heard:
     purpose: $friend covered the key and sent $player back for the authorization.
-  uprising_moves_shown:
-    purpose: The scene has already shown the uprising moves moment.
-  cameras_dark_shown:
-    purpose: The scene has already shown the cameras dark moment.
-  official_window_shown:
-    purpose: The scene has already shown the official window moment.
-  runner_report_shown:
-    purpose: The scene has already shown the runner report moment.
-  lockdown_called_shown:
-    purpose: The scene has already shown the lockdown called moment.
-  trust_or_door_shown:
-    purpose: The scene has already shown the trust or door moment.
-  block_still_listening_shown:
-    purpose: The scene has already shown the block still listening moment.
-  radio_offer_shown:
-    purpose: The scene has already shown $friend.first offering the radio once the authorization is held.
   authorization_door_refused_3a:
     purpose: The scene has already shown the one-use authorization held back from a door, or the gates told to wait for the signal.
+  theorist_flagged_3a:
+    purpose: $theorist spent his one old login opening the treatment-wing door, and the system now knows his name.
+  friend_sighted:
+    purpose: $friend has seen $player across the detention floor before they reached each other.
+  block_still_listening_shown:
+    purpose: The scene has already shown $friend checking the time on $player's watch.
 placements:
   override_codes:
     parent: senior_official
@@ -245,9 +194,6 @@ placements:
   wrist_tags:
     parent: detention_level
     text: on the captives' wrists under their long sleeves, each stamped with a designation and the same transfer date, already past
-  checkpoint_reader:
-    parent: detention_level
-    text: beside the checkpoint door at the top of the block
   captives:
     parent: detention_level
   senior_official:
@@ -256,18 +202,12 @@ placements:
   friend:
     parent: detention_level
     text: beside the captives
-  records_transfer_slip:
-    parent: detention_level
-    text: clipped to the treatment-wing door
   treatment_wing_door:
     parent: detention_level
     text: at the far end of the floor, with a wired window
   corridor_guards:
     parent: detention_level
     text: posted in armored teams at the far doors of the block
-  messenger_3a:
-    parent: detention_level
-    text: waiting near the treatment-wing door
   treatment_wing_reader:
     parent: detention_level
     text: beside the treatment-wing door
@@ -278,126 +218,64 @@ beats:
     possible_friend_reached: true
   sets:
     watch_with_friend: true
-- id: uprising_moves_3a
-  at_turn: 1
-  when:
-    detention_uprising_started: true
-  say:
-  - text: Up the row the block doors swing open door by door, and $friend's people move out in pairs toward the stairs, quiet and fast, the way people move when they have practiced it in their heads a hundred times.
-    verbatim: true
-  where: detention_level
-  waits_for_quiet_turn: true
-  sets:
-    uprising_moves_shown: true
-- id: cameras_dark_3a
-  at_turn: 1
-  when:
-    detention_uprising_started: true
-  say:
-  - text: One by one the cameras over the block go dark, and the captives cheer under their breath. "Thirty years I've wanted a camera to stop looking at me," $theorist whispers. "I thought it would feel bigger."
-    verbatim: true
-  where: detention_level
-  waits_for_quiet_turn: true
-  sets:
-    cameras_dark_shown: true
-- id: radio_offer_3a
-  at_turn: 2
-  when:
-    friend_reached: true
-    military_override_codes_available: true
-    detention_uprising_started: false
-    detention_lockdown_spreading: false
-  sets:
-    radio_offer_shown: true
-  say:
-  - text: $friend holds the $secret_channel.noun out between them, her thumb off the key. "You have the paper," she says. "The word goes first, and the paper goes up with us. Whatever else you mean to try before then, the word is yours to give."
-    verbatim: true
-- id: official_window_3a
-  at_turn: 2
-  when:
-    official_believes: false
-    detention_uprising_started: false
-  say:
-  - text: Through the wired window in the treatment-wing door, a grey-haired man in a captive's long sleeves watches the floor, a headset hanging unused around his neck. When $player looks his way, he does not look away. "Another test," he says through the glass. "They wrote me a part in this. I would love to see who wrote it down."
-    verbatim: true
-  sets:
-    official_window_shown: true
 - id: friend_sees_player_3a
-  at_turn: 3
+  at_turn: 1
   when:
     friend_reached: false
-  sets:
-    friend_sighted: true
   say:
   - text: In the middle of a message the voice on the $secret_channel.plural stops. $friend has stood up among the captives, the $secret_channel.noun forgotten in her hand, staring at $player.
     verbatim: true
-- id: runner_report_3a
+  sets:
+    friend_sighted: true
+- id: auto_reunion_3a
+  at_turn: 2
+  when:
+    friend_reached: false
+  sets:
+    friend_reached: true
+    uprising_prepared: true
+    watch_with_friend: true
+  say:
+  - when:
+      possible_friend_reached: true
+    text: "$player joins $friend beside the captives. They are awake: the dose they were given is for the trip, and it wears off in the detention block. $friend looks up, goes completely still, and then pulls $player into a tight embrace. \"You're here,\" she says, her voice breaking. \"You're really here.\" When they step apart, $friend's sleeve rides up. $lines.watch_above_tag_3a \"When I could finally look at it, I turned it over and knew it was the watch I gave you,\" $friend says. $lines.watch_closes_3a $lines.unhurried_moment_3a $lines.friend_wipes_3a $lines.prisoners_ready_3a $lines.friend_points_3a"
+    verbatim: true
+  - text: $player joins $friend beside the captives. $lines.awake_captives_3a $lines.friend_embrace_then_3a $lines.friend_greeting_3a "You're really here." When they step apart, $player sees the intake tag on $friend's wrist. It is stamped $friend_designation. $lines.unhurried_moment_3a $lines.friend_wipes_3a $lines.prisoners_ready_3a $lines.friend_points_3a
+    verbatim: true
+- id: loop_word_3a
   at_turn: 3
   when:
     friend_reached: true
-    friend_sighted: false
-    detention_lockdown_spreading: false
-    detention_uprising_started: false
-  say:
-  - text: $friend's runner slips back from the treatment-wing door, bends to her ear and is gone again. "A second team just walked past his door," $friend tells $player. "They are counting the doors they mean to close. His is on the list."
-    verbatim: true
-  sets:
-    runner_report_shown: true
-- id: loop_word_3a
-  at_turn: 4
-  when:
-    detention_lockdown_spreading: false
     detention_uprising_started: false
   sets:
     loop_word_noticed: true
   say:
-  - when:
-      radio_loop_known: true
-    text: Every captive in the row lifts their eyes at the same spot in the facility's message, just for a second, then looks down again. $theorist saw it too. "One word," he whispers. "Your friend hid an uprising within their own announcement. I spent years shouting on the internet. I have been doing this wrong."
+  - text: Every captive in the row lifts their eyes at the same spot in the facility's message, just for a second, then looks down again. $theorist saw it too. "They all moved on one word," he whispers. "Either that is a signal, or I have finally been right about something. I honestly do not know which one scares me more." $friend has not taken her eyes off $player. "That's my word," she says. "It just needs somewhere to go."
     verbatim: true
-  - text: Every captive in the row lifts their eyes at the same spot in the facility's message, just for a second, then looks down again. $theorist saw it too. "They all moved on one word," he whispers. "Either that is a signal, or I have finally been right about something. I honestly do not know which one scares me more."
+- id: block_still_listening_3a
+  at_turn: 4
+  when:
+    friend_reached: true
+    detention_uprising_started: false
+  say:
+  - text: $friend turns her wrist to read the time on $player's watch and leaves her thumb over the face. "Right on time," she says quietly. "You always were. Do not start being late now."
     verbatim: true
-- id: lockdown_called_3a
+  sets:
+    block_still_listening_shown: true
+- id: lockdown_freed_3a
   at_turn: 5
   when:
     detention_lockdown_spreading: false
     detention_uprising_started: false
-  say:
-  - text: Out on the floor an armored team walks the row reading the number over each holding block aloud. Overhead, the calm voice from the emergency statement says, "Lockdown of the lower blocks begins at the next count." "Roll call," $theorist murmurs. "Except they are calling the doors, not the people. That is never good news for the people."
-    verbatim: true
+    official_freed_3a: true
   sets:
-    lockdown_called_shown: true
-- id: theorist_eyes_reader_3a
-  at_turn: 6
-  when:
-    detention_lockdown_spreading: false
-    detention_uprising_started: false
-  sets:
-    theorist_eyes_reader: true
+    detention_lockdown_spreading: true
+    blocks_sealed_late: true
   say:
-  - when:
-      checkpoint_opened: true
-    text: $theorist stands with his back to the door reader at the top of the block, as if it might say his name. "Do not tell anyone that was easy," he says. "Easy is how they find you."
+  - text: The count comes. Down the row two holding block doors boom shut, one after the other. The senior official is already at $friend's shoulder, watching the stairs. $lines.lockdown_in_order_3a $lines.count_urgency_3a
     verbatim: true
-  - text: $theorist keeps looking at the door reader at the top of the block the way a man looks at a place he used to live. When $player catches him at it, he says, "Nice reader. Good bones," and finds something else to look at.
-    verbatim: true
-- id: trust_or_door_3a
-  at_turn: 7
-  when:
-    detention_lockdown_spreading: false
-    detention_uprising_started: false
-    official_believes: false
-  say:
-  - when:
-      official_believes: true
-    text: The senior official presses one hand flat to the glass. "If that door ever opens, I am walking up those stairs beside you," he says, "and I am saying my own name to the first camera I see." $theorist eyes the reader beside the door. "Readers like that one have alarms like that one," he mutters. "Just so we're all clear on what it costs."
-    verbatim: true
-  - text: $theorist follows $player's look to the window. "He doesn't trust you," he whispers. "He doesn't trust me either, which shows excellent judgment. So who down here has he been watching all night?"
-    verbatim: true
-  sets:
-    trust_or_door_shown: true
 - id: lockdown_unwon_3a
-  at_turn: 8
+  at_turn: 5
   when:
     detention_lockdown_spreading: false
     detention_uprising_started: false
@@ -409,98 +287,34 @@ beats:
     military_override_codes_available: true
     override_codes_deadline_known: true
   say:
-  - when:
-      friend_reached: false
-    text: "The count comes. Down the row two holding block doors boom shut, one after the other, and an armored team bolts the treatment-wing door shut. At the last second a folded paper slides out through the gap under it. The runner scoops it up and brings it to $player at a sprint: the senior official's one-use authorization for the emergency surface gates. It opens them once, and it expires when $antagonist.first's new authority goes live. \"He said you can thank him upstairs,\" the runner says. $friend is still standing among the captives, waiting for $player to cross the floor."
-    verbatim: true
-  - text: "The count comes. Down the row two holding block doors boom shut, one after the other, and an armored team bolts the treatment-wing door shut. At the last second a folded paper slides out through the gap under it. The runner scoops it up and brings it to $player at a sprint: the senior official's one-use authorization for the emergency surface gates. It opens them once, and it expires when $antagonist.first's new authority goes live. \"He said you can thank him upstairs,\" the runner says. $lines.lockdown_in_order_3a"
+  - text: "The count comes. Down the row two holding block doors boom shut, one after the other, and an armored team bolts the treatment-wing door shut. At the last second a folded paper slides out through the gap under it. The runner scoops it up and brings it to $player at a sprint: the senior official's one-use authorization for the emergency surface gates. It opens them once, and it expires when $antagonist.first's new authority goes live. \"He said you can thank him upstairs,\" the runner says. $lines.lockdown_in_order_3a $lines.count_urgency_3a"
     verbatim: true
 - id: lockdown_won_3a
-  at_turn: 8
+  at_turn: 5
   when:
     detention_lockdown_spreading: false
     detention_uprising_started: false
     military_override_codes_available: true
+    official_freed_3a: false
   sets:
     detention_lockdown_spreading: true
     blocks_sealed_late: true
     official_left_behind: true
   say:
-  - text: The count comes. Down the row two holding block doors boom shut, one after the other, and an armored team bolts the treatment-wing door shut. The senior official does not step back from the window. He watches $player until the team moves on, then lifts one hand, as if to say she has what she came for. $lines.lockdown_in_order_3a
-    verbatim: true
-- id: block_still_listening_3a
-  at_turn: 9
-  when:
-    detention_uprising_started: false
-  say:
-  - when:
-      watch_with_friend: true
-      friend_reached: true
-    text: $friend turns her wrist to read the time on $player's watch and leaves her thumb over the face. "Right on time," she says quietly. "You always were. Do not start being late now."
-    verbatim: true
-  - when:
-      friend_reached: false
-    text: Down the row a $secret_channel.noun within one of the sealed blocks cuts out in the middle of the loop. A moment later it comes back, thinner, as if someone on the other side is holding it to the seam of the door. Across the floor $friend turns toward the sound and does not turn back.
-    verbatim: true
-  - text: Down the row a $secret_channel.noun within one of the sealed blocks cuts out in the middle of the loop. A moment later it comes back, thinner, as if someone on the other side is holding it to the seam of the door. $friend's lips move. She is counting names now, not doors.
-    verbatim: true
-  sets:
-    block_still_listening_shown: true
-- id: signal_window_3a
-  at_turn: 9
-  sets:
-    signal_window_missed: true
-  say:
-  - when:
-      signal_given_by_player: false
-      friend_reached: false
-    text: Another block door booms shut down the row. $friend lifts the $secret_channel.noun, her thumb over the key, and looks straight at $player.
-    verbatim: true
-  - when:
-      signal_given_by_player: false
-    text: Another block door booms shut down the row. $friend holds the $secret_channel.noun out to $player and does not lower it. "Every door they close is people we leave behind," she says. "Say the word, or I will."
-    verbatim: true
-  - text: Another block door booms shut down the row.
-    verbatim: true
-- id: reunion_under_fire_3a
-  at_turn: 9
-  when:
-    signal_window_missed: true
-    friend_reached: false
-  sets:
-    reunion_deferred: true
-    signal_last_call_given: true
-  say:
-  - text: $friend crosses the holding blocks at a run and reaches $player with the $secret_channel.noun still in her fist. They are reunited for one breath, her free arm locked around $player's neck. "Later," she says. "I owe you a longer one."
-    verbatim: true
-- id: signal_nudge_3a
-  at_turn: 9
-  when:
-    signal_window_missed: true
-    detention_uprising_started: false
-    friend_reached: true
-  sets:
-    signal_last_call_given: true
-  say:
-  - text: $friend is at the radio now, her thumb on the key, and she is not waiting for anyone.
+  - text: The count comes. Down the row two holding block doors boom shut, one after the other, and an armored team bolts the treatment-wing door shut. The senior official does not step back from the window. He watches $player until the team moves on, then lifts one hand, as if to say she has what she came for. $lines.lockdown_in_order_3a $lines.count_urgency_3a
     verbatim: true
 - id: signal_recovery_3a
-  at_turn: 9
+  at_turn: 6
   sets:
     detention_uprising_started: true
     blocks_sealed_late: true
     friend_reached: true
     military_override_codes_available: true
-    signal_recovery_ready: true
   when:
-    signal_window_missed: true
-    signal_last_call_given: true
+    detention_lockdown_spreading: true
     detention_uprising_started: false
-  delivers:
-  - k_signal_recovery_ready
-  - k_sl_3a_k_route_effects
   say:
-  - text: $friend keys the signal herself. Prisoners seize the checkpoints and open a fighting route upward, but two blocks stay shut behind the lockdown. $friend does not look at $player while she counts them.
+  - text: $friend looks at $player once, then keys the radio herself. Every captive still on the floor stands, and the block doors swing open up the row. Prisoners seize the checkpoints and open a fighting route upward, but two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. She presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people.
     verbatim: true
 reveals:
 - id: sl_3a_a
@@ -510,8 +324,8 @@ reveals:
     pressure_role: If $player focuses narrowly on extracting $friend, her visible leadership reframes the objective and, after one unhurried moment, turns the reunion into coordinated action.
     window:
       earliest_turn: 0
-      target_turn: 2
-      latest_turn: 3
+      target_turn: 1
+      latest_turn: 2
     available_while: {}
     boundaries:
     - secret_system_phase_two
@@ -547,130 +361,21 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: "$player joins $friend beside the captives. $lines.awake_captives_3a $lines.friend_embrace_then_3a $lines.friend_greeting_3a \"You're really here.\" $player holds on just as hard, and for one unhurried moment nobody asks anything of either of them. $lines.friend_wipes_3a $lines.prisoners_ready_3a $lines.friend_points_3a"
+      text: "$player joins $friend beside the captives. $lines.awake_captives_3a $lines.friend_embrace_then_3a $lines.friend_greeting_3a \"You're really here.\" When they step apart, $player sees the intake tag on $friend's wrist. It is stamped $friend_designation. $lines.unhurried_moment_3a $lines.friend_wipes_3a $lines.prisoners_ready_3a $lines.friend_points_3a"
       speaker_text:
         friend: I've been organizing everyone with secret announcements over our $secret_channel.plural.
         theorist: Dr. $lines.network_speech_3a
-      earn_when: finds $friend in detention, goes to her or speaks to her, frees the captives, or helps $friend
+      earn_when: goes to $friend, calls to her, looks for her among the captives, or searches the rows
       text_when:
       - when:
         - possible_friend_reached
-        text: "$player joins $friend beside the captives. They are awake: the dose they were given is for the trip, and it wears off in the detention block. $friend looks up, goes completely still, and then pulls $player into a tight embrace. \"You're here,\" she says, her voice breaking. \"You're really here.\" When they step apart, $friend's sleeve rides up. $lines.watch_above_tag_3a \"When I could finally look at it, I turned it over and knew it was the watch I gave you,\" $friend says. $lines.watch_closes_3a $lines.unhurried_moment_3a Then $friend wipes her eyes and turns back to her secret messages. $lines.prisoners_ready_3a $lines.friend_points_3a"
+        text: "$player joins $friend beside the captives. They are awake: the dose they were given is for the trip, and it wears off in the detention block. $friend looks up, goes completely still, and then pulls $player into a tight embrace. \"You're here,\" she says, her voice breaking. \"You're really here.\" When they step apart, $friend's sleeve rides up. $lines.watch_above_tag_3a \"When I could finally look at it, I turned it over and knew it was the watch I gave you,\" $friend says. $lines.watch_closes_3a $lines.unhurried_moment_3a $lines.friend_wipes_3a $lines.prisoners_ready_3a $lines.friend_points_3a"
       - when:
         - possible_friend_unreached
-        text: "$player joins $friend beside the captives. $lines.awake_captives_3a $lines.friend_embrace_then_3a $lines.friend_greeting_3a \"You're really here.\" When they step apart, $player sees the intake tag on $friend's wrist. It is stamped $friend_designation. $lines.unhurried_moment_3a $lines.friend_wipes_3a $lines.prisoners_ready_3a $lines.friend_points_3a"
+        text: $player joins $friend beside the captives. $lines.awake_captives_3a $lines.friend_embrace_then_3a $lines.friend_greeting_3a "You're really here." When they step apart, $player sees the intake tag on $friend's wrist. It is stamped $friend_designation. $lines.unhurried_moment_3a $lines.friend_wipes_3a $lines.prisoners_ready_3a $lines.friend_points_3a
       draft_exact_handoff: true
       authored_only: true
       when: {}
-    r2:
-      realization_id: SL-3A-A-R2
-      intent: $player and $friend share an unhurried moment, then $friend reveals that her small sabotage network has become coordinated resistance.
-      commits:
-        friend_reached: true
-        uprising_prepared: true
-      helps_exit: []
-      claim_id: k_sl_3a_a_r2
-      says: $friend has explained that freeing this block means little without exposing the other sites.
-      entities: []
-      reach: []
-      relevance:
-        entity_ids: []
-        priority: 0
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: true
-      repeatable: false
-      text: $lines.friend_embrace_3a $lines.friend_greeting_really_3a $lines.unhurried_moment_3a Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. $lines.prisoners_ready_3a $lines.friend_points_3a
-      speaker_text:
-        friend: Freeing this block doesn't mean much unless we expose the other sites too.
-        theorist: Dr. $lines.network_exposure_speech_3a
-      earn_when: asks $friend about other sites
-      text_when:
-      - when:
-        - possible_friend_reached
-        text: $friend looks up, goes completely still, and pulls $player into a tight embrace. "You're really here," she says, her voice breaking. When they step apart, $friend's sleeve rides up. $lines.watch_above_tag_3a "When I could finally look at it, I turned it over and knew it was the watch I gave you," $friend says. $lines.watch_closes_3a $lines.unhurried_moment_3a Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. $lines.prisoners_ready_3a $lines.friend_points_3a
-      - when:
-        - possible_friend_unreached
-        text: $lines.friend_embrace_3a $lines.friend_greeting_really_3a When they step apart, $player sees the intake tag on $friend's wrist. It is stamped $friend_designation. $lines.unhurried_moment_3a Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. $lines.prisoners_ready_3a $lines.friend_points_3a
-- id: sl_3a_b
-  storylet_id: SL-3A-B
-  title: The “Rescued” Captives Were Being Prepared
-  guidance:
-    pressure_role: Let the player see the conditioning in a man just brought back from treatment, and find the slip that sends the proof upstairs.
-    window:
-      earliest_turn: 0
-      target_turn: 6
-      latest_turn: 7
-    available_while:
-      friend_reached: true
-    boundaries:
-    - secret_system_phase_two
-  from_outline:
-  - 3A.2
-  notes:
-    available_when: "- $player has reached $friend and can move with her resistance network.\n- $player and $friend can pass through or access evidence from the medical level.\n- The experiment program is not yet fully understood."
-    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- Medical/behavioral experiment records or equipment already present in the authored setting"
-    dramatic_purpose: "- Raise the moral and political stakes of $antagonist.first’s planned broadcast.\n- Show that simply releasing selected prisoners could strengthen the conspiracy."
-    possible_realizations: "- $friend explains what she has observed while $player sees corroborating evidence.\n- A conditioned “rescue” plan becomes visible through records or treatment setup.\n- $player recognizes that public testimony itself has been engineered."
-    effects: "- May set `behavioral_experiments_known`.\n- May set `conditioned_release_plan_known`.\n- May make the broadcast evidence more compelling.\n- May increase danger or moral urgency."
-    completion: '- $player understands why exposing the experiments must be part of the broadcast evidence.'
-    abort: '- Immediate security pressure makes the medical level inaccessible.'
-    protected_boundary: '$lines.mind_control_boundary_3a'
-  variants:
-    r1:
-      realization_id: SL-3A-B-R1
-      intent: 'Show the conditioning at work in a captive just brought back from the treatment wing, repeating the rescue story, so $player sees that the planned survivors were conditioned for $antagonist.first''s narrative. Leave the framed official''s revelation for later.'
-      commits:
-        behavioral_experiments_known: true
-        conditioned_release_plan_known: true
-      helps_exit: []
-      claim_id: k_sl_3a_b_r1
-      says: $lines.conditioning_claim_3a
-      entities: []
-      reach: []
-      relevance:
-        entity_ids: []
-        priority: 0
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: true
-      repeatable: false
-      when:
-        friend_reached: true
-      text: "$friend stops $player beside a captive just brought back from the treatment wing. Faint marks from a headset still show at his temples, and he keeps saying one line in a calm voice: the rescue teams saved us. $player reaches for his shoulder, and $friend catches her wrist. \"Not yet,\" she says. \"He doesn't know he's saying it.\" $lines.conditioned_story_3a"
-      speaker_text:
-        friend: $lines.records_planned_3a $lines.conditioned_speech_3a
-        theorist: $lines.records_planned_3a $lines.conditioned_speech_3a
-      earn_when: looks at, listens to or talks to the captive repeating the rescue line
-    r2:
-      realization_id: SL-3A-B-R2
-      intent: Establish the behavioral-experiment program through the transfer slip on the treatment-wing door, without claiming guaranteed mind control and without yet resolving how the group will leave the facility.
-      commits:
-        behavioral_experiments_known: true
-      helps_exit: []
-      claim_id: k_sl_3a_b_r2
-      says: $player reads the transfer slip clipped to the treatment-wing door, which sends all C-series treatment files to the executive office tonight.
-      entities: []
-      reach: []
-      relevance:
-        entity_ids: []
-        priority: 0
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: true
-      repeatable: false
-      when: {}
-      text: '$player reads the transfer slip clipped to the treatment-wing door: all C-series treatment files to the executive office, tonight. Whatever they did in there, the proof went upstairs. $theorist reads it over her shoulder. "Then that''s where we''re going anyway," he says.'
-      speaker_text:
-        friend: $lines.medical_experiments_speech_3a
-        theorist: $lines.medical_experiments_speech_3a
-      earn_when: reads the transfer slip on the treatment-wing door
 - id: sl_3a_c
   storylet_id: SL-3A-C
   title: The Uprising Begins
@@ -678,8 +383,8 @@ reveals:
     pressure_role: 'Convert the expiring authorization into forward motion: once the codes lose value with $antagonist.first’s new authority, $friend’s prepared disturbances become the only viable route upward.'
     window:
       earliest_turn: 0
-      target_turn: 8
-      latest_turn: 11
+      target_turn: 3
+      latest_turn: 8
     available_while:
       friend_reached: true
       military_override_codes_available: true
@@ -687,7 +392,7 @@ reveals:
     boundaries:
     - secret_system_phase_two
   from_outline:
-  - 3A.4
+  - 3A.3
   notes:
     available_when: "- $player has reached $friend.\n- $friend’s uprising preparation is in place.\n- The one-use emergency surface-gate authorization is secured.\n- $antagonist.first’s planned authority activation remains pending."
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $theorist.first $theorist.last\n- Organized prisoners across the detention sectors"
@@ -700,24 +405,23 @@ reveals:
   variants:
     r1:
       realization_id: SL-3A-C-R1
-      intent: $friend hands $player the $secret_channel.noun, and $player gives the signal. Prisoners seize the checkpoints and open a fighting route toward the command and broadcast levels. Two blocks stay shut behind them. The senior official goes up the first stairs among $friend's people, saying his own name to every camera he passes.
+      intent: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
       commits:
         detention_uprising_started: true
         signal_given_by_player: true
-        blocks_sealed_late: true
         antagonist_framed_officials_known: true
       helps_exit:
       - t_3a_3b
       claim_id: k_sl_3a_c_r1
-      says: $friend hands $player the $secret_channel.noun, and $player gives the signal. Prisoners seize the checkpoints and open a fighting route toward the command and broadcast levels. Two blocks stay shut behind them. The senior official goes up the first stairs among $friend's people, saying his own name to every camera he passes.
+      says: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
       entities: []
       reach: []
       relevance:
-        entity_ids: &id001 []
+        entity_ids: []
         priority: 0
       audience:
         kind: public
-        character_ids: &id002 []
+        character_ids: []
         player_visible: true
       voiceable: true
       repeatable: false
@@ -725,23 +429,18 @@ reveals:
         friend_reached: true
         military_override_codes_available: true
         official_freed_3a: true
-      text: $friend hands $player the $secret_channel.noun, and $player gives the signal. Prisoners seize the checkpoints and open a fighting route toward the command and broadcast levels. Two blocks stay shut behind them. The senior official goes up the first stairs among $friend's people, saying his own name to every camera he passes.
+        blocks_sealed_late: false
+      text: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
       speaker_text:
         friend: Your signal worked. $lines.prisoners_fighting_3a
         theorist: The signal worked. $lines.prisoners_fighting_3a
         senior_official: The signal worked. $lines.prisoners_fighting_3a
       earn_when: gives the signal on the radio, says the word, or tells $friend to start it, once $player holds the authorization
-      outcome:
-        id: signal_after_freeing
-        advantages:
-        - antagonist_framed_officials_known
-        costs:
-        - blocks_sealed_late
       draft_exact_handoff: true
       authored_only: true
     r2:
       realization_id: SL-3A-C-R2
-      intent: $friend hands $player the $secret_channel.noun, and $player gives the signal. Every captive in the row stands at once. Prisoners seize the checkpoints and open a fighting route toward the command and broadcast levels. As the armored teams fall back, one of them bolts the treatment-wing door shut. When $player looks back, the senior official's hand is flat on the glass.
+      intent: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
       commits:
         detention_uprising_started: true
         signal_given_by_player: true
@@ -749,15 +448,15 @@ reveals:
       helps_exit:
       - t_3a_3b
       claim_id: k_sl_3a_c_r2
-      says: $friend hands $player the $secret_channel.noun, and $player gives the signal. Every captive in the row stands at once. Prisoners seize the checkpoints and open a fighting route toward the command and broadcast levels. As the armored teams fall back, one of them bolts the treatment-wing door shut. When $player looks back, the senior official's hand is flat on the glass.
+      says: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
       entities: []
       reach: []
       relevance:
-        entity_ids: *id001
+        entity_ids: []
         priority: 0
       audience:
         kind: public
-        character_ids: *id002
+        character_ids: []
         player_visible: true
       voiceable: true
       repeatable: false
@@ -766,37 +465,33 @@ reveals:
         military_override_codes_available: true
         official_freed_3a: false
         blocks_sealed_late: false
-      text: $friend hands $player the $secret_channel.noun, and $player gives the signal. Every captive in the row stands at once. Prisoners seize the checkpoints and open a fighting route toward the command and broadcast levels. As the armored teams fall back, one of them bolts the treatment-wing door shut. When $player looks back, the senior official's hand is flat on the glass.
+      text: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
       speaker_text:
         friend: Your signal worked. $lines.prisoners_fighting_3a
         theorist: The signal worked. $lines.prisoners_fighting_3a
         senior_official: The signal worked. $lines.prisoners_fighting_3a
       earn_when: gives the signal on the radio, says the word, or tells $friend to start it, once $player holds the authorization
-      outcome:
-        id: signal_on_time
-        advantages:
-        - signal_given_by_player
-        costs:
-        - official_left_behind
       draft_exact_handoff: true
       authored_only: true
     r3:
       realization_id: SL-3A-C-R3
-      intent: $friend hands $player the $secret_channel.noun, and $player gives the signal. Prisoners seize the checkpoints and open a fighting route upward, but two blocks stay shut behind the lockdown. $friend does not look at $player while she counts them.
+      intent: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
       commits:
         detention_uprising_started: true
+        signal_given_by_player: true
+        official_left_behind: true
       helps_exit:
       - t_3a_3b
       claim_id: k_sl_3a_c_r3
-      says: $friend hands $player the $secret_channel.noun, and $player gives the signal. Prisoners seize the checkpoints and open a fighting route upward, but two blocks stay shut behind the lockdown. $friend does not look at $player while she counts them.
+      says: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
       entities: []
       reach: []
       relevance:
-        entity_ids: *id001
+        entity_ids: []
         priority: 0
       audience:
         kind: public
-        character_ids: *id002
+        character_ids: []
         player_visible: true
       voiceable: true
       repeatable: false
@@ -805,134 +500,47 @@ reveals:
         military_override_codes_available: true
         official_freed_3a: false
         blocks_sealed_late: true
-      text: $friend hands $player the $secret_channel.noun, and $player gives the signal. Prisoners seize the checkpoints and open a fighting route upward, but two blocks stay shut behind the lockdown. $friend does not look at $player while she counts them.
+      text: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
       speaker_text:
         friend: Your signal worked. $lines.prisoners_fighting_3a
         theorist: The signal worked. $lines.prisoners_fighting_3a
         senior_official: The signal worked. $lines.prisoners_fighting_3a
       earn_when: gives the signal on the radio, says the word, or tells $friend to start it, once $player holds the authorization
-      outcome:
-        id: signal_late
-        advantages:
-        - detention_uprising_started
-        costs: []
       draft_exact_handoff: true
       authored_only: true
-- id: sl_3a_f
-  storylet_id: SL-3A-F
-  title: The Wrist Tags
-  guidance:
-    pressure_role: Let $player read the wrist tags and learn what happened to the captives.
-    window:
-      earliest_turn: 0
-      target_turn: 8
-      latest_turn: 9
-    available_while:
-      friend_reached: true
-    boundaries:
-    - secret_system_phase_two
-  from_outline:
-  - 3A.1
-  notes:
-    available_when: '- $friend has been reached.'
-    participants: "- $player.first $player.last\n- Wrist tags\n- Detention captives"
-    dramatic_purpose: '- Let $player read the wrist tags and learn what happened to the captives.'
-    possible_realizations: '- $player reads the wrist tags.'
-    effects: '- Sets `wrist_tags_read`.'
-    completion: "- $player knows the wrist tags' transfer date."
-    abort: '$lines.scene_abort_3a'
-    protected_boundary: "- $secret_system's later phase remains undisclosed."
-  variants:
-    r1:
-      realization_id: SL-3A-F-R1
-      intent: $player reads the wrist tags.
+    r4:
+      realization_id: SL-3A-C-R4
+      intent: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
       commits:
-        wrist_tags_read: true
-      helps_exit: []
-      from_outline:
-      - 3A.1
-      claim_id: k_sl_3a_f_r1
-      says: The wrist tags show every captive's onward transfer date has already passed.
-      entities:
-      - player
-      - wrist_tags
-      - captives
-      - friend
-      reach:
-      - wrist_tags
+        detention_uprising_started: true
+        signal_given_by_player: true
+        antagonist_framed_officials_known: true
+      helps_exit:
+      - t_3a_3b
+      claim_id: k_sl_3a_c_r4
+      says: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
+      entities: []
+      reach: []
       relevance:
-        entity_ids:
-        - wrist_tags
-        priority: -1
+        entity_ids: []
+        priority: 0
       audience:
         kind: public
         character_ids: []
         player_visible: true
-      voiceable: false
+      voiceable: true
       repeatable: false
       when:
         friend_reached: true
-      text: $friend says she held the transfer behind every tag, one ticket at a time, through the maintenance reports, because it was all she could reach.
-      earn_when: reads the wrist tags
-- id: sl_3a_g
-  storylet_id: SL-3A-G
-  title: The Loop in the Radios
-  guidance:
-    pressure_role: Let $player listen to the $secret_channel.noun and learn what the captives hear.
-    window:
-      earliest_turn: 0
-      target_turn: 8
-      latest_turn: 9
-    available_while:
-      friend_reached: true
-    boundaries:
-    - secret_system_phase_two
-  from_outline:
-  - 3A.1
-  notes:
-    available_when: '- $friend has been reached.'
-    participants: "- $player.first $player.last\n- $secret_channel.noun.cap\n- Dr. $friend.first $friend.last"
-    dramatic_purpose: '- Let $player listen to the $secret_channel.noun and learn what the captives hear.'
-    possible_realizations: '- $player listens to the $secret_channel.noun.'
-    effects: '- Sets `radio_loop_known`.'
-    completion: '- $player knows what the captives hear on repeat.'
-    abort: '$lines.scene_abort_3a'
-    protected_boundary: "- $secret_system's later phase remains undisclosed."
-  variants:
-    r1:
-      realization_id: SL-3A-G-R1
-      intent: $player listens to the $secret_channel.noun.
-      commits:
-        radio_loop_known: true
-      helps_exit: []
-      from_outline:
-      - 3A.1
-      claim_id: k_sl_3a_g_r1
-      says: $friend's code words ride inside the facility's own repeating message.
-      entities:
-      - player
-      - secret_channel
-      - friend
-      reach:
-      - secret_channel
-      relevance:
-        entity_ids:
-        - secret_channel
-        priority: -1
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: false
-      repeatable: false
-      when:
-        friend_reached: true
-      text: $player tunes in to the $secret_channel.noun. It is the same calm message, looped. $friend's code words ride inside it and change one word. $lines.captives_know_loop_3a $lines.friend_stops_loop_3a
-      text_when:
-      - when:
-        - broadcast_loop_confirmed
-        text: It is the same ninety seconds $player timed on the truck radio. $friend's code words ride inside it and change one word. $lines.captives_know_loop_3a $lines.friend_stops_loop_3a
-      earn_when: listens to the $secret_channel.noun
+        military_override_codes_available: true
+        official_freed_3a: true
+        blocks_sealed_late: true
+      text: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
+      speaker_text:
+        friend: Your signal worked. $lines.prisoners_fighting_3a
+        theorist: The signal worked. $lines.prisoners_fighting_3a
+        senior_official: The signal worked. $lines.prisoners_fighting_3a
+      earn_when: gives the signal on the radio, says the word, or tells $friend to start it, once $player holds the authorization
       draft_exact_handoff: true
       authored_only: true
 - id: sl_3a_h
@@ -942,16 +550,15 @@ reveals:
     pressure_role: Let $player ask $friend about the lemon cake or the calendar.
     window:
       earliest_turn: 0
-      target_turn: 8
-      latest_turn: 9
+      target_turn: 4
+      latest_turn: 7
     available_while:
       friend_reached: true
-      behavioral_experiments_known: true
       lemon_cake_calendar_read: true
     boundaries:
     - secret_system_phase_two
   from_outline:
-  - 3A.2
+  - 3A.1
   notes:
     available_when: '- $friend has been reached, the experiment program is known, and the kitchen calendar has been read.'
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last"
@@ -969,7 +576,7 @@ reveals:
         friend_private_proof: true
       helps_exit: []
       from_outline:
-      - 3A.2
+      - 3A.1
       claim_id: k_sl_3a_h_r1
       says: $friend answers a question about the kitchen calendar that the facility never saw.
       entities:
@@ -988,71 +595,9 @@ reveals:
       repeatable: false
       when:
         friend_reached: true
-        behavioral_experiments_known: true
         lemon_cake_calendar_read: true
       text: '$friend answers without a pause and gets every detail right: Saturday, the circle, the lemon cake.'
       earn_when: asks $friend about the lemon cake or the calendar
-- id: sl_3a_i
-  storylet_id: SL-3A-I
-  title: The Reader Opens
-  guidance:
-    pressure_role: Let $player watch the checkpoint reader and $theorist's first pass.
-    window:
-      earliest_turn: 0
-      target_turn: 8
-      latest_turn: 9
-    available_while:
-      friend_reached: true
-    boundaries:
-    - secret_system_phase_two
-  from_outline:
-  - 3A.4
-  notes:
-    available_when: '- $friend has been reached.'
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Checkpoint reader"
-    dramatic_purpose: "- Let $player watch the checkpoint reader and $theorist's first pass."
-    possible_realizations: '- $player watches the checkpoint reader.'
-    effects: '- Sets `checkpoint_opened`.'
-    completion: '- $player knows the checkpoint reader opened on the first pass.'
-    abort: '$lines.scene_abort_3a'
-    protected_boundary: "- $secret_system's later phase remains undisclosed."
-    pacing_window: "- earliest: `turn 0`\n- target: `turn 8`\n- latest: `turn 9`"
-  variants:
-    r1:
-      realization_id: SL-3A-I-R1
-      intent: $player watches the checkpoint reader.
-      commits:
-        checkpoint_opened: true
-      helps_exit: []
-      from_outline:
-      - 3A.4
-      claim_id: k_sl_3a_i_r1
-      says: $theorist opens the checkpoint reader on the first pass.
-      entities:
-      - player
-      - theorist
-      - checkpoint_reader
-      reach:
-      - checkpoint_reader
-      relevance:
-        entity_ids:
-        - checkpoint_reader
-        - theorist
-        priority: -1
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: false
-      repeatable: false
-      when:
-        friend_reached: true
-      text: $theorist steps up to the reader. $lines.reader_opens_3a $lines.people_watch_reader_3a
-      text_when:
-      - when:
-        - badge_craft_noted
-        text: $theorist steps up to the reader. $lines.reader_opens_3a $lines.people_watch_reader_3a It is the same ease he showed at the gate. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." He does not look at $player.
-      earn_when: watches the checkpoint reader
 - id: sl_3a_j
   storylet_id: SL-3A-J
   title: Show Me Something They Did Not Write
@@ -1060,8 +605,8 @@ reveals:
     pressure_role: Make the framed official a person who has to be won, not a gate that opens when the right room is visited.
     window:
       earliest_turn: 0
-      target_turn: 4
-      latest_turn: 8
+      target_turn: 2
+      latest_turn: 7
     available_while:
       official_believes: false
       official_left_behind: false
@@ -1069,7 +614,7 @@ reveals:
     boundaries:
     - secret_system_phase_two
   from_outline:
-  - 3A.3
+  - 3A.2
   notes:
     available_when: "- $player has reached $friend and has seen the treatment room.\n- The senior official does not yet believe $player."
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- The imprisoned senior official\n- The copied $secret_system files"
@@ -1082,49 +627,16 @@ reveals:
   variants:
     r1:
       realization_id: SL-3A-J-R1
-      intent: $player opens the $evidence_case.noun for the senior official and shows him his own entry.
+      intent: The senior official believes $player and slides her the gate authorization under the door.
       commits:
         official_believes: true
         military_override_codes_available: true
         override_codes_deadline_known: true
       helps_exit: []
       from_outline:
-      - 3A.3
+      - 3A.2
       claim_id: k_sl_3a_j_r1
-      says: $player shows the senior official his own entry in the $evidence_case.noun.
-      audience: public
-      entities:
-      - player
-      - senior_official
-      reach:
-      - senior_official
-      relevance:
-        entity_ids:
-        - senior_official
-        priority: 5
-      voiceable: true
-      repeatable: false
-      when: {}
-      text: $player opens the $evidence_case.noun, finds the senior official's own entry, and holds it flat against the glass. He reads it twice. "They wrote me a part in this," he says. "Then someone was keeping count." $lines.authorization_through_door_3a
-      earn_when: shows or recites his own entry in the $evidence_case.noun to the senior official
-      text_when:
-      - when:
-        - case_handed_over
-        text: $player tells him the $evidence_case.noun is on $executive's desk now, and recites his own entry through the glass from memory. He makes her say it twice. "They wrote me a part in this," he says. "Then someone was keeping count." $lines.authorization_through_door_3a
-      draft_exact_handoff: true
-      authored_only: true
-    r2:
-      realization_id: SL-3A-J-R2
-      intent: $friend vouches for $player after the official has watched her face in the treatment room.
-      commits:
-        official_believes: true
-        military_override_codes_available: true
-        override_codes_deadline_known: true
-      helps_exit: []
-      from_outline:
-      - 3A.3
-      claim_id: k_sl_3a_j_r2
-      says: $friend vouches for $player to the senior official.
+      says: The senior official believes $player and slides her the gate authorization under the door.
       audience: public
       entities:
       - player
@@ -1139,38 +651,8 @@ reveals:
       repeatable: false
       when:
         friend_reached: true
-      earn_when: asks $friend to vouch for $player to the senior official
-      text: $friend crosses to the treatment-wing door and puts her palm on the glass so their eyes are level. "You have watched me all night," she says. "You know what I am. She is who I was waiting for." The senior official studies $player for a long moment, then nods once. $lines.authorization_through_door_3a
-      draft_exact_handoff: true
-      authored_only: true
-    r3:
-      realization_id: SL-3A-J-R3
-      intent: $player says the changed word from the radio loop, and the official believes her.
-      commits:
-        official_believes: true
-        military_override_codes_available: true
-        override_codes_deadline_known: true
-      helps_exit: []
-      from_outline:
-      - 3A.3
-      claim_id: k_sl_3a_j_r3
-      says: $player says the radio loop word to the senior official.
-      audience: public
-      entities:
-      - player
-      - senior_official
-      reach:
-      - senior_official
-      relevance:
-        entity_ids:
-        - senior_official
-        priority: 5
-      voiceable: true
-      repeatable: false
-      when:
-        radio_loop_known: true
-      text: $player says the changed word from the radio loop through the glass, quietly. The senior official's head comes up. "I have heard that word through the wall for weeks," he says. "I thought I was the only one who understood it." $lines.authorization_through_door_3a
-      earn_when: says the changed word from the radio loop to the senior official
+      text: $lines.authorization_through_door_3a $lines.official_offer_3a $lines.friend_paper_tail_3a
+      earn_when: talks to the senior official, asks him for the gate authorization, or shows him something
       draft_exact_handoff: true
       authored_only: true
 - id: sl_3a_o
@@ -1180,14 +662,14 @@ reveals:
     pressure_role: Answer an early try at the official's door with a refusal that doubles as the hint.
     window:
       earliest_turn: 0
-      target_turn: 3
-      latest_turn: 12
+      target_turn: 2
+      latest_turn: 7
     available_while:
       official_left_behind: false
     boundaries:
     - secret_system_phase_two
   from_outline:
-  - 3A.3
+  - 3A.2
   notes:
     available_when: '- $player is in the detention sector.'
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The imprisoned senior official"
@@ -1206,7 +688,7 @@ reveals:
       helps_exit: []
       claim_id: k_sl_3a_o_r1
       says: The senior official refuses until $player shows him something they did not write for him.
-      entities: &id003
+      entities: &id001
       - player
       - senior_official
       - treatment_wing_door
@@ -1225,7 +707,8 @@ reveals:
       when:
         official_believes: false
         detention_lockdown_spreading: false
-      text: The senior official steps back from the window. "Another test," he says through the glass. "A door swings, a man walks out, and the cameras film the traitor trying to run. No. Show me something they did not write for me."
+        friend_reached: false
+      text: The senior official steps back from the window. "Another test," he says through the glass. "A door swings, a man walks out, and the cameras film the traitor trying to run. No. Show me something they did not write for me." $lines.theorist_trust_3a
       earn_when: tries the treatment-wing door, asks the senior official for the authorization, or talks to him before he believes her
       draft_exact_handoff: true
       authored_only: true
@@ -1237,7 +720,7 @@ reveals:
       helps_exit: []
       claim_id: k_sl_3a_o_r2
       says: The treatment-wing door is bolted and padlocked after the count.
-      entities: *id003
+      entities: *id001
       reach:
       - senior_official
       relevance:
@@ -1264,8 +747,8 @@ reveals:
     pressure_role: 'Let the player free the official at a price: the alarm brings the count at once and two blocks seal.'
     window:
       earliest_turn: 0
-      target_turn: 6
-      latest_turn: 8
+      target_turn: 3
+      latest_turn: 7
     available_while:
       official_believes: true
       official_freed_3a: false
@@ -1274,7 +757,7 @@ reveals:
     boundaries:
     - secret_system_phase_two
   from_outline:
-  - 3A.4
+  - 3A.3
   notes:
     available_when: '- $player is in the detention sector.'
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The imprisoned senior official"
@@ -1287,15 +770,14 @@ reveals:
   variants:
     r1:
       realization_id: SL-3A-N-R1
-      intent: $theorist opens the treatment-wing reader and the senior official walks out, at the price of two blocks.
+      intent: $theorist opens the treatment-wing door with his old login; an alarm sounds and the senior official walks out.
       commits:
         official_freed_3a: true
         antagonist_framed_officials_known: true
-        detention_lockdown_spreading: true
-        blocks_sealed_late: true
+        theorist_flagged_3a: true
       helps_exit: []
       claim_id: k_sl_3a_n_r1
-      says: $theorist opens the treatment-wing door; the alarm seals two blocks and the senior official walks out.
+      says: $theorist opens the treatment-wing door with his old login; an alarm sounds and the senior official walks out.
       entities:
       - player
       - senior_official
@@ -1318,8 +800,8 @@ reveals:
       repeatable: false
       when:
         official_believes: true
-      text: $theorist steps up to the treatment-wing reader. "Same make as the one at the top of the block," he murmurs. "Good bones." Two taps and a swipe of a pass he should not have, and the reader's light goes green. Then the alarm goes, loud enough to shake the glass. Down the row two holding block doors boom shut, one after the other, and the armored teams come running. $lines.lockdown_in_order_3a The senior official walks out of the treatment wing, straight-backed, and takes his place among $friend's people. $friend looks at the two shut doors, then at him. "You had better be worth them," she says. He does not answer. He looks at the stairs.
-      earn_when: has $theorist open the treatment-wing door or its reader, or frees the senior official after he believes her
+      text: $theorist runs a card through the treatment-wing reader before anyone can argue. "Do not tell anyone that was easy," he says. "Easy is how they find you." The reader clears on the first pass and the door swings wide, and an alarm starts somewhere above them, patient and electronic. "There it is," he says. "Somewhere upstairs a screen just learned my name. I'm told that's how fame works." The senior official steps out and stands at $friend's shoulder, watching the stairs.
+      earn_when: has $theorist open the treatment-wing door or its reader, or frees the senior official
       draft_exact_handoff: true
       authored_only: true
 - id: sl_3a_m
@@ -1329,14 +811,14 @@ reveals:
     pressure_role: Stop a signal given before the gates can open, and send the player back to the official.
     window:
       earliest_turn: 0
-      target_turn: 4
-      latest_turn: 10
+      target_turn: 2
+      latest_turn: 7
     available_while:
       detention_uprising_started: false
     boundaries:
     - secret_system_phase_two
   from_outline:
-  - 3A.4
+  - 3A.3
   notes:
     available_when: '- $player is in the detention sector.'
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The imprisoned senior official"
@@ -1372,7 +854,7 @@ reveals:
       when:
         friend_reached: true
         military_override_codes_available: false
-      text: $friend covers the key with her palm before $player can reach it. "Not into a sealed building," she says. "They rise, they reach the gates, and the gates stay shut. Get me that authorization first." Her eyes go to the treatment-wing door.
+      text: $friend covers the key with her palm before $player can reach it. "Not into a sealed building," she says. "Get me his paper." Her eyes go to the treatment-wing door.
       earn_when: tries to give the signal before $player holds the authorization
       draft_exact_handoff: true
       authored_only: true
@@ -1404,137 +886,6 @@ reveals:
       earn_when: tries to give the signal before reaching $friend
       draft_exact_handoff: true
       authored_only: true
-- id: sl_3a_k
-  storylet_id: SL-3A-K
-  title: $friend Gives the Signal
-  guidance:
-    pressure_role: Let $friend give the signal herself once the window closes, at the cost of two blocks sealed behind it.
-    window:
-      earliest_turn: 11
-      target_turn: 12
-      latest_turn: 15
-    available_while:
-      signal_window_missed: true
-    boundaries:
-    - secret_system_phase_two
-  from_outline:
-  - 3A.4
-  notes:
-    available_when: '- The checkpoint window has closed without the signal.'
-    participants: "- $friend.first $friend.last\n- $player.first $player.last\n- Prisoners"
-    dramatic_purpose: '- Resolve a stalled signal without erasing the cost: the blocks that sealed first stay shut.'
-    possible_realizations: '- $friend keys the signal herself while the lockdown closes two blocks.'
-    effects: "- Sets `detention_uprising_started`.\n- Sets `blocks_sealed_late`."
-    completion: '- The uprising has started.'
-    abort: '- None in the canonical incident.'
-    protected_boundary: '- The final outcome of the broadcast remains unknown.'
-  variants:
-    r1:
-      realization_id: SL-3A-K-R1
-      intent: The signal window closes without the player's signal. $friend gives it herself, and two blocks stay shut behind it.
-      commits:
-        detention_uprising_started: true
-        blocks_sealed_late: true
-        friend_reached: true
-        military_override_codes_available: true
-        signal_recovery_ready: true
-      helps_exit:
-      - t_3a_3b
-      from_outline:
-      - 3A.4
-      claim_id: k_signal_recovery_ready
-      says: The signal window closed and the neutral recovery is ready.
-      entities: []
-      reach: []
-      relevance:
-        entity_ids: []
-        priority: 0
-      audience:
-        kind: world_only
-        character_ids: []
-        player_visible: false
-      voiceable: true
-      repeatable: false
-      when:
-        signal_window_missed: true
-      commits_subset:
-        signal_recovery_ready: true
-      extra_claims:
-      - claim_id: k_sl_3a_k_route_effects
-        says: The missed signal window carries its route effects.
-        entities: []
-        reach: []
-        relevance:
-          entity_ids: []
-          priority: 0
-        audience:
-          kind: characters
-          character_ids:
-          - antagonist
-          player_visible: false
-        voiceable: true
-        repeatable: false
-        commits_subset:
-          detention_uprising_started: true
-          blocks_sealed_late: true
-- id: sl_3a_l
-  storylet_id: SL-3A-L
-  title: The Authorization Stays
-  guidance:
-    pressure_role: Keep the one-use authorization in $player's hand when she offers it to $friend, who needs her hands free for the radio.
-    window:
-      earliest_turn: 0
-      target_turn: 12
-      latest_turn: 12
-    available_while:
-      friend_reached: true
-      military_override_codes_available: true
-      authorization_kept_3a: false
-    boundaries:
-    - secret_system_phase_two
-  from_outline:
-  - 3A.4
-  notes:
-    available_when: '- $player holds the senior official''s one-use authorization.'
-    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last"
-    dramatic_purpose: '- Keep the authorization with $player so the gate escape later in the story is hers to use.'
-    possible_realizations: '- $friend pushes the authorization back into $player''s hand.'
-    effects: '- Sets `authorization_kept_3a`.'
-    completion: '- $player still holds the authorization.'
-    abort: '- None.'
-    protected_boundary: '- The authorization still opens the emergency surface gates once.'
-  variants:
-    r1:
-      realization_id: SL-3A-L-R1
-      intent: $player offers the one-use authorization to $friend, and $friend pushes it back.
-      commits:
-        authorization_kept_3a: true
-      helps_exit: []
-      from_outline:
-      - 3A.4
-      claim_id: k_sl_3a_l_r1
-      says: $friend pushes the one-use authorization back into $player's hand.
-      entities:
-      - friend
-      - override_codes
-      - secret_channel
-      reach: []
-      relevance:
-        entity_ids: []
-        priority: 0
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: false
-      repeatable: false
-      when:
-        friend_reached: true
-        military_override_codes_available: true
-      text: "$friend pushes it back into $player's hand. \"The gates are yours. I have the radio.\""
-      earn_when: gives or hands the one-use authorization to $friend
-      draft_exact_handoff: true
-      authored_only: true
 - id: sl_3a_p
   storylet_id: SL-3A-P
   title: Not on a Door
@@ -1542,15 +893,15 @@ reveals:
     pressure_role: Stop $player spending the one-use authorization on a door, and point her back to the gates.
     window:
       earliest_turn: 0
-      target_turn: 9
-      latest_turn: 12
+      target_turn: 3
+      latest_turn: 7
     available_while:
       military_override_codes_available: true
       detention_uprising_started: false
     boundaries:
     - secret_system_phase_two
   from_outline:
-  - 3A.4
+  - 3A.3
   notes:
     available_when: '- $player holds the senior official''s one-use authorization.'
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last"
@@ -1568,7 +919,7 @@ reveals:
         authorization_door_refused_3a: true
       helps_exit: []
       from_outline:
-      - 3A.4
+      - 3A.3
       claim_id: k_sl_3a_p_r1
       says: $theorist says the authorization opens the surface gates once and must not be spent on a door.
       entities:
@@ -1587,68 +938,8 @@ reveals:
       when:
         military_override_codes_available: true
         detention_uprising_started: false
-      text: "$theorist stops $player with two fingers on the paper before it reaches the reader. \"That opens the surface gates, once,\" he says. \"Do not spend it on a door. I can do the door.\""
+      text: "$friend closes $player's fingers over the paper. \"Last one out, remember. The word first.\""
       earn_when: tries to spend the one-use authorization on a door or reader
-      draft_exact_handoff: true
-      authored_only: true
-    r2:
-      realization_id: SL-3A-P-R2
-      intent: $theorist tells $player the paper goes up with the word, not before it.
-      commits:
-        authorization_door_refused_3a: true
-      helps_exit: []
-      from_outline:
-      - 3A.4
-      claim_id: k_sl_3a_p_r2
-      says: $theorist says the signal comes first and the authorization is carried up afterward.
-      entities:
-      - theorist
-      - override_codes
-      reach: []
-      relevance:
-        entity_ids: []
-        priority: 0
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: false
-      repeatable: true
-      when:
-        military_override_codes_available: true
-        detention_uprising_started: false
-      text: "$theorist shakes his head. \"The gates are at the top of every stair they still hold,\" he says. \"The word first. Then we carry that paper up together.\""
-      earn_when: tries to carry or show the one-use authorization to the surface gates or the armed guards before the signal
-      draft_exact_handoff: true
-      authored_only: true
-    r3:
-      realization_id: SL-3A-P-R3
-      intent: The freed official asks $player not to climb before the signal.
-      commits:
-        authorization_door_refused_3a: true
-      helps_exit: []
-      from_outline:
-      - 3A.4
-      claim_id: k_sl_3a_p_r3
-      says: The freed senior official will not climb until the word is given.
-      entities:
-      - senior_official
-      - override_codes
-      reach: []
-      relevance:
-        entity_ids: []
-        priority: 0
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: false
-      repeatable: true
-      when:
-        official_freed_3a: true
-        detention_uprising_started: false
-      text: "The senior official shakes his head before $player takes a step. \"Not without the word,\" he says. \"Up there they are waiting for one man. I would rather they met a crowd.\""
-      earn_when: tries to follow the freed senior official up the stairs or to the gates before the signal
       draft_exact_handoff: true
       authored_only: true
 bridge:
@@ -1684,22 +975,7 @@ bridge:
     repeatable: false
     commits_subset:
       command_levels_assault_underway: true
-incidents:
-- id: i_3a_signal
-  reveal: sl_3a_c
-  outcomes:
-  - r1
-  - r2
-  - r3
-  recovery: sl_3a_k
-  missed_window: signal_window_3a
-  observed_by:
-  - k_sl_3a_c_r1
-  - k_sl_3a_c_r2
-  - k_sl_3a_c_r3
-  - k_signal_recovery_ready
-  - k_sl_3a_k_route_effects
-  successor: t_3a_3b
+incidents: []
 exit:
   id: t_3a_3b
   to: 3B
@@ -1707,40 +983,29 @@ exit:
   when_all:
   - command_levels_assault_underway
   needs: []
-  bridge: $friend's uprising disables cameras and seizes checkpoints, while $antagonist.first seals the primary exits and sends armed teams downward. $player, $friend, and $theorist fight upward through the security corridors.
+  bridge: One by one the cameras over the block go dark. "Thirty years I've wanted a camera to stop looking at me," $theorist whispers. "I thought it would feel bigger." $friend's uprising seizes the checkpoints, while $antagonist.first seals the primary exits and sends armed teams downward. $player, $friend, and $theorist fight upward through the security corridors.
+  leaves_when_ready: true
 wants:
   friend: To keep the captives calm and ready to move together, and to win over the one official whose authorization can open the surface gates.
   theorist: To get through the locked doors ahead before the guards can regroup.
   senior_official: To get out, and to be believed when he says he was blamed for something he did not do.
 lines:
-  official_waits_3a: Through the wired window in the treatment-wing door, the senior official watches $player with flat eyes.
-  friend_checkpoint_turns_3a: $friend turns toward the prisoners at the checkpoints.
   awake_captives_3a: 'They are awake: the dose they were given is for the trip, and it wears off in the detention block.'
   friend_embrace_then_3a: $friend looks up, goes completely still, and then pulls $player into a tight embrace.
-  friend_embrace_3a: $friend looks up, goes completely still, and pulls $player into a tight embrace.
   friend_greeting_3a: "\"You're here,\" she says, her voice breaking."
-  friend_greeting_really_3a: "\"You're really here,\" she says, her voice breaking."
-  friend_wipes_3a: Then $friend wipes her eyes and turns back to her secret messages.
-  prisoners_ready_3a: The prisoners here are ready to move, she says, and they will go on $player's word once there is a way out.
-  friend_points_3a: She lowers her voice. "They will rise on your word. But not into a sealed building. The surface gates need an authorization, and the one man down here who has it will not give it to me." She tips her head toward the treatment-wing door at the far end of the floor. "He is behind that window. He thinks I am another of their tests."
+  friend_wipes_3a: Then $friend wipes her eyes, and she is in charge again.
+  prisoners_ready_3a: "\"They move on my word. They've waited weeks for it. Six weeks I've had them ready, and six weeks of nowhere to go.\""
+  friend_points_3a: She tips her head toward the treatment-wing door at the far end of the floor. "But not into a sealed building. The surface gates need an authorization, and the man behind that window has it. He thinks I'm another of their tests. He has never seen you. Get me that paper, and I'll get them moving. Before that count."
   network_speech_3a: $friend.last's been organizing everyone with secret announcements over the $secret_channel.plural.
   watch_above_tag_3a: $player's watch is on her wrist, above an intake tag stamped $friend_designation.
   unhurried_moment_3a: For one unhurried moment nobody asks anything of either of them.
-  network_exposure_speech_3a: $friend.last says freeing this block means little unless we expose the other sites.
   mind_control_boundary_3a: '- Do not invent successful mind control beyond the specific authored methods and goals.'
-  conditioning_claim_3a: $player watches a conditioned captive repeat the rescue story word for word, taught by a script on a monitor.
-  conditioned_story_3a: The script teaches planned survivors to support $antagonist.first's story.
-  records_planned_3a: That script proves the "survivors" were planned.
-  conditioned_speech_3a: They were conditioned to support $antagonist.first's story.
-  medical_experiments_speech_3a: The medical level is where they ran memory, compliance, and resistance experiments on the prisoners.
-  authorization_opens_3a: That authorization opens the emergency surface gates, but only once.
-  panel_expiry_3a: The authorization is real, but the panel's brief response shows the one-use code is about to expire.
   prisoners_fighting_3a: The prisoners have the checkpoints, and they're fighting their way up toward the command and broadcast levels.
   scene_abort_3a: '- The scene is no longer `3A`.'
-  captives_know_loop_3a: The captives know it by heart, and the guards no longer hear it.
-  friend_stops_loop_3a: $friend says that when it stops, everyone will know.
-  reader_opens_3a: It clears on the first pass and the door opens.
-  people_watch_reader_3a: $friend's people watch $theorist instead of the door.
   watch_closes_3a: '"I knew you were close."'
-  authorization_through_door_3a: "The senior official crouches and pushes a folded paper through the gap under the door: a one-use authorization for the emergency surface gates. \"It opens them once,\" he says. \"It expires the moment $antagonist.first's new authority goes live. Spend it well.\" He presses one hand flat to the glass. \"If that door ever opens, I am walking up those stairs beside you,\" he says, \"and I am saying my own name to the first camera I see.\" $theorist eyes the panel beside the door. \"Doors like that one have alarms like that one,\" he mutters. \"Just so we're all clear on what it costs.\""
+  authorization_through_door_3a: "The senior official studies $player through the wire. \"They write parts for the people down here,\" he says. \"Nobody writes one for a woman who walked in from outside to find her friend.\" He crouches and pushes a folded paper under the door: the one-use authorization for the emergency surface gates. \"It opens them once,\" he says, \"and it expires the moment $antagonist.first's new authority goes live. Keep it for the end, for the last one out.\" He presses one hand flat to the glass. \"And if this door ever opens, I am walking up those stairs beside you, and saying my own name to the first camera I see.\""
   lockdown_in_order_3a: $theorist is counting too. "In order," he says under his breath. "Nobody does anything in order unless somebody wrote it down first."
+  count_urgency_3a: $friend's eyes find $player. "Now. Before they take another."
+  official_offer_3a: $theorist looks at the reader beside the door. "Nice reader. Good bones," he says. "I built the system that's holding him. Least I can do is unbuild one door." He taps the reader once. "But it'll log my old login, and I only get to use that once."
+  friend_paper_tail_3a: $friend's thumb is already on the radio key. "Six weeks I couldn't get that paper out of him. You did it in a minute. That's our way out. Say when."
+  theorist_trust_3a: $theorist follows $player's look to the window. "He doesn't trust you," he whispers. "He doesn't trust me either, which shows excellent judgment. So who down here has he been watching all night?"

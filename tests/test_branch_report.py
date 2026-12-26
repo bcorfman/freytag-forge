@@ -226,7 +226,6 @@ def test_real_incident_renders_expected_costs_and_variant() -> None:
     assert "read by scene 3A picks entry wording by it (scene 3A)" in report
     assert "`carts_gone` ('" in report
     assert "ending in scene 3C picks wording by it (scene 3C)" in report
-    assert "claim k_sl_3a_j_r1 picks delivery wording by it (scene 3A)" in report
     assert "requires ('detention_sectors_sealed',)" in report
 
 

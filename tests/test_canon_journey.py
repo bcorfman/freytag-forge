@@ -70,12 +70,7 @@ UNCLOCKED_JOURNEY = [
     (None, "2C"),
     (None, "2C"),
     ("k_sl_2c_i_r1", "3A"),
-    (None, "3A"),
-    (None, "3A"),
-    (None, "3A"),
-    (None, "3A"),
     ("k_sl_3a_a_r1", "3A"),
-    ("k_sl_3a_b_r2", "3A"),
     ("k_sl_3a_j_r1", "3A"),
     ("k_sl_3a_c_r2", "3B"),
     ("k_sl_3b_a_r1", "3B"),
@@ -102,7 +97,6 @@ CLOCKED_JOURNEY = [
 ]
 
 JOURNEY_COMMANDS = {
-    "k_sl_3a_b_r2": "Read the transfer slip.",
     "k_sl_3a_c_r2": "Give the signal on the radio.",
     "k_sl_2b_a_r1": "Call the audit clerk on her radio.",
     "k_sl_2b_b_r5": "Let the theorist scrape his name off the plate.",

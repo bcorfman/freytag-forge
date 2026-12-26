@@ -67,7 +67,6 @@ def test_the_same_group_serves_2c_too(scene: str) -> None:
         ("3A", "guards", 3),
         ("3A", "armored team", 3),
         ("3A", "armored guards", 3),
-        ("3A", "messenger", 3),
     ],
 )
 def test_the_people_the_scene_text_narrates_are_things_the_player_can_name(scene: str, name: str, turn: int) -> None:

@@ -108,6 +108,13 @@ def test_old_and_new_real_cue_predicates_differ_only_for_spent_rows() -> None:
             False,
         ),
         (
+            "3B",
+            "SL-3B-A fired through k_sl_3b_a_r4",
+            "human_security_control",
+            True,
+            False,
+        ),
+        (
             "3C",
             "SL-3C-A fired through k_sl_3c_a_r3",
             "truth_no_longer_containable",
