@@ -139,3 +139,39 @@ def test_without_freeing_him_3b_and_3c_do_not_mention_a_spent_login() -> None:
     joined = " ".join(texts)
     assert "Scratch the login" not in joined and "Two are missing." not in joined
     assert not _has(state, "login_spent_3b")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Hand Josephine my surface-gate authorization.",
+        "Give Josephine the authorization.",
+        "Give the paper to Josephine.",
+        "Pass Josephine the one-use authorization.",
+        "Hand the authorization over to Josephine.",
+    ],
+)
+def test_handing_the_paper_to_josephine_is_pushed_back_not_improvised(command: str) -> None:
+    state = _start("friend_reached")
+    _say(state, ASK)
+    text = _say(state, command)
+    assert "The word first." in text
+    assert not _has(state, "detention_uprising_started")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Signal Josephine to start the evacuation.",
+        "Tell Josephine to start the uprising.",
+        "Give Josephine the go-ahead.",
+        "Cue Josephine to begin.",
+        "Motion to Josephine to move the captives.",
+    ],
+)
+def test_signalling_josephine_to_start_is_one_authored_turn_not_a_double_print(command: str) -> None:
+    state = _start("friend_reached")
+    _say(state, ASK)
+    text = _say(state, command)
+    assert text.count("keys the stolen radio") + text.count("keys the radio herself") == 1
+    assert state.current_scene_id == "3B"
