@@ -21,8 +21,8 @@ from tests.scene_harness import scene_engine
 
 SHIPPED = Path("data/stories/continuity-initiative")
 FLAGGED = (
-    "uprising_moves_3a",
-    "cameras_dark_3a",
+    "loop_word_3a",
+    "block_still_listening_3a",
 )
 REVIEW_YES = json.dumps({"discovery_met": "yes", "answers_command": "yes", "changes_match": "yes", "conflicts": []})
 REACHED = ("friend_reached", "watch_with_friend")
@@ -37,6 +37,7 @@ def flagged_package(tmp_path_factory):
         scene = load_document(path)
         for beat in scene["beats"]:
             if beat["id"] in FLAGGED:
+                beat["where"] = "detention_level"
                 beat["waits_for_quiet_turn"] = True
         path.write_text(dumps_document(scene), encoding="utf-8")
         return load_story_package(root), root
@@ -74,15 +75,16 @@ def test_flag_round_trips_through_the_story_cli(tmp_path, monkeypatch) -> None:
     root = tmp_path / "continuity-initiative"
     shutil.copytree(SHIPPED, root)
     monkeypatch.chdir(root / "source")
-    assert main(["set", "beat:uprising_moves_3a.waits_for_quiet_turn", "true"]) == 0
+    assert main(["set", "beat:loop_word_3a.where", "detention_level"]) == 0
+    assert main(["set", "beat:loop_word_3a.waits_for_quiet_turn", "true"]) == 0
     assert main(["fmt"]) == 0
     flags = {event.id: event.waits_for_quiet_turn for event in load_story_package(root).pacing.events}
-    assert flags["uprising_moves_3a"] is True
-    assert flags["official_window_3a"] is False
+    assert flags["loop_word_3a"] is True
+    assert flags["block_still_listening_3a"] is False
     scene = load_document(root / "source/scenes/3A.yaml")
     beats = {beat["id"]: beat for beat in scene["beats"]}
-    assert beats["uprising_moves_3a"]["waits_for_quiet_turn"] is True
-    assert "waits_for_quiet_turn" not in beats["official_window_3a"]
+    assert beats["loop_word_3a"]["waits_for_quiet_turn"] is True
+    assert "waits_for_quiet_turn" not in beats["block_still_listening_3a"]
 
 
 def test_loader_refuses_the_flag_without_a_where_place(tmp_path) -> None:
@@ -98,21 +100,21 @@ def test_loader_refuses_the_flag_without_a_where_place(tmp_path) -> None:
         load_story_package(root)
 
 
-def test_a_post_signal_find_holds_the_first_quiet_turn_beat(flagged_package) -> None:
+def test_a_find_holds_the_first_quiet_turn_beat(flagged_package) -> None:
     package, _ = flagged_package
     state, engine = scene_engine(
         package,
         "3A",
-        true_facts=("friend_reached", "uprising_prepared", "detention_uprising_started"),
-        turn_index=0,
+        true_facts=("friend_reached", "uprising_prepared", "lemon_cake_calendar_read"),
+        turn_index=2,
     )
     engine._activate_pacing()
-    find = _turn(state, "Read the wrist tags.", "k_sl_3a_f_r1")
+    find = _turn(state, "Ask Michelle about the lemon cake.", "k_sl_3a_h_r1")
     assert find
-    assert "uprising_moves_3a" not in state.fired_event_ids
+    assert "loop_word_3a" not in state.fired_event_ids
     later = _turn(state, "Wait.")
-    assert "block doors swing open" in later
-    assert "uprising_moves_3a" in state.fired_event_ids
+    assert "moved on one word" in later
+    assert "loop_word_3a" in state.fired_event_ids
 
 
 def test_each_held_line_prints_at_most_once(flagged_package) -> None:
@@ -120,21 +122,18 @@ def test_each_held_line_prints_at_most_once(flagged_package) -> None:
     state, engine = scene_engine(
         package,
         "3A",
-        true_facts=("friend_reached", "uprising_prepared", "detention_uprising_started"),
-        turn_index=0,
+        true_facts=("friend_reached", "uprising_prepared", "lemon_cake_calendar_read"),
+        turn_index=2,
     )
     engine._activate_pacing()
-    texts = []
-    for _ in range(4):
-        texts.append(_turn(state, "Wait."))
-    texts.append(_turn(state, "Talk to Michelle.", "k_sl_3a_a_r1"))
+    texts = [_turn(state, "Ask Michelle about the lemon cake.", "k_sl_3a_h_r1")]
     for _ in range(12):
         if state.current_scene_id != "3A":
             break
         texts.append(_turn(state, "Wait."))
     joined = " ".join(texts)
-    assert joined.count("block doors swing open") == 1
-    assert joined.count("cameras over the block go dark") == 1
+    assert joined.count("moved on one word") == 1
+    assert joined.count("Right on time") <= 1
 
 
 def test_the_idle_timeline_is_unchanged_by_the_flag(flagged_package) -> None:
@@ -145,7 +144,7 @@ def test_the_idle_timeline_is_unchanged_by_the_flag(flagged_package) -> None:
         state, engine = scene_engine(
             package,
             "3A",
-            true_facts=(*REACHED, "detention_uprising_started"),
+            true_facts=REACHED,
             turn_index=0,
         )
         engine._activate_pacing()

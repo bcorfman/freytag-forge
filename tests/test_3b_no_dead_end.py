@@ -168,7 +168,9 @@ def test_3b_pacing_and_ladder_beats_have_the_new_turn_contract() -> None:
     """3B is a five-to-eight turn scene whose beats carry the player from the corridors to the relay call."""
     scene = _source_scene("3B")
     expected = {
+        "login_spent_3b_known": 0,
         "theorist_login_used_3b": 2,
+        "runners_draw_fire_3b": 2,
         "office_auto_3b": 2,
         "swap_site_list_lost_3b": 2,
         "charles_speaks_3b": 3,
@@ -210,7 +212,11 @@ def test_3b_decoy_reveals_offer_three_grounded_ways_to_take_control() -> None:
     assert reveal is not None
     if reveal is None:
         return
-    variants = reveal.get("variants", {}) or {}
+    variants = {
+        key: variant
+        for key, variant in (reveal.get("variants", {}) or {}).items()
+        if variant.get("commits", {}).get("human_security_control") is True
+    }
     assert len(variants) == 3
     earn_text = " ".join(str(variant.get("earn_when", "")) for variant in variants.values()).casefold()
     assert all(term in earn_text for term in ("relief valve", "radio", "old login"))

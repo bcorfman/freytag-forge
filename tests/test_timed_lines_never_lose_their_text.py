@@ -56,11 +56,11 @@ def test_two_timed_lines_due_together_print_on_consecutive_turns(scene, facts, t
 
 def test_a_timed_line_with_no_text_still_fires_beside_a_line_with_text() -> None:
     """Effect-only beats have no text to lose, so they never wait."""
-    state, _engine = scene_engine(PACKAGE, "3A", true_facts=("friend_reached", "possible_friend_reached"), turn_index=9)
+    state, _engine = scene_engine(PACKAGE, "3A", true_facts=("friend_reached", "possible_friend_reached"), turn_index=2)
     before = set(state.fired_event_ids)
     _idle_turn(state)
     assert "watch_with_friend_3a" in state.fired_event_ids - before
-    assert "official_window_3a" in state.fired_event_ids - before
+    assert "loop_word_3a" in state.fired_event_ids - before
 
 
 def _events_with_text() -> set[str]:
@@ -106,9 +106,10 @@ def test_3b_idle_player_still_leaves_3b_at_the_same_turn() -> None:
 
 
 def test_a_bare_pacing_call_outside_a_turn_still_fires_a_due_line_with_text() -> None:
-    state, engine = scene_engine(PACKAGE, "3A", true_facts=("friend_reached", "uprising_prepared"), turn_index=10)
+    state, engine = scene_engine(PACKAGE, "3A", true_facts=("friend_reached", "uprising_prepared"), turn_index=6)
     engine._activate_pacing()
-    assert "signal_window_3a" in state.fired_event_ids
+    fired_3a = {event.id for event in PACKAGE.pacing.events if event.scene_id == "3A"} & state.fired_event_ids
+    assert fired_3a & _events_with_text()
 
 
 def test_a_waiting_line_is_shown_before_later_scheduled_lines() -> None:

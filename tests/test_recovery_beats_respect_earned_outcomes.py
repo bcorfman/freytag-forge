@@ -10,17 +10,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_turn import run_draft_line
-from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.yamlio import load_document
-from tests.scene_harness import scene_engine
-from tests.test_draft_turn import reply
+from tests.test_3a_the_word import _has, _say, _start
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 SCENES = Path("data/stories/continuity-initiative/source/scenes")
-IDLE = reply("Kristin looks around.", attempt={"about": [], "relocates": []})
 
 # Beats that share a fact with an earnable find but cannot hurt the player, with the reason for each.
 ALLOWED = {
@@ -78,52 +73,15 @@ def test_every_recovery_beat_rules_out_its_own_earned_outcome() -> None:
     assert _flagged_beats() == ALLOWED
 
 
-def _has(state, predicate: str) -> bool:
-    return Fact(predicate=predicate, subject="story", value="true") in state.facts.asserted
-
-
-REVIEW_OK = {"answers_command": "yes", "changes_match": "yes", "discovery_met": "yes", "conflicts": []}
-SIGNAL_READY = (
-    "friend_reached",
-    "uprising_prepared",
-    "military_override_codes_available",
-    "signal_window_missed",
-    "signal_last_call_given",
-)
-
-
-def _run_3a_turn(discovery: str | None, command: str):
-    state, _engine = scene_engine(PACKAGE, "3A", true_facts=SIGNAL_READY, turn_index=13)
-    state.fired_event_ids.update(
-        event.id for event in PACKAGE.pacing.events if event.scene_id == "3A" and event.id != "signal_recovery_3a"
-    )
-    answer = reply("Kristin answers.", attempt={"about": [], "relocates": []}, discovery=discovery)
-    model = FakeModel(
-        [{"kind": "draft", "piece": 1, "reply": answer}, {"kind": "review", "piece": 1, "reply": REVIEW_OK}] * 2
-    )
-    return state, run_draft_line(state, command, model, earlier=[], line_index=1)
-
-
-def test_the_player_who_gives_the_signal_on_the_recovery_turn_is_not_punished() -> None:
-    state, result = _run_3a_turn("o3", "Give the signal on the radio.")
+def test_the_player_who_gives_the_word_on_the_recovery_turn_is_not_punished() -> None:
+    state = _start("friend_reached")
+    _say(state, "Ask the official for the gate authorization.")
+    while state.turn_index < 5:
+        _say(state, "Wait.")
+    assert not _has(state, "detention_uprising_started")
+    text = _say(state, "Give my word to the captives.")
     assert _has(state, "signal_given_by_player")
-    assert not _has(state, "blocks_sealed_late")
-    assert "keys the signal herself" not in result.published
-    assert "never opened" not in result.published
-
-
-def test_the_player_who_does_nothing_still_gets_the_recovery() -> None:
-    state, result = _run_3a_turn(None, "Wait.")
-    published = [result.published]
-    for line_index in range(2, 6):
-        answer = reply("Kristin inspects the sealed checkpoint.", attempt={"about": [], "relocates": []})
-        model = FakeModel(
-            [{"kind": "draft", "piece": 1, "reply": answer}, {"kind": "review", "piece": 1, "reply": REVIEW_OK}] * 2
-        )
-        result = run_draft_line(state, "Inspect the sealed checkpoint.", model, earlier=[], line_index=line_index)
-        published.append(result.published)
-    assert _has(state, "blocks_sealed_late")
-    assert "never opened" in " ".join(published)
+    assert "keys the radio herself" not in text
 
 
 def test_the_signal_find_accepts_telling_the_friend_to_act() -> None:
@@ -141,4 +99,4 @@ def test_the_evacuation_recovery_waits_for_a_player_who_is_earning_the_evacuatio
 def test_the_deadline_line_is_not_repeated_after_the_deadline_find() -> None:
     beats = {beat["id"]: beat for beat in load_document(SCENES / "3A.yaml")["beats"]}
     assert "override_deadline_3a" not in beats
-    assert beats["lockdown_called_3a"]["when"]["detention_lockdown_spreading"] is False
+    assert beats["lockdown_unwon_3a"]["when"]["detention_lockdown_spreading"] is False

@@ -161,17 +161,9 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
 
     expected_3a = {
         "k_sl_3a_a_r1": ((), ("friend_reached", "uprising_prepared")),
-        "k_sl_3a_a_r2": ((), ("friend_reached", "uprising_prepared")),
-        "k_sl_3a_b_r1": (("friend_reached",), ("behavioral_experiments_known", "conditioned_release_plan_known")),
-        "k_sl_3a_b_r2": ((), ("behavioral_experiments_known",)),
         "k_sl_3a_c_r1": (
-            ("friend_reached", "military_override_codes_available", "official_freed_3a"),
-            (
-                "detention_uprising_started",
-                "signal_given_by_player",
-                "blocks_sealed_late",
-                "antagonist_framed_officials_known",
-            ),
+            ("friend_reached", "military_override_codes_available", "official_freed_3a", "blocks_sealed_late"),
+            ("detention_uprising_started", "signal_given_by_player", "antagonist_framed_officials_known"),
         ),
         "k_sl_3a_c_r2": (
             ("friend_reached", "military_override_codes_available", "official_freed_3a", "blocks_sealed_late"),
@@ -179,42 +171,32 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
         ),
         "k_sl_3a_c_r3": (
             ("friend_reached", "military_override_codes_available", "official_freed_3a", "blocks_sealed_late"),
-            ("detention_uprising_started",),
+            ("detention_uprising_started", "signal_given_by_player", "official_left_behind"),
         ),
-        "k_sl_3a_f_r1": (("friend_reached",), ("wrist_tags_read",)),
-        "k_sl_3a_g_r1": (("friend_reached",), ("radio_loop_known",)),
-        "k_sl_3a_h_r1": (
-            ("friend_reached", "behavioral_experiments_known", "lemon_cake_calendar_read"),
-            ("friend_private_proof",),
+        "k_sl_3a_c_r4": (
+            ("friend_reached", "military_override_codes_available", "official_freed_3a", "blocks_sealed_late"),
+            ("detention_uprising_started", "signal_given_by_player", "antagonist_framed_officials_known"),
         ),
-        "k_sl_3a_i_r1": (("friend_reached",), ("checkpoint_opened",)),
+        "k_sl_3a_h_r1": (("friend_reached", "lemon_cake_calendar_read"), ("friend_private_proof",)),
         "k_sl_3a_j_r1": (
-            (),
-            ("official_believes", "military_override_codes_available", "override_codes_deadline_known"),
-        ),
-        "k_sl_3a_j_r2": (
             ("friend_reached",),
             ("official_believes", "military_override_codes_available", "override_codes_deadline_known"),
         ),
-        "k_sl_3a_j_r3": (
-            ("radio_loop_known",),
-            ("official_believes", "military_override_codes_available", "override_codes_deadline_known"),
-        ),
-        "k_sl_3a_k_route_effects": (("signal_window_missed",), ("detention_uprising_started", "blocks_sealed_late")),
-        "k_sl_3a_l_r1": (("friend_reached", "military_override_codes_available"), ("authorization_kept_3a",)),
         "k_sl_3a_m_r1": (("friend_reached", "military_override_codes_available"), ("signal_refusal_heard",)),
         "k_sl_3a_m_r2": (("friend_reached",), ("signal_refusal_heard",)),
         "k_sl_3a_n_r1": (
             ("official_believes",),
-            (
-                "official_freed_3a",
-                "antagonist_framed_officials_known",
-                "detention_lockdown_spreading",
-                "blocks_sealed_late",
-            ),
+            ("official_freed_3a", "antagonist_framed_officials_known", "theorist_flagged_3a"),
         ),
-        "k_sl_3a_o_r1": (("official_believes", "detention_lockdown_spreading"), ("official_refusal_heard",)),
+        "k_sl_3a_o_r1": (
+            ("official_believes", "detention_lockdown_spreading", "friend_reached"),
+            ("official_refusal_heard",),
+        ),
         "k_sl_3a_o_r2": (("detention_lockdown_spreading", "official_freed_3a"), ("official_refusal_heard",)),
+        "k_sl_3a_p_r1": (
+            ("military_override_codes_available", "detention_uprising_started"),
+            ("authorization_door_refused_3a",),
+        ),
     }
     for reveal_id, (required, established) in expected_3a.items():
         assert tuple(item.fact_id for item in knowledge[reveal_id].requires) == required

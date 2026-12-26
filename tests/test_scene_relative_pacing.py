@@ -126,7 +126,7 @@ def test_scene_windows_and_storylet_targets_leave_room_for_every_beat() -> None:
         "2A": (7, 8, 11),
         "2B": (8, 10, 15),
         "2C": (8, 9, 16),
-        "3A": (9, 11, 15),
+        "3A": (6, 7, 8),
         "3B": (5, 6, 8),
         "3C": (10, 11, 12),
     }
@@ -147,7 +147,7 @@ def test_scene_windows_and_storylet_targets_leave_room_for_every_beat() -> None:
             "2A": [1, 2, 2, 2, 2, 2, 3, 6],
             "2B": [1, 5, 6, 6, 6],
             "2C": [1, 6, 6, 6, 6, 8, 13],
-            "3A": [2, 3, 4, 4, 6, 6, 8, 8, 8, 8, 8, 9, 12, 12],
+            "3A": [1, 2, 2, 2, 3, 3, 3, 4],
             "3C": [1, 2, 2, 3, 4, 4, 4, 6, 6, 6, 7],
         }.get(scene_id)
         if expected_targets is None:

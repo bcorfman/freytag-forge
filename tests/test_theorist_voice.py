@@ -75,11 +75,11 @@ def test_2b_not_a_tape_only_for_players_who_saw_the_stranger_in_1b() -> None:
     assert all('"Let the woman walk."' in s["text"] for s in says)
 
 
-def test_3a_reader_says_still_three_for_players_who_heard_the_gate_line() -> None:
-    variant = _variant_with("3A", "It is the same ease he showed at the gate.")
-    hit = [t for t in variant["text_when"] if "badge_craft_noted" in t["when"]]
-    assert len(hit) == 1
-    assert '"Still three," he murmurs. "They never add a fourth.' in hit[0]["text"]
+def test_3a_reader_says_still_three_in_every_word_variant() -> None:
+    hits = [v for s, _k, v in _variants("3A") if s == "SL-3A-C"]
+    assert len(hits) == 4
+    for variant in hits:
+        assert '"Still three," he murmurs. "They never add a fourth.' in variant["text"]
 
 
 def test_3b_login_offer_opens_with_the_key_under_the_mat() -> None:

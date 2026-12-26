@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 25, 3B: 11, 3C: 17.
+Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 12, 3C: 17.
 
 ## 1A
 
@@ -258,31 +258,19 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 25, 3B: 1
 
 ### STORYLETS
 
-- `k_signal_recovery_ready`: **observer_only**
 - `k_sl_3a_a_r1`: **reachable_by_nightly_journey**
-- `k_sl_3a_a_r2`: **reachable_by_nightly_journey**
-- `k_sl_3a_b_r1`: **reachable_by_nightly_journey**
-- `k_sl_3a_b_r2`: **reachable_by_nightly_journey**
 - `k_sl_3a_c_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_c_r2`: **reachable_by_nightly_journey**
 - `k_sl_3a_c_r3`: **reachable_by_nightly_journey**
-- `k_sl_3a_f_r1`: **reachable_by_nightly_journey**
-- `k_sl_3a_g_r1`: **reachable_by_nightly_journey**
+- `k_sl_3a_c_r4`: **reachable_by_nightly_journey**
 - `k_sl_3a_h_r1`: **reachable_by_nightly_journey**
-- `k_sl_3a_i_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_j_r1`: **reachable_by_nightly_journey**
-- `k_sl_3a_j_r2`: **reachable_by_nightly_journey**
-- `k_sl_3a_j_r3`: **reachable_by_nightly_journey**
-- `k_sl_3a_k_route_effects`: **observer_only**
-- `k_sl_3a_l_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_m_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_m_r2`: **reachable_by_nightly_journey**
 - `k_sl_3a_n_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_o_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_o_r2`: **reachable_by_nightly_journey**
 - `k_sl_3a_p_r1`: **reachable_by_nightly_journey**
-- `k_sl_3a_p_r2`: **reachable_by_nightly_journey**
-- `k_sl_3a_p_r3`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -291,27 +279,18 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 25, 3B: 1
 ### PRESSURE RESPONSES
 
 - `watch_with_friend_3a`: not exercised
-- `uprising_moves_3a`: not exercised
-- `cameras_dark_3a`: not exercised
-- `radio_offer_3a`: not exercised
-- `official_window_3a`: not exercised
 - `friend_sees_player_3a`: not exercised
-- `runner_report_3a`: not exercised
+- `auto_reunion_3a`: not exercised
 - `loop_word_3a`: not exercised
-- `lockdown_called_3a`: not exercised
-- `theorist_eyes_reader_3a`: not exercised
-- `trust_or_door_3a`: not exercised
+- `block_still_listening_3a`: not exercised
+- `lockdown_freed_3a`: not exercised
 - `lockdown_unwon_3a`: not exercised
 - `lockdown_won_3a`: not exercised
-- `block_still_listening_3a`: not exercised
-- `signal_window_3a`: not exercised
-- `reunion_under_fire_3a`: not exercised
-- `signal_nudge_3a`: not exercised
 - `signal_recovery_3a`: not exercised
 
 ### ENTRY-STATE CLASSES
 
-- facts: authorization_kept_3a, behavioral_experiments_known, command_levels_assault_underway, detention_lockdown_spreading, detention_uprising_started, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, official_freed_3a, official_left_behind, signal_window_missed; journeys: 0
+- facts: command_levels_assault_underway, detention_lockdown_spreading, detention_uprising_started, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, official_freed_3a, official_left_behind; journeys: 0
 
 ### ACTION CLASSES
 
@@ -324,6 +303,7 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 25, 3B: 1
 - `k_sl_3b_a_r1`: **reachable_by_nightly_journey**
 - `k_sl_3b_a_r2`: **reachable_by_nightly_journey**
 - `k_sl_3b_a_r3`: **reachable_by_nightly_journey**
+- `k_sl_3b_a_r4`: **reachable_by_nightly_journey**
 - `k_sl_3b_b_r1`: **reachable_by_nightly_journey**
 - `k_sl_3b_b_r2`: **reachable_by_nightly_journey**
 - `k_sl_3b_b_r3`: **reachable_by_nightly_journey**
@@ -339,7 +319,9 @@ Realization counts: 1A: 24, 1B: 14, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 25, 3B: 1
 
 ### PRESSURE RESPONSES
 
+- `login_spent_3b_known`: not exercised
 - `theorist_login_used_3b`: not exercised
+- `runners_draw_fire_3b`: not exercised
 - `office_auto_3b`: not exercised
 - `swap_site_list_lost_3b`: not exercised
 - `charles_speaks_3b`: not exercised

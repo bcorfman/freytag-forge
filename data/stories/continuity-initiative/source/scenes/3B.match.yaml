@@ -638,6 +638,48 @@ claims:
       - a ghost route
       - the login
     must_convey: []
+  k_sl_3b_a_r4:
+    aliases:
+    - login refused, already known
+    action_evidence:
+    - - ask
+      - tell
+      - have
+      - let
+      - use
+      - give
+      - order
+      - direct
+      - trust
+    - - old login
+      - old access
+      - his login
+      - his access
+      - his old login
+      - his old access
+      - ghost route
+      - false route
+      - his credentials
+      - $theorist to use his old login
+      - $theorist.first to use his old login
+      - him to use his old login
+      - $theorist to use his old access
+      - $theorist.first to use his old access
+      - him to use his old access
+      - $theorist to use his login
+      - him to use his login
+      - $theorist to feed it a ghost route
+      - him to feed it a ghost route
+      - $theorist's old login
+      - $theorist.first's old login
+      - $theorist's login
+      - $theorist's old access
+      - the old login
+      - his old login to feed it a ghost route
+      - the ghost route
+      - a ghost route
+      - the login
+    must_convey: []
 deliveries:
   relay_open:
     must_convey:

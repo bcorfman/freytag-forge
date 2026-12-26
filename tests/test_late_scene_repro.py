@@ -11,7 +11,6 @@ from bench.core import advance_state_to_scene
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.narration_safety import NarrationSafetyValidator
 from storygame.runtime.reference_resolution import resolve_references
@@ -210,15 +209,12 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "door to the treatment wing": "treatment_wing_door",
         "tag": "wrist_tags",
         "wrist tag": "wrist_tags",
-        "reader": "checkpoint_reader",
-        "card reader": "checkpoint_reader",
         "prisoners": "captives",
         "prisoner": "captives",
         "captives": "captives",
         "captive": "captives",
         "watch": "player_watch",
         "token": "route_clue",
-        "slip": "records_transfer_slip",
         "reader on the treatment-wing door": "treatment_wing_reader",
         "door reader": "treatment_wing_reader",
         "treatment wing reader": "treatment_wing_reader",
@@ -502,32 +498,6 @@ def test_corridor_place_names_remain_guarded_before_access(scene_id: str) -> Non
             )
 
 
-def test_3a_transfer_slip_reveal_keeps_records_out_of_the_scene(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    state = _scene_state("3A")
-    state.facts.assert_fact(Fact(predicate="friend_reached", subject="story", value="true"))
-    state.active_event_ids.add("SL-3A-B")
-    assert world_for(PACKAGE, state.facts).parent("detention_medical_records") is None
-
-    result = _engine(
-        monkeypatch,
-        state,
-        text="The transfer slip on the treatment-wing door points to the executive office.",
-        selected=("k_sl_3a_b_r2",),
-        grounding=("k_sl_3a_b_r2",),
-    ).turn("Read the transfer slip.")
-
-    assert result.selected_knowledge_ids == ("k_sl_3a_b_r2",)
-    world = world_for(PACKAGE, state.facts)
-    assert world.parent("detention_medical_records") is None
-    assert world.parent("treatment_wing_door") == "detention_level"
-    assert (world.parent("records_transfer_slip"), world.relation("records_transfer_slip")) == (
-        "detention_level",
-        "in",
-    )
-
-
 @pytest.mark.parametrize("scene_id", ("2B", "2C"))
 def test_case_bare_head_resolves_to_the_evidence_case(
     scene_id: str,
@@ -569,7 +539,6 @@ EXPECTED_HANDOFF_PLACEMENTS = {
         "emergency_surface_gates": ("facility_escape", "in"),
         "captives": ("detention_level", "in"),
         "senior_official": ("detention_level", "in"),
-        "records_transfer_slip": ("detention_level", "in"),
         "treatment_wing_door": ("detention_level", "in"),
         "treatment_wing_reader": ("detention_level", "in"),
         "friend": ("detention_level", "in"),

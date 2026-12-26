@@ -113,89 +113,6 @@ def test_3a_sealed_sector_entry_no_longer_mentions_carts() -> None:
     assert "carts" not in str(entry.get("text", "")).casefold()
 
 
-def test_3a_signal_incident_has_three_outcomes_and_a_recovery() -> None:
-    """3A's signal incident connects SL-3A-C, its three outcomes, SL-3A-K, and the missed window beat."""
-    incident = next(
-        (incident for incident in _source_scene("3A").get("incidents", []) if incident.get("id") == "i_3a_signal"),
-        None,
-    )
-
-    assert incident is not None
-    if incident is None:
-        return
-    assert incident.get("reveal") == "sl_3a_c"
-    assert incident.get("outcomes") == ["r1", "r2", "r3"]
-    assert incident.get("recovery") == "sl_3a_k"
-    assert incident.get("missed_window") == "signal_window_3a"
-    assert incident.get("observed_by") == [
-        "k_sl_3a_c_r1",
-        "k_sl_3a_c_r2",
-        "k_sl_3a_c_r3",
-        "k_signal_recovery_ready",
-        "k_sl_3a_k_route_effects",
-    ]
-
-
-def test_3a_signal_window_sets_the_missed_signal_fact_after_sl_3a_c() -> None:
-    """The 3A signal-window beat makes Michelle's last call without giving the signal."""
-    scene = _source_scene("3A")
-    beat = next((beat for beat in scene.get("beats", []) if beat.get("id") == "signal_window_3a"), None)
-    reveal = _reveal("3A", "SL-3A-C")
-
-    assert beat is not None
-    assert reveal is not None
-    if beat is None or reveal is None:
-        return
-    latest_turn = reveal.get("guidance", {}).get("window", {}).get("latest_turn")
-    assert latest_turn is not None
-    assert latest_turn == 11
-    assert beat.get("at_turn") == 9
-    say = beat.get("say", []) or []
-    assert say
-    assert any(line.get("verbatim") is True for line in say if isinstance(line, Mapping))
-    text = _say_text(beat)
-    assert "michelle" in text or "$friend" in text
-    assert "radio" in text or "key" in text
-    assert "signal" not in text
-    assert beat.get("sets", {}).get("signal_window_missed") is True
-
-
-def test_3a_signal_recovery_is_the_one_michelle_two_block_cost() -> None:
-    """SL-3A-K is textless; its recovery beat has Michelle give the signal and leave two blocks sealed."""
-    reveal = _reveal("3A", "SL-3A-K")
-    route = _route("SL-3A-K")
-
-    assert reveal is not None
-    assert route is not None
-    if reveal is None or route is None:
-        return
-    assert (reveal.get("guidance", {}).get("available_while") or {}) == {"signal_window_missed": True}
-    variants = reveal.get("variants", {}) or {}
-    assert set(variants) == {"r1"}
-    variant = variants.get("r1")
-    assert variant is not None
-    if variant is None:
-        return
-    assert (variant.get("when") or {}) == {"signal_window_missed": True}
-    assert variant.get("commits", {}).get("detention_uprising_started") is True
-    assert variant.get("commits", {}).get("blocks_sealed_late") is True
-    assert "text" not in variant
-    assert "earn_when" not in variant
-    assert variant.get("claim_id") == "k_signal_recovery_ready"
-    recovery = next(beat for beat in _source_scene("3A").get("beats", []) if beat.get("id") == "signal_recovery_3a")
-    text = _say_text(recovery)
-    assert "michelle" in text or "$friend" in text
-    assert "keys the signal herself" in text
-    assert "two blocks" in text and "shut" in text
-    assert recovery.get("delivers") == ["k_signal_recovery_ready", "k_sl_3a_k_route_effects"]
-    assert route.activation_conditions
-    assert {condition.fact_id for condition in route.activation_conditions} == {"signal_window_missed"}
-    assert all(
-        {"detention_uprising_started", "blocks_sealed_late"} <= _asserted_facts(realization)
-        for realization in route.realizations
-    )
-
-
 def test_3a_signal_storylet_earn_when_describes_a_radio_signal() -> None:
     """SL-3A-C-R1 earns from a signal on the radio rather than generic player leadership."""
     reveal = _reveal("3A", "SL-3A-C")
@@ -240,17 +157,12 @@ def test_late_signal_cost_is_read_in_3c_ending() -> None:
     assert entry is not None
 
 
-def test_3a_exit_and_recovery_keep_the_assault_path_reachable() -> None:
-    """The 3A to 3B exit remains present and the signal recovery asserts the uprising fact it needs."""
+def test_3a_exit_keeps_the_assault_path_reachable() -> None:
+    """The 3A to 3B exit remains present."""
     transition = next((transition for transition in PACKAGE.pacing.transitions if transition.id == "t_3a_3b"), None)
-    route = _route("SL-3A-K")
 
     assert transition is not None
-    assert route is not None
-    if transition is None or route is None:
-        return
     assert transition.target_scene_id == "3B"
-    assert any("detention_uprising_started" in _asserted_facts(realization) for realization in route.realizations)
 
 
 def test_3b_relay_opening_is_a_verbatim_theorist_cost() -> None:
@@ -384,7 +296,6 @@ def test_3a_and_3b_storylet_class_guards(scene_id: str, storylet_id: str) -> Non
     ("scene_id", "fact_id"),
     (
         ("2C", "carts_rolling_seen"),
-        ("3A", "signal_window_missed"),
         ("3A", "blocks_sealed_late"),
         ("3B", "theorist_hurt_at_relay"),
     ),

@@ -75,6 +75,6 @@ def test_the_two_facts_are_only_set_by_their_own_path() -> None:
                         variants.setdefault(fact, set()).add(f"{reveal['storylet_id']}-{key}")
     assert beats == {"official_left_behind": {"lockdown_unwon_3a", "lockdown_won_3a"}}
     assert variants == {
-        "official_left_behind": {"SL-3A-C-r2"},
-        "antagonist_framed_officials_known": {"SL-3A-C-r1", "SL-3A-N-r1"},
+        "official_left_behind": {"SL-3A-C-r2", "SL-3A-C-r3"},
+        "antagonist_framed_officials_known": {"SL-3A-C-r1", "SL-3A-C-r4", "SL-3A-N-r1"},
     }

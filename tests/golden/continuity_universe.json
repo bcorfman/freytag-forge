@@ -1,5 +1,5 @@
 {
-  "knowledge_entry_count": 158,
+  "knowledge_entry_count": 147,
   "knowledge_entry_ids_unique": true,
   "scenes_with_candidates": [
     "1A",
@@ -13,7 +13,7 @@
     "3C"
   ],
   "schema": 1,
-  "source_link_count": 34,
+  "source_link_count": 33,
   "story_id": "continuity_initiative",
-  "storylet_count": 82
+  "storylet_count": 76
 }

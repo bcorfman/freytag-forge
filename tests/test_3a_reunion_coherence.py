@@ -84,10 +84,3 @@ def test_the_contradicting_reunion_lines_do_not_fire_after_the_reunion() -> None
 
     assert "cross the floor" not in joined
     assert friend_sighted_text not in joined
-
-
-def test_asking_michelle_about_the_other_sites_still_earns_the_second_reunion_text() -> None:
-    """The more specific ask about other sites reaches the second reunion text, not the first."""
-    state, engine = scene_engine(PACKAGE, "3A")
-    handoff = authored_handoff(engine, state, "Ask Michelle about the other sites.")
-    assert handoff is not None and handoff.candidate.id == "k_sl_3a_a_r2"
