@@ -855,12 +855,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "checkpoint_reader",
-        "value": "detention_level"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "coded_clue",
         "value": "player"
       },
@@ -1006,7 +1000,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "messenger_3a",
-        "value": "detention_level"
+        "value": "secret_system_archive"
       },
       {
         "object": null,
@@ -1055,12 +1049,6 @@
         "predicate": "wk_parent",
         "subject": "purge_chamber",
         "value": "regional_facility"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "records_transfer_slip",
-        "value": "detention_level"
       },
       {
         "object": null,
@@ -1167,12 +1155,6 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "checkpoint_reader",
-        "value": "beside the checkpoint door at the top of the block"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
         "subject": "coded_clue",
         "value": "with Kristin"
       },
@@ -1228,7 +1210,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "messenger_3a",
-        "value": "waiting near the treatment-wing door"
+        "value": "two steps from the aisle"
       },
       {
         "object": null,
@@ -1259,12 +1241,6 @@
         "predicate": "wk_place_text",
         "subject": "pump_tech",
         "value": "working alone at the pump shed down the fence, earbuds in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "records_transfer_slip",
-        "value": "clipped to the treatment-wing door"
       },
       {
         "object": null,
@@ -1361,12 +1337,6 @@
         "predicate": "wk_relation",
         "subject": "case_plate",
         "value": "carried_by"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "checkpoint_reader",
-        "value": "in"
       },
       {
         "object": null,
@@ -1564,12 +1534,6 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "purge_chamber",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "records_transfer_slip",
         "value": "in"
       },
       {

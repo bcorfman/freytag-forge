@@ -33,6 +33,15 @@ claims:
       - release
       - unlock
       - let out
+      - approach
+      - run to
+      - walk to
+      - hug
+      - embrace
+      - greet
+      - call
+      - wave to
+      - cross to
     - - $friend
       - $friend's voice
       - radio voice
@@ -55,93 +64,6 @@ claims:
       - holding cells
       - cell doors
       - the detention cells
-    must_convey: []
-  k_sl_3a_a_r2:
-    aliases:
-    - $friend.lower reached
-    - uprising prepared
-    action_evidence:
-    - - ask
-      - question
-      - talk
-      - speak
-      - tell
-      - press
-      - discuss
-      - inquire
-      - probe
-      - consult
-      - listen
-      - hear
-    - - $friend
-    - - other site
-      - other sites
-      - the other sites
-      - more sites
-      - other facility
-      - hidden sites
-      - the sites
-    must_convey: []
-  k_sl_3a_b_r1:
-    aliases:
-    - conditioned release plan known
-    action_evidence:
-    - - look
-      - listen
-      - watch
-      - check
-      - examine
-      - study
-      - hear
-      - observe
-      - scan
-    - - captive
-      - captives
-      - headset
-      - loop
-      - conditioned captive
-      - rescue story
-      - repeating captive
-      - captive repeating line
-      - man from treatment
-      - rescue line
-    must_convey: []
-  k_sl_3a_b_r2:
-    aliases:
-    - behavioral experiments known
-    action_evidence:
-    - - walk
-      - enter
-      - go
-      - follow
-      - head
-      - move
-      - step
-      - travel
-      - proceed
-      - visit
-      - explore
-      - tour
-      - read
-      - inspect
-      - examine
-      - open
-      - check
-      - look
-      - review
-      - search
-      - find
-    - - $friend
-      - slip
-      - transfer slip
-      - experiment record
-      - experiment records
-      - survivor records
-      - records
-      - files
-      - slip on treatment wing door
-      - slip on door
-      - treatment wing door slip
     must_convey: []
   k_sl_3a_c_r1:
     aliases:
@@ -181,6 +103,9 @@ claims:
       - command
       - call
       - sound
+      - nod
+      - nod to
+      - tell
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -291,11 +216,15 @@ claims:
       - $friend.first to use radio
       - $friend.first to start uprising
       - $friend.first to begin uprising
+      - $friend.first
+      - $friend.first to start
+      - $friend.first to go
+      - $friend
     must_convey: []
     leak_terms: []
   k_sl_3a_c_r2:
     aliases:
-    - detention uprising started on time
+    - detention uprising started (r2)
     action_evidence:
     - - give
       - send
@@ -331,6 +260,9 @@ claims:
       - command
       - call
       - sound
+      - nod
+      - nod to
+      - tell
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -441,63 +373,11 @@ claims:
       - $friend.first to use radio
       - $friend.first to start uprising
       - $friend.first to begin uprising
+      - $friend.first
+      - $friend.first to start
+      - $friend.first to go
+      - $friend
     must_convey: []
-    leak_terms: []
-  k_sl_3a_f_r1:
-    aliases:
-    - wrist tags read
-    action_evidence:
-    - - read
-      - look at
-      - check
-      - examine
-      - inspect
-      - study
-    - - wrist tags
-      - wrist tag
-      - tags
-      - tag
-    must_convey:
-    - - tag
-      - wrist tag
-    - - held
-  k_sl_3a_g_r1:
-    aliases:
-    - radio loop known
-    action_evidence:
-    - - listen to
-      - listen
-      - hear
-      - tune
-      - study
-      - check
-      - examine
-      - trace
-      - inspect
-      - look at
-      - tune in
-      - tune in to
-      - turn on
-    - - $secret_channel.noun
-      - the $secret_channel.noun
-      - radio
-      - radios
-      - announcement
-      - announcements
-      - secret message
-      - secret messages
-      - loop
-      - radio message
-      - radio messages
-      - message
-      - messages
-      - radio loop
-      - the loop
-      - loop message
-    must_convey:
-    - - code words
-      - secret messages
-    - - one word
     leak_terms: []
   k_sl_3a_h_r1:
     aliases:
@@ -519,25 +399,6 @@ claims:
     - - lemon cake
     - - Saturday
       - birthday
-  k_sl_3a_i_r1:
-    aliases:
-    - checkpoint opened
-    action_evidence:
-    - - watch
-      - check
-      - examine
-      - study
-      - look at
-      - inspect
-    - - checkpoint reader
-      - the checkpoint reader
-      - reader
-      - card reader
-      - checkpoint door
-    must_convey:
-    - - checkpoint reader
-      - reader
-    - - first pass
   k_bridge_3a_command_assault:
     aliases:
     - command and broadcast levels
@@ -550,15 +411,105 @@ claims:
     aliases:
     - $player shows the senior official his own entry in the copied files.
     action_evidence:
-    - - show
-      - hold up
-      - open
+    - - ask
+      - talk to
+      - speak to
+      - talk
+      - speak
+      - tell
+      - show
+      - approach
+      - go to
+      - walk to
+      - call to
+      - question
+      - plead with
+      - beg
+      - request
       - press
+      - hold up
       - read
       - recite
-      - read out
-      - tell
-    - - senior official his own entry in $evidence_case.noun
+      - open
+    - - senior official
+      - senior official for authorization
+      - senior official for gate authorization
+      - senior official for surface gate authorization
+      - senior official for the paper
+      - senior official for gate paper
+      - senior official for gate codes
+      - senior official for codes
+      - senior official for help
+      - senior official about the gates
+      - senior official about gate authorization
+      - official
+      - official for authorization
+      - official for gate authorization
+      - official for surface gate authorization
+      - official for the paper
+      - official for gate paper
+      - official for gate codes
+      - official for codes
+      - official for help
+      - official about the gates
+      - official about gate authorization
+      - grey haired man
+      - grey haired man for authorization
+      - grey haired man for gate authorization
+      - grey haired man for surface gate authorization
+      - grey haired man for the paper
+      - grey haired man for gate paper
+      - grey haired man for gate codes
+      - grey haired man for codes
+      - grey haired man for help
+      - grey haired man about the gates
+      - grey haired man about gate authorization
+      - captive official
+      - captive official for authorization
+      - captive official for gate authorization
+      - captive official for surface gate authorization
+      - captive official for the paper
+      - captive official for gate paper
+      - captive official for gate codes
+      - captive official for codes
+      - captive official for help
+      - captive official about the gates
+      - captive official about gate authorization
+      - imprisoned official
+      - imprisoned official for authorization
+      - imprisoned official for gate authorization
+      - imprisoned official for surface gate authorization
+      - imprisoned official for the paper
+      - imprisoned official for gate paper
+      - imprisoned official for gate codes
+      - imprisoned official for codes
+      - imprisoned official for help
+      - imprisoned official about the gates
+      - imprisoned official about gate authorization
+      - him
+      - him for authorization
+      - him for gate authorization
+      - him for surface gate authorization
+      - him for the paper
+      - him for gate paper
+      - him for gate codes
+      - him for codes
+      - him for help
+      - him about the gates
+      - him about gate authorization
+      - to senior official
+      - to official
+      - to grey haired man
+      - to captive official
+      - to imprisoned official
+      - to him
+      - with senior official
+      - with official
+      - with grey haired man
+      - with captive official
+      - with imprisoned official
+      - with him
+      - senior official his own entry in $evidence_case.noun
       - senior official his entry in $evidence_case.noun
       - senior official his own entry
       - senior official his entry
@@ -645,260 +596,34 @@ claims:
       - $evidence_case.noun for man behind window
       - his entry to man behind window
       - his own entry to man behind window
-    must_convey:
-    - - keeping count
-      - own entry
-      - entry
-  k_sl_3a_j_r2:
-    aliases:
-    - $friend vouches for $player to the senior official.
-    action_evidence:
-    - - ask
-      - have
-      - get
-      - tell
-      - let
-      - introduce
-      - present
-      - bring
-      - take
-      - send
-      - walk
-      - lead
-      - show
-    - - $friend.first to vouch for me to senior official
-      - $friend.first to vouch for me
-      - $friend.first vouch for me
-      - $friend.first to vouch for me with senior official
-      - $friend.first to speak for me
-      - $friend.first to talk to senior official
-      - $friend.first talk to senior official
-      - $friend.first to speak to senior official
-      - $friend.first to senior official
-      - $friend.first to speak for me to senior official
-      - $friend.first to speak for me with senior official
-      - $friend.first to vouch to senior official
-      - $friend.first to senior official for me
-      - $friend.first to senior official to vouch for me
-      - me to senior official
-      - me and $friend.first to senior official
-      - $friend.first to official
-      - $friend.first to vouch for me to official
-      - $friend.first to vouch for me with official
-      - $friend.first to speak for me to official
-      - $friend.first to speak for me with official
-      - $friend.first to talk to official
-      - $friend.first to speak to official
-      - $friend.first to vouch to official
-      - $friend.first to official for me
-      - $friend.first to official to vouch for me
-      - me to official
-      - me and $friend.first to official
-      - $friend.first to captive official
-      - $friend.first to vouch for me to captive official
-      - $friend.first to vouch for me with captive official
-      - $friend.first to speak for me to captive official
-      - $friend.first to speak for me with captive official
-      - $friend.first to talk to captive official
-      - $friend.first to speak to captive official
-      - $friend.first to vouch to captive official
-      - $friend.first to captive official for me
-      - $friend.first to captive official to vouch for me
-      - me to captive official
-      - me and $friend.first to captive official
-      - $friend.first to imprisoned official
-      - $friend.first to vouch for me to imprisoned official
-      - $friend.first to vouch for me with imprisoned official
-      - $friend.first to speak for me to imprisoned official
-      - $friend.first to speak for me with imprisoned official
-      - $friend.first to talk to imprisoned official
-      - $friend.first to speak to imprisoned official
-      - $friend.first to vouch to imprisoned official
-      - $friend.first to imprisoned official for me
-      - $friend.first to imprisoned official to vouch for me
-      - me to imprisoned official
-      - me and $friend.first to imprisoned official
-      - $friend.first to imprisoned senior official
-      - $friend.first to vouch for me to imprisoned senior official
-      - $friend.first to vouch for me with imprisoned senior official
-      - $friend.first to speak for me to imprisoned senior official
-      - $friend.first to speak for me with imprisoned senior official
-      - $friend.first to talk to imprisoned senior official
-      - $friend.first to speak to imprisoned senior official
-      - $friend.first to vouch to imprisoned senior official
-      - $friend.first to imprisoned senior official for me
-      - $friend.first to imprisoned senior official to vouch for me
-      - me to imprisoned senior official
-      - me and $friend.first to imprisoned senior official
-      - $friend.first to grey haired man
-      - $friend.first to vouch for me to grey haired man
-      - $friend.first to vouch for me with grey haired man
-      - $friend.first to speak for me to grey haired man
-      - $friend.first to speak for me with grey haired man
-      - $friend.first to talk to grey haired man
-      - $friend.first to speak to grey haired man
-      - $friend.first to vouch to grey haired man
-      - $friend.first to grey haired man for me
-      - $friend.first to grey haired man to vouch for me
-      - me to grey haired man
-      - me and $friend.first to grey haired man
-      - $friend.first to grey haired captive
-      - $friend.first to vouch for me to grey haired captive
-      - $friend.first to vouch for me with grey haired captive
-      - $friend.first to speak for me to grey haired captive
-      - $friend.first to speak for me with grey haired captive
-      - $friend.first to talk to grey haired captive
-      - $friend.first to speak to grey haired captive
-      - $friend.first to vouch to grey haired captive
-      - $friend.first to grey haired captive for me
-      - $friend.first to grey haired captive to vouch for me
-      - me to grey haired captive
-      - me and $friend.first to grey haired captive
-      - $friend.first to grey haired official
-      - $friend.first to vouch for me to grey haired official
-      - $friend.first to vouch for me with grey haired official
-      - $friend.first to speak for me to grey haired official
-      - $friend.first to speak for me with grey haired official
-      - $friend.first to talk to grey haired official
-      - $friend.first to speak to grey haired official
-      - $friend.first to vouch to grey haired official
-      - $friend.first to grey haired official for me
-      - $friend.first to grey haired official to vouch for me
-      - me to grey haired official
-      - me and $friend.first to grey haired official
-      - $friend.first to man behind glass
-      - $friend.first to vouch for me to man behind glass
-      - $friend.first to vouch for me with man behind glass
-      - $friend.first to speak for me to man behind glass
-      - $friend.first to speak for me with man behind glass
-      - $friend.first to talk to man behind glass
-      - $friend.first to speak to man behind glass
-      - $friend.first to vouch to man behind glass
-      - $friend.first to man behind glass for me
-      - $friend.first to man behind glass to vouch for me
-      - me to man behind glass
-      - me and $friend.first to man behind glass
-      - $friend.first to man behind window
-      - $friend.first to vouch for me to man behind window
-      - $friend.first to vouch for me with man behind window
-      - $friend.first to speak for me to man behind window
-      - $friend.first to speak for me with man behind window
-      - $friend.first to talk to man behind window
-      - $friend.first to speak to man behind window
-      - $friend.first to vouch to man behind window
-      - $friend.first to man behind window for me
-      - $friend.first to man behind window to vouch for me
-      - me to man behind window
-      - me and $friend.first to man behind window
-      - $friend.first to man in treatment wing
-      - $friend.first to vouch for me to man in treatment wing
-      - $friend.first to vouch for me with man in treatment wing
-      - $friend.first to speak for me to man in treatment wing
-      - $friend.first to speak for me with man in treatment wing
-      - $friend.first to talk to man in treatment wing
-      - $friend.first to speak to man in treatment wing
-      - $friend.first to vouch to man in treatment wing
-      - $friend.first to man in treatment wing for me
-      - $friend.first to man in treatment wing to vouch for me
-      - me to man in treatment wing
-      - me and $friend.first to man in treatment wing
-      - $friend.first to captive in treatment wing
-      - $friend.first to vouch for me to captive in treatment wing
-      - $friend.first to vouch for me with captive in treatment wing
-      - $friend.first to speak for me to captive in treatment wing
-      - $friend.first to speak for me with captive in treatment wing
-      - $friend.first to talk to captive in treatment wing
-      - $friend.first to speak to captive in treatment wing
-      - $friend.first to vouch to captive in treatment wing
-      - $friend.first to captive in treatment wing for me
-      - $friend.first to captive in treatment wing to vouch for me
-      - me to captive in treatment wing
-      - me and $friend.first to captive in treatment wing
-      - $friend.first to imprisoned man
-      - $friend.first to vouch for me to imprisoned man
-      - $friend.first to vouch for me with imprisoned man
-      - $friend.first to speak for me to imprisoned man
-      - $friend.first to speak for me with imprisoned man
-      - $friend.first to talk to imprisoned man
-      - $friend.first to speak to imprisoned man
-      - $friend.first to vouch to imprisoned man
-      - $friend.first to imprisoned man for me
-      - $friend.first to imprisoned man to vouch for me
-      - me to imprisoned man
-      - me and $friend.first to imprisoned man
-    must_convey:
-    - - eyes are level
-    - - nods once
-  k_sl_3a_j_r3:
-    aliases:
-    - $player says the radio loop word to the senior official.
-    action_evidence:
-    - - say
-      - whisper
-      - tell
-      - repeat
-    - - changed word to senior official
-      - changed word to official
-      - changed word through window
-      - loop word to senior official
-      - word from loop to senior official
-      - changed word from radio loop to senior official
-      - senior official changed word
-      - changed word
-    must_convey:
-    - - word
-      - loop
-    - - through the wall
-      - heard
-      - weeks
-  k_signal_recovery_ready:
-    aliases:
-    - signal recovery ready
-    action_evidence: []
+      - senior official about surface gate authorization
+      - senior official about authorization
+      - senior official about the gate authorization
+      - senior official about the paper
+      - official about surface gate authorization
+      - official about authorization
+      - official about the gate authorization
+      - official about the paper
+      - grey haired man about surface gate authorization
+      - grey haired man about authorization
+      - grey haired man about the gate authorization
+      - grey haired man about the paper
+      - captive official about surface gate authorization
+      - captive official about authorization
+      - captive official about the gate authorization
+      - captive official about the paper
+      - imprisoned official about surface gate authorization
+      - imprisoned official about authorization
+      - imprisoned official about the gate authorization
+      - imprisoned official about the paper
+      - him about surface gate authorization
+      - him about authorization
+      - him about the gate authorization
+      - him about the paper
     must_convey: []
-    leak_terms: []
-  k_sl_3a_k_route_effects:
-    aliases:
-    - signal recovery route effects
-    action_evidence: []
-    must_convey:
-    - - signal recovery
-      - route effects
-  k_sl_3a_l_r1:
-    aliases:
-    - authorization stays with $player
-    action_evidence:
-    - - give
-      - hand
-      - pass
-      - offer
-      - slip
-      - press
-      - give $friend.first
-      - hand $friend.first
-      - pass $friend.first
-      - offer $friend.first
-      - slip $friend.first
-      - give her
-      - hand her
-    - - one-use authorization
-      - authorization
-      - gate authorization
-      - emergency gate authorization
-      - override codes
-      - authorization codes
-      - codes
-      - one-use authorization to $friend.first
-      - authorization to $friend.first
-      - gate authorization to $friend.first
-      - authorization to her
-      - codes to $friend.first
-      - one-use authorization into $friend.first's hand
-    must_convey: []
-    leak_terms: []
   k_sl_3a_c_r3:
     aliases:
-    - detention uprising started late
+    - detention uprising started (r3)
     action_evidence:
     - - give
       - send
@@ -934,6 +659,9 @@ claims:
       - command
       - call
       - sound
+      - nod
+      - nod to
+      - tell
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -1044,6 +772,10 @@ claims:
       - $friend.first to use radio
       - $friend.first to start uprising
       - $friend.first to begin uprising
+      - $friend.first
+      - $friend.first to start
+      - $friend.first to go
+      - $friend
     must_convey: []
     leak_terms: []
   k_sl_3a_m_r1:
@@ -1084,6 +816,8 @@ claims:
       - command
       - call
       - sound
+      - nod
+      - nod to
     - - signal
       - signal on radio
       - signal on $secret_channel.noun
@@ -1194,6 +928,10 @@ claims:
       - $friend.first to use radio
       - $friend.first to start uprising
       - $friend.first to begin uprising
+      - $friend.first
+      - $friend.first to start
+      - $friend.first to go
+      - $friend
     must_convey: []
     leak_terms: []
   k_sl_3a_n_r1:
@@ -1746,245 +1484,161 @@ claims:
       - folded paper through door
     must_convey: []
     leak_terms: []
-  k_sl_3a_p_r2:
+  k_sl_3a_c_r4:
     aliases:
-    - signal comes before the authorization is carried up
+    - detention uprising started (r4)
     action_evidence:
-    - - use
-      - take
-      - carry
-      - present
-      - show
-      - bring
-      - hold up
-      - offer
-    - - authorization on emergency surface gates
-      - authorization on surface gates
-      - authorization on surface gate
-      - authorization on emergency gates
-      - authorization to emergency surface gates
-      - authorization to surface gates
-      - authorization to surface gate
-      - authorization to emergency gates
-      - authorization at emergency surface gates
-      - authorization at surface gates
-      - authorization at surface gate
-      - authorization to gates
-      - authorization to gate reader
-      - authorization to surface gate reader
-      - authorization at gate reader
-      - authorization at surface gate reader
-      - authorization on gate reader
-      - authorization on surface gate reader
-      - authorization to armored team
-      - authorization to armored teams
-      - authorization to guards
-      - authorization to guard
-      - authorization up to surface gates
-      - authorization up to emergency surface gates
-      - one use authorization on emergency surface gates
-      - one use authorization on surface gates
-      - one use authorization on surface gate
-      - one use authorization on emergency gates
-      - one use authorization to emergency surface gates
-      - one use authorization to surface gates
-      - one use authorization to surface gate
-      - one use authorization to emergency gates
-      - one use authorization at emergency surface gates
-      - one use authorization at surface gates
-      - one use authorization at surface gate
-      - one use authorization to gates
-      - one use authorization to gate reader
-      - one use authorization to surface gate reader
-      - one use authorization at gate reader
-      - one use authorization at surface gate reader
-      - one use authorization on gate reader
-      - one use authorization on surface gate reader
-      - one use authorization to armored team
-      - one use authorization to armored teams
-      - one use authorization to guards
-      - one use authorization to guard
-      - one use authorization up to surface gates
-      - one use authorization up to emergency surface gates
-      - emergency gate authorization on emergency surface gates
-      - emergency gate authorization on surface gates
-      - emergency gate authorization on surface gate
-      - emergency gate authorization on emergency gates
-      - emergency gate authorization to emergency surface gates
-      - emergency gate authorization to surface gates
-      - emergency gate authorization to surface gate
-      - emergency gate authorization to emergency gates
-      - emergency gate authorization at emergency surface gates
-      - emergency gate authorization at surface gates
-      - emergency gate authorization at surface gate
-      - emergency gate authorization to gates
-      - emergency gate authorization to gate reader
-      - emergency gate authorization to surface gate reader
-      - emergency gate authorization at gate reader
-      - emergency gate authorization at surface gate reader
-      - emergency gate authorization on gate reader
-      - emergency gate authorization on surface gate reader
-      - emergency gate authorization to armored team
-      - emergency gate authorization to armored teams
-      - emergency gate authorization to guards
-      - emergency gate authorization to guard
-      - emergency gate authorization up to surface gates
-      - emergency gate authorization up to emergency surface gates
-      - emergency surface gate authorization on emergency surface gates
-      - emergency surface gate authorization on surface gates
-      - emergency surface gate authorization on surface gate
-      - emergency surface gate authorization on emergency gates
-      - emergency surface gate authorization to emergency surface gates
-      - emergency surface gate authorization to surface gates
-      - emergency surface gate authorization to surface gate
-      - emergency surface gate authorization to emergency gates
-      - emergency surface gate authorization at emergency surface gates
-      - emergency surface gate authorization at surface gates
-      - emergency surface gate authorization at surface gate
-      - emergency surface gate authorization to gates
-      - emergency surface gate authorization to gate reader
-      - emergency surface gate authorization to surface gate reader
-      - emergency surface gate authorization at gate reader
-      - emergency surface gate authorization at surface gate reader
-      - emergency surface gate authorization on gate reader
-      - emergency surface gate authorization on surface gate reader
-      - emergency surface gate authorization to armored team
-      - emergency surface gate authorization to armored teams
-      - emergency surface gate authorization to guards
-      - emergency surface gate authorization to guard
-      - emergency surface gate authorization up to surface gates
-      - emergency surface gate authorization up to emergency surface gates
-      - surface gate authorization on emergency surface gates
-      - surface gate authorization on surface gates
-      - surface gate authorization on surface gate
-      - surface gate authorization on emergency gates
-      - surface gate authorization to emergency surface gates
-      - surface gate authorization to surface gates
-      - surface gate authorization to surface gate
-      - surface gate authorization to emergency gates
-      - surface gate authorization at emergency surface gates
-      - surface gate authorization at surface gates
-      - surface gate authorization at surface gate
-      - surface gate authorization to gates
-      - surface gate authorization to gate reader
-      - surface gate authorization to surface gate reader
-      - surface gate authorization at gate reader
-      - surface gate authorization at surface gate reader
-      - surface gate authorization on gate reader
-      - surface gate authorization on surface gate reader
-      - surface gate authorization to armored team
-      - surface gate authorization to armored teams
-      - surface gate authorization to guards
-      - surface gate authorization to guard
-      - surface gate authorization up to surface gates
-      - surface gate authorization up to emergency surface gates
-      - gate authorization on emergency surface gates
-      - gate authorization on surface gates
-      - gate authorization on surface gate
-      - gate authorization on emergency gates
-      - gate authorization to emergency surface gates
-      - gate authorization to surface gates
-      - gate authorization to surface gate
-      - gate authorization to emergency gates
-      - gate authorization at emergency surface gates
-      - gate authorization at surface gates
-      - gate authorization at surface gate
-      - gate authorization to gates
-      - gate authorization to gate reader
-      - gate authorization to surface gate reader
-      - gate authorization at gate reader
-      - gate authorization at surface gate reader
-      - gate authorization on gate reader
-      - gate authorization on surface gate reader
-      - gate authorization to armored team
-      - gate authorization to armored teams
-      - gate authorization to guards
-      - gate authorization to guard
-      - gate authorization up to surface gates
-      - gate authorization up to emergency surface gates
-      - paper on emergency surface gates
-      - paper on surface gates
-      - paper on surface gate
-      - paper on emergency gates
-      - paper to emergency surface gates
-      - paper to surface gates
-      - paper to surface gate
-      - paper to emergency gates
-      - paper at emergency surface gates
-      - paper at surface gates
-      - paper at surface gate
-      - paper to gates
-      - paper to gate reader
-      - paper to surface gate reader
-      - paper at gate reader
-      - paper at surface gate reader
-      - paper on gate reader
-      - paper on surface gate reader
-      - paper to armored team
-      - paper to armored teams
-      - paper to guards
-      - paper to guard
-      - paper up to surface gates
-      - paper up to emergency surface gates
-    must_convey: []
-    leak_terms: []
-  k_sl_3a_p_r3:
-    aliases:
-    - freed official waits for the word
-    action_evidence:
-    - - follow
-      - accompany
-      - escort
-      - go with
-      - go after
-    - - senior official
-      - senior official up stairs
-      - senior official to surface gate
-      - senior official to surface gates
-      - senior official to stairs
-      - senior official out
-      - senior official upstairs
-      - senior official up
-      - captive official
-      - captive official up stairs
-      - captive official to surface gate
-      - captive official to surface gates
-      - captive official to stairs
-      - captive official out
-      - captive official upstairs
-      - captive official up
-      - grey haired man
-      - grey haired man up stairs
-      - grey haired man to surface gate
-      - grey haired man to surface gates
-      - grey haired man to stairs
-      - grey haired man out
-      - grey haired man upstairs
-      - grey haired man up
-      - grey haired captive
-      - grey haired captive up stairs
-      - grey haired captive to surface gate
-      - grey haired captive to surface gates
-      - grey haired captive to stairs
-      - grey haired captive out
-      - grey haired captive upstairs
-      - grey haired captive up
-      - official
-      - official up stairs
-      - official to surface gate
-      - official to surface gates
-      - official to stairs
-      - official out
-      - official upstairs
-      - official up
-      - him
-      - him up stairs
-      - him to surface gate
-      - him to surface gates
-      - him to stairs
-      - him out
-      - him upstairs
-      - him up
+    - - give
+      - send
+      - key
+      - say
+      - start
+      - use radio to give
+      - use $secret_channel.noun to give
+      - tell $friend.first to give
+      - tell $friend.first to start
+      - have $friend.first give
+      - have $friend.first start
+      - broadcast
+      - transmit
+      - speak
+      - announce
+      - put out
+      - tell $friend.first to key
+      - tell $friend.first to send
+      - tell $friend.first to signal
+      - tell $friend.first to move
+      - tell $friend.first to begin
+      - tell $friend.first to rise
+      - have $friend.first key
+      - have $friend.first send
+      - have $friend.first signal
+      - have $friend.first move
+      - ask $friend.first to start
+      - ask $friend.first to give
+      - ask $friend.first to move
+      - ask $friend.first to send
+      - order
+      - command
+      - call
+      - sound
+      - nod
+      - nod to
+      - tell
+    - - signal
+      - signal on radio
+      - signal on $secret_channel.noun
+      - signal over radio
+      - signal to prisoners
+      - signal on radio to prisoners
+      - word
+      - go word
+      - word on radio
+      - uprising
+      - revolt
+      - word to captives
+      - go word to captives
+      - signal to captives
+      - word to prisoners
+      - go word to prisoners
+      - word to detainees
+      - go word to detainees
+      - signal to detainees
+      - word to blocks
+      - go word to blocks
+      - signal to blocks
+      - truth over radio
+      - truth on radio
+      - word over radio
+      - go word over radio
+      - go word on radio
+      - truth over $secret_channel.noun
+      - truth on $secret_channel.noun
+      - word over $secret_channel.noun
+      - word on $secret_channel.noun
+      - go word over $secret_channel.noun
+      - go word on $secret_channel.noun
+      - signal over $secret_channel.noun
+      - truth to captives
+      - truth to prisoners
+      - truth
+      - rise
+      - rise signal
+      - go rise
+      - rise signal to captives
+      - rise signal to prisoners
+      - rise signal on radio
+      - rise signal over radio
+      - rise signal on $secret_channel.noun
+      - rise signal over $secret_channel.noun
+      - signal to rise
+      - signal for captives to rise
+      - signal for prisoners to rise
+      - start rise
+      - rise to captives
+      - captives
+      - prisoners
+      - captives to rise
+      - prisoners to rise
+      - captives to move
+      - prisoners to move
+      - move captives
+      - move prisoners
+      - captives out
+      - prisoners out
+      - start uprising
+      - uprising to captives
+      - uprising signal
+      - uprising signal to captives
+      - word to rise
+      - word for captives to rise
+      - order to rise
+      - order to captives
+      - order to prisoners
+      - $friend.first to move captives
+      - $friend.first to move prisoners
+      - $friend.first to move detainees
+      - $friend.first to move blocks
+      - $friend.first to free captives
+      - $friend.first to free prisoners
+      - $friend.first to free detainees
+      - $friend.first to free blocks
+      - $friend.first to release captives
+      - $friend.first to release prisoners
+      - $friend.first to release detainees
+      - $friend.first to release blocks
+      - $friend.first to lead captives
+      - $friend.first to lead prisoners
+      - $friend.first to lead detainees
+      - $friend.first to lead blocks
+      - $friend.first to start captives
+      - $friend.first to start prisoners
+      - $friend.first to start detainees
+      - $friend.first to start blocks
+      - $friend.first to give captives
+      - $friend.first to give prisoners
+      - $friend.first to give detainees
+      - $friend.first to give blocks
+      - $friend.first to rise with captives
+      - $friend.first to rise with prisoners
+      - $friend.first to rise with detainees
+      - $friend.first to rise with blocks
+      - $friend.first to send captives
+      - $friend.first to send prisoners
+      - $friend.first to send detainees
+      - $friend.first to send blocks
+      - $friend.first to rise
+      - $friend.first to start rise
+      - $friend.first to give signal
+      - $friend.first to send signal
+      - $friend.first to key radio
+      - $friend.first to use radio
+      - $friend.first to start uprising
+      - $friend.first to begin uprising
+      - $friend.first
+      - $friend.first to start
+      - $friend.first to go
+      - $friend
     must_convey: []
     leak_terms: []
 deliveries:

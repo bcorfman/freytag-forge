@@ -148,7 +148,6 @@ def test_derives_seeded_snapshot_entry_state(tmp_path: Path) -> None:
         "patrol_leaves_1a",
         "patrol_returns_1a",
         "player_steadies_1a",
-        "radio_offer_3a",
         "tech_found_hidden_2b",
         "watch_with_friend_3a",
     ]

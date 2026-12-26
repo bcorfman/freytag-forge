@@ -100,21 +100,10 @@ def test_1a_tea_line_waits_until_the_player_is_back_in_the_kitchen() -> None:
     assert "steam has stopped rising" in result.published
 
 
-def test_3a_runner_report_fires_after_michelle_is_reached_before_the_count() -> None:
-    state, engine = scene_engine(
-        PACKAGE, "3A", true_facts=("friend_reached", "behavioral_experiments_known"), turn_index=2
-    )
-    engine._activate_pacing()
-    seen = set(state.fired_event_ids)
-    for _ in range(4):
-        run_draft_line(state, "Wait.", FakeModel([{"kind": "draft", "piece": 1, "reply": IDLE}] * 3), earlier=[])
-    assert "runner_report_3a" in set(state.fired_event_ids) - seen
-
-
-def test_3a_removed_tag_hidden_beat_is_absent_after_the_tags_are_read() -> None:
-    state, engine = scene_engine(PACKAGE, "3A", true_facts=("wrist_tags_read",), turn_index=0)
+def test_3a_loop_word_line_fires_after_michelle_is_reached_before_the_count() -> None:
+    state, engine = scene_engine(PACKAGE, "3A", true_facts=("friend_reached",), turn_index=2)
     engine._activate_pacing()
     seen = set(state.fired_event_ids)
     for _ in range(3):
         run_draft_line(state, "Wait.", FakeModel([{"kind": "draft", "piece": 1, "reply": IDLE}] * 3), earlier=[])
-    assert "tag_hidden_3a" not in set(state.fired_event_ids) - seen
+    assert "loop_word_3a" in set(state.fired_event_ids) - seen

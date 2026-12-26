@@ -1,6 +1,6 @@
 """A player who only waits in 3A gets an authored line on every turn, in order, with no repeats.
 
-Run 3 staging: turns 2 to 7 of 3A printed only the model's generic "Kristin waits" prose.
+Run 3 staging: turns 2 to 7 of 3A printed only the model's generic "Kristin waits" prose. The clock is now T1 to T6.
 """
 
 from __future__ import annotations
@@ -22,20 +22,16 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 IDLE_PROSE = "Kristin waits."
 IDLE = reply(IDLE_PROSE, attempt={"about": [], "relocates": []})
 REACHED = ("friend_reached", "watch_with_friend")
-IDLE_ORDER = [
-    "official_window_3a",
-    "runner_report_3a",
+UNREACHED_ORDER = [
+    "friend_sees_player_3a",
+    "auto_reunion_3a",
     "loop_word_3a",
-    "lockdown_called_3a",
-    "theorist_eyes_reader_3a",
-    "trust_or_door_3a",
-    "lockdown_unwon_3a",
     "block_still_listening_3a",
-    "signal_window_3a",
-    "signal_nudge_3a",
+    "lockdown_unwon_3a",
     "signal_recovery_3a",
 ]
-PRE_SIGNAL_IDLE_ORDER = IDLE_ORDER[:7]
+REACHED_ORDER = UNREACHED_ORDER[2:]
+PRE_SIGNAL_IDLE_ORDER = UNREACHED_ORDER[:4]
 
 
 def _idle(true_facts, turn_index: int = 0, limit: int = 20):
@@ -55,33 +51,25 @@ def _idle(true_facts, turn_index: int = 0, limit: int = 20):
     return state, rows
 
 
-def test_an_idle_player_who_reached_michelle_gets_a_line_every_turn() -> None:
+def test_an_idle_player_who_reached_michelle_gets_the_clock_lines_in_order_and_leaves_by_turn_six() -> None:
     state, rows = _idle(REACHED)
-    by_turn = {turn: (events, text) for turn, events, text in rows}
-    for turn in range(2, 14):
-        if turn <= max(by_turn):
-            assert by_turn[turn][1], f"turn {turn} printed nothing authored"
     fired = [event for _, events, _ in rows for event in events]
-    assert [event for event in fired if event in IDLE_ORDER] == IDLE_ORDER
-    assert fired.index("lockdown_unwon_3a") > fired.index("trust_or_door_3a")
-    assert "block_still_listening_3a" in fired
+    assert [event for event in fired if event in UNREACHED_ORDER] == REACHED_ORDER
     texts = [text for _, _, text in rows if text]
     assert len(texts) == len(set(texts))
     assert all("$" not in text for text in texts)
-    assert state.current_scene_id != "3A" and state.turn_index <= 13
-    assert "The emergency-gate authorization will expire soon." not in " ".join(texts)
+    assert state.current_scene_id != "3A" and state.turn_index <= 6
 
 
-def test_an_idle_player_who_never_crosses_to_michelle_gets_a_line_every_turn() -> None:
+def test_an_idle_player_who_never_crosses_to_michelle_gets_a_line_every_turn_and_the_reunion_anyway() -> None:
     state, rows = _idle(())
     fired = [event for _, events, _ in rows for event in events]
-    assert "friend_sees_player_3a" in fired
-    assert "runner_report_3a" not in fired
-    assert all(text for turn, _, text in rows if turn >= 2)
-    assert state.current_scene_id != "3A" and state.turn_index <= 14
+    assert [event for event in fired if event in UNREACHED_ORDER] == UNREACHED_ORDER
+    assert all(text for turn, _, text in rows if turn >= 1)
+    assert state.current_scene_id != "3A" and state.turn_index <= 6
 
 
-@pytest.mark.parametrize("reach_turn", [2, 3, 4, 6, 9])
+@pytest.mark.parametrize("reach_turn", [1, 2, 3, 4])
 def test_one_timed_line_per_turn_wherever_the_player_reaches_michelle(reach_turn: int) -> None:
     state, engine = scene_engine(PACKAGE, "3A", turn_index=0)
     engine._activate_pacing()
@@ -103,7 +91,7 @@ def test_one_timed_line_per_turn_wherever_the_player_reaches_michelle(reach_turn
         assert extra.count("\n\n") == 0 or len(timed) <= 1
         if "lockdown_unwon_3a" in new or "lockdown_won_3a" in new:
             lockdown_turn = state.turn_index
-    assert lockdown_turn == 8
+    assert lockdown_turn == 5
 
 
 def test_no_idle_line_fires_after_the_signal_is_given() -> None:
@@ -117,21 +105,10 @@ def test_no_idle_line_fires_after_the_signal_is_given() -> None:
     assert not (set(state.fired_event_ids) - seen) & set(PRE_SIGNAL_IDLE_ORDER)
 
 
-def test_an_early_line_does_not_print_once_the_lockdown_is_spreading() -> None:
-    state, engine = scene_engine(PACKAGE, "3A", true_facts=(*REACHED, "detention_lockdown_spreading"), turn_index=7)
-    engine._activate_pacing()
-    seen = set(state.fired_event_ids)
-    for _ in range(4):
-        if state.current_scene_id != "3A":
-            break
-        run_draft_line(state, "Wait.", FakeModel([{"kind": "draft", "piece": 1, "reply": IDLE}] * 3), earlier=[])
-    assert not (set(state.fired_event_ids) - seen) & set(PRE_SIGNAL_IDLE_ORDER)
-
-
 def test_every_idle_line_is_clean_of_blocked_terms_and_variables() -> None:
     blocked = blocked_terms_for_scene(PACKAGE, "3A")
-    events = [event for event in PACKAGE.pacing.events if event.id in set(IDLE_ORDER)]
-    assert len(events) == len(IDLE_ORDER)
+    events = [event for event in PACKAGE.pacing.events if event.id in set(UNREACHED_ORDER)]
+    assert len(events) == len(UNREACHED_ORDER)
     for event in events:
         for realization in event.realizations:
             assert not any(term.lower() in realization.text.lower() for term in blocked), realization.text

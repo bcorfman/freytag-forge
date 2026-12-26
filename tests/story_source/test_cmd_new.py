@@ -224,18 +224,18 @@ def test_new_claim_leaves_a_scene_without_a_knowledge_order_alone(tmp_path: Path
     root = copy_source(tmp_path)
     scene_path = root / "scenes" / "3A.yaml"
     scene = load_document(scene_path)
-    reveal = next(item for item in scene["reveals"] if item["id"] == "sl_3a_f")
+    reveal = next(item for item in scene["reveals"] if item["id"] == "sl_3a_h")
     variant = reveal["variants"]["r1"]
     variant.pop("claim_id")
     variant.pop("text")
     scene_path.write_text(dumps_document(scene), encoding="utf-8")
     match_path = root / "scenes" / "3A.match.yaml"
     match = load_document(match_path)
-    match["claims"].pop("k_sl_3a_f_r1")
+    match["claims"].pop("k_sl_3a_h_r1")
     match_path.write_text(dumps_document(match), encoding="utf-8")
     monkeypatch.chdir(root)
 
-    assert main(["new", "claim", "3A", "sl_3a_f", "r1", "new_resolution_claim", "--says", "A new public fact."]) == 0
+    assert main(["new", "claim", "3A", "sl_3a_h", "r1", "new_resolution_claim", "--says", "A new public fact."]) == 0
 
     updated = load_document(root / "scenes" / "3A.yaml")
     assert "order" not in updated

@@ -71,7 +71,7 @@ def test_long_3a_wait_never_ends_in_request_too_large(monkeypatch) -> None:
 
 
 def test_shown_lines_drop_oldest_first(monkeypatch) -> None:
-    state, earlier = _idle_3a(9)
+    state, earlier = _idle_3a(5)
     record = earlier[0]
     # Keep both pieces in the latest command's records; earlier turns are not part of this request.
     earlier[:] = [
@@ -81,7 +81,7 @@ def test_shown_lines_drop_oldest_first(monkeypatch) -> None:
                 "text": story_text(f"beat:{event_id}.say[0].text", package=PACKAGE),
             }
         )
-        for index, event_id in enumerate(("official_window_3a", "loop_word_3a"), start=1)
+        for index, event_id in enumerate(("loop_word_3a", "block_still_listening_3a"), start=1)
     ]
     full = _payload(state, earlier)
     assert len(full["already_shown"]) >= 2
@@ -98,7 +98,7 @@ def test_shown_lines_drop_oldest_first(monkeypatch) -> None:
 
 
 def test_in_budget_request_is_unchanged() -> None:
-    state, earlier = _idle_3a(6)
+    state, earlier = _idle_3a(5)
     projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     untrimmed = draft_request._build_draft_payload(state, command="Wait.", projection=projection, earlier=earlier)
     assert len(json.dumps(untrimmed)) <= draft_request.REQUEST_LIMIT_BYTES

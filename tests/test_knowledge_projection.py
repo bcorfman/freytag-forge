@@ -10,7 +10,6 @@ from bench.core import advance_state_to_scene
 from storygame.runtime.contracts import FactOperation, NarrationSegment, ResolvedTurnProposal, StoryEventProposal
 from storygame.runtime.engine import SCENE_ENTRY_REQUEST, RuntimeEngine
 from storygame.runtime.facts import Fact
-from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
@@ -22,14 +21,6 @@ from storygame.story_package.models import Audience, KnowledgeDefinition
 from storygame.story_source.lookup import story_text
 from tests._legacy_package import legacy_package
 from tests.story_words import sw
-from tests.test_richer_3a import (
-    ARRIVED,
-    NEW_A_R1_STATEMENT,
-    NEW_A_R2_STATEMENT,
-    OLD_A_R1_STATEMENT,
-    OLD_A_R2_STATEMENT,
-    _engine,
-)
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -57,53 +48,6 @@ def _scene_state(scene_id: str) -> RuntimeState:
 
 def _assert_story_fact(state: RuntimeState, fact_id: str) -> None:
     state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
-
-
-def test_3a_reunited_statements_project_together_and_shrink_the_scene_prompt() -> None:
-    state, _engine_instance = _engine(true_facts=ARRIVED)
-    for knowledge_id in ("k_sl_3a_a_r1", "k_sl_3a_a_r2"):
-        state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject=knowledge_id, value="true"))
-    provider = ItemFactsProvider(
-        worker_url="https://worker.example/turn",
-        token="",
-        state=state,
-        item_facts={},
-        mode="single_call",
-        seed_from_package=True,
-        held_by=True,
-    )
-    provider.prepare_turn("Look around.")
-    prompt = provider.assemble_turn_prompt("Look around.")
-    scene = provider._section_user_prompt(prompt["context"]).split("SCENE:\n", 1)[1].split("\n\n", 1)[0]
-
-    assert NEW_A_R1_STATEMENT in scene
-    assert NEW_A_R2_STATEMENT in scene
-    assert OLD_A_R1_STATEMENT not in scene
-    assert OLD_A_R2_STATEMENT not in scene
-    old_scene = scene.replace(NEW_A_R1_STATEMENT, OLD_A_R1_STATEMENT).replace(NEW_A_R2_STATEMENT, OLD_A_R2_STATEMENT)
-    assert len(scene) < len(old_scene)
-
-    lines = (
-        provider._section_user_prompt(prompt["context"]).split("CONSTRAINTS:\n", 1)[1].split("\n\n", 1)[0].splitlines()
-    )
-    authored_lines = [
-        line
-        for line in lines
-        if "may say this aloud:" in line
-        and any(
-            text in line
-            for text in (
-                sw("I've been organizing everyone with secret announcements over our $secret_channel.plural."),
-                "Freeing this block doesn't mean much unless we expose the other sites too.",
-                sw(
-                    "Dr. $friend.last's been organizing everyone with secret announcements over the $secret_channel.plural."  # noqa: E501
-                ),
-                sw("Dr. $friend.last says freeing this block means little unless we expose the other sites."),
-            )
-        )
-    ]
-    assert len(authored_lines) == 4
-    assert all(NEW_A_R1_STATEMENT not in line and NEW_A_R2_STATEMENT not in line for line in authored_lines)
 
 
 def test_michelles_route_terms_no_longer_collide_with_ordinary_phone_talk() -> None:
