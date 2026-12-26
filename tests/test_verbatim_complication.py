@@ -26,8 +26,16 @@ def _state(scene_id: str = "3C", turn_index: int = 3, package=PACKAGE) -> Runtim
     )
 
 
+def _quiet(state: RuntimeState) -> RuntimeState:
+    """Spend the earlier 3C story beats so the water line is the only timed line due on turn 4."""
+    for fact_id in ("truth_no_longer_containable", "executive_captured"):
+        state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
+    state.fired_event_ids.add("evacuation_window_3c")
+    return state
+
+
 def test_verbatim_text_is_appended_and_committed_when_provider_ignores_it() -> None:
-    state = _state()
+    state = _quiet(_state())
     state.facts.assert_fact(Fact(predicate="evidence_gap_development_record", subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Keep moving."}]})
     realization = next(
@@ -38,8 +46,6 @@ def test_verbatim_text_is_appended_and_committed_when_provider_ignores_it() -> N
         if realization.verbatim
     )
 
-    engine.turn("Keep moving toward the stairs.")
-    engine.turn("Keep moving toward the stairs.")
     proposal = engine.turn("Keep moving toward the stairs.")
 
     assert proposal.segments[-1].text == realization.text
@@ -93,12 +99,10 @@ def test_collision_preserves_both_lines_in_schedule_order() -> None:
     package = PACKAGE.model_copy(
         update={"pacing": PACKAGE.pacing.model_copy(update={"events": (competing, *PACKAGE.pacing.events)})}
     )
-    state = _state(package=package)
+    state = _quiet(_state(package=package))
     state.facts.assert_fact(Fact(predicate="evidence_gap_development_record", subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Keep moving."}]})
 
-    engine.turn("Keep moving toward the stairs.")
-    engine.turn("Keep moving toward the stairs.")
     competing_proposal = engine.turn("Keep moving toward the stairs.")
 
     collapse = next(event for event in package.pacing.events if event.id == "collapse_3c")

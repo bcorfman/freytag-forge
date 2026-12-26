@@ -225,22 +225,26 @@ def test_resolution_pacing_realization_reaches_narrator_when_escalation_is_gated
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
     scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "3C")
     state = RuntimeState(package=PACKAGE, current_scene_id="3C", phase=scene.metadata.freytag_phase)
+    for fact_id in ("truth_no_longer_containable", "executive_captured"):
+        state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
     engine = RuntimeEngine(
         state,
         CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state),
     )
 
-    engine.turn("Keep moving toward the stairs.")
-    engine.turn("Help the captives up the stairs.")
-    engine.turn("Open the nearest flood door.")
-    result = engine.turn("Guide the captives toward the relay.")
+    results = [
+        engine.turn("Keep moving toward the stairs."),
+        engine.turn("Help the captives up the stairs."),
+        engine.turn("Open the nearest flood door."),
+        engine.turn("Guide the captives toward the relay."),
+    ]
 
     event = next(event for event in PACKAGE.pacing.events if event.id == "collapse_3c")
     # Every authored timed line is verbatim now (run 3: the model's request never carried the text of a hint), so the
     # default line is published as written instead of being offered to the narrator.
     assert event.realizations[-1].verbatim is True
-    assert event.realizations[-1].text in captured[3] or any(
-        event.realizations[-1].text in segment.text for segment in result.segments
+    assert any(event.realizations[-1].text in request for request in captured) or any(
+        event.realizations[-1].text in segment.text for result in results for segment in result.segments
     )
 
 

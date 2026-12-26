@@ -27,6 +27,15 @@ claims:
       - relay
       - plug
       - plug in
+      - send out
+      - connect
+      - put
+      - start broadcast with
+      - start broadcast of
+      - start broadcast
+      - put on air
+      - $antagonist.first with
+      - answer $antagonist.first with
     - - detention-site locations
       - detention site locations
       - captives' video
@@ -71,6 +80,111 @@ claims:
       - national broadcast controls
       - broadcast mast
       - mast
+      - $evidence_case.noun
+      - $evidence_case.noun into broadcast controls
+      - $evidence_case.noun into controls
+      - $evidence_case.noun into national broadcast controls
+      - $evidence_case.noun on air
+      - $evidence_case.noun on broadcast
+      - $evidence_case.noun on national channel
+      - $evidence_case.noun over air
+      - $evidence_case.noun over national channel
+      - $evidence_case.noun through broadcast controls
+      - $evidence_case.noun through controls
+      - $evidence_case.noun through national broadcast controls
+      - $evidence_case.noun to broadcast controls
+      - $evidence_case.noun to country
+      - $evidence_case.noun to independent network
+      - $evidence_case.noun to independent networks
+      - $evidence_case.noun to national broadcast controls
+      - $evidence_case.noun to networks
+      - case
+      - case into broadcast controls
+      - case into controls
+      - case into national broadcast controls
+      - case on air
+      - case on broadcast
+      - case on national channel
+      - case over air
+      - case over national channel
+      - case through broadcast controls
+      - case through controls
+      - case through national broadcast controls
+      - case to broadcast controls
+      - case to country
+      - case to independent network
+      - case to independent networks
+      - case to national broadcast controls
+      - case to networks
+      - evidence into broadcast controls
+      - evidence into controls
+      - evidence into national broadcast controls
+      - evidence on air
+      - evidence on broadcast
+      - evidence on national channel
+      - evidence over air
+      - evidence over national channel
+      - evidence package into broadcast controls
+      - evidence package into controls
+      - evidence package into national broadcast controls
+      - evidence package on air
+      - evidence package on broadcast
+      - evidence package on national channel
+      - evidence package over air
+      - evidence package over national channel
+      - evidence package through broadcast controls
+      - evidence package through controls
+      - evidence package through national broadcast controls
+      - evidence package to broadcast controls
+      - evidence package to country
+      - evidence package to independent network
+      - evidence package to independent networks
+      - evidence package to national broadcast controls
+      - evidence package to networks
+      - evidence through broadcast controls
+      - evidence through controls
+      - evidence through national broadcast controls
+      - evidence to broadcast controls
+      - evidence to country
+      - evidence to independent network
+      - evidence to independent networks
+      - evidence to national broadcast controls
+      - evidence to networks
+      - files into broadcast controls
+      - files into controls
+      - files into national broadcast controls
+      - files on air
+      - files on broadcast
+      - files on national channel
+      - files over air
+      - files over national channel
+      - files through broadcast controls
+      - files through controls
+      - files through national broadcast controls
+      - files to broadcast controls
+      - files to country
+      - files to independent network
+      - files to independent networks
+      - files to national broadcast controls
+      - files to networks
+      - records
+      - records into broadcast controls
+      - records into controls
+      - records into national broadcast controls
+      - records on air
+      - records on broadcast
+      - records on national channel
+      - records over air
+      - records over national channel
+      - records through broadcast controls
+      - records through controls
+      - records through national broadcast controls
+      - records to broadcast controls
+      - records to country
+      - records to independent network
+      - records to independent networks
+      - records to national broadcast controls
+      - records to networks
     must_convey: []
   k_sl_3c_a_r2:
     aliases:
@@ -168,6 +282,8 @@ claims:
       - his claim
       - $antagonist.first on air
       - him on air
+      - him on the air
+      - $antagonist.first on the air
     must_convey: []
   k_sl_3c_a_r3:
     aliases:
@@ -273,9 +389,7 @@ claims:
     - archive copies distributed
     - $executive.lower captured
     action_evidence:
-    - - ask
-      - talk to
-      - stop
+    - - stop
       - block
       - hold
       - grab
@@ -296,6 +410,21 @@ claims:
       - wrestle
       - wrestle away
       - follow
+      - keep
+      - protect
+      - pull
+      - pull away
+      - pull back
+      - take back
+      - snatch
+      - refuse
+      - push
+      - shove
+      - guard
+      - hold onto
+      - keep hold of
+      - stand between $executive.first and
+      - get between $executive.first and
     - - $evidence_case.noun
       - case
       - $executive's grip
@@ -306,6 +435,27 @@ claims:
       - her grip
       - her guards
       - guards
+      - case from $executive.first
+      - case back from $executive.first
+      - case away from $executive.first
+      - $evidence_case.noun from $executive.first
+      - $evidence_case.noun back from $executive.first
+      - $evidence_case.noun away from $executive.first
+      - it
+      - it from her
+      - it away from her
+      - it back from her
+      - her
+      - her back
+      - her away
+      - $executive.first
+      - $executive.first back
+      - $executive.first away
+      - the case from her
+      - case from her
+      - case away from her
+      - $evidence_case.noun from her
+      - $evidence_case.noun away from her
     must_convey: []
   k_sl_3c_b_r2:
     aliases:
@@ -337,6 +487,21 @@ claims:
       - push
       - turn
       - leave
+      - duplicate
+      - back up
+      - tell $friend.first to copy
+      - tell $friend.first to send
+      - tell $friend.first to upload
+      - tell $friend.first to share
+      - have $friend.first copy
+      - have $friend.first send
+      - let $friend.first copy
+      - ask $friend.first to copy
+      - ask $friend.first to send
+      - signal $friend.first to copy
+      - nod to $friend.first to copy
+      - tell $friend.first to publish
+      - tell $friend.first to distribute
     - - $executive's archive
       - her archive
       - portable archive
@@ -369,6 +534,21 @@ claims:
       - archive release
       - archive releases
       - copies of the archive
+      - $evidence_case.noun
+      - case
+      - it
+      - archive
+      - it to independent networks
+      - $evidence_case.noun to independent networks
+      - archive to independent networks
+      - case to independent networks
+      - it to networks
+      - case to networks
+      - $evidence_case.noun to networks
+      - archive to networks
+      - it for $friend.first
+      - $evidence_case.noun for $friend.first
+      - case for $friend.first
     must_convey: []
   k_evacuation_recovery_ready:
     aliases:
@@ -666,7 +846,28 @@ claims:
       - my codes
       - my gate codes
       - my override codes
-    - - $friend.first
+      - $friend.first
+      - $friend.nickname
+      - Dr. $friend.last
+      - her
+      - to $friend.first
+      - to $friend.nickname
+      - to Dr. $friend.last
+      - to her
+    - - gate authorization
+      - authorization
+      - authorization codes
+      - override codes
+      - emergency override codes
+      - gate codes
+      - codes
+      - surface-gate codes
+      - my gate authorization
+      - my authorization
+      - my codes
+      - my gate codes
+      - my override codes
+      - $friend.first
       - $friend.nickname
       - Dr. $friend.last
       - her

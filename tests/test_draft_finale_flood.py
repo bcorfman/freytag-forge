@@ -10,7 +10,7 @@ from storygame.story_package import load_story_package
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
 
-def test_the_flood_waits_until_the_fifteenth_turn() -> None:
+def test_the_flood_waits_until_the_seventh_turn() -> None:
     state = RuntimeState(package=PACKAGE, current_scene_id="3C", phase="resolution")
     state._assert_scene_entry_fact("3C")
     for fact_id in ("broadcast_started", "theorist_confession_available", "detention_locations_secured"):
@@ -20,7 +20,7 @@ def test_the_flood_waits_until_the_fifteenth_turn() -> None:
         lambda _player_input: {"segments": [{"kind": "narration", "text": "The broadcast continues."}]},
     )
 
-    for _ in range(14):
+    for _ in range(6):
         engine.turn("Inspect the broadcast chamber.")
 
     assert Fact(predicate="evacuation_complete", subject="story", value="true") not in state.facts.asserted

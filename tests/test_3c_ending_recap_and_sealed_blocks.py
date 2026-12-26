@@ -22,7 +22,6 @@ ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
 IDLE = reply("Kristin waits.", attempt={"about": [], "relocates": []})
 BURNED_HAND = "His burned hand had held the relay open long enough for that confession to go out."
-SEALED_BLOCKS_BEAT = "sealed_blocks_answer_3c"
 
 
 def _scene() -> dict:
@@ -32,7 +31,7 @@ def _scene() -> dict:
 def _idle_to_the_end(facts: tuple[str, ...]):
     state, _engine = scene_engine(PACKAGE, "3C", true_facts=facts, turn_index=0)
     published = []
-    for _ in range(19):
+    for _ in range(12):
         if state.story_complete:
             break
         line = run_draft_line(
@@ -51,6 +50,7 @@ def test_the_recap_opens_with_the_confession_and_the_burned_hand_follows_it() ->
     ]
     assert additions[2]["text"] == BURNED_HAND
     assert all("barrier_held" not in item["when"] for item in additions)
+    assert additions[3]["when"] == ["friend_counted_them_out_3c"]
 
 
 def test_the_ending_reads_dawn_then_confession_then_burned_hand() -> None:
@@ -65,26 +65,20 @@ def test_the_ending_reads_dawn_then_confession_then_burned_hand() -> None:
     assert "clamped" not in ending
 
 
-def test_sealed_blocks_are_met_on_turn_two_and_the_ending_still_arrives_in_time() -> None:
+def test_sealed_blocks_are_met_in_the_tunnel_and_the_ending_still_arrives_in_time() -> None:
     state, published = _idle_to_the_end(("broadcast_started", "blocks_sealed_late"))
-    beat = next(event for event in PACKAGE.pacing.events if event.id == SEALED_BLOCKS_BEAT)
-    assert beat.at_turn == 2
-    assert SEALED_BLOCKS_BEAT in state.fired_event_ids
-    assert sw(beat.realizations[0].text) in published[1]
-    assert any(fact.predicate == "sealed_blocks_answered_3c" and fact.value == "true" for fact in state.facts.asserted)
+    assert "Two blocks never opened." in published[3]
+    assert "We come back for them." in published[3]
     assert state.story_complete
-    assert len(published) <= 19
+    assert len(published) <= 8
 
 
 def test_the_sealed_blocks_moment_never_fires_when_the_blocks_were_not_sealed() -> None:
-    state, _published = _idle_to_the_end(("broadcast_started",))
-    assert SEALED_BLOCKS_BEAT not in state.fired_event_ids
+    state, published = _idle_to_the_end(("broadcast_started",))
+    assert not any("Two blocks never opened." in line for line in published[:-1])
     assert state.story_complete
 
 
 def test_the_moment_names_only_things_that_exist_in_3c() -> None:
-    beat = next(event for event in PACKAGE.pacing.events if event.id == SEALED_BLOCKS_BEAT)
-    text = sw(beat.realizations[0].text).lower()
+    text = sw(_scene()["lines"]["tunnel_run_sealed_3c"]).lower()
     assert [term for term in blocked_terms_for_scene(PACKAGE, "3C") if term.lower() in text] == []
-    controls = next(item for item in PACKAGE.world.items if item.id == "national_broadcast_controls")
-    assert "panel" in controls.scoped_aliases

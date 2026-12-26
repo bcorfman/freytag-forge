@@ -45,6 +45,14 @@ def _state(scene_id: str, *, turn_index: int = 0) -> RuntimeState:
     return state
 
 
+def _quiet(state: RuntimeState) -> RuntimeState:
+    """Spend the earlier 3C story beats so the water line is the only timed line due on turn 4."""
+    for fact_id in ("truth_no_longer_containable", "executive_captured"):
+        state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
+    state.fired_event_ids.add("evacuation_window_3c")
+    return state
+
+
 def _asserted(state: RuntimeState, fact_id: str) -> bool:
     return Fact(predicate=fact_id, subject="story", value="true") in state.facts.asserted
 
@@ -77,7 +85,7 @@ def test_forced_delivery_asserts_gap_when_narration_already_conveys_delivery(
 
 
 def test_spent_3c_events_do_not_repeat_their_payoff() -> None:
-    state = _state("3C", turn_index=3)
+    state = _quiet(_state("3C", turn_index=3))
     state.facts.assert_fact(Fact(predicate=GAPS[0], subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Keep moving."}]})
     engine._activate_pacing()
@@ -117,7 +125,7 @@ def test_3c_pacing_collision_holds_the_later_line_and_never_retries_it() -> None
     package = PACKAGE.model_copy(
         update={"pacing": PACKAGE.pacing.model_copy(update={"events": (competing, *PACKAGE.pacing.events)})}
     )
-    state = RuntimeState(package=package, current_scene_id="3C", phase="resolution", turn_index=3)
+    state = _quiet(RuntimeState(package=package, current_scene_id="3C", phase="resolution", turn_index=3))
     state.facts.assert_fact(Fact(predicate=GAPS[0], subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Keep moving."}]})
     engine._activate_pacing()
@@ -232,7 +240,7 @@ def test_earned_delivery_leaves_its_evidence_gap_unset(
 
 
 def _pacing_texts(gap_ids: tuple[str, ...]) -> tuple[str | None, str | None]:
-    state = _state("3C", turn_index=3)
+    state = _quiet(_state("3C", turn_index=3))
     state.fired_event_ids.update({"evacuation_window_3c", "evacuation_nudge_3c"})
     state.facts.assert_fact(Fact(predicate="evacuation_window_missed", subject="story", value="true"))
     for gap_id in gap_ids:
