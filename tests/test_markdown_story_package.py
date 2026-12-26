@@ -764,6 +764,7 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_2c_g_r1",
         "k_sl_2c_i_r1",
         "k_sl_2c_i_r2",
+        "k_sl_2c_j_r1",
     }
     actual = {item.id for item in package.knowledge.knowledge if item.delivery_text}
 

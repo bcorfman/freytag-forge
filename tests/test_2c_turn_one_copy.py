@@ -80,3 +80,24 @@ def test_reading_transfer_orders_does_not_offer_2c_d_r3_on_turn_one() -> None:
     matched = uniquely_matched_authored_handoff("Read the transfer orders.", projection.candidates)
 
     assert matched is None or matched.candidate.id != "k_sl_2c_d_r3"
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Demand Josephine from Diana Whitlock.",
+        "Demand Josephine from Diana.",
+        "Ask Diana where Josephine is.",
+        "Ask Diana about Josephine.",
+        "Tell Diana to release Josephine.",
+        "Press Diana for Josephine.",
+    ],
+)
+def test_asking_diana_for_josephine_matches_the_offer_exchange(command: str) -> None:
+    state, engine = _scene_2c_first_turn()
+
+    projection = engine.projector.project(state, PLAYER_AUDIENCE, command)
+    matched = uniquely_matched_authored_handoff(command, projection.candidates)
+
+    assert matched is not None
+    assert matched.candidate.id == "k_sl_2c_c_r1"
