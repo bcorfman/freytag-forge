@@ -110,3 +110,4 @@ Scene 3C, gate authorization (SL-3C-I): "Claire presses the gate authorization i
 Why: Josephine frees the prisoners because they trust her; Claire's part is the barrier and the case.
 Scene 3C, ending addition: "Josephine opened the surface gates with Claire's paper while Claire held the barrier, and she counted every one of them through out loud, so Claire would hear."
 Scene 3C, friend's call at turn 5: "Josephine's voice comes over Claire's radio, with water loud behind it. "Claire, barrier or gates. I need you now.""
+Scene 3C, collapse line (gap variant) reworded so it no longer names the system: "Water seeps under the outer doors. With Daniel's name scraped off the case, nothing in it says whose hands built any of this." (was "...who built JANUS.")

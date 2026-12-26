@@ -163,4 +163,4 @@ def test_the_collapse_line_points_at_what_the_player_saw_scraped_off() -> None:
     """Replay: the old line said she "left without a copy of the development record", which she never saw."""
     source = Path("data/stories/continuity-initiative/source/scenes/3C.yaml").read_text()
     assert "development record bearing" not in source
-    assert "nothing in it says who built" in source
+    assert "nothing in it says whose hands built any of this" in source
