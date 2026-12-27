@@ -1,6 +1,6 @@
 # Production cast: different character names on Railway production
 
-Status: approved 2026-12-27; building on `feat/production-cast`.
+Status: built 2026-12-27 on `feat/production-cast`; `STORY_CAST` not yet set on production.
 
 ## Goal
 

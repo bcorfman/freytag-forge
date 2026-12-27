@@ -597,6 +597,8 @@
     "tests/test_richer_3a.py": 0.85,
     "tests/test_3a_3c_polish.py": 0.42,
     "tests/test_batch4_phrasings.py": 0.16,
-    "tests/test_story_initials.py": 0.07
+    "tests/test_story_initials.py": 0.07,
+    "tests/test_story_cast.py": 6.53,
+    "tests/test_story_cast_playthrough.py": 14.99
   }
 }
