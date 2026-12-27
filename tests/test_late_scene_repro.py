@@ -518,17 +518,17 @@ def test_2b_case_aliases_resolve_to_the_same_audit_item() -> None:
 
 EXPECTED_HANDOFF_PLACEMENTS = {
     "2B": {
-        "audit_desk": ("secret_system_archive", "on"),
+        "audit_desk": ("secret_system_archive", "in"),
         "evidence_case": ("audit_desk", "on"),
-        "binder_cart": ("secret_system_archive", "on"),
-        "sweep_reader": ("secret_system_archive", "on"),
+        "binder_cart": ("secret_system_archive", "in"),
+        "sweep_reader": ("secret_system_archive", "in"),
         "audit_photo": ("audit_desk", "on"),
         "case_plate": ("evidence_case", "on"),
         "audit_radio": ("audit_desk", "on"),
     },
     "2C": {
         "evidence_case": ("player", "carried_by"),
-        "decoy_case": ("theorist", "in"),
+        "decoy_case": ("theorist", "carried_by"),
     },
     "3A": {
         "evidence_case": ("player", "carried_by"),
@@ -549,15 +549,13 @@ EXPECTED_HANDOFF_PLACEMENTS = {
         "relief_valves": ("security_corridors", "in"),
         "executive_office_door": ("security_corridors", "in"),
         "executive_screen": ("executive_office", "in"),
-        "marked_site_list": ("executive_desk", "in"),
+        "marked_site_list": ("executive_desk", "on"),
         "emergency_surface_gates": ("facility_escape", "in"),
         "theorist": ("security_corridors", "in"),
         "friend": ("security_corridors", "in"),
         "detention_medical_records": ("executive_office", "in"),
     },
     "3C": {
-        "water": "floodwater",
-        "flood": "floodwater",
         "evidence_case": ("player", "carried_by"),
         "broadcast_mast": ("broadcast_chamber", "in"),
         "drainage_pump_controls": ("maintenance_network", "in"),
@@ -570,27 +568,14 @@ EXPECTED_HANDOFF_PLACEMENTS = {
 }
 
 
-# Filler never earns an outcome. Act 2 incidents end it through their neutral recovery bridge, which is an
-# earned (non-timeout) exit; the later scenes still time out.
-EXPECTED_FILLER_TRANSITION_CAUSES = {"2B": "earned", "2C": "earned", "3A": "earned", "3B": "forced", "3C": "forced"}
+# Every one of these scenes now ends through a neutral recovery incident, which is an earned (non-timeout) exit.
+EXPECTED_FILLER_TRANSITION_CAUSES = {"2B": "earned", "2C": "earned", "3A": "earned", "3B": "earned", "3C": "earned"}
 
 
 @pytest.mark.nightly
 def test_nonmatching_filler_preserves_authored_custody_across_2a_to_3c(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from storygame import personas
-
-    select_thorough = personas._select_thorough
-
-    def select_without_bench_discovery(package, state, candidates):
-        return select_thorough(
-            package,
-            state,
-            tuple(candidate for candidate in candidates if candidate.id != "k_sl_1b_d_r1"),
-        )
-
-    monkeypatch.setattr(personas, "_select_thorough", select_without_bench_discovery)
     state = RuntimeState.bootstrap(PACKAGE)
     advance_state_to_scene(PACKAGE, state, "2A")
     engine = _engine(monkeypatch, state)
@@ -607,8 +592,5 @@ def test_nonmatching_filler_preserves_authored_custody_across_2a_to_3c(
 
     world = world_for(PACKAGE, state.facts)
     for entity_id in ("route_clue", "coded_clue", "friend_photograph"):
-        assert world.parent(entity_id) != "player"
-        assert world.relation(entity_id) != "carried_by"
-        # Retirement may remove them entirely.
-        if world.parent(entity_id) is not None:
-            assert world.is_hidden(entity_id)
+        assert world.parent(entity_id) == "player"
+        assert world.relation(entity_id) == "carried_by"

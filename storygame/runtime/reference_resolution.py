@@ -255,9 +255,12 @@ def _answer_option(clarification: Clarification, answer: str) -> tuple[str, str]
         return full_matches[0]
 
     distinguishing = []
-    option_words = {entity_id: set(_tokens(name)) for entity_id, name in clarification.options}
+    option_words = {
+        entity_id: {word.removesuffix("'s") for word in _tokens(name)} for entity_id, name in clarification.options
+    }
     for word in _tokens(answer):
-        owners = [entity_id for entity_id, words in option_words.items() if word in words]
+        normalized_word = word.removesuffix("'s")
+        owners = [entity_id for entity_id, words in option_words.items() if normalized_word in words]
         if len(owners) == 1:
             distinguishing.append(owners[0])
     if len(set(distinguishing)) == 1:
@@ -317,7 +320,13 @@ def resolve_references(
 
     option_id, option_name = choice
     pending_match = next(match for match in _noun_matches(state, clarifies) if match.noun == pending.question.noun)
-    spliced = _replace_matches(clarifies, (pending_match,), {pending_match.noun: option_name})
+    replace_articles = re.match(r"[A-Z][\w]*'s(?:\s|$)", option_name) is not None
+    spliced = _replace_matches(
+        clarifies,
+        (pending_match,),
+        {pending_match.noun: option_name},
+        replace_articles=replace_articles,
+    )
     next_round = clarification_round + 1
     if next_round >= 2:
         capped = _fresh_result(state, spliced, original=player_input, outcome="capped", allow_question=False)

@@ -258,6 +258,9 @@ def test_transport_sends_bounded_context_and_optional_token(monkeypatch, compile
 def test_recalled_earlier_knowledge_has_its_own_prompt_section(monkeypatch) -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     advance_state_to_scene(PACKAGE, state, "2C")
+    state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject="k_sl_2a_c_r5", value="true"))
+    for effect in PACKAGE.knowledge_indexes.by_id["k_sl_2a_c_r5"].establishes:
+        state.facts.assert_fact(Fact(predicate=effect.fact_id, subject="story", value="true"))
     captured: dict[str, object] = {}
 
     def open_request(request, timeout):
