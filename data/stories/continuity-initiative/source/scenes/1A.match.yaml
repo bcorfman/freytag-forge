@@ -306,12 +306,12 @@ claims:
       - bottom edge of
       - bottom of
     - - drawer
-      - CJD
+      - $player.initials
       - workstation
       - drawer's
       - desk drawer
       - workstation drawer
-      - CJD drawer
+      - $player.initials drawer
       - $friend's drawer
       - $friend's desk drawer
       - $friend's workstation drawer
@@ -319,12 +319,12 @@ claims:
       - drawer for something
       - drawer for card
       - drawer for it
-      - CJD workstation drawer
-      - CJD workstation
+      - $player.initials workstation drawer
+      - $player.initials workstation
       - drawer for white corner
       - workstation drawer for white corner
-      - CJD drawer for white corner
-      - CJD workstation drawer for white corner
+      - $player.initials drawer for white corner
+      - $player.initials workstation drawer for white corner
       - drawer for corner
       - workstation drawer for corner
       - drawer for white edge
@@ -338,8 +338,8 @@ claims:
       - hidden card
       - hidden $key_evidence.noun
     - - taped
-    - - beneath the CJD drawer
-      - under the CJD drawer
+    - - beneath the $player.initials drawer
+      - under the $player.initials drawer
       - beneath the drawer
     - - $friend
       - $friend's
@@ -398,12 +398,12 @@ claims:
       - bottom edge of
       - bottom of
     - - drawer
-      - CJD
+      - $player.initials
       - workstation
       - drawer's
       - desk drawer
       - workstation drawer
-      - CJD drawer
+      - $player.initials drawer
       - $friend's drawer
       - $friend's desk drawer
       - $friend's workstation drawer
@@ -411,12 +411,12 @@ claims:
       - drawer for something
       - drawer for card
       - drawer for it
-      - CJD workstation drawer
-      - CJD workstation
+      - $player.initials workstation drawer
+      - $player.initials workstation
       - drawer for white corner
       - workstation drawer for white corner
-      - CJD drawer for white corner
-      - CJD workstation drawer for white corner
+      - $player.initials drawer for white corner
+      - $player.initials workstation drawer for white corner
       - drawer for corner
       - workstation drawer for corner
       - drawer for white edge
@@ -430,8 +430,8 @@ claims:
       - hidden card
       - hidden $key_evidence.noun
     - - taped
-    - - beneath the CJD drawer
-      - under the CJD drawer
+    - - beneath the $player.initials drawer
+      - under the $player.initials drawer
       - beneath the drawer
     - - $friend
       - $friend's
@@ -484,7 +484,7 @@ claims:
       - run my fingers
     - - drawer
       - drawer's
-      - CJD
+      - $player.initials
       - initials
       - carved initials
       - carving
@@ -754,7 +754,7 @@ claims:
       - markings
     must_convey:
     - - three letters
-      - CJD
+      - $player.initials
     - - scratched
       - carved
       - cuts

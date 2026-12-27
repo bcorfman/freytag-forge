@@ -98,6 +98,22 @@ def _catalog_values(catalog: Mapping[str, Any]) -> dict[str, dict[str, str]]:
                 "last": last,
                 "nickname": str(record["nickname"]) if isinstance(record.get("nickname"), str) else "",
             }
+            initials = record.get("initials")
+            if isinstance(initials, str) and len(initials) in {2, 3}:
+                letters = list(initials)
+                values[str(identifier)].update(
+                    {
+                        "initials": initials,
+                        "initials_spaced": " ".join(letters),
+                        "initials_hyphen": "-".join(letters),
+                        "initials_and": " and ".join(letters)
+                        if len(letters) == 2
+                        else f"{', '.join(letters[:-1])}, and {letters[-1]}",
+                        "initials_commas": ", ".join(letters),
+                        "initials_dotted_spaced": ". ".join(letters),
+                        "initials_dotted": ".".join(letters),
+                    }
+                )
             aliases = record.get("aliases", ())
             aliases = list(aliases) if isinstance(aliases, (list, tuple)) else []
             for index, alias in enumerate(aliases):
@@ -157,7 +173,7 @@ def resolve_source_files(files: dict[str, object]) -> dict[str, object]:
         if isinstance(value, list):
             return [walk(child, path + (index,), local_values) for index, child in enumerate(value)]
         if isinstance(value, str):
-            if len(path) >= 3 and path[0] == "characters" and path[2] in {"name", "nickname"}:
+            if len(path) >= 3 and path[0] == "characters" and path[2] in {"name", "nickname", "initials"}:
                 return value
             return _resolve_string(value, local_values)
         return value

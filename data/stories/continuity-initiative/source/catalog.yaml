@@ -170,6 +170,7 @@ places:
 characters:
   player:
     name: Claire Donovan
+    initials: CJD
     aliases:
     - $player.first
     - $player.first $player.last
@@ -980,13 +981,13 @@ disclosure_guards:
     unlock_fact: key_evidence_recovered
   drawer_initials_guard:
     terms:
-    - CJD
-    - C J D
-    - C-J-D
-    - C, J, and D
-    - K, M, S
-    - K. M. S
-    - C.J.D
+    - $player.initials
+    - $player.initials_spaced
+    - $player.initials_hyphen
+    - $player.initials_and
+    - $player.initials_commas
+    - $player.initials_dotted_spaced
+    - $player.initials_dotted
     unlock_fact: drawer_initials_found
   back_door_evidence_guard:
     terms:

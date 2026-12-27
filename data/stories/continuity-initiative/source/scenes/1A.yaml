@@ -84,7 +84,7 @@ outline:
   - mug of tea on the workstation
   - reading glasses on the floor with the manuscript pages
   - wall calendar and lake photograph
-  prose: "$player sees the chair on its side, the manuscript pages strewn across the floor, crumpled a little but not torn, and the back door ajar through the doorway to the back hall. $friend's tablet and work bag are missing. The tea is still steaming when $player arrives. By the third turn it is only faintly warm. $friend's glasses are on the floor, unbroken, and her phone is still in the kitchen.\n\nA close look at the door, or a clear view from the house or side yard from turn four, lets $player put those clues together. The deadbolt is still thrown. The splinters point outward: someone broke the door from within. The rest of the room looks arranged. $player suspects that $friend did not leave on her own.\n\nBack in the kitchen, the calendar and lake photograph catch her eye if she hasn't already looked at them. Saturday is circled in $friend's handwriting: K, lemon cake. It is $player's birthday. A pear-shaped magnet holds the photograph of the two of them at a lake.\n\nThe fresh scratches beside the drawer handle remind $player how they left notes beneath desk drawers in college. A closer look gives her the letters CJD. The drawer contains the usual stapler, batteries, pens, and binder clips. When closed, it rides high enough to leave a gap below its lower edge."
+  prose: "$player sees the chair on its side, the manuscript pages strewn across the floor, crumpled a little but not torn, and the back door ajar through the doorway to the back hall. $friend's tablet and work bag are missing. The tea is still steaming when $player arrives. By the third turn it is only faintly warm. $friend's glasses are on the floor, unbroken, and her phone is still in the kitchen.\n\nA close look at the door, or a clear view from the house or side yard from turn four, lets $player put those clues together. The deadbolt is still thrown. The splinters point outward: someone broke the door from within. The rest of the room looks arranged. $player suspects that $friend did not leave on her own.\n\nBack in the kitchen, the calendar and lake photograph catch her eye if she hasn't already looked at them. Saturday is circled in $friend's handwriting: K, lemon cake. It is $player's birthday. A pear-shaped magnet holds the photograph of the two of them at a lake.\n\nThe fresh scratches beside the drawer handle remind $player how they left notes beneath desk drawers in college. A closer look gives her the letters $player.initials. The drawer contains the usual stapler, batteries, pens, and binder clips. When closed, it rides high enough to leave a gap below its lower edge."
 - id: 1A.2
   anchor: scene-1a2--friends-last-investigation
   title: $friend’s Last Investigation
@@ -973,9 +973,9 @@ reveals:
       earn_when: checks the call log on $friend's phone
 - id: sl_1a_e
   storylet_id: SL-1A-E
-  title: The CJD Mark
+  title: The $player.initials Mark
   guidance:
-    pressure_role: Let the CJD mark reward a careful search of $friend's workstation before the patrol closes in.
+    pressure_role: Let the $player.initials mark reward a careful search of $friend's workstation before the patrol closes in.
     window:
       earliest_turn: 1
       target_turn: 3
@@ -990,9 +990,9 @@ reveals:
   - 1A.1
   notes:
     available_when: "$lines.evidence_not_have_1a"
-    participants: "- $player.first $player.last\n- $friend's workstation drawer carved CJD\n- Hidden $key_evidence.noun"
-    dramatic_purpose: "- Let the CJD mark reward a careful search of $friend's workstation before the patrol closes in."
-    possible_realizations: "- $player searches beneath the CJD drawer, finds $friend's hidden $key_evidence.noun, and keeps it with her.\n- While a patrol officer is in the house, $player finds the card in plain sight of the officer, who challenges her."
+    participants: "- $player.first $player.last\n- $friend's workstation drawer carved $player.initials\n- Hidden $key_evidence.noun"
+    dramatic_purpose: "- Let the $player.initials mark reward a careful search of $friend's workstation before the patrol closes in."
+    possible_realizations: "- $player searches beneath the $player.initials drawer, finds $friend's hidden $key_evidence.noun, and keeps it with her.\n- While a patrol officer is in the house, $player finds the card in plain sight of the officer, who challenges her."
     effects: "- May set `key_evidence_recovered` when $player finds the card.\n- May set `card_challenged` and `player_marked_by_patrol` when an officer sees $player take the card.\n- The officer then demands the card (`officer_demanded_card`), and the departure line acknowledges the demand; custody remains the player's choice."
     completion: "- $player has $friend's $key_evidence.noun."
     abort: '- $player leaves scene 1A.'
@@ -1000,7 +1000,7 @@ reveals:
   variants:
     r1:
       realization_id: SL-1A-E-R1
-      intent: $player searches beneath the CJD drawer, finds $friend's hidden $key_evidence.noun, and keeps it with her.
+      intent: $player searches beneath the $player.initials drawer, finds $friend's hidden $key_evidence.noun, and keeps it with her.
       commits:
         key_evidence_recovered: true
       helps_exit:
@@ -1137,7 +1137,7 @@ reveals:
   - 1A.1
   notes:
     available_when: "$lines.evidence_not_have_1a"
-    participants: "- $player.first $player.last\n- $friend's workstation drawer carved CJD\n- Hidden $key_evidence.noun"
+    participants: "- $player.first $player.last\n- $friend's workstation drawer carved $player.initials\n- Hidden $key_evidence.noun"
     dramatic_purpose: "- Let opening the drawer show its contents without revealing the gap.\n- Let closing the opened drawer point $player toward the thin gap without recovering the $key_evidence.noun."
     possible_realizations: "- $player pulls or opens the drawer and sees a stapler, spare batteries, pens, and binder clips.\n- $player examines the carved initials after the gap has been found and repeats what she sees beneath the drawer.\n- $player closes the opened drawer and finds the thin gap beneath its lower edge."
     effects: "- Opening the drawer sets `drawer_opened`.\n- Closing the opened drawer sets `drawer_gap_pointed_out`.\n- Does not recover the $key_evidence.noun."
@@ -1184,7 +1184,7 @@ reveals:
       repeatable: false
       when:
         key_evidence_recovered: false
-      text: 'The drawer slides out. Everything in it is arranged the way $friend always keeps it: the pens lined up side by side, the binder clips gathered in one corner, the spare batteries in a tidy row, the stapler squared to the front edge. Nothing in it has been touched. Beside the handle, three letters are scratched small enough to miss: CJD. The cuts are pale and new. They are $player''s initials, and $player did not make them.'
+      text: 'The drawer slides out. Everything in it is arranged the way $friend always keeps it: the pens lined up side by side, the binder clips gathered in one corner, the spare batteries in a tidy row, the stapler squared to the front edge. Nothing in it has been touched. Beside the handle, three letters are scratched small enough to miss: $player.initials. The cuts are pale and new. They are $player''s initials, and $player did not make them.'
       earn_when: pulls or opens the drawer
       text_when:
       - when:
@@ -1646,7 +1646,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_m_r1
-      says: The fresh letters beside the drawer handle read CJD, $player's initials.
+      says: The fresh letters beside the drawer handle read $player.initials, $player's initials.
       entities:
       - player
       - drawer_markings
@@ -1662,7 +1662,7 @@ reveals:
         player_visible: true
       voiceable: false
       repeatable: false
-      text: "Three letters are scratched beside the handle, small enough to miss: CJD. The cuts are pale and new. They are $player's initials, and $player did not make them."
+      text: "Three letters are scratched beside the handle, small enough to miss: $player.initials. The cuts are pale and new. They are $player's initials, and $player did not make them."
       earn_when: looks closely at the workstation, the drawer handle, or the drawer markings
       when:
         drawer_gap_pointed_out: false

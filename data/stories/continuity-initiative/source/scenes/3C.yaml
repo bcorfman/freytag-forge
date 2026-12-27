@@ -211,7 +211,7 @@ facts:
     purpose: $friend has asked $player over the radio to choose between the pumps and the lower levels before the surge decides.
   barrier_out_of_reach_noted_3c:
     purpose: The broadcast chamber is too far from the pumps and the barrier for $player to work them, and the game has said so.
-  claire_answered_on_air_3c:
+  player_answered_on_air_3c:
     purpose: $player answered $antagonist.first on air with her own photograph.
   gates_not_yet_told_3c:
     purpose: The scene has already shown $friend.first telling $player the surface gates wait until the water is handled.
@@ -463,7 +463,7 @@ reveals:
       commits:
         truth_no_longer_containable: true
         national_facility_locations_broadcast: true
-        claire_answered_on_air_3c: true
+        player_answered_on_air_3c: true
       helps_exit: []
       claim_id: k_sl_3c_a_r2
       says: When $antagonist.first calls them terrorists, $player answers him on air, and $friend's live revolts make the truth impossible to contain.
@@ -492,7 +492,7 @@ reveals:
       realization_id: SL-3C-A-R3
       intent: $player answers $antagonist.first on air with her own photograph from the $evidence_case.noun.
       commits:
-        claire_answered_on_air_3c: true
+        player_answered_on_air_3c: true
       helps_exit: []
       claim_id: k_sl_3c_a_r3
       says: $player answers $antagonist.first on air with her own photograph from the $evidence_case.noun.
