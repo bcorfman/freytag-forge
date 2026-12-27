@@ -34,7 +34,7 @@ ALLOWED = {
     ("3B", "swap_site_list_lost_3b"),
     # Preston's call is the escalation, not a recovery: its say variants hand over the site list only while
     # `detention_locations_secured` is false, so an earned bargain is never narrated a second time.
-    ("3B", "preston_speaks_3b"),
+    ("3B", "antagonist_speaks_3b"),
 }
 
 

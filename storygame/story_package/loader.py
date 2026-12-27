@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from copy import deepcopy
 from functools import cache
 from pathlib import Path
@@ -1650,7 +1651,7 @@ def _source_scene_ids(root: Path) -> set[str] | None:
     return set(scenes)
 
 
-def _load_story_package_uncached(root: Path) -> StoryPackage:
+def _load_story_package_uncached(root: Path, cast: Mapping[str, Mapping[str, str]] | None = None) -> StoryPackage:
     """Dispatch a package to its compiled or legacy source without caching."""
 
     ownership = _read_ownership(root)
@@ -1674,7 +1675,7 @@ def _load_story_package_uncached(root: Path) -> StoryPackage:
                     )
             from storygame.story_source.compiler import compile_source_tree
 
-            return compile_source_tree(root / "source")
+            return compile_source_tree(root / "source", cast=cast)
     return _load_legacy_story_package_uncached(root)
 
 
@@ -1913,7 +1914,13 @@ def _story_package_fingerprint(root: Path) -> str:
     return digest.hexdigest()
 
 
-def _load_cached_story_package(root: Path, uncached: Callable[[Path], StoryPackage], *, namespace: str) -> StoryPackage:
+def _load_cached_story_package(
+    root: Path,
+    uncached: Callable[[Path, Mapping[str, Mapping[str, str]] | None], StoryPackage],
+    *,
+    namespace: str,
+    cast: Mapping[str, Mapping[str, str]] | None = None,
+) -> StoryPackage:
     """Load one package through the shared fingerprint cache."""
 
     resolved_root = root.resolve()
@@ -1923,11 +1930,12 @@ def _load_cached_story_package(root: Path, uncached: Callable[[Path], StoryPacka
         fingerprint = _story_package_fingerprint(resolved_root)
     except OSError:
         return uncached(root)
-    key = (resolved_root, f"{namespace}:{fingerprint}")
+    cast_key = json.dumps(cast, sort_keys=True, separators=(",", ":")) if cast is not None else ""
+    key = (resolved_root, f"{namespace}:{fingerprint}:{cast_key}")
     cached = _STORY_PACKAGE_CACHE.get(key)
     if cached is not None:
         return cached
-    package = uncached(root)
+    package = uncached(root, cast)
     # The cache is safe because packages are frozen.
     if len(_STORY_PACKAGE_CACHE) >= 32:
         oldest_key = next(iter(_STORY_PACKAGE_CACHE))
@@ -1936,13 +1944,15 @@ def _load_cached_story_package(root: Path, uncached: Callable[[Path], StoryPacka
     return package
 
 
-def load_story_package(root: Path) -> StoryPackage:
+def load_story_package(root: Path, cast: Mapping[str, Mapping[str, str]] | None = None) -> StoryPackage:
     """Load one package directory, dispatching compiled ownership when declared."""
 
-    return _load_cached_story_package(root, _load_story_package_uncached, namespace="dispatch")
+    return _load_cached_story_package(root, _load_story_package_uncached, namespace="dispatch", cast=cast)
 
 
 def load_legacy_story_package(root: Path) -> StoryPackage:
     """Load only the legacy files in one package directory."""
 
-    return _load_cached_story_package(root, _load_legacy_story_package_uncached, namespace="legacy")
+    return _load_cached_story_package(
+        root, lambda path, _cast: _load_legacy_story_package_uncached(path), namespace="legacy"
+    )

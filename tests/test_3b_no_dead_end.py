@@ -173,7 +173,7 @@ def test_3b_pacing_and_ladder_beats_have_the_new_turn_contract() -> None:
         "runners_draw_fire_3b": 2,
         "office_auto_3b": 2,
         "swap_site_list_lost_3b": 2,
-        "preston_speaks_3b": 3,
+        "antagonist_speaks_3b": 3,
         "theorist_goes_3b": 5,
     }
     beats = scene.get("beats", []) or []
@@ -189,7 +189,7 @@ def test_3b_ladder_beats_guard_costs_and_set_their_route_facts() -> None:
     scene = _source_scene("3B")
     login = _beat(scene, "theorist_login_used_3b")
     office = _beat(scene, "office_auto_3b")
-    preston = _beat(scene, "preston_speaks_3b")
+    preston = _beat(scene, "antagonist_speaks_3b")
     goes = _beat(scene, "theorist_goes_3b")
 
     assert all(beat is not None for beat in (login, office, preston, goes))

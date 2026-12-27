@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from io import StringIO
 from pathlib import Path
@@ -122,7 +123,9 @@ def _syntax_diagnostic(file: str, error: Exception) -> Diagnostic:
     )
 
 
-def read_source_tree(root: Path) -> tuple[SourceTree, list[Diagnostic]]:
+def read_source_tree(
+    root: Path, cast: Mapping[str, Mapping[str, str]] | None = None
+) -> tuple[SourceTree, list[Diagnostic]]:
     """Read all YAML files below ``root`` and return parsed data plus reader diagnostics."""
 
     files: dict[str, object] = {}
@@ -163,6 +166,21 @@ def read_source_tree(root: Path) -> tuple[SourceTree, list[Diagnostic]]:
         finally:
             if loader is not None:
                 loader.dispose()
+    if cast is not None:
+        from .cast import apply_story_cast
+
+        catalog = files.get("catalog.yaml")
+        if isinstance(catalog, Mapping):
+            try:
+                from .cast import StoryCastError
+
+                overridden = apply_story_cast(catalog, cast, root)
+                files["catalog.yaml"] = overridden
+                raw_files["catalog.yaml"] = overridden
+            except StoryCastError:
+                raise
+            except Exception as error:
+                diagnostics.append(_syntax_diagnostic("catalog.yaml", error))
     try:
         from .variables import resolve_source_files
 
