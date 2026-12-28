@@ -37,13 +37,19 @@ def test_answers_match_full_name_distinguishing_word_and_ordinal() -> None:
     state = _state("2B")
     command = "Read the photo."
 
+    clarification = resolve_references(state, command).question
+    assert clarification is not None
     full_name = resolve_references(state, "pinned photo", clarifies=command)
     distinguishing = resolve_references(state, sw("$friend.first"), clarifies=command)
     ordinal = resolve_references(state, "second", clarifies=command)
+    expected_ordinal_command = {
+        "pinned photo": "Read the pinned photo.",
+        sw("$friend.first's photograph"): sw("Read $friend.first's photograph."),
+    }[clarification.options[1][1]]
 
     assert full_name.command == "Read the pinned photo."
     assert distinguishing.command == sw("Read $friend.first's photograph.")
-    assert ordinal.command == "Read the pinned photo."
+    assert ordinal.command == expected_ordinal_command
     assert all(result.outcome == "answered" for result in (full_name, distinguishing, ordinal))
 
 
