@@ -1,10 +1,10 @@
 schema: 1
 scene: 1A
-title: Josephine’s Disappearance
+title: Laura’s Disappearance
 location: friend_home
-objective: Find evidence of Josephine's disappearance
+objective: Find evidence of Laura's disappearance
 freytag_phase: exposition
-situation: The rest of the house is quiet and empty; Josephine is not in it.
+situation: The rest of the house is quiet and empty; Laura is not in it.
 pressure: The patrol that arrives later is a second pass for one item their inventory lists as "removable media, not recovered."
 turns: {min: 13, nudge: 14, handoff: 15}
 scripted_opening: true
@@ -13,108 +13,108 @@ items: [memory_card, friend_phone, player_laptop, friend_drawer, workstation_cha
 setting:
   - Sirens carry from the next street.
   - A dog barks behind the empty house next door.
-  - The rest of the house is quiet. Josephine is not in it.
-entry: "Josephine's text came in a little after 4:00am, lost among the emergency alerts while Claire finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed. Claire ran for her truck and drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain. Was she hurt? Taken? Gone? Not knowing was the worst of it. She found the back door forced and let herself into the kitchen.\n\nThe kitchen was wrong at a glance. Josephine's chair lay tipped over at her workstation across the room, and her tablet and work bag were nowhere in sight. A mug sat on the workstation beside a stack of manuscript pages. The calendar and the lake photograph hung by the refrigerator, where they always had. Claire was too frantic to read any of it yet. She called Josephine's name.\n\n"
+  - The rest of the house is quiet. Laura is not in it.
+entry: "Laura's text came in a little after 4:00am, lost among the emergency alerts while Dana finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed. Dana ran for her truck and drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain. Was she hurt? Taken? Gone? Not knowing was the worst of it. She found the back door forced and let herself into the kitchen.\n\nThe kitchen was wrong at a glance. Laura's chair lay tipped over at her workstation across the room, and her tablet and work bag were nowhere in sight. A mug sat on the workstation beside a stack of manuscript pages. The calendar and the lake photograph hung by the refrigerator, where they always had. Dana was too frantic to read any of it yet. She called Laura's name.\n\n"
 entry_claims:
   - claim_id: k_scene_1a_entry
-    says: Josephine is missing.
+    says: Laura is missing.
     entities: [player, friend, friend_phone]
     audience: public
 brief: |
-  **Setting:** Josephine’s house
+  **Setting:** Laura’s house
 
   **Characters:**
 
-  * Claire Donovan
-  * Dr. Josephine Castillo
+  * Dana Whitfield
+  * Dr. Laura Benton
 
-  **Plot:** Claire arrives at Josephine's house shortly after the mass disappearance and discovers that Josephine is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.
+  **Plot:** Dana arrives at Laura's house shortly after the mass disappearance and discovers that Laura is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.
 
-  **Hidden canon:** Josephine hid a memory card for Claire, taped beneath the drawer in Josephine's workstation. It stays hidden until Claire finds it.
+  **Hidden canon:** Laura hid a memory card for Dana, taped beneath the drawer in Laura's workstation. It stays hidden until Dana finds it.
 
-  **Established timeline:** Around midnight, once she knew she was being watched, Josephine carved Claire's initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted Claire ("Come to the house. Don't call.") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as "removable media, not recovered."
+  **Established timeline:** Around midnight, once she knew she was being watched, Laura carved Dana's initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted Dana ("Come to the house. Don't call.") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as "removable media, not recovered."
 outline:
   - id: 1A.1
     anchor: scene-1a1--friend-is-gone
-    title: Josephine Is Gone
-    details: [missing tablet and work bag, splintered back door frame and thrown deadbolt, lukewarm mug of tea, folded reading glasses on manuscript pages, wall calendar and lake photograph, CJD initials carved in drawer]
+    title: Laura Is Gone
+    details: [missing tablet and work bag, splintered back door frame and thrown deadbolt, lukewarm mug of tea, folded reading glasses on manuscript pages, wall calendar and lake photograph, DQW initials carved in drawer]
     prose: |
-      Claire reaches Josephine's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Claire takes in the room at a glance on arrival but is too frantic to read it yet. A few turns in, once she steadies herself, she reads the back door properly. Josephine is missing, but the house does not read as a burglary. It reads as a person's last hour:
+      Dana reaches Laura's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Dana takes in the room at a glance on arrival but is too frantic to read it yet. A few turns in, once she steadies herself, she reads the back door properly. Laura is missing, but the house does not read as a burglary. It reads as a person's last hour:
 
-      * Josephine's tablet and work bag are missing and not in their normal spots.
-      * The chair at Josie's workstation has been overturned.
-      * A mug of tea sits on the workstation with the bag still in it, faintly warm. Josephine made it near the end.
+      * Laura's tablet and work bag are missing and not in their normal spots.
+      * The chair at Lolly's workstation has been overturned.
+      * A mug of tea sits on the workstation with the bag still in it, faintly warm. Laura made it near the end.
       * Her reading glasses lie folded on a stack of manuscript pages marked in red pen. She never goes anywhere without them.
-      * The wall calendar has Saturday circled in her handwriting: *K — lemon cake.* It is Claire's birthday.
+      * The wall calendar has Saturday circled in her handwriting: *K — lemon cake.* It is Dana's birthday.
       * On the refrigerator, held by a pear-shaped magnet, a photograph of the two of them at a lake.
       * The back door shows signs of forced entry, but the splinters around the frame point outward, away from the house. It was broken from inside. The deadbolt is still thrown. The house is otherwise undisturbed, not burglarized.
 
-      The rest of the house is quiet and empty; Josephine is not in it.
+      The rest of the house is quiet and empty; Laura is not in it.
 
-      Claire knows Josephine would not leave her kitchen like this.
+      Dana knows Laura would not leave her kitchen like this.
 
-      Claire notices the drawer on Josephine's workstation has Claire's initials 'CJD' newly carved into it, making it worth looking at more closely. Claire did not carve them. In college they hid notes beneath desk drawers, and Josephine has always known where Claire would look.
+      Dana notices the drawer on Laura's workstation has Dana's initials 'DQW' newly carved into it, making it worth looking at more closely. Dana did not carve them. In college they hid notes beneath desk drawers, and Laura has always known where Dana would look.
 
-      When Claire opens the drawer, it slides out to reveal a stapler, spare batteries, pens, and binder clips. When she closes it again, it rides high in its frame, leaving a thin gap beneath its lower edge wide enough for Claire's fingers.
+      When Dana opens the drawer, it slides out to reveal a stapler, spare batteries, pens, and binder clips. When she closes it again, it rides high in its frame, leaving a thin gap beneath its lower edge wide enough for Dana's fingers.
 facts:
   friend_abduction_suspicion:
-    purpose: Claire has enough signs of forced entry and missing work materials to reasonably suspect Josephine might have been abducted.
+    purpose: Dana has enough signs of forced entry and missing work materials to reasonably suspect Laura might have been abducted.
   patrol_on_scene:
-    purpose: A federal emergency patrol has arrived at Josephine's house.
+    purpose: A federal emergency patrol has arrived at Laura's house.
     on_assert:
       - {move: patrol_officer, parent: outside_house, text: by the front door}
   patrol_in_house:
-    purpose: A patrol officer is inside Josephine's house.
+    purpose: A patrol officer is inside Laura's house.
     on_assert:
-      - {move: patrol_officer, parent: kitchen, text: at Josephine's workstation}
+      - {move: patrol_officer, parent: kitchen, text: at Laura's workstation}
   officer_demanded_card:
-    purpose: The officer has demanded the card from Claire.
+    purpose: The officer has demanded the card from Dana.
   drawer_gap_pointed_out:
-    purpose: Claire has been pointed toward the thin gap beneath Josephine’s workstation drawer.
+    purpose: Dana has been pointed toward the thin gap beneath Laura’s workstation drawer.
   patrol_departed:
-    purpose: The federal emergency patrol has left Josephine's house.
+    purpose: The federal emergency patrol has left Laura's house.
     on_assert:
       - {move: patrol_officer, parent: patrol_staging}
   patrol_return_pressure:
-    purpose: Observable signs indicate the federal patrol is likely to return or intensify scrutiny at Claire and Josephine’s home.
+    purpose: Observable signs indicate the federal patrol is likely to return or intensify scrutiny at Dana and Laura’s home.
   memory_card_recovered:
-    purpose: Claire has recovered Josephine’s memory card.
+    purpose: Dana has recovered Laura’s memory card.
     on_assert:
-      - {move: memory_card, parent: player, text: with Claire}
+      - {move: memory_card, parent: player, text: with Dana}
       - {reveal: memory_card}
   card_challenged:
-    purpose: A patrol officer saw Claire take Josephine's memory card and challenged her.
+    purpose: A patrol officer saw Dana take Laura's memory card and challenged her.
   player_marked_by_patrol:
-    purpose: The patrol has Claire marked as someone to watch.
+    purpose: The patrol has Dana marked as someone to watch.
   friend_lead_actionable:
-    purpose: Claire has a concrete, credible lead from Josephine’s research that can be followed away from the house.
+    purpose: Dana has a concrete, credible lead from Laura’s research that can be followed away from the house.
   continuity_initiative_known:
-    purpose: Claire knows Josephine’s research into genetics led her to investigate suspicious secret contracts tied to the Continuity Initiative.
+    purpose: Dana knows Laura’s research into genetics led her to investigate suspicious secret contracts tied to the Continuity Initiative.
     delivery:
       source_kind: message
       source_entity: friend
       fallback_text: >-
-        Claire recovers Josephine's memory card from beneath the drawer and reads the files on it. The card
+        Dana recovers Laura's memory card from beneath the drawer and reads the files on it. The card
         identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
 placements:
   player: {parent: kitchen}
   neighbor: {parent: outside_house, text: the elderly neighbor from next door, at the fence between the yards}
   memory_card: {parent: friend_drawer, under: true}
   friend_phone: {parent: kitchen, text: on the kitchen floor}
-  player_laptop: {parent: truck_passenger_seat, text: on the passenger seat of Claire's truck}
+  player_laptop: {parent: truck_passenger_seat, text: on the passenger seat of Dana's truck}
   truck_driver_seat: {parent: player_truck}
   truck_passenger_seat: {parent: player_truck}
   player_truck: {parent: outside_house}
   friend_workstation: {parent: kitchen, text: across the kitchen from the back door}
   back_door: {parent: kitchen}
   house_gate: {parent: outside_house, text: at the front of the house}
-  friend_drawer: {parent: friend_workstation, part_of: true, text: in Josephine's workstation}
-  workstation_chair: {parent: kitchen, text: at Josephine's workstation}
-  friend_tea_mug: {parent: friend_workstation, text: on Josephine's workstation}
+  friend_drawer: {parent: friend_workstation, part_of: true, text: in Laura's workstation}
+  workstation_chair: {parent: kitchen, text: at Laura's workstation}
+  friend_tea_mug: {parent: friend_workstation, text: on Laura's workstation}
   friend_reading_glasses: {parent: friend_workstation, text: folded on her manuscript pages}
   manuscript_pages: {parent: friend_workstation, text: marked in red pen}
   kitchen_calendar: {parent: kitchen, text: a paper calendar hanging on the wall by the refrigerator}
-  lake_photograph: {parent: kitchen, text: held to the refrigerator by a pear-shaped magnet, showing Claire and Josephine at a lake}
+  lake_photograph: {parent: kitchen, text: held to the refrigerator by a pear-shaped magnet, showing Dana and Laura at a lake}
   back_door_splinters: {parent: kitchen, text: around the back door frame}
   back_door_deadbolt: {parent: kitchen, text: on the back door}
   truck_radio: {parent: player_truck}
@@ -125,20 +125,20 @@ beats:
     when: {friend_abduction_suspicion: false}
     sets: {friend_abduction_suspicion: true, friend_lead_actionable: true, memory_card_recovered: true}
     verbatim: true
-    say: "Claire makes herself stop and look properly. Josephine's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged."
+    say: "Dana makes herself stop and look properly. Laura's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged."
   - id: patrol_arrives_1a
     at_turn: 6
     trailing: true
     sets: {patrol_on_scene: true}
     verbatim: true
-    say: A federal emergency patrol pulls up outside Josephine's house. Two officers get out. One walks to the front door. The other looks over the street.
+    say: A federal emergency patrol pulls up outside Laura's house. Two officers get out. One walks to the front door. The other looks over the street.
   - id: patrol_enters_1a
     at_turn: 7
     trailing: true
     when: {patrol_on_scene: true}
     sets: {patrol_in_house: true}
     verbatim: true
-    say: The front door opens. An officer walks in and heads straight for Josephine's workstation.
+    say: The front door opens. An officer walks in and heads straight for Laura's workstation.
   - id: officer_presses_1a
     at_turn: 7
     when: {card_challenged: true, patrol_in_house: true}
@@ -151,7 +151,7 @@ beats:
     when: {patrol_in_house: true, drawer_gap_pointed_out: false, memory_card_recovered: false}
     sets: {drawer_gap_pointed_out: true}
     verbatim: true
-    say: "Delgado tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for Claire's fingers. Delgado never looks down. Only Claire sees it."
+    say: "Moreno tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for Dana's fingers. Moreno never looks down. Only Dana sees it."
   - id: patrol_leaves_1a
     at_turn: 10
     trailing: true
@@ -170,14 +170,14 @@ beats:
     say:
       - when: {patrol_departed: true}
         text: The patrol is coming back to the house.
-      - text: A federal emergency patrol turns onto Josephine's street.
+      - text: A federal emergency patrol turns onto Laura's street.
 reveals:
   - id: find_card
     storylet_id: SL-1A-E
-    title: The CJD Mark
+    title: The DQW Mark
     from_outline: [1A.1]
     guidance:
-      pressure_role: Let the CJD mark reward a careful search of Josephine's workstation before the patrol closes in.
+      pressure_role: Let the DQW mark reward a careful search of Laura's workstation before the patrol closes in.
       window: {earliest_turn: 1, target_turn: 3, latest_turn: 12}
       available_while: {memory_card_recovered: false}
       boundaries: [janus_selection_system, theorist_history, janus_phase_two]
@@ -189,27 +189,27 @@ reveals:
     relevance: {entity_ids: [memory_card, friend_drawer], priority: 10}
     parts:
       find_lead: >-
-        Claire's fingers find something taped beneath the drawer. She peels it loose. It is Josephine's memory
+        Dana's fingers find something taped beneath the drawer. She peels it loose. It is Laura's memory
         card, and she pockets it.
     variants:
       quiet:
         realization_id: SL-1A-E-R1
-        intent: Claire searches beneath the CJD drawer, finds Josephine's hidden memory card, and keeps it with her.
+        intent: Dana searches beneath the DQW drawer, finds Laura's hidden memory card, and keeps it with her.
         from_outline: [1A.1]
         commits: {memory_card_recovered: true}
         claim_id: k_sl_1a_b_r0
         when: {patrol_in_house: false}
-        says: Claire finds Josephine's memory card taped beneath the drawer and pockets it.
+        says: Dana finds Laura's memory card taped beneath the drawer and pockets it.
         voiceable: false
         text: "{find_lead} Her laptop is still out in her truck."
       witnessed:
         realization_id: SL-1A-E-R2
-        intent: Claire finds the hidden card while a patrol officer is in the house, and the officer challenges her.
+        intent: Dana finds the hidden card while a patrol officer is in the house, and the officer challenges her.
         from_outline: [1A.1]
         commits: {memory_card_recovered: true, card_challenged: true, player_marked_by_patrol: true}
         claim_id: k_sl_1a_b_r0w
         when: {patrol_in_house: true}
-        says: An officer saw Claire take Josephine's memory card and asked what it is.
+        says: An officer saw Dana take Laura's memory card and asked what it is.
         text: >-
           {find_lead} The officer turns at the sound. "What have you got there?" His hand is already out.
 exit:
@@ -219,4 +219,4 @@ exit:
   when_all: [friend_lead_actionable, patrol_return_pressure, memory_card_recovered]
   needs: [{item: memory_card, relation: exists}]
   bridge: >-
-    Claire starts the truck and heads for the park, avoiding checkpoints and emergency patrols.
+    Dana starts the truck and heads for the park, avoiding checkpoints and emergency patrols.

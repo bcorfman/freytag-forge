@@ -7,12 +7,17 @@ import json
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from bench.core import load_variation
 from bench.frozen_prompts import _handoff_id, _prefix_states, _script_inputs
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.world_model import world_for
+from storygame.story_source.variables import resolve_text
 
 ROOT = Path(__file__).resolve().parents[1]
+CATALOG = yaml.safe_load((ROOT / "data/stories/continuity-initiative/source/catalog.yaml").read_text(encoding="utf-8"))
+PLAYER_FIRST = resolve_text("$player.first", CATALOG)
 SCENE = "3A"
 REQUIRED_ENTITY_IDS = ("player", "friend", "theorist", "captives", "secret_channel")
 ACCESSOR_USED = "world.parent(entity_id) for place and world.holder(entity_id) for holder"
@@ -60,7 +65,7 @@ def _scripted_provider(state, package, engine_ref: list[RuntimeEngine]):
         engine = engine_ref[0]
         handoff_id = _handoff_id(engine, state, command)
         if handoff_id is None:
-            return {"segments": [{"kind": "narration", "text": "Claire looks."}], "selected_knowledge_ids": []}
+            return {"segments": [{"kind": "narration", "text": f"{PLAYER_FIRST} looks."}], "selected_knowledge_ids": []}
         entry = package.knowledge_indexes.by_id[handoff_id]
         return {
             "segments": [{"kind": "narration", "text": entry.delivery_text, "grounding_ids": [handoff_id]}],
@@ -113,7 +118,7 @@ def audit(variation_path: Path | str, out_path: Path | str | None = None) -> dic
         radio_finding = f"the stolen radio is held by {final_radio['holder']} after c9."
     else:
         radio_finding = f"the stolen radio is at {final_radio['place'] or 'unplaced'} after c9."
-    claire_place = final_placements["player"]["place"] or "unplaced"
+    player_place = final_placements["player"]["place"] or "unplaced"
     scene_id = state.current_scene_id
     report: dict[str, Any] = {
         "variation": variation["name"],
@@ -128,7 +133,7 @@ def audit(variation_path: Path | str, out_path: Path | str | None = None) -> dic
             "radio_custody": {"holder": final_radio["holder"], "place": final_radio["place"]},
         },
         "findings": [
-            f"Claire place after c9 is {claire_place} in scene {scene_id}.",
+            f"{PLAYER_FIRST} place after c9 is {player_place} in scene {scene_id}.",
             radio_finding,
         ],
         "limits": [

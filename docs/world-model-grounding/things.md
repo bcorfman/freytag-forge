@@ -12,7 +12,7 @@ Part of [the world-model grounding guide](../world-model-grounding.md).
   entry in new form (`{parent: ...}`) in each scene where the item appears. An
   item listed in `item_ids` with no placement has no place in that scene.
 - **Things stay where they were left.** When the story moves something
-  between scenes (Claire drives the truck to the park), place it again in the
+  between scenes ($player.first drives the truck to the park), place it again in the
   new scene. Things the protagonist carries move with her, and nothing else
   does.
 - **Pick the kind that fits.** Use `container`, `supporter`, `vehicle`,

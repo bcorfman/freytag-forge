@@ -7,8 +7,9 @@ from pathlib import Path
 import pytest
 
 from storygame.runtime.outcome_contract import classify_run
+from tests.story_words import sw_data
 
-CASES = json.loads((Path(__file__).parent / "fixtures/outcome_contract/cases.json").read_text())
+CASES = sw_data(json.loads((Path(__file__).parent / "fixtures/outcome_contract/cases.json").read_text()))
 
 
 def _assert_subset(actual: dict, expected: dict, case_id: str) -> None:

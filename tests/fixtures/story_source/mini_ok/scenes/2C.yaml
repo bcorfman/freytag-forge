@@ -2,18 +2,18 @@ schema: 1
 scene: 2C
 title: The Trap Closes
 location: purge_chamber
-objective: Get free of Diana and commit to a move before the purge
+objective: Get free of Helen and commit to a move before the purge
 freytag_phase: crisis
 situation: A command corridor on the facility’s command levels, above the detention sectors
-pressure: Preston's purge order arrives in the middle of it.
+pressure: Martin's purge order arrives in the middle of it.
 turns: {min: 8, nudge: 9, handoff: 16}
 companions: [theorist]
 participants: [player, theorist, friend, executive]
 items: [copied_janus_files, broadcast_uplink, transfer_carts, corridor_camera, monitor_light, cart_tags]
-entry: "Guards closed the command corridor at both ends. Then a woman in an executive's suit walked between them, unhurried, a tablet under her arm. She looked at Daniel first. \"I wondered when you'd come back,\" said Diana Whitlock. \"Preston means to kill everyone below us, my people too. Help me remove him, Daniel, and I will give you Josephine.\" Claire still carried the copied JANUS files.\n\n"
+entry: "Guards closed the command corridor at both ends. Then a woman in an executive's suit walked between them, unhurried, a tablet under her arm. She looked at Victor first. \"I wondered when you'd come back,\" said Helen Ashby. \"Martin means to kill everyone below us, my people too. Help me remove him, Victor, and I will give you Laura.\" Dana still carried the copied JANUS files.\n\n"
 entry_claims:
   - claim_id: k_scene_2c_entry
-    says: Claire fears a possible purge. She must choose her next move.
+    says: Dana fears a possible purge. She must choose her next move.
     entities: [player, purge_chamber]
     audience: public
 brief: |
@@ -21,93 +21,93 @@ brief: |
 
   **Characters:**
 
-  * Claire Donovan
-  * Daniel Voss
-  * Diana Whitlock
-  * Dr. Josephine Castillo, through the maintenance network
-  * Preston Whitlock, through his orders
+  * Dana Whitfield
+  * Victor Hale
+  * Helen Ashby
+  * Dr. Laura Benton, through the maintenance network
+  * Martin Ashby, through his orders
 
-  **Plot:** Diana corners Claire and Daniel in person and makes her offer face to face. Preston's purge order arrives in the middle of it. Daniel's apparent acceptance gets them free. Claire commits to sending the evidence or rescuing captives by acting on it, and Josephine then shows her a way to do both.
+  **Plot:** Helen corners Dana and Victor in person and makes her offer face to face. Martin's purge order arrives in the middle of it. Victor's apparent acceptance gets them free. Dana commits to sending the evidence or rescuing captives by acting on it, and Laura then shows her a way to do both.
 
-  Claire's choice in 2B shapes this moment. If she refused to let him erase his name, the build record already proves his role, and his confession confirms it; he tells her she was right not to let him hide. If she let him erase it, his confession is the only proof of his role, and he tells her he is giving back what she let him take.
+  Dana's choice in 2B shapes this moment. If she refused to let him erase his name, the build record already proves his role, and his confession confirms it; he tells her she was right not to let him hide. If she let him erase it, his confession is the only proof of his role, and he tells her he is giving back what she let him take.
 
-  Daniel remains behind to keep the relay open while Claire and Josephine begin the broadcast. Daniel waits beside the broadcast controls.
+  Victor remains behind to keep the relay open while Dana and Laura begin the broadcast. Victor waits beside the broadcast controls.
 outline:
   - id: 2C.1
     anchor: scene-2c1--executives-offer
-    title: Diana’s Offer
-    details: [command corridor, Diana in person, guards at both ends, offer to Daniel, Josephine's release]
+    title: Helen’s Offer
+    details: [command corridor, Helen in person, guards at both ends, offer to Victor, Laura's release]
     prose: |
-      Diana has watched them since the camera turned toward Daniel in 2A. She comes herself. Guards hold both ends of the corridor. A camera over the guards has the same slow turn as the one at the manifold, and it stays on Daniel the whole time she talks.
+      Helen has watched them since the camera turned toward Victor in 2A. She comes herself. Guards hold both ends of the corridor. A camera over the guards has the same slow turn as the one at the manifold, and it stays on Victor the whole time she talks.
 
-      She makes her offer to Daniel in front of Claire. Preston has become unstable, she says. He means to kill the prisoners and the lower-level conspirators once the new government is in place. If Daniel helps her remove Preston and take control of the Continuity Initiative, she will release Josephine.
+      She makes her offer to Victor in front of Dana. Martin has become unstable, she says. He means to kill the prisoners and the lower-level conspirators once the new government is in place. If Victor helps her remove Martin and take control of the Continuity Initiative, she will release Laura.
 
-      Claire can speak, bluff, threaten or stay silent. Diana answers her, but she is negotiating with Daniel.
+      Dana can speak, bluff, threaten or stay silent. Helen answers her, but she is negotiating with Victor.
 facts:
   ticket_header_matched:
-    purpose: Claire has matched the maintenance line's ticket header to the held transfers.
+    purpose: Dana has matched the maintenance line's ticket header to the held transfers.
   executive_offer_heard:
-    purpose: Claire has answered Diana's offer and learned the purge order and Daniel's answer.
+    purpose: Dana has answered Helen's offer and learned the purge order and Victor's answer.
   executive_offer_active:
-    purpose: Diana has offered Daniel safety/Josephine’s release in exchange for helping her displace Preston.
+    purpose: Helen has offered Victor safety/Laura’s release in exchange for helping her displace Martin.
   antagonist_split_known:
-    purpose: Claire has legitimate evidence that Diana and Preston are in conflict.
+    purpose: Dana has legitimate evidence that Helen and Martin are in conflict.
   purge_clock_started:
-    purpose: Preston has ordered valuable captives transferred and the rest destroyed within hours after Josephine corrupts the records.
+    purpose: Martin has ordered valuable captives transferred and the rest destroyed within hours after Laura corrupts the records.
     delivery:
       source_kind: message
       source_entity: executive
-      fallback_text: Diana's tablet shows Preston's purge order. The purge begins within hours.
+      fallback_text: Helen's tablet shows Martin's purge order. The purge begins within hours.
   evidence_ready_to_transmit:
     purpose: The protagonists have enough authenticated evidence to attempt the combined exposure-and-rescue mission.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Claire carries the copied JANUS files. The evidence is ready to transmit.
+      fallback_text: Dana carries the copied JANUS files. The evidence is ready to transmit.
   executive_office_required_for_broadcast:
-    purpose: Diana's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
+    purpose: Helen's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
     delivery:
       source_kind: message
       source_entity: friend
-      fallback_text: Josephine's route leads to Diana's secured office. The office contains the manual command controls.
+      fallback_text: Laura's route leads to Helen's secured office. The office contains the manual command controls.
   combined_broadcast_rescue_plan_known:
-    purpose: Claire and Daniel know Josephine’s plan to enter her detention sector through local maintenance access, then combine evidence transmission with opening sealed detention sectors via Diana’s office.
+    purpose: Dana and Victor know Laura’s plan to enter her detention sector through local maintenance access, then combine evidence transmission with opening sealed detention sectors via Helen’s office.
     delivery:
       source_kind: message
       source_entity: friend
-      fallback_text: Josephine says that Diana's office can broadcast the evidence. It can also open the detention cells.
+      fallback_text: Laura says that Helen's office can broadcast the evidence. It can also open the detention cells.
   committed_to_transmit:
-    purpose: Claire physically committed to sending the JANUS evidence through the uplink.
+    purpose: Dana physically committed to sending the JANUS evidence through the uplink.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Claire heads to the uplink and starts sending the copied files.
+      fallback_text: Dana heads to the uplink and starts sending the copied files.
   detention_sectors_sealed:
-    purpose: The detention sectors sealed when Claire began transmitting the evidence.
+    purpose: The detention sectors sealed when Dana began transmitting the evidence.
     delivery:
       source_kind: observation
       source_entity: player
       fallback_text: The detention sectors seal as transmission starts from the uplink.
   committed_to_rescue:
-    purpose: Claire physically committed to freeing captives from the transfer carts.
+    purpose: Dana physically committed to freeing captives from the transfer carts.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Claire heads to the transfer carts and frees a cart of captives.
+      fallback_text: Dana heads to the transfer carts and frees a cart of captives.
   evidence_not_transmitted:
-    purpose: Claire rescued captives before sending the copied evidence.
+    purpose: Dana rescued captives before sending the copied evidence.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Evidence not transmitted. The evidence in Claire's hands remains with her. Claire keeps the copied files with her.
+      fallback_text: Evidence not transmitted. The evidence in Dana's hands remains with her. Dana keeps the copied files with her.
   purge_window_missed:
-    purpose: The purge alarm forced the group out before Claire made a commitment.
+    purpose: The purge alarm forced the group out before Dana made a commitment.
     delivery:
       source_kind: observation
       source_entity: executive
-      fallback_text: The purge alarm forces Claire and Daniel out of the command corridor.
+      fallback_text: The purge alarm forces Dana and Victor out of the command corridor.
   purge_alarm_active:
-    purpose: The purge alarm is active while Josephine's neutral route remains open.
+    purpose: The purge alarm is active while Laura's neutral route remains open.
   purge_recovery_ready:
     purpose: The purge alarm has lasted long enough for the neutral route recovery to move the group onward.
   evacuation_complete:
@@ -116,7 +116,7 @@ placements:
   copied_janus_files: {parent: player}
   broadcast_uplink: {parent: purge_chamber, text: at the end of the command corridor}
   transfer_carts: {parent: purge_chamber, text: at the other end of the command corridor}
-  corridor_camera: {parent: purge_chamber, text: over the guards at the near end of the command corridor, its lens held on Daniel}
+  corridor_camera: {parent: purge_chamber, text: over the guards at the near end of the command corridor, its lens held on Victor}
   monitor_light: {parent: purge_chamber, text: burning steady amber beside the one outbound channel on the broadcast uplink}
   cart_tags: {parent: purge_chamber, text: on the rails of the transfer carts}
   executive: {parent: purge_chamber, text: standing between her guards in the command corridor}
@@ -125,12 +125,12 @@ beats:
   - id: purge_window_2c
     at_turn: 5
     sets: {purge_window_missed: true}
-    say: The purge alarm forces Claire and Daniel out. A maintenance ticket scrolls across the nearest wall panel and opens a way forward.
+    say: The purge alarm forces Dana and Victor out. A maintenance ticket scrolls across the nearest wall panel and opens a way forward.
   - id: purge_nudge_2c
     at_turn: 6
     when: {purge_window_missed: true, committed_to_transmit: false, committed_to_rescue: false}
     sets: {purge_alarm_active: true}
-    say: The purge alarm is active. A maintenance channel is open. Claire must follow it without making a commitment here.
+    say: The purge alarm is active. A maintenance channel is open. Dana must follow it without making a commitment here.
   - id: purge_recovery_2c
     at_turn: 6
     when: {purge_window_missed: true, purge_alarm_active: true}
@@ -138,10 +138,10 @@ beats:
 reveals:
   - id: executive_hears_her_answer
     storylet_id: SL-2C-C
-    title: Diana Hears Her Answer
+    title: Helen Hears Her Answer
     from_outline: [2C.1]
     guidance:
-      pressure_role: Let Diana's offer become a live negotiation after Claire answers in her own way.
+      pressure_role: Let Helen's offer become a live negotiation after Dana answers in her own way.
       window: {earliest_turn: 0, target_turn: 1, latest_turn: 2}
       available_while: {purge_window_missed: false}
       boundaries: [janus_phase_two]
@@ -149,25 +149,25 @@ reveals:
     variants:
       answer:
         realization_id: SL-2C-C-R1
-        intent: Diana reveals the purge order and Daniel says yes after Claire answers her offer.
+        intent: Helen reveals the purge order and Victor says yes after Dana answers her offer.
         from_outline: [2C.1]
         commits: {executive_offer_heard: true}
         claim_id: k_sl_2c_c_r1
         when: {purge_window_missed: false}
-        says: Diana reveals the purge order, Daniel says yes, and the corridor opens onto two urgent moves.
+        says: Helen reveals the purge order, Victor says yes, and the corridor opens onto two urgent moves.
         text: >-
-          Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly."
+          Helen answers Dana without taking her eyes off Victor. "Trust is a luxury. Decide quickly."
           Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people
-          are on the list." Daniel looks at Claire, then says, "Yes." The guards stand down, and Diana goes to move
-          against Preston. Daniel says, "There is no time to argue. The broadcast uplink is at one end of this corridor.
+          are on the list." Victor looks at Dana, then says, "Yes." The guards stand down, and Helen goes to move
+          against Martin. Victor says, "There is no time to argue. The broadcast uplink is at one end of this corridor.
           We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before
-          the guards react. Pick one, Claire."
+          the guards react. Pick one, Dana."
   - id: friend_changes_the_choice
     storylet_id: SL-2C-D
-    title: Josephine Changes the Choice
+    title: Laura Changes the Choice
     from_outline: [2C.1]
     guidance:
-      pressure_role: Let Diana’s offer, the purge, the physical commitment, and Josephine’s route unfold as one live crisis.
+      pressure_role: Let Helen’s offer, the purge, the physical commitment, and Laura’s route unfold as one live crisis.
       window: {earliest_turn: 0, target_turn: 13, latest_turn: 14}
       available_while: {executive_offer_heard: true}
       boundaries: [janus_phase_two]
@@ -175,21 +175,21 @@ reveals:
     commits_common: {executive_offer_active: true, antagonist_split_known: true, purge_clock_started: true, evidence_ready_to_transmit: true, executive_office_required_for_broadcast: true, combined_broadcast_rescue_plan_known: true}
     parts:
       route_close: >-
-        Josephine's route leads to Diana's secured office. The office can broadcast the evidence and open the detention cells.
+        Laura's route leads to Helen's secured office. The office can broadcast the evidence and open the detention cells.
       sending: >-
-        Claire heads to the uplink and starts sending the copied files. The detention sectors seal.
+        Dana heads to the uplink and starts sending the copied files. The detention sectors seal.
       freeing: >-
-        Claire heads to the transfer carts and frees a cart of captives. The evidence is not transmitted.
+        Dana heads to the transfer carts and frees a cart of captives. The evidence is not transmitted.
     variants:
       transmit:
         realization_id: SL-2C-D-R3
-        intent: Claire commits to the uplink after Diana’s offer and Josephine’s route reveal. The detention sectors seal.
+        intent: Dana commits to the uplink after Helen’s offer and Laura’s route reveal. The detention sectors seal.
         from_outline: [2C.1]
         commits: {committed_to_transmit: true, detention_sectors_sealed: true}
         outcome: {id: committed_to_transmit, advantages: [committed_to_transmit], costs: [detention_sectors_sealed]}
         claim_id: k_sl_2c_d_r3
         when: {executive_offer_heard: true}
-        says: Claire starts the uplink as the detention sectors seal and receives Josephine’s route to the combined plan.
+        says: Dana starts the uplink as the detention sectors seal and receives Laura’s route to the combined plan.
         entities: [player, theorist, friend, executive, purge_chamber, copied_janus_files]
         relevance: {entity_ids: [player, theorist, friend, executive, purge_chamber, copied_janus_files], priority: 10}
         audience: public
@@ -201,23 +201,23 @@ reveals:
               {route_close}
       rescue:
         realization_id: SL-2C-D-R4
-        intent: Claire commits to the transfer carts after Diana’s offer and Josephine’s route reveal. The evidence stays unsent.
+        intent: Dana commits to the transfer carts after Helen’s offer and Laura’s route reveal. The evidence stays unsent.
         from_outline: [2C.1]
         commits: {committed_to_rescue: true, evidence_not_transmitted: true}
         outcome: {id: committed_to_rescue, advantages: [committed_to_rescue], costs: [evidence_not_transmitted]}
         claim_id: k_sl_2c_d_r4
         when: {executive_offer_heard: true}
-        says: Claire commits to rescue, accepts that the evidence is not transmitted, and receives Josephine’s route to the combined plan.
+        says: Dana commits to rescue, accepts that the evidence is not transmitted, and receives Laura’s route to the combined plan.
         entities: [player, theorist, friend, executive, purge_chamber, copied_janus_files]
         relevance: {entity_ids: [player, theorist, friend, executive, purge_chamber, copied_janus_files], priority: 10}
         audience: public
         text: "{freeing} A maintenance ticket scrolls across the cart's latch display. {route_close}"
   - id: friends_route_arrives
     storylet_id: SL-2C-E
-    title: Josephine’s Route Arrives
+    title: Laura’s Route Arrives
     from_outline: [2C.1]
     guidance:
-      pressure_role: Let the missed purge window force the group onto Josephine’s route without deciding Claire’s commitment.
+      pressure_role: Let the missed purge window force the group onto Laura’s route without deciding Dana’s commitment.
       window: {earliest_turn: 5, target_turn: 6, latest_turn: 10}
       available_while: {purge_window_missed: true}
       boundaries: [janus_phase_two]
@@ -225,7 +225,7 @@ reveals:
     variants:
       forced_route:
         realization_id: SL-2C-E-R1
-        intent: The purge alarm forces the group out of the corridor before Claire commits. Josephine’s route identifies Diana’s office and widens the options without crediting a commitment.
+        intent: The purge alarm forces the group out of the corridor before Dana commits. Laura’s route identifies Helen’s office and widens the options without crediting a commitment.
         from_outline: [2C.1]
         when: {purge_window_missed: true}
         commits: {executive_offer_active: true, antagonist_split_known: true, purge_clock_started: true, evidence_ready_to_transmit: true, executive_office_required_for_broadcast: true, combined_broadcast_rescue_plan_known: true, purge_alarm_active: true, purge_recovery_ready: true}
@@ -248,7 +248,7 @@ incidents:
 ending:
   when: [evacuation_complete]
   text: >-
-    Dawn finds Josephine alive and Claire reunited with her. The captives are out.
-    Daniel was last seen holding the relay, and no one knows what happened to him.
-    Preston is still out there. Their old lives are gone.
+    Dawn finds Laura alive and Dana reunited with her. The captives are out.
+    Victor was last seen holding the relay, and no one knows what happened to him.
+    Martin is still out there. Their old lives are gone.
   marker: The story ends here.

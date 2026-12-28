@@ -7,15 +7,14 @@ import pytest
 import yaml
 
 from tests.story_source.helpers import copy_fixture, load_tree, require_story_source
-from tests.story_words import sw
 
-_MEMORY_NAMES = ["memory card", "card", sw("$friend.first's card"), "the card"]
+_MEMORY_NAMES = ["memory card", "card", "Laura's card", "the card"]
 _MEMORY_HIDDEN_NAMES = ["hidden card", "hidden memory card"]
 _BASE_LEAK_TERMS = [
     "memory card",
     "hidden memory card",
     "hidden card",
-    sw("$friend.first's card"),
+    "Laura's card",
     "the card",
     "taped beneath the drawer",
     "taped under the drawer",
@@ -49,7 +48,7 @@ def _write_lexicon(root: Path) -> None:
         "schema": 1,
         "entities": {
             "memory_card": {"names": _MEMORY_NAMES, "hidden_names": _MEMORY_HIDDEN_NAMES},
-            "friend_drawer": {"names": ["drawer", sw("$player.initials.upper"), "workstation", "drawer's"]},
+            "friend_drawer": {"names": ["drawer", "DQW", "workstation", "drawer's"]},
         },
         "concepts": {"dead_drop": {"names": ["dead drop", "exchange point"]}},
         "verb_classes": {"connect": {"words": ["plug", "insert", "connect"]}},
@@ -70,23 +69,23 @@ def _write_lock(root: Path) -> None:
                     [
                         "memory card",
                         "card",
-                        sw("$friend.first's card"),
+                        "Laura's card",
                         "the card",
                         "hidden card",
                         "hidden memory card",
                     ],
                     ["taped"],
                     [
-                        sw("beneath the $player.initials.upper drawer"),
-                        sw("under the $player.initials.upper drawer"),
+                        "beneath the DQW drawer",
+                        "under the DQW drawer",
                         "beneath the drawer",
                     ],
                     [
-                        sw("$friend.first"),
-                        sw("$friend.first's"),
-                        sw("Dr. $friend.last"),
-                        sw("$friend.first $friend.last"),
-                        sw("$friend.nickname"),
+                        "Laura",
+                        "Laura's",
+                        "Dr. Benton",
+                        "Laura Benton",
+                        "Lolly",
                     ],
                 ],
                 "leak_terms": _BASE_LEAK_TERMS,
@@ -96,23 +95,23 @@ def _write_lock(root: Path) -> None:
                     [
                         "memory card",
                         "card",
-                        sw("$friend.first's card"),
+                        "Laura's card",
                         "the card",
                         "hidden card",
                         "hidden memory card",
                     ],
                     ["taped"],
                     [
-                        sw("beneath the $player.initials.upper drawer"),
-                        sw("under the $player.initials.upper drawer"),
+                        "beneath the DQW drawer",
+                        "under the DQW drawer",
                         "beneath the drawer",
                     ],
                     [
-                        sw("$friend.first"),
-                        sw("$friend.first's"),
-                        sw("Dr. $friend.last"),
-                        sw("$friend.first $friend.last"),
-                        sw("$friend.nickname"),
+                        "Laura",
+                        "Laura's",
+                        "Dr. Benton",
+                        "Laura Benton",
+                        "Lolly",
                     ],
                 ],
                 "leak_terms": _BASE_LEAK_TERMS,

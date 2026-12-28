@@ -16,7 +16,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from storygame.story_package.loader import load_story_package
+from storygame.story_source.variables import resolve_text
+
+ROOT = Path(__file__).parents[2]
+CATALOG = yaml.safe_load((ROOT / "data/stories/continuity-initiative/source/catalog.yaml").read_text(encoding="utf-8"))
+FRIEND_FIRST = resolve_text("$friend.first", CATALOG)
 
 STATES = ("none", "development", "marked", "all")
 FACT_STATES = {
@@ -145,7 +152,7 @@ def score_replicate(replicate: dict[str, Any], state: str, gap_lines: dict[str, 
                 q4_hits.append(text)
             if BLAME_WORDS.search(text):
                 q5_hits.append(text)
-            if re.search(r"Josephine says|On the broadcast", text):
+            if re.search(rf"{re.escape(FRIEND_FIRST)} says|On the broadcast", text):
                 q6_hits.append(text)
     if q4_hits:
         failures.append(f"Q4 offending text: {', '.join(repr(quote(hit)) for hit in q4_hits)}")

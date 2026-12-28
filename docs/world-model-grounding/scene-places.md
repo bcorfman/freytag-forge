@@ -5,10 +5,10 @@ Part of [the world-model grounding guide](../world-model-grounding.md).
 ## Why it matters: one worked failure
 
 Scene 1B's entry text names "an ordinary bench near the service path", but the
-bench was not an entity. The reply put Claire at `"place": "bench"`. The match
+bench was not an entity. The reply put $player.first at `"place": "bench"`. The match
 call had no bench to choose, so it picked the nearest-sounding thing it was
 shown: the workstation chair, which was back in the 1A kitchen. From then on,
-Claire was tracked in the kitchen while the story was in the park. No check
+$player.first was tracked in the kitchen while the story was in the park. No check
 failed at the time. The fix had two parts: declare the bench, and show the
 match call only things in play.
 
@@ -32,7 +32,7 @@ problems surface, not exhaustively up front.
 - **A spot inside an area is not an area.** "The corner of the kitchen" is the
   kitchen. Detail like "near the door" stays out of the tree.
 - **A scene's `situation` never says where a character is.** It is sent every turn,
-  so "Claire is at the loading docks" goes stale the moment she moves,
+  so "$player.first is at the loading docks" goes stale the moment she moves,
   and the narrator follows it over her place in THINGS. Describe the place only;
   give the starting position in `entry_text` (sent once), then let tracked facts
   carry it.

@@ -13,11 +13,11 @@ reading level for new text, one idea per sentence, and every path that narrates.
 
 - **Never IDs, relations or the tree.** A THINGS line is the name, then the
   place, then the condition:
-  `- Josephine's memory card. Place: drawer.`
+  `- $friend.first's memory card. Place: drawer.`
   A thing a person holds says who holds it instead of a place:
-  `- Josephine's phone. Held by: Claire. Condition: not damaged.`
+  `- $friend.first's phone. Held by: $player.first. Condition: not damaged.`
 - **The place is the authored `text` while it is still true, or else the
-  parent's name.** Never compose English from the tree ("with Claire in the
+  parent's name.** Never compose English from the tree ("with $player.first in the
   kitchen of the house"). The narrator echoes what it reads, and composed
   phrases would then have to be parsed.
 - **A two-pole state is shown with its other pole,** `open (or closed)`, so the
@@ -35,7 +35,7 @@ reading level for new text, one idea per sentence, and every path that narrates.
   thing that fits the command.
 - **Engine steps are told, not asked.** When the engine seats the protagonist
   or hands her a thing before an action, the narrator gets a line such as
-  `Just before this: Claire sat down in the driver's seat.` Don't ask the
+  `Just before this: $player.first sat down in the driver's seat.` Don't ask the
   narrator to perform a step the world model can perform. The engine seats the
   player only when the command names the thing that needs seated use. It uses
   only a seat in her own area.

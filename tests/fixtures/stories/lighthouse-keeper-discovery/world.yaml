@@ -18,7 +18,7 @@ npcs:
   name: Ada Lovell
   aliases: [Ada, Ada Lovell]
 - id: tom
-  name: Tom Delgado
+  name: Tom Moreno
 items:
 - id: ada_lantern
   name: Ada's lantern
