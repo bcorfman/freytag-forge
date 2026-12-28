@@ -30,6 +30,19 @@ The workflow files are the authority:
 5. Configure `VITE_STAGING_API_BASE_URL` and `VITE_PRODUCTION_API_BASE_URL`.
    The Pages workflow rejects a bundle containing the other channel's origin.
 
+## Service settings (`.railway/railway.ts`)
+
+Start command, health check and builder for both services are declared in
+[`.railway/railway.ts`](../.railway/railway.ts). Variables are not managed there;
+set them in Railway. Deploys do not read the file, so apply a change by hand,
+once for each environment:
+
+```bash
+(cd .railway && npm install)
+railway config plan --project "$RAILWAY_PROJECT_ID" --environment staging
+railway config apply --project "$RAILWAY_PROJECT_ID" --environment staging
+```
+
 ## Deployment cast (`STORY_CAST`)
 
 The story source holds default character names. Set `STORY_CAST` on a Railway
