@@ -234,7 +234,9 @@ def create_demo_app(
     request_times_lock = Lock()
     now = clock or monotonic
     draft_mode = draft_model_factory is not None or (
-        resolved_channel == "staging" and provider_factory is None and getenv("FREYTAG_TURN_PROVIDER", "") != "scripted"
+        resolved_channel in {"staging", "production"}
+        and provider_factory is None
+        and getenv("FREYTAG_TURN_PROVIDER", "") != "scripted"
     )
     draft_model = (
         draft_model_factory()

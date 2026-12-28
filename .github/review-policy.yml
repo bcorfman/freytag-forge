@@ -35,6 +35,6 @@ tiers:
       - .github/review-policy.yml
       - scripts/review_risk.py
       - scripts/staging_evidence.py
-      - railway.toml
+      - .railway/**
       - nixpacks.toml
       - data/stories/**

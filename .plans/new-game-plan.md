@@ -26,9 +26,9 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 3. Persistent creativity | built 2026-12-01, all with fake replies ([record](new-game-plan/step3-order-and-specs.md#build-record)); the new instruction lines are untested on a model |
 | 4. Connect a real model and bounded review | done (owner, 2026-12-18); the experiment code is retired |
 | 5. Evaluate once | preparing ([preconditions](new-game-plan/step5-run/preconditions.md)). First: [open items before step 5](#before-step-5) |
-| Moving players over | not started; needs a separate approval. First: [open items before players move over](#before-players-move-over) |
+| Moving players over | approved by the owner 2026-12-28; code switched, production not yet promoted. First: [open items before players move over](#before-players-move-over) |
 
-Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; approved 2026-11-29), scene wants and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). Staging has played the new turn since 2026-12-16 (PR 968, `storygame/web_demo.py` `draft_mode`); production still runs the old game, so players have not moved over.
+Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; approved 2026-11-29), scene wants and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). Staging has played the new turn since 2026-12-16 (PR 968, `storygame/web_demo.py` `draft_mode`); since 2026-12-28 the `production` channel selects it too (owner), and players move over with the next promotion.
 
 ## Open items, by when to tackle them
 
@@ -60,9 +60,9 @@ Step 5's creativity journeys no longer include a detour (retired 2026-12-12; the
 
 - **Done, checked 2026-12-18: the 3B and 3C facility exits are locked** until the evacuation route opens (`df7d019b`, `tests/test_facility_locks.py`; the TS item in [step 3's notes](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over) is built).
 - **Done, checked 2026-12-18: the new turn's answers are connected.** Continue and go back run through `/api/v1/game-break` in `draft_mode` (`draft_web.resolve_payload`, `draft_pending.resolve_draft_warning`); the "which one?" answer is read from the next typed line (`draft_turn._current_answer`). The detour was retired on 2026-12-12 (`draft_detour` is gone), so it has no sentences or endings to connect.
-- **One stored question field, two engines: no action (owner, 2026-12-18).** Both today's game and the new turn write `pending_reference_question`, but `draft_mode` is chosen per deployment (staging only), so no session mixes them; the old game's writer goes away when players move over.
+- **One stored question field, two engines: no action (owner, 2026-12-18).** Both today's game and the new turn write `pending_reference_question`, but `draft_mode` is chosen per deployment, so no session mixes them; the old writer goes away when the old game is removed.
 - **Limit save size: done 2026-12-18.** `draft_history.append_records` keeps only the newest 400 records (`MAX_LOG_RECORDS`, about 800 KB at 2 KB a record), which always covers the current scene; every reader of the log looks at the current scene's records or the last one. Five tests in `tests/test_draft_history.py`.
-- **Decide when players move over** (needs its own approval): production still runs the old game; staging runs the new turn.
+- **Players move over: decided (owner, 2026-12-28).** The `staging` and `production` channels both run the new turn; promotion is still to do.
 
 ## Rules for every session
 
@@ -80,7 +80,7 @@ Step 5's creativity journeys no longer include a detour (retired 2026-12-12; the
 - **Step 4 code is retired.** The experiment modules, their runners, tests and frozen-request checks are deleted and bookmarked in [retired code](../docs/retired-code.md); the run data and design records for Step 4, the screenplay-form trial and the old playthrough walks are deleted too (git history has them). The turn pipeline the game uses (`draft_*`) stays.
 - **Test audit: merged (PRs 976, 977); see [test-suite audit](test-suite-audit.md).** Families 1 and 2, the Step 4 tests, the slowest-20 pass and pool batch 1 are done; the rest of the redundant pool is cheap engine and compiler rule tests and is kept. The carry-matrix test is redone as a bounded per-scene check, and the over-10-second tests are fixed (rule: none allowed). Open there: re-enable the `story_in_flux` files when the story locks.
 - **Nightly:** green on `main` (coverage nightly, 2026-12-18). Eight whole-story files and the route-pinning journey tests stay parked behind `--run-in-flux` until the story is locked.
-- **Story:** the new turn's playthrough fixes (PRs 968 to 972), the 1A pacing fixes (PR 974) and the three drawer faults (PR 975) are merged. The story is still being finished; staging runs the new turn, production is unchanged and nothing is promoted.
+- **Story:** the new turn's playthrough fixes (PRs 968 to 972), the 1A pacing fixes (PR 974) and the three drawer faults (PR 975) are merged. The story is still being finished; staging runs the new turn and nothing is promoted yet.
 - **PR 981 playthrough:** the revised Playwright route completed all nine scenes on staging `573e65a8` in 68 submissions and 69 committed turns. It verified the 2B voice recognition, the 3C authorization handoff to Josephine, and the browser ending after the timed evacuation recovery. The canon judge failed all nine scenes. The draft API returned no reveal bundles, so the judge lacked delivery provenance for its protected-fact verdicts. Evidence is in `artifacts/staging-playthrough-revised.22GxTB/`.
 - **Park and freight terminal rewrite:** the 1B dead drop now shows the token rubbing and Josephine's underlined number. The 1C crossing cue recalls that number beside the one Claire saw, before the player chooses the watch or service route. Local draft replays cover rereading the paper and both ramp outcomes. The revised story is pending a hosted playthrough.
 - **1B introduction:** asking the stranger about Josephine or showing him the photograph now gives him a spoken introduction on the turn his name unlocks. Local draft tests exercise both orders.

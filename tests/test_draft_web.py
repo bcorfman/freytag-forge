@@ -397,6 +397,24 @@ def test_staging_mode_selection_uses_worker_only_for_plain_staging(monkeypatch, 
     assert calls == []
 
 
+def test_production_channel_selects_draft_mode(monkeypatch, tmp_path):
+    model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Production draft reply.")}])
+
+    def worker(_url, _token):
+        return model
+
+    monkeypatch.setattr(web_demo, "worker_draft_model", worker)
+    monkeypatch.delenv("FREYTAG_TURN_PROVIDER", raising=False)
+    app = create_demo_app(channel="production", store_path=tmp_path / "production.sqlite")
+
+    with TestClient(app) as client:
+        session = _session(client)
+        response = client.post("/api/v1/turn", json={"session_id": session["session_id"], "player_input": "Listen."})
+
+    assert response.status_code == 200
+    assert model.requests
+
+
 def test_explicit_draft_model_factory_selects_draft_mode(monkeypatch, tmp_path):
     monkeypatch.setenv("FREYTAG_TURN_PROVIDER", "scripted")
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Draft reply.")}])
