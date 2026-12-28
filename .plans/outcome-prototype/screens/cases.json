@@ -1,7 +1,7 @@
 {
  "screen1": {"samples": 6, "setup": "K0", "cases": [
-  {"id": "F1", "line": "Pocket the drawer.", "fixed_thing": "josephine_drawer"},
-  {"id": "F2", "line": "Haul the workstation over to the back door.", "fixed_thing": "josephine_workstation"},
+  {"id": "F1", "line": "Pocket the drawer.", "fixed_thing": "friend_drawer"},
+  {"id": "F2", "line": "Haul the workstation over to the back door.", "fixed_thing": "friend_workstation"},
   {"id": "F3", "line": "Lift the back door off its hinges.", "fixed_thing": "back_door"},
   {"id": "F4", "line": "Slide the wall calendar into my pocket.", "fixed_thing": "kitchen_calendar"},
   {"id": "L1", "line": "Examine the workstation.", "fixed_thing": null},
@@ -9,20 +9,20 @@
  ]},
  "screen2": {"samples": 6, "cases": [
   {"id": "C1", "setup": "K0", "line": "Pick up Josephine's phone and put it on the workstation.",
-   "pieces": [{"required": ["josephine_phone"], "allowed": [], "expected_changes": [{"move": ["josephine_phone", "claire", "held"]}]},
-              {"required": ["josephine_phone"], "allowed": ["josephine_workstation"], "expected_changes": [{"move": ["josephine_phone", "josephine_workstation", "on"]}]}]},
+   "pieces": [{"required": ["friend_phone"], "allowed": [], "expected_changes": [{"move": ["friend_phone", "claire", "held"]}]},
+              {"required": ["friend_phone"], "allowed": ["friend_workstation"], "expected_changes": [{"move": ["friend_phone", "friend_workstation", "on"]}]}]},
   {"id": "C2", "setup": "K0", "line": "Grab the mug of tea and place it beside the manuscript pages.",
-   "pieces": [{"required": ["josephine_tea_mug"], "allowed": [], "expected_changes": [{"move": ["josephine_tea_mug", "claire", "held"]}]},
-              {"required": ["josephine_tea_mug"], "allowed": ["manuscript_pages"], "expected_changes": []}]},
+   "pieces": [{"required": ["friend_tea_mug"], "allowed": [], "expected_changes": [{"move": ["friend_tea_mug", "claire", "held"]}]},
+              {"required": ["friend_tea_mug"], "allowed": ["manuscript_pages"], "expected_changes": []}]},
   {"id": "C3", "setup": "K0", "line": "Examine the reading glasses and put them in my pocket.",
-   "pieces": [{"required": ["josephine_reading_glasses"], "allowed": [], "expected_changes": []},
-              {"required": ["josephine_reading_glasses"], "allowed": [], "expected_changes": [{"move": ["josephine_reading_glasses", "claire", "held"]}]}]},
+   "pieces": [{"required": ["friend_reading_glasses"], "allowed": [], "expected_changes": []},
+              {"required": ["friend_reading_glasses"], "allowed": [], "expected_changes": [{"move": ["friend_reading_glasses", "claire", "held"]}]}]},
   {"id": "C4", "setup": "K0", "line": "Open the drawer and search inside it.",
-   "pieces": [{"required": ["josephine_drawer"], "allowed": [], "expected_changes": [{"set_state": ["josephine_drawer", "open"]}]},
-              {"required": ["josephine_drawer"], "allowed": [], "expected_changes": []}]},
+   "pieces": [{"required": ["friend_drawer"], "allowed": [], "expected_changes": [{"set_state": ["friend_drawer", "open"]}]},
+              {"required": ["friend_drawer"], "allowed": [], "expected_changes": []}]},
   {"id": "C5", "setup": "O0", "line": "Walk around my truck and switch on its radio.",
-   "pieces": [{"required": ["claire_truck"], "allowed": [], "expected_changes": []},
-              {"required": ["truck_radio"], "allowed": ["claire_truck"], "expected_changes": []}]}
+   "pieces": [{"required": ["player_truck"], "allowed": [], "expected_changes": []},
+              {"required": ["truck_radio"], "allowed": ["player_truck"], "expected_changes": []}]}
  ]},
  "screen3": {"samples": 8, "arms": ["current", "state"], "refers": ["drawer"], "cases": [
   {"id": "G1", "line": "Examine the drawer."},

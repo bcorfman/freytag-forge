@@ -32,7 +32,7 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    material around the four things gone (plain things new 10 -> 5, none from the details), no regression attributable. Open: reader
    keypad contradiction 3/4, echoes (tags 2/4, radios 1/4, proof 1/4), proof turn rejected 1/4 (`must_convey` Saturday), and an OLDER
    flake: the framed-official and uprising reveals hand off in only 1 of 4 replicates in BOTH arms, which hides the exit bar. **Next:**
-   Daniel's decision on the fixes and on diagnosing the flake; then the 3A PR; then 3B, 3C.
+   the owner's decision on the fixes and on diagnosing the flake; then the 3A PR; then 3B, 3C.
    **Probe fixes built (2026-11-04, Daniel: "fix all the open defects first"; compared with the plan and earlier fixes at his request):**
    keypad out of the reader reveal; echo cured by placement text (tags, radio) and a summarizing proof delivery, 3A Details additions
    removed (the 2C technique); proof `must_convey` loosened; flake diagnosed and fixed in the engine (resolved names appended to the typed
@@ -42,7 +42,7 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    (about 440 neurons), then the 3A PR; then 3B, 3C.
    **Re-probe run and read (2026-11-04, `candidate-run2`):** flake fixed (official and uprising 4/4, scene left by the earned transition
    4/4), no rejected turns, keypad contradiction gone, echo gone on tags, radios and reader; ONE residual: the proof echoes in 2/4
-   (the narrator writes the two closing sentences, then the delivery repeats them). Cure options in the prereg. **Next:** Daniel's call on
+   (the narrator writes the two closing sentences, then the delivery repeats them). Cure options in the prereg. **Next:** the owner's call on
    the proof echo, then the 3A PR (merge only on his word); then 3B, 3C.
    **Prompt-size work (2026-11-04, Daniel: "aggressively manage context"; "only items/characters in the scene or that the player
    refers to"):** proof delivery trimmed; speaker lines grouped (full 3A state 7,668 -> 5,253 characters); characters introduced only when
@@ -66,13 +66,13 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    richness supported. All three details delivered 4/4 on the command that asks for them, the choice landed on command 4 and Josephine's reply on
    command 6 in every replicate, the scene was left by the same earned transition as the baseline, 0 plain things resolved new (baseline 2).
    What was built: held transfers (`k_sl_2b_f_r1`, 2B.2: transfers pushed back a week under tickets closed "sensor fault", the 2A alarms' excuse),
-   badge checks (`k_sl_2b_e_r1`, 2B.3: the build record's access section lists the three checks Daniel said he knew), ticket header
+   badge checks (`k_sl_2b_e_r1`, 2B.3: the build record's access section lists the three checks the owner said he knew), ticket header
    (`k_sl_2b_g_r1`, 2B.4: the maintenance line has the same header and closing code, so Claire can trust it). Two plain things
    (`build_record`, `transfer_queue`), three facts, priority -1, not voiceable; windows E and F 0/6/6, G 4/6/7. **Lesson:** targets 2 and 5 first
    blocked the fast path to Josephine's reply (forward activation waits on every earlier-target storylet); memory
-   `optional-storylet-targets-must-not-precede-later-gated-ones`. Probe run by Daniel with `bench run` for each arm (`richer-2b-baseline`,
+   `optional-storylet-targets-must-not-precede-later-gated-ones`. Probe run by the owner with `bench run` for each arm (`richer-2b-baseline`,
    `richer-2b-candidate`, script `richer-2b-archive`, outputs gitignored under `bench/results/richer-2b-probe/`).
-   **Delivery repeat: fixed (2026-11-03, Daniel approved).** `k_sl_2b_b_r4`/`r5` no longer restate the file pull or the build-record line that
+   **Delivery repeat: fixed (2026-11-03, the owner approved).** `k_sl_2b_b_r4`/`r5` no longer restate the file pull or the build-record line that
    `k_sl_2b_a_r1` always delivers first (the repo's "send the narrator each fact once" rule). Their `must_convey` lost the two restating groups; an
    explicit `leak_terms` list keeps every vocabulary term they guarded (such as "left behind as bait") guarded in earlier scenes; the `act2_probe.py`
    scripted copies match. Tests `tests/test_2b_delivery_repeat.py` (tests-first commit `24463175`). Quick suite 4074 passed, 30 skipped. NOT re-probed
@@ -96,7 +96,7 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    about 264 neurons per arm. **Probe run and read (2026-11-03): richness supported** (result in the prereg): details 4/4 on their commands,
    baseline's invented material gone (including "Dr. Josephine Castillo" on the cart tags 2/4 and a camera turned toward the gate 4/4 that the
    continuity judge flags), required path unchanged. Open defects: monitor light echo 4/4 (cure known, needs a re-probe), commitment-turn
-   narrator prompt 6,630 characters (130 over the worst-case cap), `guards` made a new group 2/20. **Next:** Daniel's decision on those
+   narrator prompt 6,630 characters (130 over the worst-case cap), `guards` made a new group 2/20. **Next:** the owner's decision on those
    three and the 2C PR (merge only on his word). Then 3A, 3B, 3C.
    **Probe fixes built (2026-11-03, Daniel: "yes to the fixes first"):** echo, prompt size and guards, all tests first
    (`tests/test_2c_probe_fixes.py`); quick suite 4100 passed, 31 skipped. The first fix task failed on two errors in my own work (an unquoted
@@ -133,7 +133,7 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    an unknown person" with scoped aliases for the old words. Lesson: a display name must not contain a word that is an action-evidence
    word of another reveal ("man" made commands about the photograph ambiguous; the engine rewrites aliases to the display name).
    Acceptance tests: `tests/test_richer_1b_value.py`. Whole quick suite 3989 passed. A side effect to know: one known affordance gap
-   (2B `josephine_photograph`) disappeared and `tests/test_affordance_map.py` filters it; `bench/affordance_known_gaps.json` is stale.
+   (2B `friend_photograph`) disappeared and `tests/test_affordance_map.py` filters it; `bench/affordance_known_gaps.json` is stale.
 3. **Scene 1C richer, built (2026-11-02, branch `richer-narration-1c`, commits `b95ea988` plot, `b1fb18ee` tests, `544e53b7` data,
    `5f7d35a3` prereg).** Added three optional quiet reveals, each with a job: water pallets whose lot number matches the park
    thermos (pays off 1B), the park's emergency statement heard below (plants 3B/3C), Daniel watching the door not the line
@@ -163,7 +163,7 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    unverified). Fix scoped, not built: reword the 1C `must_convey` group at the source (the Round 6 wording arm in
    `.plans/game-reimagination-plan.md` beat guard loosening via `leak_terms`), add a story-agnostic audit check for the class, then
    rerun the 1B candidate arm (352 neurons), which is the pending 1B rerun anyway.
-5. **Next, in order:** (a) DONE: the third 1C run; (b) DONE: the 2A probe; (c) DONE: the 2B probe; (d) Daniel's decision on the b_r4/r5
+5. **Next, in order:** (a) DONE: the third 1C run; (b) DONE: the 2A probe; (c) DONE: the 2B probe; (d) the owner's decision on the b_r4/r5
    delivery repeat, then the 2B PR; (e) 1B candidate rerun (`candidate-run2`, ask); (f) scenes 2C, 3A, 3B, 3C.
 6. **Small owed follow-ups** (each a tests-first Ringer task): mark the 1A `lake_photograph` `fixed: true` (the narrator "moves" it
    in 3 of 4 replicates; harmless but recurring); replace the private `_matches_all` import in `storygame/runtime/knowledge.py` with a
@@ -173,7 +173,7 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    knowledge of the badge readers (plants 2B.3), the supervisor's alarm log of forty closed alarms (plants him as Josephine's recruit,
    2B.4), the return line feeding the pumps and the heavy door (plants 3C.3 and the 3B.1 console alarms), the camera staying on
    Daniel (plants 2C.1). Windows 0/2/4 (the inspection window closes at turn 5). Lesson: a spec must not list a protected id the new
-   reveal does not touch (the worker added `diana_observing_infiltrators` to `protected_knowledge` because my spec named it as a
+   reveal does not touch (the worker added `executive_observing_infiltrators` to `protected_knowledge` because my spec named it as a
    boundary; reverted). New facts are declared as `- id:` entries in world.yaml (a test pins that form). Probe preregistered in
    `.plans/richer-2a-probe-prereg.md` (script A both arms, script B candidate only); the billed run (about 340 neurons) awaits
    Daniel's go. Owed to later scenes: see the prereg's last section. Known and accepted: `tests/test_affordance_map.py` carries
@@ -248,7 +248,7 @@ launch unsandboxed (billed) workers from Claude; bench runs are plain commands. 
 - **Done, `945a7912` (was queued):** make
   `storygame/audit.py::_ambiguous_owned_item_findings` scene-aware. It currently flags a bare noun in any scene
   when an owned item of that name exists anywhere in the package (scene 1A was flagged for 1B's
-  `josephine_photograph`). Count an owned item only for scenes where it is listed or placed. Daniel's rule:
+  `friend_photograph`). Count an owned item only for scenes where it is listed or placed. Daniel's rule:
   the engine scopes similar items by scene and asks to clarify; authors must not contort nouns. Then the 1A kitchen
   "snapshot" may be renamed "photograph" if he prefers it.
 - **Richer 1A propagated, commit below the lint commit `945a7912`:** world.yaml, knowledge.yaml, storylets.md,
@@ -257,8 +257,8 @@ launch unsandboxed (billed) workers from Claude; bench runs are plain commands. 
   turn 2, reveal earnable at turn 4: align storylet windows or conditions), and 1A's estimated turn payload grew
   22,539 to 27,854 characters (the audit's budget is 12,000 and was already exceeded): check how the payload is
   bounded per turn before adding more per-scene material.
-- **Done, `519a6c60` (was owed):** rename the kitchen "snapshot" to "photograph" (Daniel's choice; name "lake photograph",
-  scoped_aliases photograph and photo so 1B's josephine_photograph still resolves in its own scene) and drop the
+- **Done, `519a6c60` (was owed):** rename the kitchen "snapshot" to "photograph" (the owner's choice; name "lake photograph",
+  scoped_aliases photograph and photo so 1B's friend_photograph still resolves in its own scene) and drop the
   possessive in "On Claire's truck radio ..." (the scene-aware lint no longer needs it).
 - **1A opening probe, 2026-11-02:** preregistered in `.plans/richer-1a-probe-prereg.md` (with Amendment 1 and a
   disclosure of two unplanned partial live runs, about 20 to 30 requests). Bench bug fixed (`e982d51a`: a walk between
@@ -307,7 +307,7 @@ Same list as the `richer-scene-checklist` memory. Apply to 1B through 3C.
 10. Probe each scene (preregistered baseline versus candidate, offline replay as smoke, every turn read).
 11. Pattern review (added 2026-11-05, after Scene 3A). Before a scene's probe and again after each fix, ask whether each defect matches a known pattern: a delivery repeated by a cue, statement or later turn; completed-event statements fed back to the narrator every turn; stale state carried across scene revisits; source text that disagrees with the plot; authored prose with no matching world effect or entity binding; a late-scene term or owner colliding with an earlier scene. If it matches and a guard exists (`storygame/audit.py`, the prompt-budget tests, `packages/worldkeeper` tests), find out why the guard missed it and fix the guard. If it matches and no guard exists, add one once the pattern has appeared a second time; a one-off defect does not earn a guard. Guards read declared data (ids, facts, effects, placements), never narrator prose, and list known items in an explicit allowlist so a new finding fails. Record the pattern, and the guard added or why none fits, in the scene's status entry. Model-behaviour defects (malformed replies, invented props or lines) are not guardable; they stay a sampling matter.
 
-## Step 3 proposal (needs Daniel's approval before any prompt edit)
+## Step 3 proposal (needs the owner's approval before any prompt edit)
 
 Design rule from his memories: the narrator is a small non-reasoning model, rules often lose, and
 handing it concrete material wins. So give it a short list and one example, not new prohibitions.

@@ -71,7 +71,7 @@ the stacks.
 **One sharp discovery, not a search.** Claire pulls her *own* file first (one
 action). It is short and devastating: **RETAINED — predicted to lead investigators
 to VOSS.** Below it, the build record for JANUS, author: Daniel Voss.
-`janus_known`, `claire_was_bait` and the Daniel reveal arrive together in one
+`janus_known`, `player_was_bait` and the Daniel reveal arrive together in one
 committed outcome. No chain of terminal queries.
 
 **Set piece: the whispered confrontation.** The audit is coming down the aisle.
@@ -82,9 +82,9 @@ pressure instead of at a desk.
 **The choice (ledger).** Daniel asks her to let him delete his name from the build
 record before they copy the files. "Let me fix this one thing."
 
-- `daniel_name_kept` — Claire refuses. Daniel complies, stung. The evidence is
+- `theorist_name_kept` — Claire refuses. Daniel complies, stung. The evidence is
   intact; trust is colder.
-- `daniel_name_erased` — Claire lets him. Trust warms; his 3B confession becomes
+- `theorist_name_erased` — Claire lets him. Trust warms; his 3B confession becomes
   the only proof of his role.
 
 Either outcome copies the files (`copied_janus_files`, already carried into 2C).

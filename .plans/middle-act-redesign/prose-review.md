@@ -15,7 +15,7 @@ Rule: existing Daniel jokes stay as written. Anything below is **new** prose add
 
 ## Owner decision
 
-Daniel (owner) said "keep all the new Daniel lines" on 2026-12-24: every line above stays.
+the owner said "keep all the new Daniel lines" on 2026-12-24: every line above stays.
 
 ## New lines from the final full playthrough (2026-12-25, for owner review last)
 
@@ -115,7 +115,7 @@ Scene 3B, entry rewritten as two clear options (design 3A-3C redesign, step 3): 
 Why: the player sees exactly two ways to start, and each has a visible price; the diagnostics-box option and the valve-look chores are gone.
 Scene 3B, Diana's bargain: "Leave my name out of your broadcast. This is Preston's story. Do that, and Josephine gets my list: every site, every transfer." Accept: "The broadcast will not carry Diana's name." Refuse: Josephine reads the signature aloud and the list goes into the shredder. Swapped case: "You gave me an empty box." (no deal, no list).
 Why: the stakes of the case choice and of walking away are now spoken in the office, with a real price on each answer.
-Scene 3B, Daniel's call and send-off: "Nothing goes out while he holds the relay... Claire. Tell me to go." / "Thank you for not arguing. I would have won, and I would have been unbearable about it." / if she tries to stop him: "Somebody built this thing. Somebody ought to have to stand in it." / idle: "Don't argue. I'm already gone." Josephine: "Without him they'd have called my people terrorists, and everyone would have believed it."
+Scene 3B, the owner's call and send-off: "Nothing goes out while he holds the relay... Claire. Tell me to go." / "Thank you for not arguing. I would have won, and I would have been unbearable about it." / if she tries to stop him: "Somebody built this thing. Somebody ought to have to stand in it." / idle: "Don't argue. I'm already gone." Josephine: "Without him they'd have called my people terrorists, and everyone would have believed it."
 Why: Daniel's sacrifice is the player's choice to let him go, and it still lands if the player stalls.
 Scene 3B/3C endings: accept "Every site on Diana's list was opened within the week. Her name was never in the broadcast. The prisoners who held her said it for her."; refuse "Diana's list went into her shredder. Josephine is finding the sites the slow way, one door at a time."
 Scene 3C, Josephine lines added (Rev 4): "They put the guns down because of what you put on that screen." / "They'll go where I go. But I can't hold a door and open a gate." / "None of them got out without your paper and your door, Claire. Remember that when they thank me." / ending: "The captives thanked Josephine. Josephine told them who to thank: a woman who walked in from outside, and a man who stayed at the relay."

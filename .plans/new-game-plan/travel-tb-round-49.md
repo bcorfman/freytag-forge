@@ -24,7 +24,7 @@ Owner: "you write all prose from now on, not ChatGPT" and "Badges are movable". 
 
 | 1A beat | Now |
 |---|---|
-| `claire_steadies`, `delgado_rams_drawer`, `drawer_gap_returns` | wait until Claire is in the kitchen |
+| `player_steadies`, `officer_rams_drawer`, `drawer_gap_returns` | wait until Claire is in the kitchen |
 | `patrol_enters`, `officer_presses`, `patrol_leaves` | `where` is the house; a new line shows when she is out. In the demand only the officer's voice follows her, since no effect moves him |
 | Others | unchanged (their text fits anywhere; `home_search_narrows` is not verbatim) |
 

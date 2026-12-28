@@ -12,7 +12,7 @@ events:
       equals: false
     text: An officer from the patrol comes back and lingers at the drawer on Josephine's workstation without opening it.
   - when:
-    - fact_id: josephine_lead_actionable
+    - fact_id: friend_lead_actionable
       equals: true
     text: The patrol is coming back and it is time to leave.
   - when:
@@ -85,7 +85,7 @@ events:
   scene_id: 3B
   at_turn: 9
   when:
-  - fact_id: preston_abandoned_diana
+  - fact_id: antagonist_abandoned_executive
     equals: true
   effects:
   - fact_id: facility_destruction_threat
@@ -215,7 +215,7 @@ transitions:
   target_scene_id: 1B
   priority: 10
   triggers:
-  - fact_id: josephine_lead_actionable
+  - fact_id: friend_lead_actionable
     equals: true
   - fact_id: patrol_return_pressure
     equals: true

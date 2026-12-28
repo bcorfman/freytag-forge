@@ -34,7 +34,7 @@ deliveries:
   fallback_text: >-
     The transport route leads toward the supposedly abandoned freight terminal and its evacuation tunnels.
   cue_text: Josephine's trail points past this park, if Claire can work out where.
-- fact_id: daniel_identified
+- fact_id: theorist_identified
   scene_id: 1B
   source_kind: npc
   source_entity_id: daniel
@@ -42,7 +42,7 @@ deliveries:
   - [Daniel Voss, Daniel]
   - [identified himself, introduced himself, says his name is, said his name was]
   costs:
-  - {op: retract, fact_id: trust_daniel, value: true}
+  - {op: retract, fact_id: trust_theorist, value: true}
   fallback_text: >-
     The man identified himself as Daniel Voss, Josephine's contact.
   cue_text: The man watching Claire waits near the service path.
@@ -134,7 +134,7 @@ deliveries:
     Claire uses the limited inspection console.
     It can report faults and cycle noncritical systems.
     It cannot open detention cells or change the main flood controls.
-- fact_id: diana_observing_infiltrators
+- fact_id: executive_observing_infiltrators
   scene_id: 2A
   source_kind: inference
   must_convey:
@@ -181,7 +181,7 @@ deliveries:
     It says she was predicted to lead investigators to Voss.
     The file names JANUS.
     The build record below names Daniel Voss.
-- fact_id: daniel_janus_role_known
+- fact_id: theorist_janus_role_known
   scene_id: 2B
   source_kind: message
   source_entity_id: daniel
@@ -191,7 +191,7 @@ deliveries:
   fallback_text: >-
     Daniel admits that he helped write JANUS.
     He says he tried to stop it after he learned its purpose.
-- fact_id: daniel_claimed_reform_motive
+- fact_id: theorist_claimed_reform_motive
   scene_id: 2B
   source_kind: message
   source_entity_id: daniel
@@ -201,7 +201,7 @@ deliveries:
   fallback_text: >-
     Daniel says he tried to destroy JANUS after he learned its purpose.
     He meant to expose the program and stop it from becoming a tool of political control.
-- fact_id: claire_was_bait
+- fact_id: player_was_bait
   scene_id: 2B
   source_kind: observation
   source_entity_id: claire
@@ -212,7 +212,7 @@ deliveries:
     Claire was bait.
     Claire's file says she was left behind as bait.
     Preston expected her to lead investigators to Daniel.
-- fact_id: daniel_name_kept
+- fact_id: theorist_name_kept
   scene_id: 2B
   source_kind: message
   source_entity_id: daniel
@@ -224,7 +224,7 @@ deliveries:
     Claire keeps Daniel's name in the JANUS build record.
     Evidence intact.
     The development evidence remains intact.
-- fact_id: daniel_name_erased
+- fact_id: theorist_name_erased
   scene_id: 2B
   source_kind: message
   source_entity_id: daniel
@@ -236,7 +236,7 @@ deliveries:
     Claire lets Daniel erase his name from the JANUS build record.
     The record has a gap.
     The development record now has a gap.
-- fact_id: josephine_resistance_known
+- fact_id: friend_resistance_known
   scene_id: 2B
   source_kind: message
   source_entity_id: josephine
@@ -247,7 +247,7 @@ deliveries:
     Josephine's resistance is active inside the facility.
     Josephine's maintenance reply confirms that her hidden resistance is active inside the facility.
     Her coded messages have been delaying the program and helping people survive.
-- fact_id: josephine_reply_received
+- fact_id: friend_reply_received
   scene_id: 2B
   source_kind: message
   source_entity_id: josephine
@@ -297,7 +297,7 @@ deliveries:
   fallback_text: >-
     Claire carries the copied JANUS files.
     The evidence is ready to transmit.
-- fact_id: diana_office_required_for_broadcast
+- fact_id: executive_office_required_for_broadcast
   scene_id: 2C
   source_kind: message
   source_entity_id: josephine
@@ -355,7 +355,7 @@ deliveries:
     Evidence not transmitted.
     The evidence in Claire's hands remains with her.
     Claire keeps the copied files with her.
-- fact_id: josephine_reached
+- fact_id: friend_reached
   scene_id: 3A
   source_kind: observation
   source_entity_id: claire
@@ -412,7 +412,7 @@ deliveries:
     Claire overloads JANUS with conflicting emergencies until human operators take control. Human security control
     replaces the system's predictions in the corridors.
   cue_text: The cameras track Claire move by move. The inspection console can send false water-pressure alarms into empty service corridors.
-- fact_id: preston_abandoned_diana
+- fact_id: antagonist_abandoned_executive
   scene_id: 3B
   source_kind: message
   source_entity_id: diana
@@ -436,7 +436,7 @@ deliveries:
   costs:
   - {op: assert, fact_id: evidence_gap_marked_site_list, value: true}
   cue_text: A marked site list lies beside Diana's national network controls.
-- fact_id: daniel_confession_available
+- fact_id: theorist_confession_available
   scene_id: 3B
   source_kind: message
   source_entity_id: daniel
@@ -455,7 +455,7 @@ deliveries:
   - [Preston speaks over Josephine, Preston's voice over Josephine]
   fallback_text: The national broadcast stays live while Preston speaks over Josephine.
   cue_text: The national broadcast is live. Preston speaks over Josephine while her evidence package waits to be sent.
-- fact_id: diana_captured
+- fact_id: executive_captured
   scene_id: 3C
   source_kind: observation
   source_entity_id: claire

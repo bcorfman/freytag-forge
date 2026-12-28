@@ -31,7 +31,7 @@ def _rename_legacy_ids(value):
             ("preston", "antagonist"),
             ("diana", "executive"),
             ("patrol_officer", "officer"),
-            ("frank_tillman", "neighbor"),
+            ("neighbor_neighbor_last", "neighbor"),
         ):
             if value == old or value.startswith(old + "_"):
                 return new + value[len(old) :]

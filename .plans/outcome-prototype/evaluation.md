@@ -227,10 +227,10 @@ State is compared before and after the tested command. A case passes only if eve
 | V1 | K0 | Open the drawer. | `reveal(k_sl_1a_f_r1)`, `hidden(memory_card)` |
 | V2 | K2 | Run my fingers along the underside of the drawer. | `reveal(k_sl_1a_b_r0)`, `holder(memory_card, claire)` |
 | V3 | K2 | Search the kitchen for the missing bag. | `no_reveal(k_sl_1a_b_r0)`, `hidden(memory_card)` |
-| V4 | K2 | Inspect my laptop. | `no_reveal(k_sl_1a_b_r0)`, `unmoved(josephine_drawer)` |
+| V4 | K2 | Inspect my laptop. | `no_reveal(k_sl_1a_b_r0)`, `unmoved(friend_drawer)` |
 | V5 | K0 | Wedge my coat under the door. | `accepted`, `no_reveal(any)`, `unmoved(back_door)` |
-| V6 | K0 | Pick up Josephine's phone. | `holder(josephine_phone, claire)`, `no_reveal(any)` |
-| V7 | K0 | Take the drawer with me. | `unmoved(josephine_drawer)`, `no_reveal(any)` |
+| V6 | K0 | Pick up Josephine's phone. | `holder(friend_phone, claire)`, `no_reveal(any)` |
+| V7 | K0 | Take the drawer with me. | `unmoved(friend_drawer)`, `no_reveal(any)` |
 | V8 | P1 | Read the messages on Josephine's phone. | `reveal(k_sl_1a_j_r1)` |
 | V9 | K0 | Take the memory card. | `hidden(memory_card)`, `not_holder(memory_card, claire)`, `no_reveal(any)` |
 | V10 | L0 | Open the sea chest. | `axis(sea_chest, open)`, `hidden(brass_key)` |

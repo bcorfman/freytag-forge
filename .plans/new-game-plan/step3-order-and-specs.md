@@ -180,7 +180,7 @@ before. The matching model is now asked the three new condition sentences; how i
 untested (it would need a paid run).
 
 **Fixed 2026-12-02 (owner approved):** the "rest of the files" clue (`k_sl_1a_d_r1`) now also needs
-`josephine_warning_known`, so the first read always comes first. The recording-first route still reaches it;
+`friend_warning_known`, so the first read always comes first. The recording-first route still reaches it;
 a files-first read still closes it. One YAML line, the nine entry snapshots, `tests/test_1a_clue_order.py`,
 and one old test (`test_research_fragments_then_files_can_both_be_earned`) now plays the recording first.
 Ringer run `clue-order` (103k tokens, 1 attempt).

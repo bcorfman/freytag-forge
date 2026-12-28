@@ -40,5 +40,5 @@ git show 5ea0119955c62b84699a8dc7878a4af770b55a7e:.plans/world-model.md
 ```
 
 For historical rationale, read section 12 (W1–W14) and the later dated
-“Daniel chose” entries together; amendments supersede earlier proposals.
+“the owner chose” entries together; amendments supersede earlier proposals.
 Do not treat historical “Next” lists or unfinished checkboxes as active work.

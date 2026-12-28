@@ -78,7 +78,7 @@ events:
     equals: true
   realizations:
   - when:
-    - fact_id: claire_marked_by_patrol
+    - fact_id: player_marked_by_patrol
       equals: true
     text: The pursuers already have a description of Claire. They are closing in through the park.
   - text: The pursuers are closing in through the park. The pursuit is not over.
@@ -103,7 +103,7 @@ events:
   - fact_id: facility_infiltration_needed
     equals: false
   effects:
-  - fact_id: daniel_urges_retreat
+  - fact_id: theorist_urges_retreat
     equals: true
   realizations:
   - verbatim: true
@@ -224,9 +224,9 @@ events:
   when:
   - fact_id: audit_window_missed
     equals: true
-  - fact_id: daniel_name_kept
+  - fact_id: theorist_name_kept
     equals: false
-  - fact_id: daniel_name_erased
+  - fact_id: theorist_name_erased
     equals: false
   effects:
   - fact_id: audit_reaches_stacks
@@ -241,9 +241,9 @@ events:
     equals: true
   - fact_id: audit_reaches_stacks
     equals: true
-  - fact_id: daniel_name_kept
+  - fact_id: theorist_name_kept
     equals: false
-  - fact_id: daniel_name_erased
+  - fact_id: theorist_name_erased
     equals: false
   effects:
   - fact_id: audit_recovery_ready
@@ -294,7 +294,7 @@ events:
   scene_id: 3B
   at_turn: 9
   when:
-  - fact_id: preston_abandoned_diana
+  - fact_id: antagonist_abandoned_executive
     equals: true
   effects:
   - fact_id: facility_destruction_threat
@@ -389,7 +389,7 @@ transitions:
   target_scene_id: 1B
   priority: 10
   triggers:
-  - fact_id: josephine_lead_actionable
+  - fact_id: friend_lead_actionable
     equals: true
   - fact_id: patrol_return_pressure
     equals: true
@@ -426,7 +426,7 @@ transitions:
   target_scene_id: 2C
   priority: 10
   triggers:
-  - fact_id: josephine_reply_received
+  - fact_id: friend_reply_received
     equals: true
   required_dependencies:
   - daniel
@@ -469,11 +469,11 @@ ending:
     text: The lower levels went under. Everyone who reached the surface lived.
   - requires: [surge_forced_evacuation]
     text: The surge, not a plan, carried the captives out. No one yet knows how many.
-  - requires: [archive_copies_distributed, diana_captured]
+  - requires: [archive_copies_distributed, executive_captured]
     text: Copies are with independent networks. The prisoners hold Diana.
-  - requires: [daniel_name_kept]
+  - requires: [theorist_name_kept]
     text: Daniel's confession stood beside the record.
-  - requires: [daniel_name_erased]
+  - requires: [theorist_name_erased]
     text: Daniel's confession was the only proof.
   - requires: [phase_two_conflict_plan_known]
     text: The recovered file labels the operation Phase One and shows Phase Two.

@@ -30,7 +30,7 @@ RAW = (
     "get in the truck",
     "plug the memory card into the laptop",
 )
-TRACKED = ("claire", "claire_laptop", "memory_card", "claire_truck", "truck_driver_seat")
+TRACKED = ("claire", "player_laptop", "memory_card", "player_truck", "truck_driver_seat")
 captured: list[dict] = []
 
 
@@ -122,7 +122,7 @@ def main():
         )
     Path(args.out).write_text(json.dumps(record, indent=1, sort_keys=True, default=str))
     for t in record["turns"]:
-        print(t["input"], "|", t["after"]["claire"], "|", t["after"]["claire_laptop"], "|", t["narration"][:100])
+        print(t["input"], "|", t["after"]["claire"], "|", t["after"]["player_laptop"], "|", t["narration"][:100])
 
 
 main()

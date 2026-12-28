@@ -8,17 +8,17 @@ kinds:
   fixed: false
   enterable: true
 locations:
-- id: castillo_home
+- id: friend_last_home
   name: Josephine's house
   aliases: [Josephine's home, the house]
 - id: kitchen
   name: kitchen
-  parent: castillo_home
+  parent: friend_last_home
 - id: outside_house
   name: outside the house
 - id: los_angeles_park
   name: Los Angeles park
-- id: daniel_hideout
+- id: theorist_hideout
   name: Daniel's hideout
   aliases: [hideout, communications center]
 - id: regional_facility
@@ -105,12 +105,12 @@ npcs:
   - Daniel
   - Daniel Voss
   unnamed_label: the man watching Claire
-  named_by: daniel_identified
+  named_by: theorist_identified
   axes:
   - {conscious: [awake], unconscious: [knocked out]}
   unavailable: unconscious
   # plot.md states that Daniel conceals his own past involvement in the program.
-  # That is daniel_history, which is protected_knowledge, so the narrator is given
+  # That is theorist_history, which is protected_knowledge, so the narrator is given
   # a bio that stops short of it. plot.md remains the canonical characterisation.
   narrator_bio: A 54-year-old former software developer who now lives as an isolated
     conspiracy researcher estranged from his family. His warnings about a shadow emergency
@@ -143,18 +143,18 @@ items:
   aliases:
   - memory card
   fallback_ids:
-  - josephine_phone
+  - friend_phone
   hidden: true
-- id: josephine_phone
+- id: friend_phone
   name: Josephine's phone
-- id: claire_laptop
+- id: player_laptop
   name: Claire's laptop
   axes:
   - {closed: [shut], open: []}
   use_seated: true
   take_text: Claire picked up her laptop.
   notice_text: Claire's laptop sat on the passenger seat.
-- id: josephine_drawer
+- id: friend_drawer
   name: drawer
   fixed: true
   kind: container
@@ -167,11 +167,11 @@ items:
   name: house gate
   scoped_aliases: [front gate, gate]
   fixed: true
-- id: claire_truck
+- id: player_truck
   name: Claire's truck
   kind: vehicle
   owner: claire
-- id: josephine_workstation
+- id: friend_workstation
   name: workstation
   kind: desk
   owner: josephine
@@ -182,7 +182,7 @@ items:
   axes:
   - {overturned: [], upright: [standing]}
   enter_pole: upright
-  seat_for: josephine_workstation
+  seat_for: friend_workstation
   right_text: Claire set the workstation chair upright.
   enter_text: Claire sat down in the workstation chair.
   leave_text: Claire stood up from the workstation chair.
@@ -209,7 +209,7 @@ items:
   name: driver's seat
   kind: seat
   fixed: true
-  seat_for: claire_truck
+  seat_for: player_truck
   enter_text: Claire sat down in the driver's seat.
   leave_text: Claire got out of the truck.
 - id: truck_passenger_seat
@@ -221,7 +221,7 @@ items:
   axes:
   - {intact: [], destroyed: [broken, snapped, crushed]}
   unavailable: destroyed
-- id: josephine_photograph
+- id: friend_photograph
   name: Josephine's photograph
   scoped_aliases: [photograph, photo]
 - id: number_sequence
@@ -268,7 +268,7 @@ items:
 - id: detention_medical_records
   name: detention medical records
   scoped_aliases: [medical records, survivor records]
-- id: diana_desk
+- id: executive_desk
   name: executive desk
   aliases: [Diana's executive desk]
   kind: desk
@@ -290,7 +290,7 @@ facts:
 - scene_3a_entry_known
 - scene_3b_entry_known
 - scene_3c_entry_known
-- josephine_abduction_suspicion
+- friend_abduction_suspicion
 - facility_proof
 - false_identities_ready
 - id: facility_perimeter_reached
@@ -298,41 +298,41 @@ facts:
   - {move: claire, parent: facility_perimeter}
 - janus_evidence
 - purge_clock_started
-- josephine_reached
+- friend_reached
 - id: relay_open
   on_assert:
   - {move: daniel, parent: broadcast_relay}
 - broadcast_started
 - continuity_initiative_known
-- josephine_warning_known
+- friend_warning_known
 - id: memory_card_recovered
   on_assert:
   - {move: memory_card, parent: claire, text: with Claire}
   - {reveal: memory_card}
 - drawer_gap_pointed_out
-- official_interest_in_josephine_known
+- official_interest_in_friend_known
 - house_marked_for_return
 - transport_route_identified
-- daniel_face_known
-- id: daniel_identified
+- theorist_face_known
+- id: theorist_identified
   on_assert:
   - {accompany: daniel, with: claire}
 - missing_may_be_alive
-- daniel_retains_system_access
+- theorist_retains_system_access
 - service_level_access_known
 - captives_confirmed_alive
-- josephine_possible_sighting
+- friend_possible_sighting
 - national_detention_network_known
 - architects_strategy_known
-- daniel_prepared_before_event
+- theorist_prepared_before_event
 - restricted_corridor_access
-- diana_observing_infiltrators
-- claire_deliberately_left_behind
-- claire_was_bait
-- daniel_janus_role_known
-- daniel_claimed_reform_motive
-- josephine_resistance_known
-- diana_offer_active
+- executive_observing_infiltrators
+- player_deliberately_left_behind
+- player_was_bait
+- theorist_janus_role_known
+- theorist_claimed_reform_motive
+- friend_resistance_known
+- executive_offer_active
 - antagonist_split_known
 - combined_broadcast_rescue_plan_known
 - uprising_prepared
@@ -345,13 +345,13 @@ facts:
   - {move: override_codes, parent: claire}
   - {reveal: override_codes}
 - human_security_control
-- id: diana_office_reached
+- id: executive_office_reached
   on_assert:
   - {move: claire, parent: executive_office}
   - {move: daniel, parent: security_corridors}
 - detention_locations_offer_known
-- preston_abandoned_diana
-- daniel_confession_available
+- antagonist_abandoned_executive
+- theorist_confession_available
 - truth_no_longer_containable
 - id: portable_archive_secured
   on_assert:
@@ -365,8 +365,8 @@ facts:
 - community_rescue_efforts_begun
 - phase_one_label_known
 - phase_two_conflict_plan_known
-- preston_at_large
-- josephine_lead_actionable
+- antagonist_at_large
+- friend_lead_actionable
 - patrol_return_pressure
 - pursuit_closing_in
 - terminal_security_escalating
@@ -383,20 +383,20 @@ facts:
 - override_codes_deadline_known
 - command_levels_assault_underway
 - detention_locations_secured
-- diana_captured
+- executive_captured
 - resolution_complete
-- josephine_publishing_archive
-- claire_joined_rescue_efforts
+- friend_publishing_archive
+- player_joined_rescue_efforts
 - janus_known
-- trust_daniel
-- preston_framed_officials_known
+- trust_theorist
+- antagonist_framed_officials_known
 - evidence_ready_to_transmit
 - facility_destruction_threat
-- josephine_selected_for_resistance_influence
+- friend_selected_for_resistance_influence
 - national_facility_locations_broadcast
 - prisoner_records_corrupted
-- diana_experiment_approval_confronted
-- diana_office_required_for_broadcast
+- executive_experiment_approval_confronted
+- executive_office_required_for_broadcast
 - home_search_window_narrowing
 - park_lockdown_spreading
 - terminal_sweep_closing
@@ -408,7 +408,7 @@ facts:
 - escape_routes_collapsing
 protected_knowledge:
 - janus_selection_system
-- daniel_history
+- theorist_history
 - janus_phase_two
 disclosure_guards:
 - id: memory_card_word_guard

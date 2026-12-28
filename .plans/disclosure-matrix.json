@@ -80,7 +80,7 @@
       "term": "antagonist split known",
       "unlock_fact_ids": [
         "antagonist_split_known",
-        "diana_offer_active"
+        "executive_offer_active"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -97,7 +97,7 @@
       "term": "antagonist split known",
       "unlock_fact_ids": [
         "antagonist_split_known",
-        "diana_offer_active"
+        "executive_offer_active"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -173,7 +173,7 @@
         "archive_contains_prisoner_locations",
         "archive_copies_distributed",
         "portable_archive_secured",
-        "diana_captured"
+        "executive_captured"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -195,7 +195,7 @@
         "archive_contains_prisoner_locations",
         "archive_copies_distributed",
         "portable_archive_secured",
-        "diana_captured"
+        "executive_captured"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -217,7 +217,7 @@
         "archive_contains_prisoner_locations",
         "archive_copies_distributed",
         "portable_archive_secured",
-        "diana_captured"
+        "executive_captured"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -239,7 +239,7 @@
         "archive_contains_prisoner_locations",
         "archive_copies_distributed",
         "portable_archive_secured",
-        "diana_captured"
+        "executive_captured"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -281,13 +281,13 @@
       ],
       "guard_kind": "knowledge_alias",
       "owner_ids": [
-        "k_resolution_josephine_publishing"
+        "k_resolution_friend_publishing"
       ],
       "requires": [],
       "suggested_class": "secret_with_unlock_fact",
       "term": "archive publication",
       "unlock_fact_ids": [
-        "josephine_publishing_archive"
+        "friend_publishing_archive"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -297,13 +297,13 @@
       ],
       "guard_kind": "must_convey_phrase",
       "owner_ids": [
-        "k_resolution_josephine_publishing"
+        "k_resolution_friend_publishing"
       ],
       "requires": [],
       "suggested_class": "secret_with_unlock_fact",
       "term": "archive publication",
       "unlock_fact_ids": [
-        "josephine_publishing_archive"
+        "friend_publishing_archive"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -345,12 +345,12 @@
       ],
       "requires": [
         "behavioral_experiments_known",
-        "josephine_reached"
+        "friend_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "authorization deadline",
       "unlock_fact_ids": [
-        "preston_framed_officials_known",
+        "antagonist_framed_officials_known",
         "military_override_codes_available",
         "override_codes_deadline_known"
       ],
@@ -366,12 +366,12 @@
       ],
       "requires": [
         "behavioral_experiments_known",
-        "josephine_reached"
+        "friend_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "authorization deadline",
       "unlock_fact_ids": [
-        "preston_framed_officials_known",
+        "antagonist_framed_officials_known",
         "military_override_codes_available",
         "override_codes_deadline_known"
       ],
@@ -414,7 +414,7 @@
         "k_sl_3a_b_r2"
       ],
       "requires": [
-        "josephine_reached"
+        "friend_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "behavioral experiments known",
@@ -432,7 +432,7 @@
         "k_sl_3a_b_r2"
       ],
       "requires": [
-        "josephine_reached"
+        "friend_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "behavioral experiments known",
@@ -470,9 +470,9 @@
       "term": "bench in the park",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -544,8 +544,8 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel claimed reform motive",
       "unlock_fact_ids": [
-        "daniel_claimed_reform_motive",
-        "daniel_janus_role_known"
+        "theorist_claimed_reform_motive",
+        "theorist_janus_role_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -564,8 +564,8 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel claimed reform motive",
       "unlock_fact_ids": [
-        "daniel_claimed_reform_motive",
-        "daniel_janus_role_known"
+        "theorist_claimed_reform_motive",
+        "theorist_janus_role_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -579,14 +579,14 @@
         "k_sl_3b_c_r2"
       ],
       "requires": [
-        "preston_abandoned_diana",
+        "antagonist_abandoned_executive",
         "detention_locations_secured",
         "human_security_control"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel confession available",
       "unlock_fact_ids": [
-        "daniel_confession_available",
+        "theorist_confession_available",
         "relay_open"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -601,14 +601,14 @@
         "k_sl_3b_c_r2"
       ],
       "requires": [
-        "preston_abandoned_diana",
+        "antagonist_abandoned_executive",
         "detention_locations_secured",
         "human_security_control"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel confession available",
       "unlock_fact_ids": [
-        "daniel_confession_available",
+        "theorist_confession_available",
         "relay_open"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -646,7 +646,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel face known",
       "unlock_fact_ids": [
-        "daniel_face_known"
+        "theorist_face_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -662,7 +662,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel face known",
       "unlock_fact_ids": [
-        "daniel_face_known"
+        "theorist_face_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -680,7 +680,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel hidden network",
       "unlock_fact_ids": [
-        "claire_was_bait"
+        "player_was_bait"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -698,7 +698,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel hidden network",
       "unlock_fact_ids": [
-        "claire_was_bait"
+        "player_was_bait"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -716,7 +716,7 @@
       ],
       "guard_kind": "identifier_fragment",
       "owner_ids": [
-        "daniel_history",
+        "theorist_history",
         "janus_phase_two",
         "janus_selection_system"
       ],
@@ -739,10 +739,10 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel identified",
       "unlock_fact_ids": [
-        "daniel_identified",
+        "theorist_identified",
         "missing_may_be_alive",
         "transport_route_identified",
-        "trust_daniel"
+        "trust_theorist"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -759,10 +759,10 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel identified",
       "unlock_fact_ids": [
-        "daniel_identified",
+        "theorist_identified",
         "missing_may_be_alive",
         "transport_route_identified",
-        "trust_daniel"
+        "trust_theorist"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -781,8 +781,8 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel janus role known",
       "unlock_fact_ids": [
-        "daniel_claimed_reform_motive",
-        "daniel_janus_role_known"
+        "theorist_claimed_reform_motive",
+        "theorist_janus_role_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -801,8 +801,8 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel janus role known",
       "unlock_fact_ids": [
-        "daniel_claimed_reform_motive",
-        "daniel_janus_role_known"
+        "theorist_claimed_reform_motive",
+        "theorist_janus_role_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -819,7 +819,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel prepared before event",
       "unlock_fact_ids": [
-        "daniel_prepared_before_event"
+        "theorist_prepared_before_event"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -836,7 +836,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel prepared before event",
       "unlock_fact_ids": [
-        "daniel_prepared_before_event"
+        "theorist_prepared_before_event"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -850,13 +850,13 @@
         "k_sl_1b_c_r2"
       ],
       "requires": [
-        "daniel_identified",
+        "theorist_identified",
         "missing_may_be_alive"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel retains system access",
       "unlock_fact_ids": [
-        "daniel_retains_system_access",
+        "theorist_retains_system_access",
         "park_pursuit_resolved",
         "transport_route_identified"
       ],
@@ -872,13 +872,13 @@
         "k_sl_1b_c_r2"
       ],
       "requires": [
-        "daniel_identified",
+        "theorist_identified",
         "missing_may_be_alive"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "daniel retains system access",
       "unlock_fact_ids": [
-        "daniel_retains_system_access",
+        "theorist_retains_system_access",
         "park_pursuit_resolved",
         "transport_route_identified"
       ],
@@ -890,7 +890,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "daniel_hideout"
+        "theorist_hideout"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -981,7 +981,7 @@
       "term": "broadcast proof",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1001,7 +1001,7 @@
       "term": "broadcast proof",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1025,7 +1025,7 @@
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
         "evidence_ready_to_transmit",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1092,7 +1092,7 @@
       "term": "broadcast the evidence",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1112,7 +1112,7 @@
       "term": "broadcast the evidence",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1133,7 +1133,7 @@
       "term": "broadcast the evidence",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1183,7 +1183,7 @@
       "term": "captives confirmed alive",
       "unlock_fact_ids": [
         "captives_confirmed_alive",
-        "josephine_possible_sighting"
+        "friend_possible_sighting"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1203,7 +1203,7 @@
       "term": "captives confirmed alive",
       "unlock_fact_ids": [
         "captives_confirmed_alive",
-        "josephine_possible_sighting"
+        "friend_possible_sighting"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1286,8 +1286,8 @@
       "term": "card she is carrying",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1321,7 +1321,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "preston abandoned diana",
       "unlock_fact_ids": [
-        "preston_abandoned_diana",
+        "antagonist_abandoned_executive",
         "facility_destruction_threat"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -1342,7 +1342,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "preston abandoned diana",
       "unlock_fact_ids": [
-        "preston_abandoned_diana",
+        "antagonist_abandoned_executive",
         "facility_destruction_threat"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -1353,20 +1353,20 @@
       ],
       "guard_kind": "knowledge_alias",
       "owner_ids": [
-        "k_resolution_preston_at_large",
+        "k_resolution_antagonist_at_large",
         "k_sl_3c_e_r1",
         "k_sl_3c_e_r2"
       ],
       "requires": [
         "captives_reaching_surface",
-        "preston_at_large",
+        "antagonist_at_large",
         "national_network_fragmenting",
         "truth_no_longer_containable"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "preston at large",
       "unlock_fact_ids": [
-        "preston_at_large",
+        "antagonist_at_large",
         "phase_one_label_known",
         "phase_two_conflict_plan_known"
       ],
@@ -1378,20 +1378,20 @@
       ],
       "guard_kind": "must_convey_phrase",
       "owner_ids": [
-        "k_resolution_preston_at_large",
+        "k_resolution_antagonist_at_large",
         "k_sl_3c_e_r1",
         "k_sl_3c_e_r2"
       ],
       "requires": [
         "captives_reaching_surface",
-        "preston_at_large",
+        "antagonist_at_large",
         "national_network_fragmenting",
         "truth_no_longer_containable"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "preston at large",
       "unlock_fact_ids": [
-        "preston_at_large",
+        "antagonist_at_large",
         "phase_one_label_known",
         "phase_two_conflict_plan_known"
       ],
@@ -1500,7 +1500,7 @@
       "term": "coded message",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1520,7 +1520,7 @@
       "term": "coded path",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1540,7 +1540,7 @@
       "term": "coded path",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1561,7 +1561,7 @@
       "term": "combined broadcast rescue plan known",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1581,7 +1581,7 @@
       "term": "combined broadcast rescue plan known",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1601,7 +1601,7 @@
       "term": "combined broadcast rescue plan known",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1622,7 +1622,7 @@
       "term": "combined broadcast rescue plan known",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1694,7 +1694,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "daniel_hideout"
+        "theorist_hideout"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -1766,7 +1766,7 @@
       ],
       "requires": [
         "behavioral_experiments_known",
-        "josephine_reached"
+        "friend_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "conditioned release plan known",
@@ -1787,7 +1787,7 @@
       ],
       "requires": [
         "behavioral_experiments_known",
-        "josephine_reached"
+        "friend_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "conditioned release plan known",
@@ -1812,9 +1812,9 @@
       "term": "continuity initiative known",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -1833,9 +1833,9 @@
       "term": "continuity initiative known",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -2167,9 +2167,9 @@
       "term": "damaged recording",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -2189,9 +2189,9 @@
       "term": "damaged recording",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -2224,9 +2224,9 @@
       "term": "dead drop",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -2245,9 +2245,9 @@
       "term": "dead drop",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -2356,14 +2356,14 @@
       ],
       "requires": [
         "human_security_control",
-        "diana_office_reached"
+        "executive_office_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "detention locations offer known",
       "unlock_fact_ids": [
         "detention_locations_offer_known",
         "detention_locations_secured",
-        "diana_experiment_approval_confronted"
+        "executive_experiment_approval_confronted"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -2378,14 +2378,14 @@
       ],
       "requires": [
         "human_security_control",
-        "diana_office_reached"
+        "executive_office_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "detention locations offer known",
       "unlock_fact_ids": [
         "detention_locations_offer_known",
         "detention_locations_secured",
-        "diana_experiment_approval_confronted"
+        "executive_experiment_approval_confronted"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -2400,14 +2400,14 @@
       ],
       "requires": [
         "human_security_control",
-        "diana_office_reached"
+        "executive_office_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "detention locations secured",
       "unlock_fact_ids": [
         "detention_locations_offer_known",
         "detention_locations_secured",
-        "diana_experiment_approval_confronted"
+        "executive_experiment_approval_confronted"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -2422,14 +2422,14 @@
       ],
       "requires": [
         "human_security_control",
-        "diana_office_reached"
+        "executive_office_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "detention locations secured",
       "unlock_fact_ids": [
         "detention_locations_offer_known",
         "detention_locations_secured",
-        "diana_experiment_approval_confronted"
+        "executive_experiment_approval_confronted"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -2455,7 +2455,7 @@
         "k_sl_3a_c_r2"
       ],
       "requires": [
-        "josephine_reached",
+        "friend_reached",
         "military_override_codes_available",
         "override_codes_deadline_known",
         "uprising_prepared"
@@ -2477,7 +2477,7 @@
         "k_sl_3a_c_r2"
       ],
       "requires": [
-        "josephine_reached",
+        "friend_reached",
         "military_override_codes_available",
         "override_codes_deadline_known",
         "uprising_prepared"
@@ -2539,17 +2539,17 @@
       ],
       "requires": [
         "memory_card_recovered",
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "public_candidate",
       "term": "dr. castillo",
       "unlock_fact_ids": [
         "continuity_initiative_known",
         "memory_card_recovered",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known",
-        "official_interest_in_josephine_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known",
+        "official_interest_in_friend_known"
       ],
       "why": "term is an ordinary entity name or appears in entry/world text for an available scene"
     },
@@ -2568,8 +2568,8 @@
       "term": "dr. josephine",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "term is an ordinary entity name or appears in entry/world text for an available scene"
     },
@@ -2628,7 +2628,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "josephine_drawer"
+        "friend_drawer"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -2699,9 +2699,9 @@
       "term": "emergency broadcasts",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -2721,9 +2721,9 @@
       "term": "emergency broadcasts",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -2738,12 +2738,12 @@
       ],
       "requires": [
         "behavioral_experiments_known",
-        "josephine_reached"
+        "friend_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "emergency gate authorization",
       "unlock_fact_ids": [
-        "preston_framed_officials_known",
+        "antagonist_framed_officials_known",
         "military_override_codes_available",
         "override_codes_deadline_known"
       ],
@@ -2760,12 +2760,12 @@
       ],
       "requires": [
         "behavioral_experiments_known",
-        "josephine_reached"
+        "friend_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "emergency gate authorization",
       "unlock_fact_ids": [
-        "preston_framed_officials_known",
+        "antagonist_framed_officials_known",
         "military_override_codes_available",
         "override_codes_deadline_known"
       ],
@@ -2780,7 +2780,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "emergency officers",
@@ -2799,7 +2799,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "emergency officers",
@@ -2901,7 +2901,7 @@
       "term": "encrypted message from josephine",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -2978,7 +2978,7 @@
         "k_sl_3c_c_r1"
       ],
       "requires": [
-        "diana_captured",
+        "executive_captured",
         "truth_no_longer_containable"
       ],
       "suggested_class": "secret_with_unlock_fact",
@@ -2997,7 +2997,7 @@
         "k_sl_3c_c_r1"
       ],
       "requires": [
-        "diana_captured",
+        "executive_captured",
         "truth_no_longer_containable"
       ],
       "suggested_class": "secret_with_unlock_fact",
@@ -3130,9 +3130,9 @@
       "term": "exchange point",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -3152,9 +3152,9 @@
       "term": "exchange point",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -3164,7 +3164,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "diana_desk"
+        "executive_desk"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -3520,7 +3520,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "federal emergency patrol",
@@ -3539,7 +3539,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "federal emergency patrol",
@@ -3558,7 +3558,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "federal patrol",
@@ -3577,7 +3577,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "federal patrol",
@@ -3599,7 +3599,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "forced entry",
       "unlock_fact_ids": [
-        "josephine_abduction_suspicion"
+        "friend_abduction_suspicion"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -3613,12 +3613,12 @@
       ],
       "requires": [
         "behavioral_experiments_known",
-        "josephine_reached"
+        "friend_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "framed official",
       "unlock_fact_ids": [
-        "preston_framed_officials_known",
+        "antagonist_framed_officials_known",
         "military_override_codes_available",
         "override_codes_deadline_known"
       ],
@@ -3634,12 +3634,12 @@
       ],
       "requires": [
         "behavioral_experiments_known",
-        "josephine_reached"
+        "friend_reached"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "framed official",
       "unlock_fact_ids": [
-        "preston_framed_officials_known",
+        "antagonist_framed_officials_known",
         "military_override_codes_available",
         "override_codes_deadline_known"
       ],
@@ -3668,7 +3668,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "front gate",
@@ -3781,7 +3781,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "gate marker",
@@ -3800,7 +3800,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "gate marker",
@@ -3966,7 +3966,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "daniel_hideout"
+        "theorist_hideout"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -4008,7 +4008,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "castillo_home"
+        "friend_last_home"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -4039,7 +4039,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "public_candidate",
       "term": "house gate",
@@ -4058,7 +4058,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "house marked for return",
@@ -4077,7 +4077,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "house marked for return",
@@ -4155,8 +4155,8 @@
       ],
       "guard_kind": "knowledge_alias",
       "owner_ids": [
-        "k_sl_2a_c_r1_diana_observes",
-        "k_sl_2a_c_r2_diana_observes"
+        "k_sl_2a_c_r1_executive_observes",
+        "k_sl_2a_c_r2_executive_observes"
       ],
       "requires": [
         "facility_perimeter_reached",
@@ -4165,7 +4165,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "infiltrators watched",
       "unlock_fact_ids": [
-        "diana_observing_infiltrators"
+        "executive_observing_infiltrators"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -4175,8 +4175,8 @@
       ],
       "guard_kind": "must_convey_phrase",
       "owner_ids": [
-        "k_sl_2a_c_r1_diana_observes",
-        "k_sl_2a_c_r2_diana_observes"
+        "k_sl_2a_c_r1_executive_observes",
+        "k_sl_2a_c_r2_executive_observes"
       ],
       "requires": [
         "facility_perimeter_reached",
@@ -4185,7 +4185,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "infiltrators watched",
       "unlock_fact_ids": [
-        "diana_observing_infiltrators"
+        "executive_observing_infiltrators"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -4204,8 +4204,8 @@
       "term": "information drop",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -4224,8 +4224,8 @@
       "term": "information drop",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -4385,7 +4385,7 @@
       ],
       "guard_kind": "identifier_fragment",
       "owner_ids": [
-        "daniel_history",
+        "theorist_history",
         "janus_phase_two",
         "janus_selection_system"
       ],
@@ -4431,14 +4431,14 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "janus evidence",
       "unlock_fact_ids": [
-        "daniel_claimed_reform_motive",
-        "daniel_janus_role_known",
+        "theorist_claimed_reform_motive",
+        "theorist_janus_role_known",
         "janus_evidence",
         "janus_known",
-        "claire_deliberately_left_behind",
-        "claire_was_bait",
-        "josephine_resistance_known",
-        "josephine_selected_for_resistance_influence",
+        "player_deliberately_left_behind",
+        "player_was_bait",
+        "friend_resistance_known",
+        "friend_selected_for_resistance_influence",
         "prisoner_records_corrupted"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -4463,14 +4463,14 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "janus evidence",
       "unlock_fact_ids": [
-        "daniel_claimed_reform_motive",
-        "daniel_janus_role_known",
+        "theorist_claimed_reform_motive",
+        "theorist_janus_role_known",
         "janus_evidence",
         "janus_known",
-        "claire_deliberately_left_behind",
-        "claire_was_bait",
-        "josephine_resistance_known",
-        "josephine_selected_for_resistance_influence",
+        "player_deliberately_left_behind",
+        "player_was_bait",
+        "friend_resistance_known",
+        "friend_selected_for_resistance_influence",
         "prisoner_records_corrupted"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -4523,7 +4523,7 @@
       ],
       "guard_kind": "identifier_fragment",
       "owner_ids": [
-        "daniel_history",
+        "theorist_history",
         "janus_phase_two",
         "janus_selection_system"
       ],
@@ -4547,7 +4547,7 @@
       ],
       "guard_kind": "identifier_fragment",
       "owner_ids": [
-        "daniel_history",
+        "theorist_history",
         "janus_phase_two",
         "janus_selection_system"
       ],
@@ -4571,7 +4571,7 @@
       ],
       "guard_kind": "identifier_fragment",
       "owner_ids": [
-        "daniel_history",
+        "theorist_history",
         "janus_phase_two",
         "janus_selection_system"
       ],
@@ -4595,7 +4595,7 @@
       ],
       "guard_kind": "identifier_fragment",
       "owner_ids": [
-        "daniel_history",
+        "theorist_history",
         "janus_phase_two",
         "janus_selection_system"
       ],
@@ -4686,7 +4686,7 @@
       "term": "claire deliberately left behind",
       "unlock_fact_ids": [
         "janus_evidence",
-        "claire_deliberately_left_behind"
+        "player_deliberately_left_behind"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -4703,7 +4703,7 @@
       "term": "claire deliberately left behind",
       "unlock_fact_ids": [
         "janus_evidence",
-        "claire_deliberately_left_behind"
+        "player_deliberately_left_behind"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -4743,7 +4743,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "claire was bait",
       "unlock_fact_ids": [
-        "claire_was_bait"
+        "player_was_bait"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -4761,7 +4761,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "claire was bait",
       "unlock_fact_ids": [
-        "claire_was_bait"
+        "player_was_bait"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -4771,7 +4771,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "claire_laptop"
+        "player_laptop"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -4787,7 +4787,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "claire_truck"
+        "player_truck"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -4825,7 +4825,7 @@
       "term": "local access route",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -4845,7 +4845,7 @@
       "term": "local access route",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -4866,7 +4866,7 @@
       "term": "local access route",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -4893,7 +4893,7 @@
         "k_sl_3c_c_r2"
       ],
       "requires": [
-        "diana_captured",
+        "executive_captured",
         "truth_no_longer_containable"
       ],
       "suggested_class": "secret_with_unlock_fact",
@@ -4912,7 +4912,7 @@
         "k_sl_3c_c_r2"
       ],
       "requires": [
-        "diana_captured",
+        "executive_captured",
         "truth_no_longer_containable"
       ],
       "suggested_class": "secret_with_unlock_fact",
@@ -4968,7 +4968,7 @@
       "term": "maintenance access route",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -4988,7 +4988,7 @@
       "term": "maintenance access route",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5008,7 +5008,7 @@
       "term": "maintenance code",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5028,7 +5028,7 @@
       "term": "maintenance code",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5048,7 +5048,7 @@
       "term": "maintenance code route",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5068,7 +5068,7 @@
       "term": "maintenance code route",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5103,7 +5103,7 @@
       "term": "maintenance path",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5123,7 +5123,7 @@
       "term": "maintenance path",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5144,7 +5144,7 @@
       "term": "maintenance path",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5217,7 +5217,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "marked home",
@@ -5236,7 +5236,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "marked home",
@@ -5336,9 +5336,9 @@
       "unlock_fact_ids": [
         "continuity_initiative_known",
         "memory_card_recovered",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "term is an ordinary entity name or appears in entry/world text for an available scene"
     },
@@ -5440,16 +5440,16 @@
       ],
       "requires": [
         "memory_card_recovered",
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "josephine abduction suspicion",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known",
-        "official_interest_in_josephine_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known",
+        "official_interest_in_friend_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5465,7 +5465,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "josephine abduction suspicion",
       "unlock_fact_ids": [
-        "josephine_abduction_suspicion"
+        "friend_abduction_suspicion"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5482,16 +5482,16 @@
       ],
       "requires": [
         "memory_card_recovered",
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "josephine abduction suspicion",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known",
-        "official_interest_in_josephine_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known",
+        "official_interest_in_friend_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5510,9 +5510,9 @@
       "term": "josephine lead actionable",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5531,9 +5531,9 @@
       "term": "josephine lead actionable",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5577,9 +5577,9 @@
       "unlock_fact_ids": [
         "continuity_initiative_known",
         "memory_card_recovered",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "term is an ordinary entity name or appears in entry/world text for an available scene"
     },
@@ -5598,7 +5598,7 @@
       "term": "josephine possible sighting",
       "unlock_fact_ids": [
         "captives_confirmed_alive",
-        "josephine_possible_sighting"
+        "friend_possible_sighting"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5617,7 +5617,7 @@
       "term": "josephine possible sighting",
       "unlock_fact_ids": [
         "captives_confirmed_alive",
-        "josephine_possible_sighting"
+        "friend_possible_sighting"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5627,13 +5627,13 @@
       ],
       "guard_kind": "knowledge_alias",
       "owner_ids": [
-        "k_resolution_josephine_publishing"
+        "k_resolution_friend_publishing"
       ],
       "requires": [],
       "suggested_class": "secret_with_unlock_fact",
       "term": "josephine publishing",
       "unlock_fact_ids": [
-        "josephine_publishing_archive"
+        "friend_publishing_archive"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5643,13 +5643,13 @@
       ],
       "guard_kind": "must_convey_phrase",
       "owner_ids": [
-        "k_resolution_josephine_publishing"
+        "k_resolution_friend_publishing"
       ],
       "requires": [],
       "suggested_class": "secret_with_unlock_fact",
       "term": "josephine publishing",
       "unlock_fact_ids": [
-        "josephine_publishing_archive"
+        "friend_publishing_archive"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5666,7 +5666,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "josephine reached",
       "unlock_fact_ids": [
-        "josephine_reached",
+        "friend_reached",
         "uprising_prepared"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -5684,7 +5684,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "josephine reached",
       "unlock_fact_ids": [
-        "josephine_reached",
+        "friend_reached",
         "uprising_prepared"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -5704,7 +5704,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "josephine resistance known",
       "unlock_fact_ids": [
-        "josephine_resistance_known",
+        "friend_resistance_known",
         "prisoner_records_corrupted"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -5724,7 +5724,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "josephine resistance known",
       "unlock_fact_ids": [
-        "josephine_resistance_known",
+        "friend_resistance_known",
         "prisoner_records_corrupted"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -5745,9 +5745,9 @@
       "term": "josephine warning known",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5767,9 +5767,9 @@
       "term": "josephine warning known",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5806,8 +5806,8 @@
       "unlock_fact_ids": [
         "continuity_initiative_known",
         "memory_card_recovered",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5827,7 +5827,7 @@
       "term": "josephine's code",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5847,7 +5847,7 @@
       "term": "josephine's code",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5867,7 +5867,7 @@
       "term": "josephine's coded note",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5887,7 +5887,7 @@
       "term": "josephine's coded note",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5907,7 +5907,7 @@
       "term": "josephine's encrypted message",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5926,8 +5926,8 @@
       "term": "josephine's files",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5937,7 +5937,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "castillo_home"
+        "friend_last_home"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -5951,7 +5951,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "castillo_home"
+        "friend_last_home"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -5975,7 +5975,7 @@
       "term": "josephine's maintenance code",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -5995,7 +5995,7 @@
       "term": "josephine's maintenance code",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6020,7 +6020,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "josephine_phone"
+        "friend_phone"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -6066,7 +6066,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "josephine_photograph"
+        "friend_photograph"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -6135,10 +6135,10 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "missing may be alive",
       "unlock_fact_ids": [
-        "daniel_identified",
+        "theorist_identified",
         "missing_may_be_alive",
         "transport_route_identified",
-        "trust_daniel"
+        "trust_theorist"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6155,10 +6155,10 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "missing may be alive",
       "unlock_fact_ids": [
-        "daniel_identified",
+        "theorist_identified",
         "missing_may_be_alive",
         "transport_route_identified",
-        "trust_daniel"
+        "trust_theorist"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6307,13 +6307,13 @@
         "k_sl_1a_c_r1"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "official interest in josephine known",
       "unlock_fact_ids": [
-        "josephine_abduction_suspicion",
-        "official_interest_in_josephine_known"
+        "friend_abduction_suspicion",
+        "official_interest_in_friend_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6326,13 +6326,13 @@
         "k_sl_1a_c_r1"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "official interest in josephine known",
       "unlock_fact_ids": [
-        "josephine_abduction_suspicion",
-        "official_interest_in_josephine_known"
+        "friend_abduction_suspicion",
+        "official_interest_in_friend_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6352,7 +6352,7 @@
       "term": "open the cells",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6372,7 +6372,7 @@
       "term": "open the cells",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6393,7 +6393,7 @@
       "term": "open the cells",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6413,7 +6413,7 @@
       "term": "open the detention cells",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6433,7 +6433,7 @@
       "term": "open the detention cells",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6454,7 +6454,7 @@
       "term": "open the detention cells",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6519,7 +6519,7 @@
         "k_sl_3a_c_r2"
       ],
       "requires": [
-        "josephine_reached",
+        "friend_reached",
         "military_override_codes_available",
         "override_codes_deadline_known",
         "uprising_prepared"
@@ -6540,7 +6540,7 @@
         "k_sl_3a_c_r2"
       ],
       "requires": [
-        "josephine_reached",
+        "friend_reached",
         "military_override_codes_available",
         "override_codes_deadline_known",
         "uprising_prepared"
@@ -6598,9 +6598,9 @@
       "term": "park bench",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6614,13 +6614,13 @@
         "k_sl_1b_c_r2"
       ],
       "requires": [
-        "daniel_identified",
+        "theorist_identified",
         "missing_may_be_alive"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "park pursuit resolved",
       "unlock_fact_ids": [
-        "daniel_retains_system_access",
+        "theorist_retains_system_access",
         "park_pursuit_resolved",
         "transport_route_identified"
       ],
@@ -6636,13 +6636,13 @@
         "k_sl_1b_c_r2"
       ],
       "requires": [
-        "daniel_identified",
+        "theorist_identified",
         "missing_may_be_alive"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "park pursuit resolved",
       "unlock_fact_ids": [
-        "daniel_retains_system_access",
+        "theorist_retains_system_access",
         "park_pursuit_resolved",
         "transport_route_identified"
       ],
@@ -6671,7 +6671,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "patrol return pressure",
@@ -6690,7 +6690,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "patrol return pressure",
@@ -6710,7 +6710,7 @@
       ],
       "requires": [
         "captives_reaching_surface",
-        "preston_at_large",
+        "antagonist_at_large",
         "national_network_fragmenting",
         "truth_no_longer_containable"
       ],
@@ -6732,7 +6732,7 @@
       ],
       "requires": [
         "captives_reaching_surface",
-        "preston_at_large",
+        "antagonist_at_large",
         "national_network_fragmenting",
         "truth_no_longer_containable"
       ],
@@ -6758,7 +6758,7 @@
       ],
       "guard_kind": "identifier_fragment",
       "owner_ids": [
-        "daniel_history",
+        "theorist_history",
         "janus_phase_two",
         "janus_selection_system"
       ],
@@ -6779,7 +6779,7 @@
       ],
       "requires": [
         "captives_reaching_surface",
-        "preston_at_large",
+        "antagonist_at_large",
         "national_network_fragmenting",
         "truth_no_longer_containable"
       ],
@@ -6802,7 +6802,7 @@
       ],
       "requires": [
         "captives_reaching_surface",
-        "preston_at_large",
+        "antagonist_at_large",
         "national_network_fragmenting",
         "truth_no_longer_containable"
       ],
@@ -6820,7 +6820,7 @@
       ],
       "guard_kind": "scoped_alias",
       "owner_ids": [
-        "josephine_photograph"
+        "friend_photograph"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -6834,7 +6834,7 @@
       ],
       "guard_kind": "scoped_alias",
       "owner_ids": [
-        "josephine_photograph"
+        "friend_photograph"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -6857,8 +6857,8 @@
       "term": "place she used to trade information",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6877,8 +6877,8 @@
       "term": "place to trade",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6900,7 +6900,7 @@
         "archive_contains_prisoner_locations",
         "archive_copies_distributed",
         "portable_archive_secured",
-        "diana_captured"
+        "executive_captured"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -6922,7 +6922,7 @@
         "archive_contains_prisoner_locations",
         "archive_copies_distributed",
         "portable_archive_secured",
-        "diana_captured"
+        "executive_captured"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7140,7 +7140,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "real deluge",
       "unlock_fact_ids": [
-        "preston_abandoned_diana",
+        "antagonist_abandoned_executive",
         "facility_destruction_threat"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -7161,7 +7161,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "real deluge",
       "unlock_fact_ids": [
-        "preston_abandoned_diana",
+        "antagonist_abandoned_executive",
         "facility_destruction_threat"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -7201,7 +7201,7 @@
         "archive_contains_prisoner_locations",
         "archive_copies_distributed",
         "portable_archive_secured",
-        "diana_captured"
+        "executive_captured"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7223,7 +7223,7 @@
         "archive_contains_prisoner_locations",
         "archive_copies_distributed",
         "portable_archive_secured",
-        "diana_captured"
+        "executive_captured"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7258,7 +7258,7 @@
       "term": "diana offer active",
       "unlock_fact_ids": [
         "antagonist_split_known",
-        "diana_offer_active"
+        "executive_offer_active"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7276,7 +7276,7 @@
       "term": "diana offer active",
       "unlock_fact_ids": [
         "antagonist_split_known",
-        "diana_offer_active"
+        "executive_offer_active"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7294,7 +7294,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "diana office reached",
       "unlock_fact_ids": [
-        "diana_office_reached"
+        "executive_office_reached"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7312,7 +7312,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "diana office reached",
       "unlock_fact_ids": [
-        "diana_office_reached"
+        "executive_office_reached"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7322,8 +7322,8 @@
       ],
       "guard_kind": "knowledge_alias",
       "owner_ids": [
-        "k_sl_2a_c_r1_diana_observes",
-        "k_sl_2a_c_r2_diana_observes"
+        "k_sl_2a_c_r1_executive_observes",
+        "k_sl_2a_c_r2_executive_observes"
       ],
       "requires": [
         "facility_perimeter_reached",
@@ -7332,7 +7332,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "diana ordered surveillance",
       "unlock_fact_ids": [
-        "diana_observing_infiltrators"
+        "executive_observing_infiltrators"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7342,8 +7342,8 @@
       ],
       "guard_kind": "must_convey_phrase",
       "owner_ids": [
-        "k_sl_2a_c_r1_diana_observes",
-        "k_sl_2a_c_r2_diana_observes"
+        "k_sl_2a_c_r1_executive_observes",
+        "k_sl_2a_c_r2_executive_observes"
       ],
       "requires": [
         "facility_perimeter_reached",
@@ -7352,7 +7352,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "diana ordered surveillance",
       "unlock_fact_ids": [
-        "diana_observing_infiltrators"
+        "executive_observing_infiltrators"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7362,7 +7362,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "diana_desk"
+        "executive_desk"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
@@ -7386,7 +7386,7 @@
       "term": "diana's locked office",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7406,7 +7406,7 @@
       "term": "diana's locked office",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7427,7 +7427,7 @@
       "term": "diana's locked office",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7447,7 +7447,7 @@
       "term": "diana's office",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7467,7 +7467,7 @@
       "term": "diana's office",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7488,7 +7488,7 @@
       "term": "diana's office",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7508,7 +7508,7 @@
       "term": "diana's secured office",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7528,7 +7528,7 @@
       "term": "diana's secured office",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7549,7 +7549,7 @@
       "term": "diana's secured office",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7582,8 +7582,8 @@
       "term": "recovered card",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7596,7 +7596,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "reflective gate tape",
@@ -7615,7 +7615,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "reflective gate tape",
@@ -7634,7 +7634,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "reflective tape",
@@ -7653,7 +7653,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "reflective tape",
@@ -7725,14 +7725,14 @@
         "k_sl_3b_c_r2"
       ],
       "requires": [
-        "preston_abandoned_diana",
+        "antagonist_abandoned_executive",
         "detention_locations_secured",
         "human_security_control"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "relay open",
       "unlock_fact_ids": [
-        "daniel_confession_available",
+        "theorist_confession_available",
         "relay_open"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -7747,14 +7747,14 @@
         "k_sl_3b_c_r2"
       ],
       "requires": [
-        "preston_abandoned_diana",
+        "antagonist_abandoned_executive",
         "detention_locations_secured",
         "human_security_control"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "relay open",
       "unlock_fact_ids": [
-        "daniel_confession_available",
+        "theorist_confession_available",
         "relay_open"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -7775,7 +7775,7 @@
       "term": "release the prisoners",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7795,7 +7795,7 @@
       "term": "release the prisoners",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7816,7 +7816,7 @@
       "term": "release the prisoners",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7826,13 +7826,13 @@
       ],
       "guard_kind": "knowledge_alias",
       "owner_ids": [
-        "k_resolution_claire_rescue"
+        "k_resolution_player_rescue"
       ],
       "requires": [],
       "suggested_class": "secret_with_unlock_fact",
       "term": "remaining detention sites",
       "unlock_fact_ids": [
-        "claire_joined_rescue_efforts"
+        "player_joined_rescue_efforts"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7842,13 +7842,13 @@
       ],
       "guard_kind": "leak_term",
       "owner_ids": [
-        "k_resolution_claire_rescue"
+        "k_resolution_player_rescue"
       ],
       "requires": [],
       "suggested_class": "secret_with_unlock_fact",
       "term": "remaining detention sites",
       "unlock_fact_ids": [
-        "claire_joined_rescue_efforts"
+        "player_joined_rescue_efforts"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7858,13 +7858,13 @@
       ],
       "guard_kind": "must_convey_phrase",
       "owner_ids": [
-        "k_resolution_claire_rescue"
+        "k_resolution_player_rescue"
       ],
       "requires": [],
       "suggested_class": "secret_with_unlock_fact",
       "term": "remaining detention sites",
       "unlock_fact_ids": [
-        "claire_joined_rescue_efforts"
+        "player_joined_rescue_efforts"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7874,13 +7874,13 @@
       ],
       "guard_kind": "knowledge_alias",
       "owner_ids": [
-        "k_resolution_claire_rescue"
+        "k_resolution_player_rescue"
       ],
       "requires": [],
       "suggested_class": "secret_with_unlock_fact",
       "term": "rescue efforts",
       "unlock_fact_ids": [
-        "claire_joined_rescue_efforts"
+        "player_joined_rescue_efforts"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7890,13 +7890,13 @@
       ],
       "guard_kind": "must_convey_phrase",
       "owner_ids": [
-        "k_resolution_claire_rescue"
+        "k_resolution_player_rescue"
       ],
       "requires": [],
       "suggested_class": "secret_with_unlock_fact",
       "term": "rescue efforts",
       "unlock_fact_ids": [
-        "claire_joined_rescue_efforts"
+        "player_joined_rescue_efforts"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7953,7 +7953,7 @@
       "term": "rescue the captives",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7973,7 +7973,7 @@
       "term": "rescue the captives",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -7993,7 +7993,7 @@
       "term": "rescue the prisoners",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -8013,7 +8013,7 @@
       "term": "rescue the prisoners",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -8032,8 +8032,8 @@
       "term": "research files",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -8052,8 +8052,8 @@
       "term": "research material",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -8366,7 +8366,7 @@
       "term": "route to josephine",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -8386,7 +8386,7 @@
       "term": "route to josephine",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -8490,7 +8490,7 @@
       "term": "secured office",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -8510,7 +8510,7 @@
       "term": "secured office",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -8531,7 +8531,7 @@
       "term": "secured office",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -8620,7 +8620,7 @@
       ],
       "guard_kind": "identifier_fragment",
       "owner_ids": [
-        "daniel_history",
+        "theorist_history",
         "janus_phase_two",
         "janus_selection_system"
       ],
@@ -8664,7 +8664,7 @@
       "term": "send the evidence",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -8684,7 +8684,7 @@
       "term": "send the evidence",
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -8708,7 +8708,7 @@
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
         "evidence_ready_to_transmit",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -9032,7 +9032,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "strip of reflective tape",
@@ -9051,7 +9051,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "strip of reflective tape",
@@ -9130,7 +9130,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "tape marker",
@@ -9149,7 +9149,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "tape marker",
@@ -9299,7 +9299,7 @@
       "unlock_fact_ids": [
         "combined_broadcast_rescue_plan_known",
         "evidence_ready_to_transmit",
-        "diana_office_required_for_broadcast"
+        "executive_office_required_for_broadcast"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -9347,18 +9347,18 @@
         "k_sl_1b_c_r2"
       ],
       "requires": [
-        "daniel_identified",
+        "theorist_identified",
         "missing_may_be_alive"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "transport route identified",
       "unlock_fact_ids": [
-        "daniel_identified",
-        "daniel_retains_system_access",
+        "theorist_identified",
+        "theorist_retains_system_access",
         "missing_may_be_alive",
         "park_pursuit_resolved",
         "transport_route_identified",
-        "trust_daniel"
+        "trust_theorist"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -9374,18 +9374,18 @@
         "k_sl_1b_c_r2"
       ],
       "requires": [
-        "daniel_identified",
+        "theorist_identified",
         "missing_may_be_alive"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "transport route identified",
       "unlock_fact_ids": [
-        "daniel_identified",
-        "daniel_retains_system_access",
+        "theorist_identified",
+        "theorist_retains_system_access",
         "missing_may_be_alive",
         "park_pursuit_resolved",
         "transport_route_identified",
-        "trust_daniel"
+        "trust_theorist"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -9503,7 +9503,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "uprising prepared",
       "unlock_fact_ids": [
-        "josephine_reached",
+        "friend_reached",
         "uprising_prepared"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -9521,7 +9521,7 @@
       "suggested_class": "secret_with_unlock_fact",
       "term": "uprising prepared",
       "unlock_fact_ids": [
-        "josephine_reached",
+        "friend_reached",
         "uprising_prepared"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
@@ -9670,9 +9670,9 @@
       "term": "voice recording",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -9692,9 +9692,9 @@
       "term": "voice recording",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable",
-        "josephine_warning_known"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
+        "friend_warning_known"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -9797,7 +9797,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "welfare patrol",
@@ -9816,7 +9816,7 @@
         "k_sl_1a_c_r2"
       ],
       "requires": [
-        "josephine_warning_known"
+        "friend_warning_known"
       ],
       "suggested_class": "secret_with_unlock_fact",
       "term": "welfare patrol",
@@ -9841,8 +9841,8 @@
       "term": "where she traded information",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -9861,8 +9861,8 @@
       "term": "work files",
       "unlock_fact_ids": [
         "continuity_initiative_known",
-        "josephine_abduction_suspicion",
-        "josephine_lead_actionable"
+        "friend_abduction_suspicion",
+        "friend_lead_actionable"
       ],
       "why": "knowledge owner has establishing facts and the term is not an ordinary scene entity name"
     },
@@ -9872,7 +9872,7 @@
       ],
       "guard_kind": "entity_name",
       "owner_ids": [
-        "josephine_workstation"
+        "friend_workstation"
       ],
       "requires": [],
       "suggested_class": "public_candidate",
