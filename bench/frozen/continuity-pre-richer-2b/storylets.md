@@ -56,7 +56,7 @@ Each entry below is authoring data, not a player action menu.
 - A failed or hurried search can leave uncertainty while still increasing suspicion.
 
 **Effects**
-- May increase `josephine_abduction_suspicion`.
+- May increase `friend_abduction_suspicion`.
 - May establish one or more already-authored evidence facts as noticed.
 - May make the memory card easier to discover without making this storylet the only route to it.
 
@@ -125,7 +125,7 @@ Each entry below is authoring data, not a player action menu.
 **Allowed scene:** `1A`
 
 **Available when**
-- `josephine_warning_known` is true.
+- `friend_warning_known` is true.
 - Claire is at or near her truck.
 
 **Participants / items**
@@ -219,7 +219,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - May set `memory_card_recovered` when Claire finds the card.
-- May set `card_challenged` and `claire_marked_by_patrol` when an officer sees Claire take the card.
+- May set `card_challenged` and `player_marked_by_patrol` when an officer sees Claire take the card.
 - The officer then demands the card (`officer_demanded_card`), and the departure line acknowledges the demand; custody remains the player's choice.
 
 **Completion**
@@ -314,7 +314,7 @@ Each entry below is authoring data, not a player action menu.
 - May set `continuity_initiative_known`.
 - May establish Claire's distrust of the emergency broadcasts as part of the warning's emotional force.
 - May deepen the context for Josephine's investigation.
-- May set `josephine_lead_actionable` once Claire has a concrete lead she can follow away from the house.
+- May set `friend_lead_actionable` once Claire has a concrete lead she can follow away from the house.
 
 **Completion**
 - Claire possesses or has securely copied the relevant evidence and understands that Josephine expected danger.
@@ -359,8 +359,8 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - Sets `continuity_initiative_known`.
-- Sets `josephine_lead_actionable` once Claire has a concrete lead she can follow away from the house.
-- May set `josephine_abduction_suspicion`.
+- Sets `friend_lead_actionable` once Claire has a concrete lead she can follow away from the house.
+- May set `friend_abduction_suspicion`.
 
 **Completion**
 - Claire holds or has copied Josephine’s research and knows where to go next.
@@ -502,7 +502,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - May reveal evidence of earlier secret tests.
-- May set `daniel_face_known`.
+- May set `theorist_face_known`.
 - May make the transport route more compelling to investigate.
 
 **Completion**
@@ -706,8 +706,8 @@ Each entry below is authoring data, not a player action menu.
 - Daniel refuses full disclosure, preserving suspicion.
 
 **Effects**
-- May change `trust_daniel` within an early bounded range.
-- May set `daniel_identified`.
+- May change `trust_theorist` within an early bounded range.
+- May set `theorist_identified`.
 - May set `missing_may_be_alive`.
 - May set `transport_route_identified` when Daniel can credibly connect Josephine’s transit clue to the removal operation.
 - May leave Daniel suspicious even as trust increases.
@@ -759,7 +759,7 @@ Each entry below is authoring data, not a player action menu.
 **Effects**
 - May increase immediate danger.
 - May leave Daniel more suspicious.
-- May set `daniel_retains_system_access`.
+- May set `theorist_retains_system_access`.
 - May establish `transport_route_identified` when Daniel’s retained access and the escape route make the physical removal route followable.
 
 **Completion**
@@ -857,7 +857,7 @@ Each entry below is authoring data, not a player action menu.
 **Effects**
 - May set `captives_confirmed_alive`.
 - May make rescue more urgent.
-- May set `josephine_possible_sighting` without confirming Josephine's location.
+- May set `friend_possible_sighting` without confirming Josephine's location.
 
 **Completion**
 - Claire accepts that living captives are being held here.
@@ -901,7 +901,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - The copy outcome establishes `processing_numbers_copied` and `facility_infiltration_needed`.
-- The route outcome establishes `service_level_access_known`, `evidence_gap_processing_numbers`, `facility_infiltration_needed`, and `trust_daniel`.
+- The route outcome establishes `service_level_access_known`, `evidence_gap_processing_numbers`, `facility_infiltration_needed`, and `trust_theorist`.
 
 **Completion**
 - Claire has chosen proof or a route into the facility.
@@ -1018,7 +1018,7 @@ Each entry below is authoring data, not a player action menu.
 - Claire watches Daniel while the shaft view is open.
 
 **Effects**
-- Sets `daniel_watches_door`.
+- Sets `theorist_watches_door`.
 
 **Completion**
 - Claire has noticed Daniel watching the door.
@@ -1146,7 +1146,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - May set `restricted_corridor_access`.
-- May set `diana_observing_infiltrators`.
+- May set `executive_observing_infiltrators`.
 - May set `inspection_console_used`.
 - A doubtful explanation may set `cover_suspected`.
 
@@ -1299,7 +1299,7 @@ Each entry below is authoring data, not a player action menu.
 - Claire looks at or watches the security camera.
 
 **Effects**
-- Sets `camera_on_daniel_seen`.
+- Sets `camera_on_theorist_seen`.
 
 **Completion**
 - Claire has seen the camera turn toward Daniel.
@@ -1341,7 +1341,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - Sets `restricted_corridor_access`.
-- Sets `diana_observing_infiltrators`.
+- Sets `executive_observing_infiltrators`.
 - Sets `inspection_console_used`.
 - Sets `cover_suspected`.
 - Sets `supervisor_escorting`.
@@ -1391,7 +1391,7 @@ Each entry below is authoring data, not a player action menu.
 - Daniel whispers the choice about keeping or erasing his name.
 
 **Effects**
-- May set `claire_file_read`.
+- May set `player_file_read`.
 
 **Completion**
 - Claire has pulled and read her own file.
@@ -1413,7 +1413,7 @@ Each entry below is authoring data, not a player action menu.
 **Available when**
 - Claire and Daniel are in the records archive.
 - The audit sweep is moving through the stacks.
-- `claire_file_read` is true.
+- `player_file_read` is true.
 
 **Participants / items**
 - Claire Donovan
@@ -1438,10 +1438,10 @@ Each entry below is authoring data, not a player action menu.
 **Effects**
 - May set `janus_known`.
 - May set `janus_evidence`.
-- May set `claire_was_bait`.
-- May set `josephine_selected_for_resistance_influence`.
-- May set `daniel_janus_role_known`.
-- May set `daniel_claimed_reform_motive`.
+- May set `player_was_bait`.
+- May set `friend_selected_for_resistance_influence`.
+- May set `theorist_janus_role_known`.
+- May set `theorist_claimed_reform_motive`.
 - May set `archive_crisis_understood`.
 
 **Completion**
@@ -1488,8 +1488,8 @@ Each entry below is authoring data, not a player action menu.
 - She says she is alive, active, and will send a route.
 
 **Effects**
-- Sets `josephine_resistance_known`.
-- Sets `josephine_reply_received`.
+- Sets `friend_resistance_known`.
+- Sets `friend_reply_received`.
 - Sets `archive_crisis_understood`.
 
 **Completion**
@@ -1537,15 +1537,15 @@ Each entry below is authoring data, not a player action menu.
 - Claire receives Josephine’s one reply.
 
 **Effects**
-- Sets `daniel_name_kept`.
+- Sets `theorist_name_kept`.
 - Sets `janus_known`.
 - Sets `janus_evidence`.
-- Sets `claire_was_bait`.
-- Sets `josephine_selected_for_resistance_influence`.
-- Sets `daniel_janus_role_known`.
-- Sets `daniel_claimed_reform_motive`.
-- Sets `josephine_resistance_known`.
-- Sets `josephine_reply_received`.
+- Sets `player_was_bait`.
+- Sets `friend_selected_for_resistance_influence`.
+- Sets `theorist_janus_role_known`.
+- Sets `theorist_claimed_reform_motive`.
+- Sets `friend_resistance_known`.
+- Sets `friend_reply_received`.
 - Sets `archive_crisis_understood`.
 
 **Completion**
@@ -1596,7 +1596,7 @@ Each entry below is authoring data, not a player action menu.
 - The guards stand down and Daniel identifies the broadcast uplink and transfer carts.
 
 **Effects**
-- Sets `diana_offer_heard`.
+- Sets `executive_offer_heard`.
 
 **Completion**
 - Claire has answered Diana and learned the purge order and Daniel’s answer.
@@ -1618,7 +1618,7 @@ Each entry below is authoring data, not a player action menu.
 **Available when**
 - Claire and Daniel are in the command corridor.
 - Diana has come to meet them.
-- `diana_offer_heard` is true.
+- `executive_offer_heard` is true.
 
 **Participants / items**
 - Claire Donovan
@@ -1644,11 +1644,11 @@ Each entry below is authoring data, not a player action menu.
 - The office can broadcast the evidence and open the sealed detention sectors.
 
 **Effects**
-- May set `diana_offer_active`.
+- May set `executive_offer_active`.
 - May set `antagonist_split_known`.
 - May set `purge_clock_started`.
 - May set `evidence_ready_to_transmit`.
-- May set `diana_office_required_for_broadcast`.
+- May set `executive_office_required_for_broadcast`.
 - May set `combined_broadcast_rescue_plan_known`.
 
 **Completion**
@@ -1695,11 +1695,11 @@ Each entry below is authoring data, not a player action menu.
 - The group learns that the office can broadcast the evidence and open the detention sectors.
 
 **Effects**
-- Sets `diana_offer_active`.
+- Sets `executive_offer_active`.
 - Sets `antagonist_split_known`.
 - Sets `purge_clock_started`.
 - Sets `evidence_ready_to_transmit`.
-- Sets `diana_office_required_for_broadcast`.
+- Sets `executive_office_required_for_broadcast`.
 - Sets `combined_broadcast_rescue_plan_known`.
 - Sets `purge_alarm_active`.
 - Does not set `committed_to_transmit`.
@@ -1757,7 +1757,7 @@ Each entry below is authoring data, not a player action menu.
 - Daniel’s arrival may be met with distrust because of his history.
 
 **Effects**
-- May set `josephine_reached`.
+- May set `friend_reached`.
 - May set `uprising_prepared`.
 - May establish that the uprising is prepared; the canonical launch is gated later in the scene.
 - May establish that national facility locations are required for the broadcast.
@@ -1898,7 +1898,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - May set `military_override_codes_available`.
-- May set `preston_framed_officials_known`.
+- May set `antagonist_framed_officials_known`.
 - May set `override_codes_deadline_known`.
 
 **Completion**
@@ -2035,7 +2035,7 @@ Each entry below is authoring data, not a player action menu.
 - Claire and Josephine enter Diana’s office while Daniel holds off security forces.
 
 **Effects**
-- May set `diana_office_reached`.
+- May set `executive_office_reached`.
 
 **Completion**
 - Claire and Josephine have reached Diana’s office.
@@ -2082,7 +2082,7 @@ Each entry below is authoring data, not a player action menu.
 - Diana offers all detention-site locations.
 
 **Effects**
-- May set `diana_experiment_approval_confronted`.
+- May set `executive_experiment_approval_confronted`.
 - May set `detention_locations_offer_known`.
 
 **Completion**
@@ -2129,7 +2129,7 @@ Each entry below is authoring data, not a player action menu.
 - Rising water cuts off routes and makes the already-earned drainage and surface-gate resources urgent.
 
 **Effects**
-- May set `preston_abandoned_diana`.
+- May set `antagonist_abandoned_executive`.
 - May set `facility_destruction_threat`.
 - May change Diana from an antagonist in control to a trapped, self-preserving antagonist.
 
@@ -2179,10 +2179,10 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - May set `relay_open`.
-- May set `daniel_confession_available`.
+- May set `theorist_confession_available`.
 - May set `relay_open`.
 - May set `broadcast_started` once Josephine/Claire activate the transmission through the opened relay.
-- May critically worsen `daniel_health/status` only through validated effects consistent with the authored sacrifice.
+- May critically worsen `theorist_health/status` only through validated effects consistent with the authored sacrifice.
 - `broadcast_started` is the Scene 3B → 3C bridge.
 
 **Completion**
@@ -2285,7 +2285,7 @@ Each entry below is authoring data, not a player action menu.
 - May set `portable_archive_secured`.
 - May set `archive_contains_prisoner_locations`.
 - May set `archive_copies_distributed`.
-- May set `diana_captured` when the authored confrontation resolves.
+- May set `executive_captured` when the authored confrontation resolves.
 
 **Completion**
 - The archive is preserved/distributed in a way that does not strand the prisoners whose locations it contains.
@@ -2557,7 +2557,7 @@ These do **not** create a new playable scene after `3C`. The storylets themselve
 **Effects**
 - Sets `phase_one_label_known`.
 - Sets `phase_two_conflict_plan_known`.
-- Preserves `preston_at_large`.
+- Preserves `antagonist_at_large`.
 
 **Completion**
 - The final unresolved threat is established.
@@ -2595,7 +2595,7 @@ The compiled story package may declare a **canonical bridge event** for a scene 
 
 Bridge facts should describe why the current scene is complete and the next scene is now necessary; they should not pre-assert a revelation whose dramatic payoff belongs to the next scene. Pacing events should create observable pressure or consequences rather than unearned player knowledge.
 
-Current bridge facts are: `josephine_lead_actionable`, `transport_route_departure_ready`, `facility_infiltration_needed`, `restricted_corridor_access`, `archive_crisis_understood`, `combined_broadcast_rescue_plan_known`, `command_levels_assault_underway`, and `broadcast_started`.
+Current bridge facts are: `friend_lead_actionable`, `transport_route_departure_ready`, `facility_infiltration_needed`, `restricted_corridor_access`, `archive_crisis_understood`, `combined_broadcast_rescue_plan_known`, `command_levels_assault_underway`, and `broadcast_started`.
 
 ## Authoring notes
 

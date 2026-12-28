@@ -27,7 +27,7 @@ term. A negative control ("helped write JANUS", "real deluge") was caught, so th
     3B.yaml:541-627) can earn.
   - So the cue sends the player to an object that is locked until turn 7.
 - `bargain_fallback_3b` (3B.yaml:330-345, turn 7) then secures the list automatically, and
-  `preston_speaks_3b` (3B.yaml:346-363, turn 9) plays Preston automatically. The player watches
+  `antagonist_speaks_3b` (3B.yaml:346-363, turn 9) plays Preston automatically. The player watches
   the whole office scene happen to them.
 - From turn 8 SL-3B-D is live, but the replay's commands still miss it. Its words come from
   `k_sl_3b_d_r1` (3B.match.yaml:274-365):
@@ -167,7 +167,7 @@ screen", so a look reads correctly, and Diana panicking at Claire's attention is
 - new: `answers, switches on, or listens to the executive screen or $antagonist.first, or hears his remote voice`
 
 No beat changes. The turn contract in `test_3b_no_dead_end.py:170-192` stays as it is.
-`bargain_fallback_3b` and `preston_speaks_3b` remain the stall safety net.
+`bargain_fallback_3b` and `antagonist_speaks_3b` remain the stall safety net.
 
 Then run `python -m storygame.runtime.entry_snapshots write`.
 
@@ -178,7 +178,7 @@ New file `tests/test_3b_screen_lever.py`. Use `tests/scene_harness.py` (`scene_e
 
 1. `test_the_chime_cue_names_prestons_channel_and_dianas_fear`: the source text of
    `records_chime_3b` contains `channel marked $antagonist.first` and `between the screen`.
-2. `test_screen_lever_variant_commits_the_bargain_without_preston`:
+2. `test_screen_lever_variant_commits_the_bargain_without_antagonist`:
    - SL-3B-B r3 commits exactly `{detention_locations_offer_known, detention_locations_secured, case_recovered}`.
    - Its `when` has `detention_locations_secured: False`.
    - It sets neither `antagonist_abandoned_executive` nor `evidence_gap_marked_site_list`.
@@ -188,7 +188,7 @@ New file `tests/test_3b_screen_lever.py`. Use `tests/scene_harness.py` (`scene_e
    - "Select Preston's channel."
    - "Look at the executive screen."
    - Each `authored_handoff(...).candidate.id == "k_sl_3b_b_r3"`.
-4. `test_screen_commands_after_the_bargain_route_to_preston`:
+4. `test_screen_commands_after_the_bargain_route_to_antagonist`:
    - Same harness, plus `detention_locations_secured`, at `turn_index` 8.
    - Commands: "Answer the executive screen.", "Activate the executive screen.",
      "Select Preston's channel.", "Inspect Preston's feed.".
@@ -204,7 +204,7 @@ New file `tests/test_3b_screen_lever.py`. Use `tests/scene_harness.py` (`scene_e
    - The published text contains `Don't let him in`.
    - The bargain fallback text ("Get me out of this") is absent.
    - `antagonist_abandoned_executive` is still false.
-7. `test_answering_after_the_lever_brings_preston_on`:
+7. `test_answering_after_the_lever_brings_antagonist_on`:
    - After test 6's turn, "Answer the executive screen." on the next turn asserts
      `antagonist_abandoned_executive` and `facility_destruction_threat`.
 

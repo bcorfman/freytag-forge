@@ -29,10 +29,10 @@ def _rename_legacy_ids(value):
     if isinstance(value, str):
         # These are the names as stored in the frozen data, so they are plain literals.
         for old, new in (
-            ("frank_tillman", "neighbor"),
+            ("neighbor_neighbor_last", "neighbor"),
             ("josephine", "friend"),
             ("diana", "executive"),
-            ("daniel_janus_role_known", "theorist_secret_system_role_known"),
+            ("theorist_janus_role_known", "theorist_secret_system_role_known"),
             ("daniel", "theorist"),
             ("claire", "player"),
             ("janus_archive", "secret_system_archive"),

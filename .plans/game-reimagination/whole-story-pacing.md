@@ -5,7 +5,7 @@ Read this when you are rewriting any scene's beats, or when deciding what a scen
 entry, set piece or exit should be. Act 2 (2A, 2B, 2C) has its own detail file:
 [act2-redesign.md](act2-redesign.md).
 
-Status: proposed design, 2026-10-31. Not canon until Daniel approves it and it is
+Status: proposed design, 2026-10-31. Not canon until the owner approves it and it is
 written into `plot.md` (through a ChatGPT Desktop prompt), then propagated.
 
 **Constraint: ship fast.** Every change here reuses a mechanism that already exists
@@ -69,7 +69,7 @@ steps.
 | Set in | Fact | Paid off by (existing mechanism) |
 | --- | --- | --- |
 | 1C | `processing_numbers_copied` / `service_level_access_known` (exist) | 2A entry variants (exist); 2A supervisor reacts to numbers or route |
-| 2B | `daniel_name_kept` / `daniel_name_erased` (new incident outcomes) | 3B entry variant: Daniel's goodbye line and how his confession lands |
+| 2B | `theorist_name_kept` / `theorist_name_erased` (new incident outcomes) | 3B entry variant: Daniel's goodbye line and how his confession lands |
 | 2C | `committed_to_transmit` / `committed_to_rescue` (new incident outcomes) | 3A entry variant: a freed cart joins the uprising, or the evidence is already out and the sectors are sealed |
 
 2A's clean-or-suspected cover is *not* a ledger fact; it only picks a 2B entry

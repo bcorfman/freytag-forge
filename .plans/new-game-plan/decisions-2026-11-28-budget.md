@@ -29,7 +29,7 @@ The owner was told 540 to 950k Codex tokens for step 2 (groups and opening not c
 
 Not yet asked or approved: P5 (the calendar page), any other edit outside 1A, `tentpole`, and the delight judging question.
 
-**Resumed on 2026-11-28.** Checked first: a story beat can depend only on story facts, not on where a thing is, so P4 needs a new engine rung. `claire_marked_by_patrol` already picks 1B's "pursuers already have a description" line, so 1B needs no edit for that. Today the look at the photo is earned only while the patrol is outside the house. Two answers (options chosen from my questions):
+**Resumed on 2026-11-28.** Checked first: a story beat can depend only on story facts, not on where a thing is, so P4 needs a new engine rung. `player_marked_by_patrol` already picks 1B's "pursuers already have a description" line, so 1B needs no edit for that. Today the look at the photo is earned only while the patrol is outside the house. Two answers (options chosen from my questions):
 
 | Question | Owner's choice | Effect |
 |---|---|---|

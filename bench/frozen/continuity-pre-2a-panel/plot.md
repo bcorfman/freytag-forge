@@ -77,22 +77,22 @@ The story is built for a maximum of 120 accepted player turns. A scene should no
 ## Scene 1A — Josephine’s Disappearance
 ---
 scene_id: 1A
-location_id: castillo_home
+location_id: friend_last_home
 freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
 participant_ids: [claire, josephine]
-item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, claire_truck, josephine_workstation, back_door, house_gate]
+item_ids: [memory_card, friend_phone, player_laptop, friend_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, player_truck, friend_workstation, back_door, house_gate]
 item_placements:
-  memory_card: {parent: josephine_drawer, under: true}
-  josephine_phone: {parent: kitchen, text: on the kitchen floor}
-  claire_laptop: {parent: truck_passenger_seat, text: on the passenger seat of Claire's truck}
-  truck_driver_seat: {parent: claire_truck}
-  truck_passenger_seat: {parent: claire_truck}
-  claire_truck: {parent: outside_house}
-  josephine_workstation: {parent: kitchen}
+  memory_card: {parent: friend_drawer, under: true}
+  friend_phone: {parent: kitchen, text: on the kitchen floor}
+  player_laptop: {parent: truck_passenger_seat, text: on the passenger seat of Claire's truck}
+  truck_driver_seat: {parent: player_truck}
+  truck_passenger_seat: {parent: player_truck}
+  player_truck: {parent: outside_house}
+  friend_workstation: {parent: kitchen}
   back_door: {parent: kitchen}
   house_gate: {parent: outside_house, text: at the front of the house}
-  josephine_drawer: {parent: josephine_workstation, part_of: true, text: in Josephine's workstation}
+  friend_drawer: {parent: friend_workstation, part_of: true, text: in Josephine's workstation}
   workstation_chair: {parent: kitchen, text: at Josephine's workstation}
 entry_text: "Josephine's text came in a little after 4:00am, while Claire was finishing a late-night shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to drive to Josephine's house, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\n"
 transition_ids: [t_1a_1b]
@@ -171,15 +171,15 @@ objective: Follow Josephines lead and survive the park
 participant_ids: [claire, daniel, josephine]
 character_placements:
   daniel: {parent: los_angeles_park, text: watching Claire in the park}
-item_ids: [memory_card, transit_card, number_sequence, josephine_photograph, park_bench, service_gate, storm_drain, claire_truck]
+item_ids: [memory_card, transit_card, number_sequence, friend_photograph, park_bench, service_gate, storm_drain, player_truck]
 item_placements:
   park_bench: {parent: los_angeles_park}
   service_gate: {parent: los_angeles_park}
   storm_drain: {parent: los_angeles_park}
   transit_card: {parent: park_bench, under: true}
   number_sequence: {parent: park_bench, under: true}
-  josephine_photograph: {parent: park_bench, under: true}
-  claire_truck: {parent: los_angeles_park}
+  friend_photograph: {parent: park_bench, under: true}
+  player_truck: {parent: los_angeles_park}
 entry_text: "The park was quieter than the streets around it. The clues led Claire to an ordinary bench near the service path. She crossed the damaged grounds, kept clear of the checkpoints, and knelt beside the bench.\n\n"
 transition_ids: [t_1b_1c]
 bridge_text:
@@ -248,9 +248,9 @@ freytag_phase: rising_action
 objective: Confirm the facility and its purpose
 participant_ids: [claire, daniel, josephine]
 companions: [daniel]
-item_ids: [transit_card, claire_truck, logistics_terminal, service_entrance]
+item_ids: [transit_card, player_truck, logistics_terminal, service_entrance]
 item_placements:
-  claire_truck: {parent: freight_terminal}
+  player_truck: {parent: freight_terminal}
   logistics_terminal: {parent: freight_terminal}
   service_entrance: {parent: freight_terminal}
 entry_text: "Josephine's lead brought Claire and Daniel to a freight terminal that was supposed to be abandoned. Fresh tire tracks, humming air vents, and unusually heavy electrical service said otherwise. They kept to the shadow of the loading docks, looking for a way into whatever lay below.\n\n"
@@ -352,12 +352,12 @@ participant_ids: [claire, daniel]
 companions: [daniel]
 item_ids: [transit_card, hideout_servers, inspection_console, facility_gate]
 item_placements:
-  hideout_servers: {parent: daniel_hideout}
+  hideout_servers: {parent: theorist_hideout}
   inspection_console: {parent: infrastructure_corridors}
   facility_gate: {parent: facility_perimeter, text: at the facility perimeter}
 character_placements:
-  claire: {parent: daniel_hideout}
-  daniel: {parent: daniel_hideout}
+  claire: {parent: theorist_hideout}
+  daniel: {parent: theorist_hideout}
 entry_text: "Daniel's hideout was buried inside a dead communications center: servers, salvaged hardware, and years of leaked Continuity Initiative documents. Somewhere beneath the city the facility waited, and its unstable cooling-water and ventilation readings were exactly the kind of flaw a pair of outside inspectors might be sent to examine.\n\n"
 transition_ids: [t_2a_2b]
 bridge_text:
@@ -718,10 +718,10 @@ freytag_phase: climax
 objective: Reach the broadcast controls
 participant_ids: [claire, josephine, daniel, diana, preston]
 companions: [daniel, josephine]
-item_ids: [copied_janus_files, diana_desk, inspection_console, emergency_surface_gates]
+item_ids: [copied_janus_files, executive_desk, inspection_console, emergency_surface_gates]
 item_placements:
   copied_janus_files: {parent: claire}
-  diana_desk: {parent: executive_office}
+  executive_desk: {parent: executive_office}
   inspection_console: {parent: infrastructure_corridors}
   emergency_surface_gates: {parent: facility_escape}
 character_placements:

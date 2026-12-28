@@ -191,7 +191,7 @@ def _opening_prompt(monkeypatch: pytest.MonkeyPatch, state: RuntimeState) -> dic
 @pytest.mark.parametrize(
     ("label", "place", "command"),
     (
-        ("1a_castillo_home_look_around", "friend_home", "Look around."),
+        ("1a_friend_last_home_look_around", "friend_home", "Look around."),
         ("1a_kitchen_look_around", "kitchen", "Look around."),
     ),
 )

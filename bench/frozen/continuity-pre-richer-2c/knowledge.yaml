@@ -1,6 +1,6 @@
 schema_version: '2.0'
 facts:
-- id: josephine_abduction_suspicion
+- id: friend_abduction_suspicion
   purpose: Claire has enough signs of forced entry and missing work materials to reasonably suspect Josephine might have been abducted.
 - id: facility_proof
   purpose: Claire has confirmed that the supposedly abandoned terminal conceals an active underground detention facility.
@@ -12,7 +12,7 @@ facts:
   purpose: Claire has secured archive material showing JANUS classified Americans for detention, leverage, and political control.
 - id: purge_clock_started
   purpose: Preston has ordered valuable captives transferred and the rest destroyed within hours after Josephine corrupts the records.
-- id: josephine_reached
+- id: friend_reached
   purpose: Claire has reached Josephine alive in the detention sector and joined her active prisoner resistance.
 - id: relay_open
   purpose: Daniel has manually disconnected the external communications relay from JANUS so the emergency broadcast can proceed.
@@ -21,7 +21,7 @@ facts:
 - id: continuity_initiative_known
   purpose: Claire knows Josephine’s research into genetics led her to investigate suspicious
     secret contracts tied to the Continuity Initiative.
-- id: josephine_warning_known
+- id: friend_warning_known
   purpose: Claire has recovered Josephine’s warning not to trust emergency broadcasts.
 - id: kitchen_last_hour_read
   purpose: Claire has read the kitchen as Josephine's last hour.
@@ -43,11 +43,11 @@ facts:
   purpose: Claire has read the emergency-water label on the picnic thermos.
 - id: dock_water_matched
   purpose: Claire has matched the dock's water pallets to the lot number on the thermos from the park.
-- id: daniel_watches_door
+- id: theorist_watches_door
   purpose: Claire has noticed Daniel watching the door and not the processing line.
 - id: line_broadcast_heard
   purpose: Claire has heard the park's emergency statement played over the processing line.
-- id: official_interest_in_josephine_known
+- id: official_interest_in_friend_known
   purpose: Claire knows the welfare patrol was specifically interested in Josephine’s
     research and findings.
 - id: house_marked_for_return
@@ -57,14 +57,14 @@ facts:
 - id: transport_route_identified
   purpose: Claire and Daniel have enough evidence to follow the removal operation’s
     physical transport route toward a specific industrial/freight destination.
-- id: daniel_face_known
+- id: theorist_face_known
   purpose: Claire recognizes Daniel as the unidentified man in Josephine’s photograph.
-- id: daniel_identified
+- id: theorist_identified
   purpose: Claire knows the follower is Daniel Voss, Josephine’s contact.
 - id: missing_may_be_alive
   purpose: Claire has credible reason to believe at least some missing people are
     alive.
-- id: daniel_retains_system_access
+- id: theorist_retains_system_access
   purpose: Claire has observed Daniel using retained Continuity-system access.
 - id: service_level_access_known
   purpose: Claire and Daniel know a credible service-level route into the regional
@@ -85,7 +85,7 @@ facts:
   purpose: Claire has read the cooling alarm log on the supervisor's tablet.
 - id: return_line_traced
   purpose: Claire has traced the return line to the pumps and the heavy door.
-- id: camera_on_daniel_seen
+- id: camera_on_theorist_seen
   purpose: Claire has seen the security camera turn and stay on Daniel.
 - id: national_detention_network_known
   purpose: Claire knows the Los Angeles site is part of a national detention network.
@@ -99,35 +99,35 @@ facts:
   purpose: Claire used the known service approach in the supervisor confrontation.
 - id: transfer_window_missed
   purpose: The transfer window closed before Claire resolved the incident.
-- id: daniel_urges_retreat
+- id: theorist_urges_retreat
   purpose: Daniel urged Claire to take the service entrance before the sweep closed in.
-- id: josephine_possible_sighting
+- id: friend_possible_sighting
   purpose: Claire has an obscured, unconfirmed possible sighting of Josephine inside
     the facility.
-- id: daniel_prepared_before_event
+- id: theorist_prepared_before_event
   purpose: Claire knows Daniel prepared for the disappearance before it occurred.
 - id: restricted_corridor_access
   purpose: Claire and Daniel have access to restricted infrastructure corridors and the limited diagnostic console assigned to the inspection cover.
-- id: claire_file_read
+- id: player_file_read
   purpose: Claire has pulled and read her own file in the archive.
-- id: diana_observing_infiltrators
+- id: executive_observing_infiltrators
   purpose: Diana has quietly ordered the infiltrators observed; this fact is not
     automatically known to Claire.
-- id: claire_deliberately_left_behind
+- id: player_deliberately_left_behind
   purpose: JANUS records show Claire was deliberately left behind.
-- id: claire_was_bait
+- id: player_was_bait
   purpose: Claire knows Preston left Josephine’s evidence accessible so she would expose Daniel’s hidden network.
-- id: daniel_janus_role_known
+- id: theorist_janus_role_known
   purpose: Claire knows Daniel wrote JANUS AI software to identify threats.
-- id: daniel_claimed_reform_motive
+- id: theorist_claimed_reform_motive
   purpose: Daniel has claimed he broke with Preston after learning JANUS would be
     used for mass detention/control.
-- id: josephine_resistance_known
+- id: friend_resistance_known
   purpose: Claire knows Josephine is actively sabotaging the facility from inside.
-- id: diana_offer_active
+- id: executive_offer_active
   purpose: Diana has offered Daniel safety/Josephine’s release in exchange for helping
     her displace Preston.
-- id: diana_offer_heard
+- id: executive_offer_heard
   purpose: Claire has answered Diana's offer and learned the purge order and Daniel's answer.
 - id: antagonist_split_known
   purpose: Claire has legitimate evidence that Diana and Preston are in conflict.
@@ -147,13 +147,13 @@ facts:
 - id: human_security_control
   purpose: JANUS can no longer reliably predict the group’s route and human operators
     have taken direct control.
-- id: diana_office_reached
+- id: executive_office_reached
   purpose: Claire and Josephine have reached Diana’s office.
 - id: detention_locations_offer_known
   purpose: Diana has offered detention-site location information as leverage.
-- id: preston_abandoned_diana
+- id: antagonist_abandoned_executive
   purpose: Preston has stripped Diana of local control and treated her as expendable.
-- id: daniel_confession_available
+- id: theorist_confession_available
   purpose: Daniel’s confession authenticating his JANUS role is available for the
     broadcast.
 - id: truth_no_longer_containable
@@ -195,9 +195,9 @@ facts:
 - id: phase_two_conflict_plan_known
   purpose: The recovered JANUS material states Phase Two was designed to provoke conflict
     among those who remained.
-- id: preston_at_large
+- id: antagonist_at_large
   purpose: Preston remains at large after the Los Angeles exposure.
-- id: josephine_lead_actionable
+- id: friend_lead_actionable
   purpose: Claire has a concrete, credible lead from Josephine’s research that
     can be followed away from the house.
 - id: patrol_return_pressure
@@ -213,7 +213,7 @@ facts:
   purpose: A patrol officer saw Claire take Josephine's memory card and challenged her.
 - id: officer_demanded_card
   purpose: The officer has demanded the card from Claire.
-- id: claire_marked_by_patrol
+- id: player_marked_by_patrol
   purpose: The patrol has Claire marked as someone to watch.
 - id: pursuit_closing_in
   purpose: The pursuit team is visibly closing in on Claire and Daniel in the park.
@@ -236,11 +236,11 @@ facts:
   purpose: The shift supervisor accepts Claire's diagnosis of the real cooling fault.
 - id: inspection_console_used
   purpose: Claire has used the limited inspection console during the real fault diagnosis.
-- id: daniel_name_kept
+- id: theorist_name_kept
   purpose: Claire kept Daniel's name in the JANUS build record.
-- id: daniel_name_erased
+- id: theorist_name_erased
   purpose: Claire allowed Daniel's name to be erased from the JANUS build record.
-- id: josephine_reply_received
+- id: friend_reply_received
   purpose: Josephine answered Claire once through the medical terminal.
 - id: committed_to_transmit
   purpose: Claire physically committed to sending the JANUS evidence through the uplink.
@@ -292,33 +292,33 @@ facts:
   purpose: The protagonists have secured exact detention-site location information
     for the national broadcast without treating Diana’s claims as trusted merely
     because she offered them.
-- id: diana_captured
+- id: executive_captured
   purpose: Diana has been captured and no longer controls the portable archive or
     the local operation.
-- id: josephine_publishing_archive
+- id: friend_publishing_archive
   purpose: Josephine has begun distributing/publishing the Continuity Initiative archive
     after the exposure.
-- id: claire_joined_rescue_efforts
+- id: player_joined_rescue_efforts
   purpose: Claire has committed to helping locate and open remaining detention facilities.
 - id: janus_known
   purpose: Claire has identified JANUS as the selection system before its records expose Daniel's role.
-- id: trust_daniel
+- id: trust_theorist
   purpose: Claire's trust in Daniel is a durable relationship state across his warning, betrayal, and confession.
-- id: preston_framed_officials_known
+- id: antagonist_framed_officials_known
   purpose: Claire knows Preston framed imprisoned officials for the catastrophe before the override deadline.
 - id: evidence_ready_to_transmit
   purpose: The protagonists have enough authenticated evidence to attempt the combined exposure-and-rescue mission.
 - id: facility_destruction_threat
   purpose: Preston has turned Claire's false water emergency into a real deluge, making escape urgent.
-- id: josephine_selected_for_resistance_influence
+- id: friend_selected_for_resistance_influence
   purpose: Claire knows JANUS selected Josephine for her predicted ability to unite resistance.
 - id: national_facility_locations_broadcast
   purpose: National detention-site locations have been broadcast to enable distributed rescue responses.
 - id: prisoner_records_corrupted
   purpose: Josephine's resistance has corrupted prisoner records, triggering Preston's purge order.
-- id: diana_experiment_approval_confronted
+- id: executive_experiment_approval_confronted
   purpose: Diana's personal approval of the experiments has been confronted before her capture.
-- id: diana_office_required_for_broadcast
+- id: executive_office_required_for_broadcast
   purpose: Diana's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
 - id: home_search_window_narrowing
   purpose: The returning patrol is widening its search around Josephine's house, making a careful exit urgent.
@@ -405,7 +405,7 @@ knowledge:
   requires: []
   establishes:
   - op: assert
-    fact_id: josephine_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   source:
     kind: storylet_realization
@@ -424,12 +424,12 @@ knowledge:
   delivery_text: "Josephine's phone is still here, and it is not damaged. Her tablet and work bag are gone. Her chair is tipped over. The back door looks forced, but the splinters around the frame point outward, away from the house, so it was broken from inside. Nothing else was taken. This was not looting. Someone came for Josephine."
 - id: k_sl_1a_g_r1
   statement: "Claire reads the workstation as Josephine's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages."
-  reach_entity_ids: [josephine_workstation]
+  reach_entity_ids: [friend_workstation]
   earn_when: looks closely at the workstation, the mug, the reading glasses or the manuscript pages
   action_evidence:
   - [look, examine, inspect, search, study]
   - [workstation, mug, tea, glasses, manuscript, pages]
-  entity_ids: [claire, josephine_workstation]
+  entity_ids: [claire, friend_workstation]
   aliases: [kitchen last hour read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
@@ -441,13 +441,13 @@ knowledge:
     fact_id: kitchen_last_hour_read
     value: true
   - op: assert
-    fact_id: josephine_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   source:
     kind: storylet_realization
     storylet_id: SL-1A-G
     realization_id: SL-1A-G-R1
-  relevance: {entity_ids: [josephine_workstation], priority: -1}
+  relevance: {entity_ids: [friend_workstation], priority: -1}
   must_convey:
   - [tea, mug]
   - [glasses]
@@ -459,7 +459,7 @@ knowledge:
   action_evidence:
   - [look, examine, inspect, study]
   - [calendar, photograph, photo, refrigerator]
-  entity_ids: [claire, josephine_workstation, kitchen_calendar, lake_photograph]
+  entity_ids: [claire, friend_workstation, kitchen_calendar, lake_photograph]
   aliases: [kitchen last hour read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
@@ -471,13 +471,13 @@ knowledge:
     fact_id: kitchen_last_hour_read
     value: true
   - op: assert
-    fact_id: josephine_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   source:
     kind: storylet_realization
     storylet_id: SL-1A-G
     realization_id: SL-1A-G-R2
-  relevance: {entity_ids: [josephine_workstation, kitchen_calendar, lake_photograph], priority: 0}
+  relevance: {entity_ids: [friend_workstation, kitchen_calendar, lake_photograph], priority: 0}
   must_convey:
   - [calendar, lemon cake]
   - [photograph, photo, picture]
@@ -489,7 +489,7 @@ knowledge:
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
   requires:
-  - fact_id: josephine_warning_known
+  - fact_id: friend_warning_known
     equals: true
   establishes:
   - op: assert
@@ -511,7 +511,7 @@ knowledge:
   delivery_text: "Claire turns up the truck radio. The emergency statement ends, and a few minutes later it begins again. She times two passes on her watch. It is the same ninety seconds, word for word, down to the same breath before the last line. This is a recording on a loop, not a live voice. Josephine was right not to trust it."
 - id: k_sl_1a_i_r1
   statement: "Frank Tillman saw unmarked vans near 3:40 and two men with a clipboard checking the addresses on the street; they skipped the house next door, and he is not sure what he saw."
-  entity_ids: [claire, frank_tillman]
+  entity_ids: [claire, neighbor_neighbor_last]
   aliases: [neighbor account heard]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
@@ -523,7 +523,7 @@ knowledge:
     kind: storylet_realization
     storylet_id: SL-1A-I
     realization_id: SL-1A-I-R1
-  relevance: {entity_ids: [frank_tillman], priority: 0}
+  relevance: {entity_ids: [neighbor_neighbor_last], priority: 0}
   must_convey:
   - [Frank, neighbor, Tillman]
   - [vans, van]
@@ -537,13 +537,13 @@ knowledge:
 - id: k_sl_1a_b_r0
   statement: "Claire finds Josephine's memory card taped beneath the drawer and pockets it."
   voiceable: false
-  reach_entity_ids: [josephine_drawer]
+  reach_entity_ids: [friend_drawer]
   earn_when: searches the drawer, the gap in the drawer, or the space beneath it
   action_evidence:
   - [look, search, inspect, check]
   - [under, beneath, underside, gap, lower edge, bottom edge]
   - [drawer, CJD, workstation, "drawer's"]
-  entity_ids: [claire, josephine, memory_card, josephine_drawer]
+  entity_ids: [claire, josephine, memory_card, friend_drawer]
   aliases:
   - memory card recovered
   audience:
@@ -563,7 +563,7 @@ knowledge:
     storylet_id: SL-1A-E
     realization_id: SL-1A-E-R1
   relevance:
-    entity_ids: [memory_card, josephine_drawer]
+    entity_ids: [memory_card, friend_drawer]
     priority: 10
   leak_terms:
   - memory card
@@ -583,13 +583,13 @@ knowledge:
   delivery_text: "Claire's fingers find something taped beneath the drawer. She peels it loose. It is Josephine's memory card, and she pockets it. Her laptop is still out in her truck."
 - id: k_sl_1a_b_r0w
   statement: An officer saw Claire take Josephine's memory card and asked what it is.
-  reach_entity_ids: [josephine_drawer]
+  reach_entity_ids: [friend_drawer]
   earn_when: searches the drawer, the gap in the drawer, or the space beneath it
   action_evidence:
   - [look, search, inspect, check]
   - [under, beneath, underside, gap, lower edge, bottom edge]
   - [drawer, CJD, workstation, "drawer's"]
-  entity_ids: [claire, josephine, memory_card, josephine_drawer]
+  entity_ids: [claire, josephine, memory_card, friend_drawer]
   aliases:
   - memory card recovered in sight of the patrol
   audience:
@@ -608,14 +608,14 @@ knowledge:
     fact_id: card_challenged
     value: true
   - op: assert
-    fact_id: claire_marked_by_patrol
+    fact_id: player_marked_by_patrol
     value: true
   source:
     kind: storylet_realization
     storylet_id: SL-1A-E
     realization_id: SL-1A-E-R2
   relevance:
-    entity_ids: [memory_card, josephine_drawer]
+    entity_ids: [memory_card, friend_drawer]
     priority: 10
   leak_terms:
   - memory card
@@ -636,12 +636,12 @@ knowledge:
 - id: k_sl_1a_f_r1
   statement: "Claire opens the drawer and is pointed toward the thin gap beneath its lower edge."
   voiceable: false
-  reach_entity_ids: [josephine_drawer]
+  reach_entity_ids: [friend_drawer]
   earn_when: pulls or opens the drawer
   action_evidence:
   - [pull open, pull out, pull the, pull my, pull josephine, "pull josephine's", slide open, slide out, tug, yank, open the, open my, open josephine, open her]
   - [drawer]
-  entity_ids: [claire, josephine_drawer]
+  entity_ids: [claire, friend_drawer]
   aliases:
   - drawer gap pointed out
   audience:
@@ -661,19 +661,19 @@ knowledge:
     storylet_id: SL-1A-F
     realization_id: SL-1A-F-R1
   relevance:
-    entity_ids: [claire, josephine_drawer]
+    entity_ids: [claire, friend_drawer]
     priority: 0
   delivery_text: "The drawer slides out. It holds a stapler, spare batteries, pens, and binder clips. A thin gap beneath its lower edge is wide enough for Claire's fingers."
 - id: k_sl_1a_f_r2
   statement: "Claire looks over the drawer and is pointed toward the thin gap beneath its lower edge."
   voiceable: false
-  reach_entity_ids: [josephine_drawer]
+  reach_entity_ids: [friend_drawer]
   earn_when: examines, inspects, searches or checks the drawer without going underneath it
   action_evidence:
   - [examine, inspect, search, check, look, study, read, trace, run my fingers]
   - [drawer, "drawer's", CJD, initials, carved initials, carving, my initials]
   repeatable: true
-  entity_ids: [claire, josephine_drawer]
+  entity_ids: [claire, friend_drawer]
   aliases:
   - drawer gap pointed out
   audience:
@@ -693,7 +693,7 @@ knowledge:
     storylet_id: SL-1A-F
     realization_id: SL-1A-F-R2
   relevance:
-    entity_ids: [claire, josephine_drawer]
+    entity_ids: [claire, friend_drawer]
     priority: 0
   delivery_text: "The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for Claire's fingers."
 - id: k_sl_1a_b_r1
@@ -703,7 +703,7 @@ knowledge:
   - [read, inspect, open, check, review, plug, insert, connect]
   - [memory card, card]
   - [file, files, saved file, saved files, card file, card files, laptop]
-  entity_ids: [claire, josephine, memory_card, claire_laptop, park_bench]
+  entity_ids: [claire, josephine, memory_card, player_laptop, park_bench]
   aliases:
   - continuity initiative known
   - josephine warning known
@@ -719,23 +719,23 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: josephine_warning_known
+    fact_id: friend_warning_known
     value: true
   - op: assert
     fact_id: continuity_initiative_known
     value: true
   - op: assert
-    fact_id: josephine_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   - op: assert
-    fact_id: josephine_lead_actionable
+    fact_id: friend_lead_actionable
     value: true
   source:
     kind: storylet_realization
     storylet_id: SL-1A-B
     realization_id: SL-1A-B-R1
   relevance:
-    entity_ids: [memory_card, claire_laptop]
+    entity_ids: [memory_card, player_laptop]
     priority: 10
   leak_terms:
   - damaged recording
@@ -761,7 +761,7 @@ knowledge:
   - [listen, play, hear]
   - [damaged recording, interrupted message, recording, message]
   - [memory card, card]
-  entity_ids: [claire, josephine, memory_card, claire_laptop]
+  entity_ids: [claire, josephine, memory_card, player_laptop]
   aliases:
   - josephine warning known
   - josephine abduction suspicion
@@ -775,17 +775,17 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: josephine_warning_known
+    fact_id: friend_warning_known
     value: true
   - op: assert
-    fact_id: josephine_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   source:
     kind: storylet_realization
     storylet_id: SL-1A-B
     realization_id: SL-1A-B-R2
   relevance:
-    entity_ids: [memory_card, claire_laptop]
+    entity_ids: [memory_card, player_laptop]
     priority: 10
   must_convey:
   - [memory card, card]
@@ -813,10 +813,10 @@ knowledge:
     fact_id: continuity_initiative_known
     value: true
   - op: assert
-    fact_id: josephine_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   - op: assert
-    fact_id: josephine_lead_actionable
+    fact_id: friend_lead_actionable
     value: true
   source:
     kind: storylet_realization
@@ -846,14 +846,14 @@ knowledge:
   available_in_scenes:
   - 1A
   requires:
-  - fact_id: josephine_warning_known
+  - fact_id: friend_warning_known
     equals: true
   establishes:
   - op: assert
-    fact_id: official_interest_in_josephine_known
+    fact_id: official_interest_in_friend_known
     value: true
   - op: assert
-    fact_id: josephine_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   source:
     kind: storylet_realization
@@ -883,7 +883,7 @@ knowledge:
   available_in_scenes:
   - 1A
   requires:
-  - fact_id: josephine_warning_known
+  - fact_id: friend_warning_known
     equals: true
   establishes:
   - op: assert
@@ -927,7 +927,7 @@ knowledge:
   - [look, search, inspect, check]
   - [under, beneath, underside]
   - [park bench, bench]
-  entity_ids: [claire, park_bench, transit_card, number_sequence, josephine_photograph]
+  entity_ids: [claire, park_bench, transit_card, number_sequence, friend_photograph]
   aliases: [bench clues recovered]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1B]
@@ -1022,7 +1022,7 @@ knowledge:
   action_evidence:
   - [look at, inspect, examine, study, check]
   - [Josephine's photograph, Josephine's photo, photograph, photo, picture]
-  entity_ids: [josephine_photograph]
+  entity_ids: [friend_photograph]
   aliases:
   - daniel face known
   audience:
@@ -1035,7 +1035,7 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: daniel_face_known
+    fact_id: theorist_face_known
     value: true
   source:
     kind: storylet_realization
@@ -1068,10 +1068,10 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: trust_daniel
+    fact_id: trust_theorist
     value: true
   - op: assert
-    fact_id: daniel_identified
+    fact_id: theorist_identified
     value: true
   - op: assert
     fact_id: missing_may_be_alive
@@ -1107,7 +1107,7 @@ knowledge:
   requires: []
   establishes:
   - op: assert
-    fact_id: daniel_identified
+    fact_id: theorist_identified
     value: true
   - op: assert
     fact_id: missing_may_be_alive
@@ -1138,13 +1138,13 @@ knowledge:
   available_in_scenes:
   - 1B
   requires:
-  - fact_id: daniel_identified
+  - fact_id: theorist_identified
     equals: true
   - fact_id: missing_may_be_alive
     equals: true
   establishes:
   - op: assert
-    fact_id: daniel_retains_system_access
+    fact_id: theorist_retains_system_access
     value: true
   - op: assert
     fact_id: transport_route_identified
@@ -1179,13 +1179,13 @@ knowledge:
   available_in_scenes:
   - 1B
   requires:
-  - fact_id: daniel_identified
+  - fact_id: theorist_identified
     equals: true
   - fact_id: missing_may_be_alive
     equals: true
   establishes:
   - op: assert
-    fact_id: daniel_retains_system_access
+    fact_id: theorist_retains_system_access
     value: true
   - op: assert
     fact_id: transport_route_identified
@@ -1242,7 +1242,7 @@ knowledge:
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1B]
   requires:
-  - fact_id: daniel_identified
+  - fact_id: theorist_identified
     equals: false
   establishes:
   - op: assert
@@ -1383,7 +1383,7 @@ knowledge:
     fact_id: captives_confirmed_alive
     value: true
   - op: assert
-    fact_id: josephine_possible_sighting
+    fact_id: friend_possible_sighting
     value: true
   source:
     kind: storylet_realization
@@ -1460,7 +1460,7 @@ knowledge:
     fact_id: facility_infiltration_needed
     value: true
   - op: assert
-    fact_id: trust_daniel
+    fact_id: trust_theorist
     value: true
   source: {kind: storylet_realization, storylet_id: SL-1C-C, realization_id: SL-1C-C-R2}
   relevance: {entity_ids: [daniel, service_entrance], priority: 0}
@@ -1492,7 +1492,7 @@ knowledge:
     fact_id: facility_infiltration_needed
     value: true
   - op: assert
-    fact_id: trust_daniel
+    fact_id: trust_theorist
     value: true
   - op: assert
     fact_id: terminal_sweep_closing
@@ -1550,7 +1550,7 @@ knowledge:
     equals: false
   establishes:
   - op: assert
-    fact_id: daniel_watches_door
+    fact_id: theorist_watches_door
     value: true
   source: {kind: storylet_realization, storylet_id: SL-1C-F, realization_id: SL-1C-F-R1}
   relevance: {entity_ids: [daniel], priority: -1}
@@ -1629,7 +1629,7 @@ knowledge:
     fact_id: restricted_corridor_access
     value: true
   - op: assert
-    fact_id: diana_observing_infiltrators
+    fact_id: executive_observing_infiltrators
     value: true
   - op: assert
     fact_id: inspection_console_used
@@ -1665,7 +1665,7 @@ knowledge:
     fact_id: restricted_corridor_access
     value: true
   - op: assert
-    fact_id: diana_observing_infiltrators
+    fact_id: executive_observing_infiltrators
     value: true
   - op: assert
     fact_id: inspection_console_used
@@ -1792,7 +1792,7 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: camera_on_daniel_seen
+    fact_id: camera_on_theorist_seen
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2A-H, realization_id: SL-2A-H-R1}
   relevance: {entity_ids: [security_camera, daniel], priority: -1}
@@ -1816,7 +1816,7 @@ knowledge:
     equals: false
   establishes:
   - op: assert
-    fact_id: claire_file_read
+    fact_id: player_file_read
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2B-A, realization_id: SL-2B-A-R1}
   relevance: {entity_ids: [claire, daniel, janus_archive, archive_terminals], priority: 10}
@@ -1857,7 +1857,7 @@ knowledge:
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
   requires:
-  - fact_id: claire_file_read
+  - fact_id: player_file_read
     equals: true
   establishes:
   - op: assert
@@ -1867,19 +1867,19 @@ knowledge:
     fact_id: janus_evidence
     value: true
   - op: assert
-    fact_id: claire_was_bait
+    fact_id: player_was_bait
     value: true
   - op: assert
-    fact_id: josephine_selected_for_resistance_influence
+    fact_id: friend_selected_for_resistance_influence
     value: true
   - op: assert
-    fact_id: daniel_name_kept
+    fact_id: theorist_name_kept
     value: true
   - op: assert
-    fact_id: daniel_janus_role_known
+    fact_id: theorist_janus_role_known
     value: true
   - op: assert
-    fact_id: daniel_claimed_reform_motive
+    fact_id: theorist_claimed_reform_motive
     value: true
   - op: assert
     fact_id: archive_crisis_understood
@@ -1933,7 +1933,7 @@ knowledge:
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
   requires:
-  - fact_id: claire_file_read
+  - fact_id: player_file_read
     equals: true
   establishes:
   - op: assert
@@ -1943,19 +1943,19 @@ knowledge:
     fact_id: janus_evidence
     value: true
   - op: assert
-    fact_id: claire_was_bait
+    fact_id: player_was_bait
     value: true
   - op: assert
-    fact_id: josephine_selected_for_resistance_influence
+    fact_id: friend_selected_for_resistance_influence
     value: true
   - op: assert
-    fact_id: daniel_name_erased
+    fact_id: theorist_name_erased
     value: true
   - op: assert
-    fact_id: daniel_janus_role_known
+    fact_id: theorist_janus_role_known
     value: true
   - op: assert
-    fact_id: daniel_claimed_reform_motive
+    fact_id: theorist_claimed_reform_motive
     value: true
   - op: assert
     fact_id: archive_crisis_understood
@@ -1996,10 +1996,10 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: josephine_resistance_known
+    fact_id: friend_resistance_known
     value: true
   - op: assert
-    fact_id: josephine_reply_received
+    fact_id: friend_reply_received
     value: true
   - op: assert
     fact_id: archive_crisis_understood
@@ -2033,7 +2033,7 @@ knowledge:
   requires:
   - fact_id: audit_window_missed
     equals: false
-  - fact_id: claire_file_read
+  - fact_id: player_file_read
     equals: true
   establishes:
   - op: assert
@@ -2122,7 +2122,7 @@ knowledge:
     equals: false
   establishes:
   - op: assert
-    fact_id: diana_offer_heard
+    fact_id: executive_offer_heard
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2C-C, realization_id: SL-2C-C-R1}
   relevance: {entity_ids: [claire, daniel, diana, purge_chamber], priority: 10}
@@ -2138,7 +2138,7 @@ knowledge:
     uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end.
     You can free a cart of captives before the guards react. Pick one, Claire."
   delivery_variants:
-  - requires: [daniel_name_kept]
+  - requires: [theorist_name_kept]
     text: >-
       Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly." Her tablet
       chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the
@@ -2146,7 +2146,7 @@ knowledge:
       to move against Preston. Daniel says, "There is no time to argue. The broadcast uplink is at one end of this
       corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives
       before the guards react. Pick one, Claire."
-  - requires: [daniel_name_erased]
+  - requires: [theorist_name_erased]
     text: >-
       Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly." Her tablet
       chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the
@@ -2165,11 +2165,11 @@ knowledge:
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2C]
   requires:
-  - fact_id: diana_offer_heard
+  - fact_id: executive_offer_heard
     equals: true
   establishes:
   - op: assert
-    fact_id: diana_offer_active
+    fact_id: executive_offer_active
     value: true
   - op: assert
     fact_id: antagonist_split_known
@@ -2190,7 +2190,7 @@ knowledge:
     fact_id: combined_broadcast_rescue_plan_known
     value: true
   - op: assert
-    fact_id: diana_office_required_for_broadcast
+    fact_id: executive_office_required_for_broadcast
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2C-D, realization_id: SL-2C-D-R3}
   relevance: {entity_ids: [claire, daniel, josephine, diana, purge_chamber, copied_janus_files], priority: 10}
@@ -2216,11 +2216,11 @@ knowledge:
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2C]
   requires:
-  - fact_id: diana_offer_heard
+  - fact_id: executive_offer_heard
     equals: true
   establishes:
   - op: assert
-    fact_id: diana_offer_active
+    fact_id: executive_offer_active
     value: true
   - op: assert
     fact_id: antagonist_split_known
@@ -2241,7 +2241,7 @@ knowledge:
     fact_id: combined_broadcast_rescue_plan_known
     value: true
   - op: assert
-    fact_id: diana_office_required_for_broadcast
+    fact_id: executive_office_required_for_broadcast
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2C-D, realization_id: SL-2C-D-R4}
   relevance: {entity_ids: [claire, daniel, josephine, diana, purge_chamber, copied_janus_files], priority: 10}
@@ -2274,7 +2274,7 @@ knowledge:
   requires: []
   establishes:
   - op: assert
-    fact_id: josephine_reached
+    fact_id: friend_reached
     value: true
   - op: assert
     fact_id: uprising_prepared
@@ -2305,7 +2305,7 @@ knowledge:
   requires: []
   establishes:
   - op: assert
-    fact_id: josephine_reached
+    fact_id: friend_reached
     value: true
   - op: assert
     fact_id: uprising_prepared
@@ -2333,7 +2333,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: josephine_reached
+  - fact_id: friend_reached
     equals: true
   establishes:
   - op: assert
@@ -2365,7 +2365,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: josephine_reached
+  - fact_id: friend_reached
     equals: true
   establishes:
   - op: assert
@@ -2394,7 +2394,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: josephine_reached
+  - fact_id: friend_reached
     equals: true
   - fact_id: behavioral_experiments_known
     equals: true
@@ -2426,7 +2426,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: josephine_reached
+  - fact_id: friend_reached
     equals: true
   - fact_id: behavioral_experiments_known
     equals: true
@@ -2435,7 +2435,7 @@ knowledge:
     fact_id: military_override_codes_available
     value: true
   - op: assert
-    fact_id: preston_framed_officials_known
+    fact_id: antagonist_framed_officials_known
     value: true
   - op: assert
     fact_id: override_codes_deadline_known
@@ -2464,7 +2464,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: josephine_reached
+  - fact_id: friend_reached
     equals: true
   - fact_id: behavioral_experiments_known
     equals: true
@@ -2473,7 +2473,7 @@ knowledge:
     fact_id: military_override_codes_available
     value: true
   - op: assert
-    fact_id: preston_framed_officials_known
+    fact_id: antagonist_framed_officials_known
     value: true
   - op: assert
     fact_id: override_codes_deadline_known
@@ -2501,7 +2501,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: josephine_reached
+  - fact_id: friend_reached
     equals: true
   - fact_id: uprising_prepared
     equals: true
@@ -2535,7 +2535,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: josephine_reached
+  - fact_id: friend_reached
     equals: true
   - fact_id: uprising_prepared
     equals: true
@@ -2624,7 +2624,7 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: diana_office_reached
+    fact_id: executive_office_reached
     value: true
   source: {kind: storylet_realization, storylet_id: SL-3B-E, realization_id: SL-3B-E-R1}
   relevance: {entity_ids: [], priority: 0}
@@ -2647,11 +2647,11 @@ knowledge:
   requires:
   - fact_id: human_security_control
     equals: true
-  - fact_id: diana_office_reached
+  - fact_id: executive_office_reached
     equals: true
   establishes:
   - op: assert
-    fact_id: diana_experiment_approval_confronted
+    fact_id: executive_experiment_approval_confronted
     value: true
   - op: assert
     fact_id: detention_locations_offer_known
@@ -2685,7 +2685,7 @@ knowledge:
   requires:
   - fact_id: human_security_control
     equals: true
-  - fact_id: diana_office_reached
+  - fact_id: executive_office_reached
     equals: true
   establishes:
   - op: assert
@@ -2724,7 +2724,7 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: preston_abandoned_diana
+    fact_id: antagonist_abandoned_executive
     value: true
   - op: assert
     fact_id: facility_destruction_threat
@@ -2759,7 +2759,7 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: preston_abandoned_diana
+    fact_id: antagonist_abandoned_executive
     value: true
   - op: assert
     fact_id: facility_destruction_threat
@@ -2790,7 +2790,7 @@ knowledge:
   requires:
   - fact_id: human_security_control
     equals: true
-  - fact_id: preston_abandoned_diana
+  - fact_id: antagonist_abandoned_executive
     equals: true
   - fact_id: detention_locations_secured
     equals: true
@@ -2799,7 +2799,7 @@ knowledge:
     fact_id: relay_open
     value: true
   - op: assert
-    fact_id: daniel_confession_available
+    fact_id: theorist_confession_available
     value: true
   source:
     kind: storylet_realization
@@ -2827,7 +2827,7 @@ knowledge:
   requires:
   - fact_id: human_security_control
     equals: true
-  - fact_id: preston_abandoned_diana
+  - fact_id: antagonist_abandoned_executive
     equals: true
   - fact_id: detention_locations_secured
     equals: true
@@ -2836,7 +2836,7 @@ knowledge:
     fact_id: relay_open
     value: true
   - op: assert
-    fact_id: daniel_confession_available
+    fact_id: theorist_confession_available
     value: true
   source:
     kind: storylet_realization
@@ -2938,7 +2938,7 @@ knowledge:
     fact_id: archive_copies_distributed
     value: true
   - op: assert
-    fact_id: diana_captured
+    fact_id: executive_captured
     value: true
   source:
     kind: storylet_realization
@@ -2979,7 +2979,7 @@ knowledge:
     fact_id: archive_contains_prisoner_locations
     value: true
   - op: assert
-    fact_id: diana_captured
+    fact_id: executive_captured
     value: true
   source:
     kind: storylet_realization
@@ -3008,7 +3008,7 @@ knowledge:
   requires:
   - fact_id: truth_no_longer_containable
     equals: true
-  - fact_id: diana_captured
+  - fact_id: executive_captured
     equals: true
   establishes:
   - op: assert
@@ -3048,7 +3048,7 @@ knowledge:
   requires:
   - fact_id: truth_no_longer_containable
     equals: true
-  - fact_id: diana_captured
+  - fact_id: executive_captured
     equals: true
   establishes:
   - op: assert
@@ -3188,7 +3188,7 @@ knowledge:
     equals: true
   - fact_id: national_network_fragmenting
     equals: true
-  - fact_id: preston_at_large
+  - fact_id: antagonist_at_large
     equals: true
   establishes:
   - op: assert
@@ -3227,7 +3227,7 @@ knowledge:
     equals: true
   - fact_id: national_network_fragmenting
     equals: true
-  - fact_id: preston_at_large
+  - fact_id: antagonist_at_large
     equals: true
   establishes:
   - op: assert
@@ -3294,34 +3294,34 @@ knowledge:
   available_in_scenes: [3C]
   establishes: [{op: assert, fact_id: captives_reaching_surface, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: resolution_escape}
-- id: k_resolution_josephine_publishing
+- id: k_resolution_friend_publishing
   statement: Josephine has begun publishing the recovered archive.
   entity_ids: [josephine, janus_archive]
   aliases: [Josephine publishing, archive publication]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3C]
-  establishes: [{op: assert, fact_id: josephine_publishing_archive, value: true}]
+  establishes: [{op: assert, fact_id: friend_publishing_archive, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: resolution_network_consequences}
-- id: k_resolution_preston_at_large
+- id: k_resolution_antagonist_at_large
   statement: Preston remains at large after the national network consequences land.
   entity_ids: []
   aliases: [preston at large]
   audience: {kind: world_only, player_visible: false}
   available_in_scenes: [3C]
-  establishes: [{op: assert, fact_id: preston_at_large, value: true}]
+  establishes: [{op: assert, fact_id: antagonist_at_large, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: resolution_network_consequences}
-- id: k_resolution_claire_rescue
+- id: k_resolution_player_rescue
   statement: Claire has joined the wider rescue effort to find remaining detention sites.
   entity_ids: [claire]
   aliases: [rescue efforts, remaining detention sites]
   leak_terms: [remaining detention sites]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3C]
-  establishes: [{op: assert, fact_id: claire_joined_rescue_efforts, value: true}]
+  establishes: [{op: assert, fact_id: player_joined_rescue_efforts, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: resolution_network_consequences}
 - id: k_scene_1a_entry
   statement: Josephine is missing.
-  entity_ids: [claire, josephine, josephine_phone]
+  entity_ids: [claire, josephine, friend_phone]
   aliases: [Josephine's phone, kitchen floor, empty house]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
@@ -3451,7 +3451,7 @@ knowledge:
     fact_id: restricted_corridor_access
     value: true
   - op: assert
-    fact_id: diana_observing_infiltrators
+    fact_id: executive_observing_infiltrators
     value: true
   - op: assert
     fact_id: inspection_console_used
@@ -3468,31 +3468,31 @@ knowledge:
   available_in_scenes: [2B]
   establishes:
   - op: assert
-    fact_id: daniel_name_kept
+    fact_id: theorist_name_kept
     value: true
   - op: assert
     fact_id: janus_known
     value: true
   - op: assert
-    fact_id: claire_was_bait
+    fact_id: player_was_bait
     value: true
   - op: assert
-    fact_id: josephine_selected_for_resistance_influence
+    fact_id: friend_selected_for_resistance_influence
     value: true
   - op: assert
-    fact_id: daniel_janus_role_known
+    fact_id: theorist_janus_role_known
     value: true
   - op: assert
-    fact_id: daniel_claimed_reform_motive
+    fact_id: theorist_claimed_reform_motive
     value: true
   - op: assert
     fact_id: janus_evidence
     value: true
   - op: assert
-    fact_id: josephine_resistance_known
+    fact_id: friend_resistance_known
     value: true
   - op: assert
-    fact_id: josephine_reply_received
+    fact_id: friend_reply_received
     value: true
   - op: assert
     fact_id: archive_crisis_understood
@@ -3506,7 +3506,7 @@ knowledge:
   available_in_scenes: [2C]
   establishes:
   - op: assert
-    fact_id: diana_offer_active
+    fact_id: executive_offer_active
     value: true
   - op: assert
     fact_id: antagonist_split_known
@@ -3518,7 +3518,7 @@ knowledge:
     fact_id: evidence_ready_to_transmit
     value: true
   - op: assert
-    fact_id: diana_office_required_for_broadcast
+    fact_id: executive_office_required_for_broadcast
     value: true
   - op: assert
     fact_id: combined_broadcast_rescue_plan_known

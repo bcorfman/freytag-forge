@@ -88,31 +88,31 @@
     },
     {
       "object": null,
-      "predicate": "daniel_claimed_reform_motive",
+      "predicate": "theorist_claimed_reform_motive",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "daniel_identified",
+      "predicate": "theorist_identified",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "daniel_janus_role_known",
+      "predicate": "theorist_janus_role_known",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "daniel_name_kept",
+      "predicate": "theorist_name_kept",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "daniel_retains_system_access",
+      "predicate": "theorist_retains_system_access",
       "subject": "story",
       "value": "true"
     },
@@ -124,13 +124,13 @@
     },
     {
       "object": null,
-      "predicate": "preston_abandoned_diana",
+      "predicate": "antagonist_abandoned_executive",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "preston_framed_officials_known",
+      "predicate": "antagonist_framed_officials_known",
       "subject": "story",
       "value": "true"
     },
@@ -262,7 +262,7 @@
     },
     {
       "object": null,
-      "predicate": "claire_was_bait",
+      "predicate": "player_was_bait",
       "subject": "story",
       "value": "true"
     },
@@ -274,43 +274,43 @@
     },
     {
       "object": null,
-      "predicate": "josephine_abduction_suspicion",
+      "predicate": "friend_abduction_suspicion",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "josephine_lead_actionable",
+      "predicate": "friend_lead_actionable",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "josephine_reached",
+      "predicate": "friend_reached",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "josephine_reply_received",
+      "predicate": "friend_reply_received",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "josephine_resistance_known",
+      "predicate": "friend_resistance_known",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "josephine_selected_for_resistance_influence",
+      "predicate": "friend_selected_for_resistance_influence",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "josephine_warning_known",
+      "predicate": "friend_warning_known",
       "subject": "story",
       "value": "true"
     },
@@ -400,31 +400,31 @@
     },
     {
       "object": null,
-      "predicate": "diana_experiment_approval_confronted",
+      "predicate": "executive_experiment_approval_confronted",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "diana_observing_infiltrators",
+      "predicate": "executive_observing_infiltrators",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "diana_offer_active",
+      "predicate": "executive_offer_active",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "diana_office_reached",
+      "predicate": "executive_office_reached",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "diana_office_required_for_broadcast",
+      "predicate": "executive_office_required_for_broadcast",
       "subject": "story",
       "value": "true"
     },
@@ -520,7 +520,7 @@
     },
     {
       "object": null,
-      "predicate": "trust_daniel",
+      "predicate": "trust_theorist",
       "subject": "story",
       "value": "true"
     },
@@ -563,7 +563,7 @@
     {
       "object": "closed",
       "predicate": "wk_axis",
-      "subject": "claire_laptop",
+      "subject": "player_laptop",
       "value": "closed"
     },
     {
@@ -575,7 +575,7 @@
     {
       "object": "open",
       "predicate": "wk_axis",
-      "subject": "josephine_drawer",
+      "subject": "friend_drawer",
       "value": "closed"
     },
     {
@@ -762,7 +762,7 @@
       "object": null,
       "predicate": "wk_parent",
       "subject": "hideout_servers",
-      "value": "daniel_hideout"
+      "value": "theorist_hideout"
     },
     {
       "object": null,
@@ -798,7 +798,7 @@
       "object": null,
       "predicate": "wk_parent",
       "subject": "kitchen",
-      "value": "castillo_home"
+      "value": "friend_last_home"
     },
     {
       "object": null,
@@ -809,13 +809,13 @@
     {
       "object": null,
       "predicate": "wk_parent",
-      "subject": "claire_laptop",
+      "subject": "player_laptop",
       "value": "truck_passenger_seat"
     },
     {
       "object": null,
       "predicate": "wk_parent",
-      "subject": "claire_truck",
+      "subject": "player_truck",
       "value": "freight_terminal"
     },
     {
@@ -857,49 +857,49 @@
     {
       "object": null,
       "predicate": "wk_parent",
-      "subject": "josephine_drawer",
-      "value": "josephine_workstation"
+      "subject": "friend_drawer",
+      "value": "friend_workstation"
     },
     {
       "object": null,
       "predicate": "wk_parent",
-      "subject": "josephine_drawer_binder_clips",
-      "value": "josephine_drawer"
+      "subject": "friend_drawer_binder_clips",
+      "value": "friend_drawer"
     },
     {
       "object": null,
       "predicate": "wk_parent",
-      "subject": "josephine_drawer_pens",
-      "value": "josephine_drawer"
+      "subject": "friend_drawer_pens",
+      "value": "friend_drawer"
     },
     {
       "object": null,
       "predicate": "wk_parent",
-      "subject": "josephine_drawer_spare_batteries",
-      "value": "josephine_drawer"
+      "subject": "friend_drawer_spare_batteries",
+      "value": "friend_drawer"
     },
     {
       "object": null,
       "predicate": "wk_parent",
-      "subject": "josephine_drawer_stapler",
-      "value": "josephine_drawer"
+      "subject": "friend_drawer_stapler",
+      "value": "friend_drawer"
     },
     {
       "object": null,
       "predicate": "wk_parent",
-      "subject": "josephine_phone",
+      "subject": "friend_phone",
       "value": "kitchen"
     },
     {
       "object": null,
       "predicate": "wk_parent",
-      "subject": "josephine_photograph",
+      "subject": "friend_photograph",
       "value": "claire"
     },
     {
       "object": null,
       "predicate": "wk_parent",
-      "subject": "josephine_workstation",
+      "subject": "friend_workstation",
       "value": "kitchen"
     },
     {
@@ -959,7 +959,7 @@
     {
       "object": null,
       "predicate": "wk_parent",
-      "subject": "diana_desk",
+      "subject": "executive_desk",
       "value": "executive_office"
     },
     {
@@ -1020,13 +1020,13 @@
       "object": null,
       "predicate": "wk_parent",
       "subject": "truck_driver_seat",
-      "value": "claire_truck"
+      "value": "player_truck"
     },
     {
       "object": null,
       "predicate": "wk_parent",
       "subject": "truck_passenger_seat",
-      "value": "claire_truck"
+      "value": "player_truck"
     },
     {
       "object": null,
@@ -1079,7 +1079,7 @@
     {
       "object": null,
       "predicate": "wk_place_text",
-      "subject": "claire_laptop",
+      "subject": "player_laptop",
       "value": "on the passenger seat of Claire's truck"
     },
     {
@@ -1091,19 +1091,19 @@
     {
       "object": null,
       "predicate": "wk_place_text",
-      "subject": "josephine_drawer",
+      "subject": "friend_drawer",
       "value": "in Josephine's workstation"
     },
     {
       "object": null,
       "predicate": "wk_place_text",
-      "subject": "josephine_phone",
+      "subject": "friend_phone",
       "value": "on the kitchen floor"
     },
     {
       "object": null,
       "predicate": "wk_place_text",
-      "subject": "josephine_photograph",
+      "subject": "friend_photograph",
       "value": "with Claire"
     },
     {
@@ -1301,13 +1301,13 @@
     {
       "object": null,
       "predicate": "wk_relation",
-      "subject": "claire_laptop",
+      "subject": "player_laptop",
       "value": "on"
     },
     {
       "object": null,
       "predicate": "wk_relation",
-      "subject": "claire_truck",
+      "subject": "player_truck",
       "value": "in"
     },
     {
@@ -1349,49 +1349,49 @@
     {
       "object": null,
       "predicate": "wk_relation",
-      "subject": "josephine_drawer",
+      "subject": "friend_drawer",
       "value": "part_of"
     },
     {
       "object": null,
       "predicate": "wk_relation",
-      "subject": "josephine_drawer_binder_clips",
+      "subject": "friend_drawer_binder_clips",
       "value": "in"
     },
     {
       "object": null,
       "predicate": "wk_relation",
-      "subject": "josephine_drawer_pens",
+      "subject": "friend_drawer_pens",
       "value": "in"
     },
     {
       "object": null,
       "predicate": "wk_relation",
-      "subject": "josephine_drawer_spare_batteries",
+      "subject": "friend_drawer_spare_batteries",
       "value": "in"
     },
     {
       "object": null,
       "predicate": "wk_relation",
-      "subject": "josephine_drawer_stapler",
+      "subject": "friend_drawer_stapler",
       "value": "in"
     },
     {
       "object": null,
       "predicate": "wk_relation",
-      "subject": "josephine_phone",
+      "subject": "friend_phone",
       "value": "in"
     },
     {
       "object": null,
       "predicate": "wk_relation",
-      "subject": "josephine_photograph",
+      "subject": "friend_photograph",
       "value": "carried_by"
     },
     {
       "object": null,
       "predicate": "wk_relation",
-      "subject": "josephine_workstation",
+      "subject": "friend_workstation",
       "value": "in"
     },
     {
@@ -1451,7 +1451,7 @@
     {
       "object": null,
       "predicate": "wk_relation",
-      "subject": "diana_desk",
+      "subject": "executive_desk",
       "value": "in"
     },
     {
@@ -1545,13 +1545,13 @@
       "value": null
     },
     {
-      "object": "daniel_identified",
+      "object": "theorist_identified",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
     },
     {
-      "object": "daniel_name_kept",
+      "object": "theorist_name_kept",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
@@ -1593,7 +1593,7 @@
       "value": null
     },
     {
-      "object": "diana_office_reached",
+      "object": "executive_office_reached",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
@@ -1682,7 +1682,7 @@
     "archive_terminals": "janus_archive",
     "back_door": "kitchen",
     "daniel": "security_corridors",
-    "daniel_hideout": null,
+    "theorist_hideout": null,
     "broadcast_chamber": "executive_office",
     "broadcast_relay": "regional_facility",
     "captives": "detention_level",
@@ -1700,32 +1700,32 @@
     "facility_perimeter": "regional_facility",
     "freight_terminal": "regional_facility",
     "gate_status_panel": "detention_level",
-    "hideout_servers": "daniel_hideout",
+    "hideout_servers": "theorist_hideout",
     "holding_block": "detention_level",
     "house_gate": "outside_house",
     "infrastructure_corridors": "regional_facility",
     "inspection_console": "infrastructure_corridors",
     "janus_archive": "regional_facility",
-    "kitchen": "castillo_home",
+    "kitchen": "friend_last_home",
     "claire": "executive_office",
-    "claire_laptop": "truck_passenger_seat",
-    "claire_truck": "freight_terminal",
+    "player_laptop": "truck_passenger_seat",
+    "player_truck": "freight_terminal",
     "loading_docks": "freight_terminal",
     "los_angeles_park": null,
     "maintenance_network": "purge_chamber",
-    "castillo_home": null,
+    "friend_last_home": null,
     "medical_level": "detention_level",
     "medical_terminal": "janus_archive",
     "memory_card": "claire",
     "josephine": "executive_office",
-    "josephine_drawer": "josephine_workstation",
-    "josephine_drawer_binder_clips": "josephine_drawer",
-    "josephine_drawer_pens": "josephine_drawer",
-    "josephine_drawer_spare_batteries": "josephine_drawer",
-    "josephine_drawer_stapler": "josephine_drawer",
-    "josephine_phone": "kitchen",
-    "josephine_photograph": "claire",
-    "josephine_workstation": "kitchen",
+    "friend_drawer": "friend_workstation",
+    "friend_drawer_binder_clips": "friend_drawer",
+    "friend_drawer_pens": "friend_drawer",
+    "friend_drawer_spare_batteries": "friend_drawer",
+    "friend_drawer_stapler": "friend_drawer",
+    "friend_phone": "kitchen",
+    "friend_photograph": "claire",
+    "friend_workstation": "kitchen",
     "number_sequence": "claire",
     "observation_shaft": "loading_docks",
     "outside_house": null,
@@ -1738,7 +1738,7 @@
     "processing_line": "service_level",
     "purge_chamber": "regional_facility",
     "diana": "executive_office",
-    "diana_desk": "executive_office",
+    "executive_desk": "executive_office",
     "regional_facility": null,
     "security_corridors": "regional_facility",
     "senior_official": "captives",
@@ -1749,8 +1749,8 @@
     "stolen_radio": "detention_level",
     "storm_drain": "los_angeles_park",
     "transit_card": "claire",
-    "truck_driver_seat": "claire_truck",
-    "truck_passenger_seat": "claire_truck",
+    "truck_driver_seat": "player_truck",
+    "truck_passenger_seat": "player_truck",
     "watertight_barrier": null,
     "workstation_chair": "kitchen"
   }

@@ -120,17 +120,17 @@ def simulate(*, handed_over, lead_read):
         "patrol_in_house",
         "memory_card_recovered",
         "card_challenged",
-        "claire_marked_by_patrol",
+        "player_marked_by_patrol",
         "officer_demanded_card",
         "patrol_return_pressure",
     ):
         s.facts.assert_fact(Fact(predicate=f, subject="story", value="true"))
     if lead_read:
         for f in (
-            "josephine_warning_known",
+            "friend_warning_known",
             "continuity_initiative_known",
-            "josephine_abduction_suspicion",
-            "josephine_lead_actionable",
+            "friend_abduction_suspicion",
+            "friend_lead_actionable",
         ):
             s.facts.assert_fact(Fact(predicate=f, subject="story", value="true"))
     apply_world_effects(P, s.facts)
@@ -145,7 +145,7 @@ def simulate(*, handed_over, lead_read):
     return {
         "holder": w.parent("memory_card"),
         "read": explain_reveal(s, "player", claim).reason,
-        "lead": Fact(predicate="josephine_lead_actionable", subject="story", value="true") in s.facts.asserted,
+        "lead": Fact(predicate="friend_lead_actionable", subject="story", value="true") in s.facts.asserted,
         "exit": triggers_ok and deps_ok,
     }
 
@@ -175,22 +175,22 @@ def after_departure(*, handed_over, lead_read):
         "patrol_in_house",
         "memory_card_recovered",
         "card_challenged",
-        "claire_marked_by_patrol",
+        "player_marked_by_patrol",
         "officer_demanded_card",
     ):
         s.facts.assert_fact(Fact(predicate=f, subject="story", value="true"))
     if lead_read:
         for f in (
-            "josephine_warning_known",
+            "friend_warning_known",
             "continuity_initiative_known",
-            "josephine_abduction_suspicion",
-            "josephine_lead_actionable",
+            "friend_abduction_suspicion",
+            "friend_lead_actionable",
         ):
             s.facts.assert_fact(Fact(predicate=f, subject="story", value="true"))
     apply_world_effects(P, s.facts)
     s.active_event_ids = set(getattr(s, "active_event_ids", set())) | {"SL-1A-B"}
     before = world_for(P, s.facts)
-    claire_at, laptop_at = before.parent("claire"), before.parent("claire_laptop")
+    player_at, laptop_at = before.parent("claire"), before.parent("player_laptop")
     if handed_over:
         before.move("memory_card", "patrol_officer")
     for f, v in (
@@ -205,7 +205,7 @@ def after_departure(*, handed_over, lead_read):
     t = next(x for x in P.pacing.transitions if x.id == TRIGGER_TRANSITION)
     claim = next(k for k in P.knowledge.knowledge if k.id == "k_sl_1a_b_r1")
     return {
-        "claire_at": claire_at,
+        "player_at": player_at,
         "laptop_at": laptop_at,
         "card_holder": w.parent("memory_card"),
         "officer_at": w.parent("patrol_officer"),
@@ -302,7 +302,7 @@ L += [
         else f". The card has no unavailable state, so this can fail only if it is destroyed; stand-in: {card.get('fallback_ids')}"
     )
     + ". It does not check who holds it. |",
-    f"| “{s3}” (plot 1A.4) | The mark (`claire_marked_by_patrol`) is set when the card is recovered in front of an officer, not by the demand or by any answer to it. |",
+    f"| “{s3}” (plot 1A.4) | The mark (`player_marked_by_patrol`) is set when the card is recovered in front of an officer, not by the demand or by any answer to it. |",
     "",
     "## 4. If Claire answers the demand",
     "",
@@ -367,7 +367,7 @@ if gave["card_holder"] != "claire" and gave["read"] == "eligible" and gave_lead[
                 "`t_1a_1b` lists `memory_card` as a required dependency (section 3).",
             ],
             [
-                f"After she hands it over and the patrol leaves: card is held by `{gave['card_holder']}`, who is in `{gave['officer_at']}`; Claire is in `{gave['claire_at']}`.",
+                f"After she hands it over and the patrol leaves: card is held by `{gave['card_holder']}`, who is in `{gave['officer_at']}`; Claire is in `{gave['player_at']}`.",
                 f"She can still read the files: `{gave['read']}` (kept-card case: `{kept['read']}`).",
                 f"With the lead already read, `t_1a_1b` opens: {yn(gave_lead['exit'])}. Its `memory_card` dependency "
                 + (
@@ -383,10 +383,10 @@ if gave["card_holder"] != "claire" and gave["read"] == "eligible" and gave_lead[
 # Gap 2: where she reads
 r1_entities = set(r1.get("relevance", {}).get("entity_ids", [])) | set(r1.get("entity_ids", []))
 if (
-    "claire_laptop" in r1_entities
+    "player_laptop" in r1_entities
     and not r1.get("reach_entity_ids")
     and kept["read"] == "eligible"
-    and kept["laptop_at"] != kept["claire_at"]
+    and kept["laptop_at"] != kept["player_at"]
 ):
     gaps.append(
         (
@@ -398,15 +398,15 @@ if (
                 quote("plot.md", "on the passenger seat of Claire's truck"),
             ],
             [
-                f"Claire is in `{kept['claire_at']}`; the laptop is in `{kept['laptop_at']}`.",
-                f"Claim `k_sl_1a_b_r1` lists `claire_laptop` as relevant but sets no `reach_entity_ids` (needs: {ft(r1.get('requires', []))}).",
+                f"Claire is in `{kept['player_at']}`; the laptop is in `{kept['laptop_at']}`.",
+                f"Claim `k_sl_1a_b_r1` lists `player_laptop` as relevant but sets no `reach_entity_ids` (needs: {ft(r1.get('requires', []))}).",
                 f"Engine verdict on reading the card from the kitchen, with Delgado in the house and the demand outstanding: `{kept['read']}`.",
             ],
         )
     )
 
 # Gap 3: with G1 and G2 applied, the demand is a dead end. Pressure may cost; it may never strand the story.
-lead_producers = producers("josephine_lead_actionable")
+lead_producers = producers("friend_lead_actionable")
 lead_fallbacks = [x for x in lead_producers if x.startswith("fallback")]
 if gaps and not regain_after_loss_exists and not lead_fallbacks:
     # Hypothetical rule from G1/G2: she can read only while she holds the card. Re-run the four situations.

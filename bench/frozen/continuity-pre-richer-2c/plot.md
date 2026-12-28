@@ -77,34 +77,34 @@ The story is built for a maximum of 120 accepted player turns. A scene should no
 ## Scene 1A — Josephine’s Disappearance
 ---
 scene_id: 1A
-location_id: castillo_home
+location_id: friend_last_home
 freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
-participant_ids: [claire, josephine, patrol_officer, frank_tillman]
-item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, claire_truck, josephine_workstation, back_door, house_gate, josephine_tea_mug, josephine_reading_glasses, manuscript_pages, kitchen_calendar, lake_photograph, back_door_splinters, back_door_deadbolt, truck_radio]
+participant_ids: [claire, josephine, patrol_officer, neighbor_neighbor_last]
+item_ids: [memory_card, friend_phone, player_laptop, friend_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, player_truck, friend_workstation, back_door, house_gate, friend_tea_mug, friend_reading_glasses, manuscript_pages, kitchen_calendar, lake_photograph, back_door_splinters, back_door_deadbolt, truck_radio]
 character_placements:
   claire: {parent: kitchen}
-  frank_tillman: {parent: outside_house, text: "the elderly neighbor from next door, at the fence between the yards"}
+  neighbor_neighbor_last: {parent: outside_house, text: "the elderly neighbor from next door, at the fence between the yards"}
 item_placements:
-  memory_card: {parent: josephine_drawer, under: true}
-  josephine_phone: {parent: kitchen, text: on the kitchen floor}
-  claire_laptop: {parent: truck_passenger_seat, text: on the passenger seat of Claire's truck}
-  truck_driver_seat: {parent: claire_truck}
-  truck_passenger_seat: {parent: claire_truck}
-  claire_truck: {parent: outside_house}
-  josephine_workstation: {parent: kitchen, text: across the kitchen from the back door}
+  memory_card: {parent: friend_drawer, under: true}
+  friend_phone: {parent: kitchen, text: on the kitchen floor}
+  player_laptop: {parent: truck_passenger_seat, text: on the passenger seat of Claire's truck}
+  truck_driver_seat: {parent: player_truck}
+  truck_passenger_seat: {parent: player_truck}
+  player_truck: {parent: outside_house}
+  friend_workstation: {parent: kitchen, text: across the kitchen from the back door}
   back_door: {parent: kitchen}
   house_gate: {parent: outside_house, text: at the front of the house}
-  josephine_drawer: {parent: josephine_workstation, part_of: true, text: in Josephine's workstation}
+  friend_drawer: {parent: friend_workstation, part_of: true, text: in Josephine's workstation}
   workstation_chair: {parent: kitchen, text: at Josephine's workstation}
-  josephine_tea_mug: {parent: josephine_workstation, text: on Josephine's workstation}
-  josephine_reading_glasses: {parent: josephine_workstation, text: folded on her manuscript pages}
-  manuscript_pages: {parent: josephine_workstation, text: marked in red pen}
+  friend_tea_mug: {parent: friend_workstation, text: on Josephine's workstation}
+  friend_reading_glasses: {parent: friend_workstation, text: folded on her manuscript pages}
+  manuscript_pages: {parent: friend_workstation, text: marked in red pen}
   kitchen_calendar: {parent: kitchen, text: a paper calendar hanging on the wall by the refrigerator}
   lake_photograph: {parent: kitchen, text: "held to the refrigerator by a pear-shaped magnet, showing Claire and Josephine at a lake"}
   back_door_splinters: {parent: kitchen, text: around the back door frame}
   back_door_deadbolt: {parent: kitchen, text: on the back door}
-  truck_radio: {parent: claire_truck}
+  truck_radio: {parent: player_truck}
 setting_facts:
 - Sirens carry from the next street.
 - A dog barks behind the empty house next door.
@@ -197,7 +197,7 @@ objective: Follow Josephines lead and survive the park
 participant_ids: [claire, daniel, josephine]
 character_placements:
   daniel: {parent: los_angeles_park, text: watching Claire in the park}
-item_ids: [memory_card, transit_card, number_sequence, josephine_photograph, park_bench, service_gate, storm_drain, claire_truck, park_bicycle, picnic_blanket, picnic_thermos, picnic_cups, park_fence, dog_leash, park_loudspeaker, checkpoint_barrier, gate_keypad]
+item_ids: [memory_card, transit_card, number_sequence, friend_photograph, park_bench, service_gate, storm_drain, player_truck, park_bicycle, picnic_blanket, picnic_thermos, picnic_cups, park_fence, dog_leash, park_loudspeaker, checkpoint_barrier, gate_keypad]
 item_placements:
   park_bench: {parent: los_angeles_park}
   park_bicycle: {parent: los_angeles_park, text: on its kickstand beside the path}
@@ -213,8 +213,8 @@ item_placements:
   storm_drain: {parent: los_angeles_park}
   transit_card: {parent: park_bench, under: true}
   number_sequence: {parent: park_bench, under: true}
-  josephine_photograph: {parent: park_bench, under: true}
-  claire_truck: {parent: los_angeles_park}
+  friend_photograph: {parent: park_bench, under: true}
+  player_truck: {parent: los_angeles_park}
 setting_facts:
 - Dry leaves skitter across the empty paths.
 entry_text: "The park was quieter than the streets around it. The clues led Claire to an ordinary bench near the service path. She crossed the damaged grounds, kept clear of the checkpoints, and knelt beside the bench.\n\n"
@@ -299,11 +299,11 @@ freytag_phase: rising_action
 objective: Observe the transfer and choose what to secure
 participant_ids: [claire, daniel, josephine]
 companions: [daniel]
-item_ids: [transit_card, claire_truck, service_entrance, prisoner_number_record, tire_tracks, air_vents, water_pallets, identification_numbers, overhead_speaker]
+item_ids: [transit_card, player_truck, service_entrance, prisoner_number_record, tire_tracks, air_vents, water_pallets, identification_numbers, overhead_speaker]
 character_placements:
   captives: {parent: processing_line, text: moving through the processing line below}
 item_placements:
-  claire_truck: {parent: freight_terminal}
+  player_truck: {parent: freight_terminal}
   service_entrance: {parent: freight_terminal}
   prisoner_number_record: {parent: processing_line}
   tire_tracks: {parent: loading_docks, text: crossing the loading docks}
@@ -391,7 +391,7 @@ participant_ids: [claire, daniel, shift_supervisor]
 companions: [daniel]
 item_ids: [transit_card, hideout_servers, inspection_console, facility_gate, cooling_manifold, cooling_service_archive_panel, inspector_badges, alarm_log, return_line, security_camera]
 item_placements:
-  hideout_servers: {parent: daniel_hideout}
+  hideout_servers: {parent: theorist_hideout}
   inspection_console: {parent: infrastructure_corridors}
   facility_gate: {parent: facility_perimeter, text: at the facility perimeter}
   cooling_manifold: {parent: facility_perimeter, text: just inside the facility gate}
@@ -794,10 +794,10 @@ freytag_phase: climax
 objective: Reach the broadcast controls
 participant_ids: [claire, josephine, daniel, diana, preston]
 companions: [daniel, josephine]
-item_ids: [copied_janus_files, diana_desk, inspection_console, emergency_surface_gates]
+item_ids: [copied_janus_files, executive_desk, inspection_console, emergency_surface_gates]
 item_placements:
   copied_janus_files: {parent: claire}
-  diana_desk: {parent: executive_office}
+  executive_desk: {parent: executive_office}
   inspection_console: {parent: infrastructure_corridors}
   emergency_surface_gates: {parent: facility_escape}
 character_placements:
@@ -805,7 +805,7 @@ character_placements:
   diana: {parent: executive_office}
 entry_text: "Alarms layered over alarms as the facility fought to predict its attackers. Water-pressure warnings flashed on the inspection console while doors opened and closed in empty service corridors that JANUS watched move by move.\n\n"
 entry_variants:
-- requires: [daniel_name_erased]
+- requires: [theorist_name_erased]
   text: "Daniel had deleted his name from the build record in the archive. Now only his own word could show what he had built, and he knew it."
 transition_ids: [t_3b_3c]
 bridge_text:

@@ -74,7 +74,7 @@ def _run_engine(
         from storygame.runtime.facts import Fact
 
         state.active_event_ids.add("SL-1B-C")
-        for fact_id in ("daniel_identified", "missing_may_be_alive"):
+        for fact_id in ("theorist_identified", "missing_may_be_alive"):
             state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
 
     requests: list[dict[str, str]] = []
