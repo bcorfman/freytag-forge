@@ -1,8 +1,8 @@
-"""The 2B confession is spoken in $theorist.first's voice, and the bait photograph names who was kept.
-
-Full-run review: the confession read as a summary ("$theorist.first admits that he helped write JANUS. He says he tried to
-stop it..."), and "She was not lost. She was kept here for $theorist.first to find" garbled the fact that $player.first was the one
-left free on purpose.
+"""The 2B confession is spoken in $theorist.first\'s voice, and the bait photograph\
+ names who was kept.\n\nFull-run review: the confession read as a summary ("$the\
+orist.first admits that he helped write JANUS. He says he tried to\nstop it...")\
+, and "She was not lost. She was kept here for $theorist.first to find" garbled \
+the fact that $player.first was the one\nleft free on purpose.\n\
 """
 
 from __future__ import annotations

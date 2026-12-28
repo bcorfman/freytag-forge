@@ -113,7 +113,9 @@ def test_a_bare_pacing_call_outside_a_turn_still_fires_a_due_line_with_text() ->
 
 
 def test_a_waiting_line_is_shown_before_later_scheduled_lines() -> None:
-    """office_auto_3b (at_turn 2) waits for after the reply; $antagonist.first's call, scheduled later, must not take its turn."""
+    """office_auto_3b (at_turn 2) waits for after the reply; $antagonist.first's call\
+, scheduled later, must not take its turn.\
+"""
     state, _engine = scene_engine(PACKAGE, "3B", true_facts=("human_security_control",), turn_index=2)
     watched = ("office_auto_3b", "antagonist_speaks_3b", "theorist_goes_3b")
     order = []

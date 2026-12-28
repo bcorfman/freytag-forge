@@ -295,7 +295,7 @@ def test_3b_case_handed_over_at_entry_is_recovered_before_exit() -> None:
 
 
 def test_3b_fast_path_uses_the_decoy_then_the_canonical_storylets() -> None:
-    """$antagonist.first speaks on his own after the bargain, so decoy, arrival, bargain and relay exit in the minimum."""
+    "$antagonist.first speaks on his own after the bargain, so decoy, arrival, bargain and relay exit in the minimum."
     selections = tuple(
         _knowledge_id(storylet_id, variant)
         for storylet_id, variant in (

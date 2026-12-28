@@ -2584,7 +2584,8 @@ def test_real_scene_1a_pre_reveal_prompts_keep_the_card_location_out(monkeypatch
 def test_real_scene_1a_rejects_unearned_initials_on_unrelated_turns(monkeypatch) -> None:
     visible_carving = sw_frozen(
         sw(
-            "$player.first's initials, $player.initials.upper, are newly carved into a drawer of $friend.first's workstation. $player.first did not carve them."
+            "$player.first's initials, $player.initials.upper, are newly carved into a drawer"
+            " of $friend.first's workstation. $player.first did not carve them."
         )  # noqa: E501
     )
 

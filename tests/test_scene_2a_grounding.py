@@ -150,7 +150,8 @@ def test_warning_the_supervisor_earns_corridor_access_by_handoff(monkeypatch: py
                         "kind": "narration",
                         "text": (
                             sw(
-                                "$player.first proves the genuine cooling-water pressure fault and the real ventilation fault "
+                                "$player.first proves the genuine cooling-water pressure fault and the real venti"
+                                "lation fault "
                                 "to the supervisor."
                             )
                         ),
@@ -179,7 +180,8 @@ def test_warning_the_supervisor_earns_corridor_access_by_handoff(monkeypatch: py
     assert proposal.selected_knowledge_ids == ("k_sl_2a_c_r5",)
     assert proposal.segments[0].text == (
         sw(
-            "$player.first proves the genuine cooling-water pressure fault and the real ventilation fault to the supervisor."
+            "$player.first proves the genuine cooling-water pressure fault and the real venti"
+            "lation fault to the supervisor."
         )
     )
     assert state.facts.matching("restricted_corridor_access")

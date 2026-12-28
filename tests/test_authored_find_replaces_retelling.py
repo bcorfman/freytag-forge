@@ -23,13 +23,16 @@ FACTS_2C = ("theorist_identified", "executive_offer_heard", "case_options_seen_2
 SWAP = sw("Swap my data case with $theorist.first's matching case.")
 PHONE = sw("Read the unread messages on $friend.first's phone.")
 PHONE_PROSE = sw(
-    "$player.first unlocks $friend.first's phone with the passcode she's known for years and begins to scroll through the unread "
+    "$player.first unlocks $friend.first's phone with the passcode she's known for ye"
+    "ars and begins to scroll through the unread "
     "messages. One message catches her eye, a single sentence from a number she doesn't recognize: "
     '"Meet me at the old warehouse at midnight. Come alone."'
 )
 SWAP_PROSE = sw(
-    "$player.first discreetly swaps the Steel data case she holds with the empty twin $theorist.first has, trying not to draw "
-    "attention from the guards. The swap is quick and silent, with $player.first now holding the empty twin and $theorist.first "
+    "$player.first discreetly swaps the Steel data case she holds with the empty twin"
+    " $theorist.first has, trying not to draw "
+    "attention from the guards. The swap is quick and silent, with $player.first now "
+    "holding the empty twin and $theorist.first "
     "holding the Steel data case."
 )
 SWAP_CHANGES = [
@@ -89,7 +92,8 @@ def test_the_reunion_find_replaces_friend_explaining_the_plan_first() -> None:
     state, engine = scene_engine(PACKAGE, "3A", turn_index=0)
     engine._activate_pacing()
     prose = sw(
-        '$player.first walks over to $friend.first and says, "$friend.nickname, what\'s the situation here?" $friend.first looks at her with a '
+        "$player.first walks over to $friend.first and says, \"$friend.nickname, what's th"
+        'e situation here?" $friend.first looks at her with a '
         "determined expression and begins to explain the organization of the captives and the plan to support the "
         "uprising."
     )

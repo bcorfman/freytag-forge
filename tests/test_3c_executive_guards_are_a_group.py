@@ -1,7 +1,7 @@
-"""$executive.first's guards are a real group in 3C, so naming them never gets "finds no guards here".
-
-Replay 16 (3C turn 3): "Confront $executive.first and her guards." was answered "$player.first finds no guards here." although the
-scene text itself says $executive.first arrives with two guards.
+"""$executive.first\'s guards are a real group in 3C, so naming them never gets "fi\
+nds no guards here".\n\nReplay 16 (3C turn 3): "Confront $executive.first and he\
+r guards." was answered "$player.first finds no guards here." although the\nscen\
+e text itself says $executive.first arrives with two guards.\n\
 """
 
 from __future__ import annotations

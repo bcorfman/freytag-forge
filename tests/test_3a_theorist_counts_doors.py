@@ -1,7 +1,7 @@
-"""$theorist.first speaks in 3A while the blocks are sealed.
-
-Full-run review: 3A turns 3 to 9 had no $theorist.first lines at all. The lockdown beat now has him counting the doors with
-$friend.first, in his paranoid pattern-spotting voice.
+"""$theorist.first speaks in 3A while the blocks are sealed.\n\nFull-run review: 3A\
+ turns 3 to 9 had no $theorist.first lines at all. The lockdown beat now has him\
+ counting the doors with\n$friend.first, in his paranoid pattern-spotting voice.\
+\n\
 """
 
 from __future__ import annotations

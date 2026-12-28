@@ -43,7 +43,8 @@ def test_1a_drawer_pointer_does_not_guard_the_gap() -> None:
         state,
         (
             sw(
-                "$player.first pulls open the drawer with her fingers. Her eyes are drawn to the thin gap beneath the drawer's "
+                "$player.first pulls open the drawer with her fingers. Her eyes are drawn to the "
+                "thin gap beneath the drawer's "
                 "lower edge."
             )
         ),

@@ -1,9 +1,10 @@
-"""Authored timed lines are verbatim, and nobody is hidden from the model by their own name.
-
-Run 3: the model's request never carries a timed line's text, and the draft path publishes a timed line only when it is
-verbatim, so ten non-verbatim lines (the 3C surge warnings, the 3A deadline, 1B pursuit and others) never printed in the
-live game. Separately, a person whose own name was a leak term (the officer, $theorist.first) was left out of the model's list
-of people, so it invented one.
+"""Authored timed lines are verbatim, and nobody is hidden from the model by their \
+own name.\n\nRun 3: the model's request never carries a timed line's text, and t\
+he draft path publishes a timed line only when it is\nverbatim, so ten non-verba\
+tim lines (the 3C surge warnings, the 3A deadline, 1B pursuit and others) never \
+printed in the\nlive game. Separately, a person whose own name was a leak term (\
+the officer, $theorist.first) was left out of the model's list\nof people, so it\
+ invented one.\n\
 """
 
 from __future__ import annotations

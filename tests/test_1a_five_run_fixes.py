@@ -1,9 +1,9 @@
-"""Fixes found by five scripted staging playthroughs of scene 1A.
-
-Idle players got a card-falls line that put an officer at a door he had already left, and left them in the kitchen
-"in the truck". "Drive to the park." depended on the model claiming the street-not-clear hold, "Talk to $neighbor.first." lost
-his clue when the model did not claim it, the placement text said the pages were stacked, and "Call $friend.first on my
-phone." had no phone to call on.
+"""Fixes found by five scripted staging playthroughs of scene 1A.\n\nIdle players g\
+ot a card-falls line that put an officer at a door he had already left, and left\
+ them in the kitchen\n"in the truck". "Drive to the park." depended on the model\
+ claiming the street-not-clear hold, "Talk to $neighbor.first." lost\nhis clue w\
+hen the model did not claim it, the placement text said the pages were stacked, \
+and "Call $friend.first on my\nphone." had no phone to call on.\n\
 """
 
 from __future__ import annotations

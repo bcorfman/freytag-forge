@@ -1,8 +1,9 @@
-"""A granted find with authored text publishes that text alone, not a "comes up empty" line in front of it.
-
-Run 3, 1A command 3: "Read the unread messages on $friend.first's phone." The model invented "$neighbor.first's message" (refused) and
-asked for the phone find. The find was granted, but the player read "$player.first looks for the message and comes up empty.
-$player.first can see the drawer." and then the authored text opening the phone.
+"""A granted find with authored text publishes that text alone, not a "comes up emp\
+ty" line in front of it.\n\nRun 3, 1A command 3: "Read the unread messages on $f\
+riend.first\'s phone." The model invented "$neighbor.first\'s message" (refused)\
+ and\nasked for the phone find. The find was granted, but the player read "$play\
+er.first looks for the message and comes up empty.\n$player.first can see the dr\
+awer." and then the authored text opening the phone.\n\
 """
 
 from __future__ import annotations

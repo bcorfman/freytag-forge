@@ -10,13 +10,30 @@ from storygame.runtime.narration_json import escape_stray_quotes
 from tests.story_words import sw
 
 FIXTURE_1 = sw(
-    '{"segments":[{"kind":"narration","text":"$player.first looks around the truck, her eyes falling on her laptop on the passenger seat."},{"kind":"narration","text":"She says to herself, "I need to find some clues about $friend.nickname\'s disappearance.""},{"kind":"narration","text":"She reaches for her laptop, saying, "Maybe I can find something on here.""}],"selected_knowledge_ids":[],"item_facts":{"$player.first":{"place":"driver\'s seat"},"$player.first\'s laptop":{"place":"passenger seat"}}}'
+    '{"segments":[{"kind":"narration","text":"$player.first looks around the truck, h'
+    'er eyes falling on her laptop on the passenger seat."},{"kind":"narration","text'
+    '":"She says to herself, "I need to find some clues about $friend.nickname\'s disa'
+    'ppearance.""},{"kind":"narration","text":"She reaches for her laptop, saying, "M'
+    'aybe I can find something on here.""}],"selected_knowledge_ids":[],"item_facts":'
+    '{"$player.first":{"place":"driver\'s seat"},"$player.first\'s laptop":{"place":"pa'
+    'ssenger seat"}}}'
 )  # noqa: E501
 FIXTURE_2 = sw(
-    '{"segments":[{"kind":"narration","text":"$player.first looks around the truck, taking in her surroundings."},{"kind":"narration","text":"Her eyes land on her laptop, which is sitting on the passenger seat."},{"kind":"narration","text":"She says to herself, "I should check if I have any messages from $friend.nickname," and reaches for the laptop."}],"selected_knowledge_ids":[],"item_facts":{"$player.first":{"place":"driver\'s seat"},"$player.first\'s laptop":{"place":"passenger seat"}}}'
+    '{"segments":[{"kind":"narration","text":"$player.first looks around the truck, t'
+    'aking in her surroundings."},{"kind":"narration","text":"Her eyes land on her la'
+    'ptop, which is sitting on the passenger seat."},{"kind":"narration","text":"She '
+    'says to herself, "I should check if I have any messages from $friend.nickname," '
+    'and reaches for the laptop."}],"selected_knowledge_ids":[],"item_facts":{"$playe'
+    'r.first":{"place":"driver\'s seat"},"$player.first\'s laptop":{"place":"passenger '
+    'seat"}}}'
 )  # noqa: E501
 FIXTURE_3 = sw(
-    '{"segments":[{"kind":"narration","text":"$player.first looks around the truck, taking in her surroundings."},{"kind":"narration","text":"Her eyes land on her laptop, which is sitting on the passenger seat."},{"kind":"narration","text":"She says to herself, "I should check if I have any messages from $friend.nickname.""}],"selected_knowledge_ids":[],"item_facts":{"$player.first":{"place":"driver\'s seat"},"$player.first\'s laptop":{"place":"passenger seat"}}}'
+    '{"segments":[{"kind":"narration","text":"$player.first looks around the truck, t'
+    'aking in her surroundings."},{"kind":"narration","text":"Her eyes land on her la'
+    'ptop, which is sitting on the passenger seat."},{"kind":"narration","text":"She '
+    'says to herself, "I should check if I have any messages from $friend.nickname.""'
+    '}],"selected_knowledge_ids":[],"item_facts":{"$player.first":{"place":"driver\'s '
+    'seat"},"$player.first\'s laptop":{"place":"passenger seat"}}}'
 )  # noqa: E501
 
 

@@ -81,7 +81,8 @@ def test_takes_named_photograph_and_formats_command():
     assert result.steps == (sw("$player.first picked up $friend.first's photograph from the park bench."),)
     assert result.command == (
         sw(
-            "$player.first picked up $friend.first's photograph from the park bench. Put $friend.first's photograph in my pocket."
+            "$player.first picked up $friend.first's photograph from the park bench. Put $fri"
+            "end.first's photograph in my pocket."
         )
     )
     assert world.holder("photo") == "player"

@@ -1,6 +1,6 @@
-"""A player who only waits in 3A gets an authored line on every turn, in order, with no repeats.
-
-Run 3 staging: turns 2 to 7 of 3A printed only the model's generic "$player.first waits" prose. The clock is now T1 to T6.
+"""A player who only waits in 3A gets an authored line on every turn, in order, wit\
+h no repeats.\n\nRun 3 staging: turns 2 to 7 of 3A printed only the model\'s gen\
+eric "$player.first waits" prose. The clock is now T1 to T6.\n\
 """
 
 from __future__ import annotations

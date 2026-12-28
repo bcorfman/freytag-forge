@@ -1,7 +1,7 @@
-"""A reply that asks for no find cannot hand over a thing a listed find owns.
-
-Recheck on staging: the model narrated the 2C case swap with no discovery, the swap committed, and the later
-handoff find moved the real case out of $theorist.first's hands straight to $executive.first, so both cases ended up with her.
+"""A reply that asks for no find cannot hand over a thing a listed find owns.\n\nRe\
+check on staging: the model narrated the 2C case swap with no discovery, the swa\
+p committed, and the later\nhandoff find moved the real case out of $theorist.fi\
+rst's hands straight to $executive.first, so both cases ended up with her.\n\
 """
 
 from __future__ import annotations
@@ -20,7 +20,8 @@ REVIEW_YES = {"discovery_met": "yes", "answers_command": "yes", "changes_match":
 COMMAND = sw("Swap my data case with $theorist.first's matching case.")
 FIND = "o:k_sl_2c_d_r5"
 PROSE = sw(
-    "$player.first discreetly swaps the Steel data case she holds with the empty twin $theorist.first has, trying not to draw "
+    "$player.first discreetly swaps the Steel data case she holds with the empty twin"
+    " $theorist.first has, trying not to draw "
     "attention from the guards or the corridor camera."
 )
 ABOUT = ["Steel data case", "empty twin", sw("$theorist.first")]

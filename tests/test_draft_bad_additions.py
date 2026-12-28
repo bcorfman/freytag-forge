@@ -18,7 +18,7 @@ def _state() -> RuntimeState:
     return RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
 
 
-def _reply(*, prose=sw("$player.first looks around the kitchen."), additions=None, changes=None):
+def _reply(*, prose=sw("$player.first looks around the kitchen."), additions=None, changes=None):  # noqa: B008
     return {
         "prose": prose,
         "attempt": {"about": ["kitchen"], "relocates": []},

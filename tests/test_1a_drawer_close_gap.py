@@ -101,7 +101,9 @@ def test_the_opened_drawer_reveal_ends_with_the_initials_beside_the_handle() -> 
     assert OPEN_TEXT.endswith(
         sw(
             sw(
-                "Beside the handle, three letters are scratched small enough to miss: $player.initials.upper. The cuts are pale and new. They are $player's initials, and $player did not make them."
+                "Beside the handle, three letters are scratched small enough to miss: $player.ini"
+                "tials.upper. The cuts are pale and new. They are $player's initials, and $player"
+                " did not make them."
             )  # noqa: E501
         )
     )

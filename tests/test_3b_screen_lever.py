@@ -1,4 +1,6 @@
-"""The chiming executive screen in 3B is a real lever over $executive.first before the bargain, and $antagonist.first's voice after it."""
+"""The chiming executive screen in 3B is a real lever over $executive.first before \
+the bargain, and $antagonist.first's voice after it.\
+"""
 
 from __future__ import annotations
 

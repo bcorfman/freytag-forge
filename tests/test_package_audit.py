@@ -231,7 +231,8 @@ def test_present_protagonist_and_authored_participant_are_not_absent(tmp_path: P
     root = _package(
         tmp_path,
         plot=sw(
-            "participant_ids: [player, theorist]\n$theorist.first meets $player.first and helps her; $theorist.first is not missing."
+            "participant_ids: [player, theorist]\n$theorist.first meets $player.first and help"
+            "s her; $theorist.first is not missing."
         ),
         **{
             "world.yaml": {

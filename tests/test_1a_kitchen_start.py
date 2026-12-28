@@ -59,7 +59,8 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
     removed_ambient_sentences = (
         sw(
             sw(
-                "A drawer on $friend.first's workstation has $player.first's initials, $player.initials.upper, newly carved into it."
+                "A drawer on $friend.first's workstation has $player.first's initials, $player.in"
+                "itials.upper, newly carved into it."
             )
         ),
         sw("$player.first did not carve them."),

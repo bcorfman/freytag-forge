@@ -1,10 +1,12 @@
-"""Run 3 naming fixes: the officer is never named before the player learns it, and the story's nouns are things.
-
-Run 3, 1A: "Approach the federal officer" listed no officer to the model (his own name was a leak term for the phone
-find, so he counted as protected), the model picked the only person it was shown outside, $neighbor.first, and four turns went on a
-neighbor who never spoke. Two authored lines also said "$officer.last" before the player ever heard it. In 2B the authored note
-line named a folded note and a runner that were not things, so the note find was refused; 3A called the runner a
-messenger, 3B said "broadcast console" and 1A "small white object".
+"""Run 3 naming fixes: the officer is never named before the player learns it, and \
+the story\'s nouns are things.\n\nRun 3, 1A: "Approach the federal officer" list\
+ed no officer to the model (his own name was a leak term for the phone\nfind, so\
+ he counted as protected), the model picked the only person it was shown outside\
+, $neighbor.first, and four turns went on a\nneighbor who never spoke. Two autho\
+red lines also said "$officer.last" before the player ever heard it. In 2B the a\
+uthored note\nline named a folded note and a runner that were not things, so the\
+ note find was refused; 3A called the runner a\nmessenger, 3B said "broadcast co\
+nsole" and 1A "small white object".\n\
 """
 
 from __future__ import annotations

@@ -1,7 +1,8 @@
-"""A thing the player names that exists elsewhere in a reachable place is located, never denied.
-
-Replay 10: "Get my laptop from my truck." got "$player.first finds no laptop here." The laptop is on the truck's console, so
-the refusal now says so. Things in unreachable places and hidden things keep the plain "finds no X here" line.
+"""A thing the player names that exists elsewhere in a reachable place is located, \
+never denied.\n\nReplay 10: "Get my laptop from my truck." got "$player.first fi\
+nds no laptop here." The laptop is on the truck\'s console, so\nthe refusal now \
+says so. Things in unreachable places and hidden things keep the plain "finds no\
+ X here" line.\n\
 """
 
 from __future__ import annotations

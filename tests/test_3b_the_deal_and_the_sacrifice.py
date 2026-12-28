@@ -1,4 +1,6 @@
-"""3B "Somewhere Else to Wait": two clear options, $executive.first's deal, and $theorist.first's send-off in four turns."""
+"""3B "Somewhere Else to Wait": two clear options, $executive.first\'s deal, and $t\
+heorist.first\'s send-off in four turns.\
+"""
 
 from __future__ import annotations
 

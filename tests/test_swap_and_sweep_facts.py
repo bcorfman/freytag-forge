@@ -1,9 +1,10 @@
-"""A find sets only its own facts, and the 2C swap leaves the real case with the player.
-
-Run 3: earning the 1A back-door find also set the 2B fact `sweep_let_them_walk` (a delivery fact with no claim was
-attached to the first player-visible claim in the whole story), so $executive.first said "The sweep let you walk" to a player who
-slipped out under cover of the cart, and the back-door text repeated. In 2C the swap moved only the decoy, so the real
-case stayed with $theorist.first through 3A.
+"""A find sets only its own facts, and the 2C swap leaves the real case with the pl\
+ayer.\n\nRun 3: earning the 1A back-door find also set the 2B fact `sweep_let_th\
+em_walk` (a delivery fact with no claim was\nattached to the first player-visibl\
+e claim in the whole story), so $executive.first said "The sweep let you walk" t\
+o a player who\nslipped out under cover of the cart, and the back-door text repe\
+ated. In 2C the swap moved only the decoy, so the real\ncase stayed with $theori\
+st.first through 3A.\n\
 """
 
 from __future__ import annotations

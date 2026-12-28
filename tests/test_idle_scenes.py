@@ -42,7 +42,8 @@ EXPECTED_BEATS = {
     ),
     "2A": (
         sw(
-            "The shift supervisor's patience ends. He escorts $player.first and $theorist.first in to watch the inspection."
+            "The shift supervisor's patience ends. He escorts $player.first and $theorist.fir"
+            "st in to watch the inspection."
         ),
         sw("The shift supervisor stays close. He tells $player.first to prove what is wrong with the cooling water."),
     ),
@@ -56,13 +57,17 @@ EXPECTED_BEATS = {
     "2C": (
         sw(
             'The purge alarm sounds along the command corridor, and the guards fall back to the doors. "I chose," '
-            "$executive.first says. At the far end the guard at the first cart hauls the latch back, and the carts lurch through "
+            "$executive.first says. At the far end the guard at the first cart hauls the latc"
+            "h back, and the carts lurch through "
             "the far doors."
         ),
         sw(
-            "The purge alarm keeps sounding. A maintenance worker presses a folded ticket into $player.first's palm without "
-            "looking at her. It is in $friend.first's hand: the way down the stairs behind the notched door. $theorist.first is "
-            "already at that door. He forces the seam and leans, and the lock cracks open. Somewhere above them a siren "
+            "The purge alarm keeps sounding. A maintenance worker presses a folded ticket int"
+            "o $player.first's palm without "
+            "looking at her. It is in $friend.first's hand: the way down the stairs behind th"
+            "e notched door. $theorist.first is "
+            "already at that door. He forces the seam and leans, and the lock cracks open. So"
+            "mewhere above them a siren "
             "starts."
         ),
     ),

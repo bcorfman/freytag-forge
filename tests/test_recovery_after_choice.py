@@ -29,20 +29,25 @@ class _ScriptedProvider:
                 "k_sl_2b_a_r1": knowledge.statement,
                 "k_sl_2c_d_r3": (
                     sw(
-                        "The carts roll and the detention sectors seal. $friend.first's route reaches $executive.first's secured office. "
+                        "The carts roll and the detention sectors seal. $friend.first's route reaches $ex"
+                        "ecutive.first's secured office. "
                         "The broadcast can open the detention cells."
                     )
                 ),
                 "k_sl_2c_d_r4": (
                     sw(
-                        "$player.first puts the data case into $executive.first's hands. The guard takes his hand off the latch. "
-                        "$friend.first's route reaches $executive.first's secured office. The broadcast can open the detention cells."
+                        "$player.first puts the data case into $executive.first's hands. The guard takes "
+                        "his hand off the latch. "
+                        "$friend.first's route reaches $executive.first's secured office. The broadcast c"
+                        "an open the detention cells."
                     )
                 ),
                 "k_sl_2c_d_r5": (
                     sw(
-                        "$theorist.first gives $executive.first the empty twin decoy while $player.first keeps the real data case. "
-                        "The carts stay. $friend.first's route reaches $executive.first's secured office. The broadcast can open the "
+                        "$theorist.first gives $executive.first the empty twin decoy while $player.first "
+                        "keeps the real data case. "
+                        "The carts stay. $friend.first's route reaches $executive.first's secured office."
+                        " The broadcast can open the "
                         "detention cells."
                     )
                 ),

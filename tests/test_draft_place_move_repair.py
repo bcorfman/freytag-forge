@@ -22,8 +22,10 @@ def test_the_repair_for_an_unmoved_place_asks_to_move_the_player_or_keep_her_put
             "field": "attempt.about.0",
             "problem": (
                 sw(
-                    "Your reply is about $friend.first's kitchen, but no change moves $player.first there. If your story text has "
-                    "$player.first go there, add the place change. If she stays where she is, rewrite the story text so she "
+                    "Your reply is about $friend.first's kitchen, but no change moves $player.first t"
+                    "here. If your story text has "
+                    "$player.first go there, add the place change. If she stays where she is, rewrite"
+                    " the story text so she "
                     "stays."
                 )
             ),
@@ -36,7 +38,8 @@ def test_the_reply_format_tells_the_model_to_list_places_the_player_is_taken_int
 
     assert fake.log[0]["payload"]["reply_format"]["attempt"]["about"] == (
         sw(
-            "Names of the things and people the command is about, and any place your story text takes $player.first into."
+            "Names of the things and people the command is about, and any place your story te"
+            "xt takes $player.first into."
         )
     )
 
@@ -66,8 +69,10 @@ def test_a_new_thing_placed_in_another_room_asks_for_the_player_move():
             "field": "additions.0.parent",
             "problem": (
                 sw(
-                    "Your reply is about $friend.first's kitchen, but no change moves $player.first there. If your story text has "
-                    "$player.first go there, add the place change. If she stays where she is, rewrite the story text so she "
+                    "Your reply is about $friend.first's kitchen, but no change moves $player.first t"
+                    "here. If your story text has "
+                    "$player.first go there, add the place change. If she stays where she is, rewrite"
+                    " the story text so she "
                     "stays."
                 )
             ),

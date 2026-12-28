@@ -395,7 +395,8 @@ def test_wrong_speaker_dialogue_cannot_use_a_private_projection() -> None:
     state.active_event_ids.add("SL-1A-B")
     text = sw(
         sw(
-            "$friend.first's $key_evidence.noun was under the $player.initials.upper drawer and plays the damaged recording about emergency broadcasts."
+            "$friend.first's $key_evidence.noun was under the $player.initials.upper drawer a"
+            "nd plays the damaged recording about emergency broadcasts."
         )  # noqa: E501
     )
     payload = {

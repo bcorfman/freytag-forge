@@ -52,8 +52,10 @@ def test_stand_from_seat_talk_to_neighbor_commits_standing_text_and_authored_fen
     state = _state()
     model = _model(
         sw(
-            "$neighbor.first stands at the fence with his hands in his jacket. His wife is one of the missing, and he has not slept. "
-            "Near 3:40 he saw two vans with no markings he could read, and two men with a clipboard checking the addresses "
+            "$neighbor.first stands at the fence with his hands in his jacket. His wife is on"
+            "e of the missing, and he has not slept. "
+            "Near 3:40 he saw two vans with no markings he could read, and two men with a cli"
+            "pboard checking the addresses "
             "up and down the street. They skipped the house next door. He says he is not sure what he saw, and he asks "
             "$player.first not to tell the patrol he talked."
         ),

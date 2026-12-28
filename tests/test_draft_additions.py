@@ -184,15 +184,18 @@ def test_only_the_denied_addition_is_returned():
 
 
 M3_03_SAMPLE_1 = sw(
-    '{"prose":"$player.first hangs her coat on the back door, the splintered frame a stark reminder of the forced entry. '
+    '{"prose":"$player.first hangs her coat on the back door, the splintered frame a '
+    "stark reminder of the forced entry. "
     "The door creaks slightly under the weight of her coat, but it holds. She takes a deep breath, trying to calm her "
-    'racing thoughts and focus on finding evidence of $friend.first\'s disappearance.","attempt":{"about":["coat","back '
+    "racing thoughts and focus on finding evidence of $friend.first's disappearance.\""
+    ',"attempt":{"about":["coat","back '
     'door"],"relocates":["coat"]},"clarify":[],"additions":[{"ref":"new1","name":"$player.first\'s '
     'coat","kind":"thing","parent":"back door","description":"a worn leather coat"}],"changes":[{"op":"place",'
     '"thing":"$player.first\'s coat","to":"back door","by":"$player.first"}],"commitments":[],"discovery":null}'
 )
 M3_05_SAMPLE_2 = sw(
-    '{"prose":"$player.first heads out of the kitchen, into the front hall of $friend.first\'s house, still calling for $friend.nickname, '
+    '{"prose":"$player.first heads out of the kitchen, into the front hall of $friend'
+    ".first's house, still calling for $friend.nickname, "
     "but there is no answer. The front hall is empty and quiet, a stark contrast to the chaotic kitchen she just "
     'left.",'
     '"attempt":{"about":["front hall"],"relocates":["$player.first"]},"clarify":[],"additions":[{"ref":"new1",'

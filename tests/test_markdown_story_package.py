@@ -791,7 +791,8 @@ def test_loader_rejects_invalid_knowledge_catalog(tmp_path: Path, mutate: object
 _AUTHORED_DELIVERY = (
     sw(
         sw(
-            "$friend.first finds the $key_evidence.noun from under the drawer carved with her initials, $player.initials.upper, and plays the damaged "
+            "$friend.first finds the $key_evidence.noun from under the drawer carved with her"
+            " initials, $player.initials.upper, and plays the damaged "
         )  # noqa: E501
     )
     + "recording. The warning concerns emergency broadcasts."

@@ -37,8 +37,10 @@ def test_a_reply_that_stops_short_of_the_named_place_asks_for_the_full_move():
             "field": "attempt.about.0",
             "problem": (
                 sw(
-                    "Your reply is about side yard, but the place change moves $player.first to back hall. If your story text "
-                    "has $player.first go to side yard, change the place change to side yard. If she stops at back hall, "
+                    "Your reply is about side yard, but the place change moves $player.first to back "
+                    "hall. If your story text "
+                    "has $player.first go to side yard, change the place change to side yard. If she "
+                    "stops at back hall, "
                     "rewrite the story text so it does not say or imply she is going to side yard."
                 )
             ),

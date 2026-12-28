@@ -118,7 +118,8 @@ def test_no_condition_asks_for_what_the_reply_cannot_show():
 
     assert conditions["k_sl_2b_b_r4"] == (
         sw(
-            "tells $theorist.first to leave his name on the brass plate, or walks off with the case before he can scrape it"
+            "tells $theorist.first to leave his name on the brass plate, or walks off with th"
+            "e case before he can scrape it"
         )
     )
     assert conditions["k_sl_2b_b_r5"] == sw("lets $theorist.first scrape his name off the brass plate")

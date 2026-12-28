@@ -1,4 +1,4 @@
-"""3A "The Word": reunion, the gate paper, an optional free-him trade, and $friend.first's word, with a six-turn clock."""
+'3A "The Word": reunion, the gate paper, an optional free-him trade, and $friend.first\'s word, with a six-turn clock.'
 
 from __future__ import annotations
 

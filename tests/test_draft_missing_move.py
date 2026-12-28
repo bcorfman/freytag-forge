@@ -67,7 +67,8 @@ def test_a_listed_but_missing_move_is_repaired():
     assert world_for(state.package, state.facts).parent(state.package.world.protagonist_id) == "truck_driver_seat"
     assert fake.log[1]["payload"]["repair"]["problems"][0]["problem"] == (
         sw(
-            "$player.first is listed as moving but no change moves $player.first. If the player asked to go there, add the place "
+            "$player.first is listed as moving but no change moves $player.first. If the play"
+            "er asked to go there, add the place "
             "change; if not, keep the reply as it is."
         )
     )

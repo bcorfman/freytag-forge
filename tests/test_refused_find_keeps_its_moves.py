@@ -1,8 +1,8 @@
-"""A find the judge refuses cannot move the things that find owns.
-
-Run 3, 2C command 3: the swap command. The reply claimed the swap find, the judge refused it, and the reply's own
-place changes still handed the real data case to $theorist.first. The next turn's authored delivery then contradicted where
-the cases were.
+"""A find the judge refuses cannot move the things that find owns.\n\nRun 3, 2C com\
+mand 3: the swap command. The reply claimed the swap find, the judge refused it,\
+ and the reply's own\nplace changes still handed the real data case to $theorist\
+.first. The next turn's authored delivery then contradicted where\nthe cases wer\
+e.\n\
 """
 
 from __future__ import annotations
@@ -23,7 +23,8 @@ FACTS = ("theorist_identified", "executive_offer_heard", "case_options_seen_2c")
 RUN_REPLY = {
     "prose": (
         sw(
-            "$player.first quickly swaps the Steel data case with $theorist.first's empty twin, trying not to draw attention to the "
+            "$player.first quickly swaps the Steel data case with $theorist.first's empty twi"
+            "n, trying not to draw attention to the "
             "exchange. $executive.first's eyes, still fixed on the data case, narrow slightly as she senses the swap."
         )
     ),
@@ -45,7 +46,8 @@ REPAIRED = dict(
     RUN_REPLY,
     prose=(
         sw(
-            "$player.first glances at $theorist.first's twin case, then back at $executive.first, and keeps the real one tight against her ribs."
+            "$player.first glances at $theorist.first's twin case, then back at $executive.fi"
+            "rst, and keeps the real one tight against her ribs."
         )
     ),
     attempt={"about": ["Steel data case", "empty twin"], "relocates": [], "makes": []},

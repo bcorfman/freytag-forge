@@ -20,7 +20,7 @@ def _state():
     return state_from_snapshot(package, load_entry_snapshot(STORY_ROOT, "2B"), STORY_ROOT)
 
 
-def _run(state, draft, line=sw("Put the $friend.first's photograph on the brass plate.")):
+def _run(state, draft, line=sw("Put the $friend.first's photograph on the brass plate.")):  # noqa: B008
     return run_draft_line(
         state,
         line,

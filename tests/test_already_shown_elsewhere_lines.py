@@ -1,7 +1,7 @@
-"""A beat line printed from outside its place (the `elsewhere` text) must reach the narrator's already-shown list.
-
-Live 1A: $player.first heard the patrol leave from her truck, the next request carried nothing about it, and the narrator
-wrote that the patrol car was still parked at the house.
+"""A beat line printed from outside its place (the `elsewhere` text) must reach the\
+ narrator's already-shown list.\n\nLive 1A: $player.first heard the patrol leave\
+ from her truck, the next request carried nothing about it, and the narrator\nwr\
+ote that the patrol car was still parked at the house.\n\
 """
 
 from __future__ import annotations

@@ -50,7 +50,8 @@ def test_a_character_the_scene_objective_names_is_introduced_even_when_absent():
 
 
 def test_a_character_an_earned_statement_names_is_introduced_even_when_absent():
-    # k_sl_3b_d_r1 names $executive.first. In 3B she is not placed, but once the player has earned it the story has brought
+    # k_sl_3b_d_r1 names $executive.first. In 3B she is not placed, but once the player has earned it the
+    # story has brought
     # her up and she is introduced, whatever the command says.
     package = test_richer_3a.PACKAGE
     state = RuntimeState.bootstrap(package)
@@ -64,6 +65,7 @@ def test_a_character_an_earned_statement_names_is_introduced_even_when_absent():
 
 
 def test_a_character_no_one_has_brought_up_stays_out():
-    # $antagonist.first is a later character: nothing the objective, the command or any earned statement says names him in 3A.
+    # $antagonist.first is a later character: nothing the objective, the command or any earned statement
+    # says names him in 3A.
     state, _engine = test_richer_3a._engine()
     assert sw("$antagonist.full") not in _characters(state, "Look at the captives.")

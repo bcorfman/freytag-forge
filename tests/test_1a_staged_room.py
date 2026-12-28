@@ -23,7 +23,7 @@ def state():
     return RuntimeState.bootstrap(load_story_package(STORY))
 
 
-def _turn(state, command, *, prose=sw("$player.first takes a breath."), changes=(), additions=(), about=()):
+def _turn(state, command, *, prose=sw("$player.first takes a breath."), changes=(), additions=(), about=()):  # noqa: B008
     requests = []
 
     def model(request):

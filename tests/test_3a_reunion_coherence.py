@@ -44,7 +44,9 @@ def _start(scene_id: str, facts: tuple[str, ...] = ()) -> tuple[RuntimeState, Ru
     ),
 )
 def test_talking_to_friend_earns_the_reunion_on_the_first_turn(command: str) -> None:
-    """Asking, going to, or speaking to $friend.first uniquely matches the reunion, which credits her arrival immediately."""
+    """Asking, going to, or speaking to $friend.first uniquely matches the reunion, w\
+hich credits her arrival immediately.\
+"""
     state, engine = scene_engine(PACKAGE, "3A")
     handoff = authored_handoff(engine, state, command)
     assert handoff is not None and handoff.candidate.id == "k_sl_3a_a_r1", command
@@ -72,7 +74,7 @@ def test_the_3a_entry_has_no_notched_piece_line() -> None:
 
 
 def test_the_contradicting_reunion_lines_do_not_fire_after_the_reunion() -> None:
-    """Once the reunion is credited, later early-scene pacing cannot describe $friend.first waiting to meet the player."""
+    "Once the reunion is credited, later early-scene pacing cannot describe $friend.first waiting to meet the player."
     state, engine, provider = _start("3A")
     provider.selected = ("k_sl_3a_a_r1",)
     engine.turn(sw("Ask $friend.first about the notched metal."))

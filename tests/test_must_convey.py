@@ -28,7 +28,8 @@ def test_derive_grounding_returns_the_smallest_segment_set_that_tells_the_reveal
         NarrationSegment(
             kind="narration",
             text=sw(
-                "$player.first finds $friend.first's memory card and damaged recording at a dead drop by the park bench."
+                "$player.first finds $friend.first's memory card and damaged recording at a dead "
+                "drop by the park bench."
             ),
         ),
         NarrationSegment(kind="narration", text="The room goes quiet."),

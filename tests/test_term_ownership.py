@@ -121,7 +121,8 @@ def test_an_earned_mouthing_may_be_echoed_in_1b() -> None:
     mouthing = re.split(r"(?<=[.!?])\s+", story_text("claim:k_sl_1b_g_r1.says"))[0]
     narration = sw(
         f"{mouthing} His eyes are fixed on $player.first. "
-        '"...all citizens are advised to remain calm..." The stranger\'s gaze lingers on $player.first as the moment passes. '
+        '"...all citizens are advised to remain calm..." The stranger\'s gaze lingers on $'
+        "player.first as the moment passes. "
         "$player.first stays still and watches him."
     )
     result = RuntimeEngine(

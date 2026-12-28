@@ -1,4 +1,4 @@
-"""Text fixes from the blind-15 rescore: where $friend.first stands, the silenced voice, the gate split, the paper ask."""
+"Text fixes from the blind-15 rescore: where $friend.first stands, the silenced voice, the gate split, the paper ask."
 
 from __future__ import annotations
 
