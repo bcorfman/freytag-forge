@@ -176,14 +176,14 @@ characters:
     - $player.first $player.last
     narrator_bio: A 47-year-old former assessment lead for the U.S. Army with a background in Army intelligence, infrastructure, and operations who is practical, persistent, and reluctant to trust conspiracy theories.
   friend:
-    name: Dr. Josephine Castillo
+    name: Dr. Josie Castillo
     aliases:
     - $friend.first
     - Dr. $friend.last
     - $friend.first $friend.last
     - $friend.nickname
     narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is $player's closest friend; $player alone calls her "$friend.nickname", while everyone else addresses her as Dr. $friend.last.
-    nickname: Josie
+    nickname: Jo
     kept_promise_line: $friend puts a hand on $player's arm. "There is nothing more to find in it. You told me what you would do with it."
   theorist:
     name: Daniel Voss

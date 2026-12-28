@@ -533,7 +533,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "friend_drawer",
-        "value": "in Josephine's workstation"
+        "value": "in Josie's workstation"
       },
       {
         "object": null,
@@ -551,7 +551,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "friend_tea_mug",
-        "value": "on Josephine's workstation"
+        "value": "on Josie's workstation"
       },
       {
         "object": null,
@@ -581,7 +581,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "lake_photograph",
-        "value": "held to the refrigerator by a pear-shaped magnet, showing Claire and Josephine at a lake"
+        "value": "held to the refrigerator by a pear-shaped magnet, showing Claire and Josie at a lake"
       },
       {
         "object": null,
@@ -611,7 +611,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "player_watch",
-        "value": "on Claire's wrist, a birthday gift from Josephine"
+        "value": "on Claire's wrist, a birthday gift from Josie"
       },
       {
         "object": null,
@@ -623,7 +623,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "workstation_chair",
-        "value": "at Josephine's workstation"
+        "value": "at Josie's workstation"
       },
       {
         "object": null,
