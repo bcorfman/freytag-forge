@@ -18,7 +18,7 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 CUE_TEXT = sw(
     "Fresh initials are scratched into the drawer at $friend.first's workstation. In college they used to leave notes for each other under desk drawers."  # noqa: E501
 )
-friend_KNEW_SENTENCE = sw("$friend.first always knew where $player.first would look.")
+FRIEND_KNEW_SENTENCE = sw("$friend.first always knew where $player.first would look.")
 
 
 @pytest.mark.parametrize(
@@ -29,14 +29,14 @@ friend_KNEW_SENTENCE = sw("$friend.first always knew where $player.first would l
     ],
 )
 def test_1a_friend_codes_reach_the_player(address: str) -> None:
-    assert friend_KNEW_SENTENCE in story_text(address, package=PACKAGE)
+    assert FRIEND_KNEW_SENTENCE in story_text(address, package=PACKAGE)
     assert sw(
         "$friend.first titled the folders after their old dorm, so only $player.first would read them as a message."
     ) in story_text("claim:k_sl_1a_b_r1.text", package=PACKAGE)
 
 
 def test_1a_handoff_does_not_repeat_the_card_find() -> None:
-    assert friend_KNEW_SENTENCE not in story_text("delivery:federal_program_known.fallback_text", package=PACKAGE)
+    assert FRIEND_KNEW_SENTENCE not in story_text("delivery:federal_program_known.fallback_text", package=PACKAGE)
 
 
 def _projected_handoff(player_input: str):
