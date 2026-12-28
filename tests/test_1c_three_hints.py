@@ -1,4 +1,4 @@
-"""1C: Daniel gives exactly three escalating hints about the hooded woman and never names the watch."""
+"""1C: $theorist.first gives exactly three escalating hints about the hooded woman and never names the watch."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import pytest
 from storygame.runtime.candidate_matcher import ActionEvidenceCandidate, uniquely_matched_candidate
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.yamlio import load_document
+from tests.story_words import sw
 
 STORY = Path("data/stories/continuity-initiative")
 SCENE = load_document(STORY / "source/scenes/1C.yaml")
@@ -77,7 +78,7 @@ def test_nothing_in_the_beat_text_before_the_last_hint_names_the_watch_plan() ->
 
 @pytest.mark.parametrize(
     "command",
-    ["Pass my watch to the hooded woman.", "Show my watch to the hooded woman.", "Give my watch to Josephine."],
+    ["Pass my watch to the hooded woman.", "Show my watch to the hooded woman.", sw("Give my watch to $friend.first.")],
 )
 def test_a_player_who_works_it_out_can_still_act(command: str) -> None:
     item = PACKAGE.knowledge_indexes.by_id["k_sl_1c_c_reach_her"]

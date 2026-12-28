@@ -7,6 +7,7 @@ import pytest
 import yaml
 
 from tests.story_source.helpers import copy_fixture, load_tree, patch_source, require_story_source
+from tests.story_words import sw
 
 
 def _add_cycle_exit(root: Path) -> dict[str, object]:
@@ -18,7 +19,7 @@ def _add_cycle_exit(root: Path) -> dict[str, object]:
         "to": "1A",
         "priority": 1,
         "when_all": ["evacuation_complete"],
-        "bridge": "The recovery route loops back to Josephine's house.",
+        "bridge": sw("The recovery route loops back to $friend.first's house."),
     }
     scene["exit"] = exit_record
     keys = list(scene)

@@ -1,4 +1,4 @@
-"""Daniel's comic voice: a little funny, a little over the top, and every riff set up before it pays off.
+"""$theorist.first's comic voice: a little funny, a little over the top, and every riff set up before it pays off.
 
 The jokes ride on existing beats and variants (no new turns). Callbacks are guarded on the fact that proves
 their setup was seen, and the 3C farewell is preceded by the smoke that explains his cough.

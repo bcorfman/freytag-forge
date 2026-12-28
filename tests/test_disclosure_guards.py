@@ -13,6 +13,7 @@ from storygame.story_package.loader import (
     load_story_package,
 )
 from storygame.story_package.models import DisclosureGuard
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -179,27 +180,29 @@ def test_public_item_restrictions_name_the_entity():
         _validate_disclosure_guards(package)
 
 
-@pytest.mark.parametrize("text", ("card", "the card", "a card", "memory card", "hidden card", "Josephine's card"))
+@pytest.mark.parametrize(
+    "text", ("card", "the card", "a card", "memory card", "hidden card", sw("$friend.first's card"))
+)
 def test_memory_card_words_are_guarded_before_recovery(text):
     with pytest.raises(ProposalValidationError, match="narration"):
-        _narrate(_state(), f"Claire notices {text}.")
+        _narrate(_state(), sw(f"$player.first notices {text}."))
 
 
 def test_memory_card_word_guard_allows_card_after_recovery():
     state = _state()
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
 
-    _narrate(state, "Claire notices the card.")
-    _narrate(state, "Claire notices card.")
+    _narrate(state, sw("$player.first notices the card."))
+    _narrate(state, sw("$player.first notices card."))
 
 
 def test_memory_card_word_guard_does_not_match_discard():
-    _narrate(_state(), "Claire notices the discard pile.")
+    _narrate(_state(), sw("$player.first notices the discard pile."))
 
 
 def test_memory_card_word_guard_allows_transit_card_in_scene_1b_after_recovery():
     state = _state(scene_id="1B")
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
 
-    _narrate(state, "Claire examines the transit card.")
-    _narrate(state, "Claire examines the card.")
+    _narrate(state, sw("$player.first examines the transit card."))
+    _narrate(state, sw("$player.first examines the card."))

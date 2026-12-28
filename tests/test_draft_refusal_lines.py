@@ -15,6 +15,7 @@ from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_refusal import REFUSAL_LINES, verb_class
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 BANNED = re.compile(r"\b(nothing|no|almost|halfway|type|try)\b", re.IGNORECASE)
@@ -33,7 +34,7 @@ CLASSES = {
     "Force the drawer.": "force",
     "Break the window.": "force",
     "Pry the drawer open.": "force",
-    "Ask Josephine about the card.": "talk",
+    sw("Ask $friend.first about the card."): "talk",
     "Tell the officer to leave.": "talk",
     "Go to the truck.": "go",
     "Climb the stairs.": "go",
@@ -71,7 +72,7 @@ def _state(turn: int = 3):
 def test_the_published_line_follows_the_verb_not_the_old_generic_sentence(command: str) -> None:
     line = fallback_line(_state(), (), command=command)
     assert "That did not work" not in line
-    assert line.startswith("Claire")
+    assert line.startswith(sw("$player.first"))
     assert line.endswith(".")
 
 
@@ -98,7 +99,7 @@ def test_the_thing_the_player_named_is_not_used_as_the_bearing_thing() -> None:
 
 def test_no_command_keeps_a_generic_line() -> None:
     line = fallback_line(_state(), (), command=None)
-    assert line.startswith("Claire")
+    assert line.startswith(sw("$player.first"))
     assert "That did not work" not in line
 
 

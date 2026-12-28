@@ -22,7 +22,7 @@ from tests.test_web_demo_observation_enforce import _app, _record_captures, _ses
 
 ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
-PROBE_PATH = ROOT / "scripts/ringer/environment_narration/j1c_wiring_probe.py"
+PROBE_PATH = ROOT / "scripts/probes/environment_narration/j1c_wiring_probe.py"
 PROBE_SPEC = importlib.util.spec_from_file_location("j1c_wiring_probe", PROBE_PATH)
 assert PROBE_SPEC is not None and PROBE_SPEC.loader is not None
 j1c_wiring_probe = importlib.util.module_from_spec(PROBE_SPEC)

@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-import scripts.ringer.stage7.three_c_prefix as three_c_prefix
-from scripts.ringer.stage7.three_c_prefix import (
+import scripts.probes.stage7.three_c_prefix as three_c_prefix
+from scripts.probes.stage7.three_c_prefix import (
     SESSION_ID,
     _canonical_dump,
     build,

@@ -15,6 +15,7 @@ from bench.jev_use import (
     jev_stats,
     reset_jev_stats,
 )
+from tests.story_words import sw
 
 ENVIRONMENT = {"CLOUDFLARE_ACCOUNT_ID": "account", "CLOUDFLARE_AI_TOKEN": "token"}
 
@@ -64,8 +65,8 @@ def test_jev_moves_thing_request_and_answers():
 
     assert (
         ask_moves_thing(
-            "Put Josephine's photograph in my pocket.",
-            "Josephine's photograph",
+            sw("Put $friend.first's photograph in my pocket."),
+            sw("$friend.first's photograph"),
             environment={"CLOUDFLARE_ACCOUNT_ID": "account", "CLOUDFLARE_AI_TOKEN": "token"},
             opener=opener,
         )
@@ -136,7 +137,7 @@ def test_jev_use_request_and_answers():
 
     answer = ask_uses_thing(
         "Read the files on my laptop.",
-        "Claire's laptop",
+        sw("$player.first's laptop"),
         environment={"CLOUDFLARE_ACCOUNT_ID": "account", "CLOUDFLARE_AI_TOKEN": "token"},
         opener=opener,
     )
@@ -151,22 +152,24 @@ def test_jev_use_request_and_answers():
     assert body["model"] == "typesafe/jev"
     assert body["input"]["state"] == {
         "command": "Read the files on my laptop.",
-        "thing": "Claire's laptop",
+        "thing": sw("$player.first's laptop"),
     }
-    assert "Claire's laptop" not in body["input"]["questions"]["uses_thing"]["instructions"]
+    assert sw("$player.first's laptop") not in body["input"]["questions"]["uses_thing"]["instructions"]
     assert timeout == 30
 
 
 def test_jev_use_failures_give_none():
     environment = ENVIRONMENT
 
-    assert ask_uses_thing("Read the files on my laptop.", "Claire's laptop", environment={}) is None
+    assert ask_uses_thing("Read the files on my laptop.", sw("$player.first's laptop"), environment={}) is None
 
     def bad_opener(*_args, **_kwargs):
         raise OSError("offline")
 
     assert (
-        ask_uses_thing("Read the files on my laptop.", "Claire's laptop", environment=environment, opener=bad_opener)
+        ask_uses_thing(
+            "Read the files on my laptop.", sw("$player.first's laptop"), environment=environment, opener=bad_opener
+        )
         is None
     )
     assert jev_stats()["failures"] == {"request": 1}
@@ -188,7 +191,7 @@ def test_jev_use_failures_give_none():
         assert (
             ask_uses_thing(
                 "Read the files on my laptop.",
-                "Claire's laptop",
+                sw("$player.first's laptop"),
                 environment=environment,
                 opener=opener,
             )
@@ -213,7 +216,7 @@ def test_jev_use_failures_give_none():
         assert (
             ask_uses_thing(
                 "Carry the laptop to the truck.",
-                "Claire's laptop",
+                sw("$player.first's laptop"),
                 environment=environment,
                 opener=opener,
             )
@@ -243,7 +246,7 @@ def test_jev_stand_request_and_answers():
         ask_needs_to_stand(
             "Go out to the truck.",
             "wooden chair",
-            ("wooden chair", "workstation", "Claire's laptop"),
+            ("wooden chair", "workstation", sw("$player.first's laptop")),
             environment=environment,
             opener=opener,
         )
@@ -254,7 +257,7 @@ def test_jev_stand_request_and_answers():
     assert body["input"]["state"] == {
         "command": "Go out to the truck.",
         "seat": "wooden chair",
-        "within_reach": ["wooden chair", "workstation", "Claire's laptop"],
+        "within_reach": ["wooden chair", "workstation", sw("$player.first's laptop")],
     }
     assert timeout == 30
 
@@ -308,7 +311,7 @@ def test_same_or_part_request_and_answers():
             "The guard points to the desk.",
             "Are the desk and the console the same thing?",
             "the desk and the console are the same thing",
-            {"name": "Claire", "place": "office", "held_by": None},
+            {"name": sw("$player.first"), "place": "office", "held_by": None},
             {"name": "console", "place": "office", "held_by": None, "can_move": True},
             environment=environment,
             opener=opener,
@@ -320,7 +323,7 @@ def test_same_or_part_request_and_answers():
     assert body["input"]["state"] == {
         "command": "Search the guard's desk.",
         "story": "The guard points to the desk.",
-        "player": {"name": "Claire", "place": "office", "held_by": None},
+        "player": {"name": sw("$player.first"), "place": "office", "held_by": None},
         "known": {"name": "console", "place": "office", "held_by": None, "can_move": True},
     }
     question = body["input"]["questions"]["same_or_part"]
@@ -353,7 +356,7 @@ def test_same_or_part_request_and_answers():
             "",
             "Are they the same?",
             "they are the same",
-            {"name": "Claire", "place": None, "held_by": None},
+            {"name": sw("$player.first"), "place": None, "held_by": None},
             {"name": "desk", "place": None, "held_by": None, "can_move": True},
             environment=environment,
             opener=below_threshold,

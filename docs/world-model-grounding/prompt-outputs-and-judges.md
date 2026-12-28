@@ -8,8 +8,8 @@ Part of [the world-model grounding guide](../world-model-grounding.md).
   seat"}`, not "the passenger seat of the truck". The engine resolves names;
   it never parses phrases.
 - **A held thing names its holder in `held_by`, not in `place`.** Ask for
-  `{"held_by": "Claire"}`, not `{"place": "Claire"}`. When "place" could
-  name a person, the narrator also wrote "Claire" for a drawer she only
+  `{"held_by": "$player.first"}`, not `{"place": "$player.first"}`. When "place" could
+  name a person, the narrator also wrote "$player.first" for a drawer she only
   opened. When a reply gives both, `held_by` wins if `place` is missing,
   unresolved, the holder, the holder's area, or where the holder is in the
   same reply; otherwise `place` wins. A leading "in", "on" or "at" is dropped

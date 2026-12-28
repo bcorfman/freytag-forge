@@ -47,7 +47,7 @@ addopts = [
     "auto",
 ]
 testpaths = ["tests"]
-pythonpath = ["scripts/ringer/stage7"]
+pythonpath = ["scripts/probes/stage7"]
 filterwarnings = ["ignore::DeprecationWarning"]
 markers = [
     "unit: pure contract, parser, policy, formatter, or serializer tests",
@@ -74,7 +74,7 @@ fail_under = 90
 
 [tool.ruff]
 # Exclude one-off planning and orchestration scripts from linting.
-extend-exclude = [".plans", "scripts/ringer"]
+extend-exclude = [".plans", "scripts/probes"]
 force-exclude = true
 line-length = 120
 target-version = "py312"

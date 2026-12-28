@@ -10,18 +10,23 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from bench.core import load_dotenv, load_variation, seeded_state_for_scene
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.capture import WorldCapture, build_capture_provider
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
+from storygame.story_source.variables import resolve_text
 
 ROOT = Path(__file__).resolve().parents[1]
+CATALOG = yaml.safe_load((ROOT / "data/stories/continuity-initiative/source/catalog.yaml").read_text(encoding="utf-8"))
+PLAYER_FIRST = resolve_text("$player.first", CATALOG)
 SCENE = "3A"
 _CANNED_REPLY = json.dumps(
     {
         "narration": json.dumps(
-            {"segments": [{"kind": "narration", "text": "Claire acts."}], "selected_knowledge_ids": []}
+            {"segments": [{"kind": "narration", "text": f"{PLAYER_FIRST} acts."}], "selected_knowledge_ids": []}
         )
     }
 ).encode()
@@ -71,7 +76,7 @@ def _prefix_states(variation: dict[str, Any], endpoints: list[int]):
     def provider(command: str) -> dict[str, object]:
         knowledge_id = _handoff_id(engine, state, command)
         if knowledge_id is None:
-            return {"segments": [{"kind": "narration", "text": "Claire looks."}], "selected_knowledge_ids": []}
+            return {"segments": [{"kind": "narration", "text": f"{PLAYER_FIRST} looks."}], "selected_knowledge_ids": []}
         entry = package.knowledge_indexes.by_id[knowledge_id]
         return {
             "segments": [{"kind": "narration", "text": entry.delivery_text, "grounding_ids": [knowledge_id]}],

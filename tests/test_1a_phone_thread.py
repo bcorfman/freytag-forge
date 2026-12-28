@@ -7,6 +7,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
@@ -28,7 +29,9 @@ def _candidate_ids(command: str, *, true_facts: tuple[str, ...] = (), false_fact
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
     for fact_id in false_facts:
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="false"))
-    engine = RuntimeEngine(state, lambda _command: {"segments": [{"kind": "narration", "text": "Claire looks."}]})
+    engine = RuntimeEngine(
+        state, lambda _command: {"segments": [{"kind": "narration", "text": sw("$player.first looks.")}]}
+    )
     engine._activate_pacing()
     return {candidate.id for candidate in engine.projector.project(state, PLAYER_AUDIENCE, command).candidates}
 
@@ -59,14 +62,14 @@ def test_phone_thread_facts_are_declared_everywhere():
 
 
 def test_the_text_is_offered_when_the_patrol_is_away():
-    for command in ("Unlock Josephine's phone.", "Read the messages on Josephine's phone."):
+    for command in (sw("Unlock $friend.first's phone."), sw("Read the messages on $friend.first's phone.")):
         ids = _candidate_ids(command, false_facts=("patrol_in_house",))
         assert "k_sl_1a_j_r1" in ids
         assert not {"k_sl_1a_j_r2", "k_sl_1a_j_r3"} & ids
 
 
 def test_the_uneasy_text_is_offered_when_the_officer_is_in_the_kitchen():
-    for command in ("Unlock Josephine's phone.", "Read the messages on Josephine's phone."):
+    for command in (sw("Unlock $friend.first's phone."), sw("Read the messages on $friend.first's phone.")):
         ids = _candidate_ids(command, true_facts=("patrol_in_house",))
         assert "k_sl_1a_j_r2" in ids
         assert not {"k_sl_1a_j_r1", "k_sl_1a_j_r3"} & ids

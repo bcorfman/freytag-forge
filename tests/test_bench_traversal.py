@@ -9,6 +9,7 @@ import pytest
 import bench.core as core
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.item_facts import _MATCH_SYSTEM
+from tests.story_words import sw
 
 VARIATION = Path("bench/variations/richer-1a-candidate.json")
 
@@ -25,7 +26,9 @@ def stubbed_network(monkeypatch):
         if payload.get("system") == _MATCH_SYSTEM:
             return {"refers": [], "same_as": {}, "kind": {}}
         return {
-            "segments": [{"kind": "narration", "text": f"Claire takes in the scene, view number {len(calls)}."}],
+            "segments": [
+                {"kind": "narration", "text": sw(f"$player.first takes in the scene, view number {len(calls)}.")}
+            ],
             "selected_knowledge_ids": [],
         }
 

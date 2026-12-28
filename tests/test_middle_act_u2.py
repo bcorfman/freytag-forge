@@ -88,8 +88,8 @@ def test_u2_authorization_pointer_line_points_to_the_treatment_wing_door() -> No
     assert "authorization" in lines["friend_points_3a"]
 
 
-def test_u2_josephine_problem_line_mentions_authorization_or_the_official() -> None:
-    """SL-3A-A states Josephine's gate problem by mentioning authorization or the official."""
+def test_u2_friend_problem_line_mentions_authorization_or_the_official() -> None:
+    """SL-3A-A states $friend.first's gate problem by mentioning authorization or the official."""
     reveal = _reveal_source("SL-3A-A")
     lines = SOURCE_3A["lines"]
 

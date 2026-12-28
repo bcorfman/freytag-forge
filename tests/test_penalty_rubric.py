@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from tests.story_source.helpers import compiled_story_copy
+from tests.story_words import sw
 
 MODULE_PATH = Path(__file__).parents[1] / "bench/checks/penalty_rubric.py"
 SPEC = importlib.util.spec_from_file_location("penalty_rubric", MODULE_PATH)
@@ -71,9 +72,9 @@ def test_doubled_line_fails_q7(tmp_path: Path, gaps: dict[str, penalty.GapLine])
     assert any("Q7" in failure for failure in result[0].failures)
 
 
-def test_josephine_says_fails_q6(tmp_path: Path, gaps: dict[str, penalty.GapLine]) -> None:
+def test_friend_says_fails_q6(tmp_path: Path, gaps: dict[str, penalty.GapLine]) -> None:
     line = gaps["development"].sentence
-    result = score(write_run(tmp_path, "case-development", [turn(4, f"Josephine says: {line}")]), gaps)
+    result = score(write_run(tmp_path, "case-development", [turn(4, sw(f"$friend.first says: {line}"))]), gaps)
     assert any("Q6" in failure for failure in result[0].failures)
 
 

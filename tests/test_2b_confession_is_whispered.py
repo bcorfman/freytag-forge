@@ -1,8 +1,8 @@
-"""The 2B confession is spoken in Daniel's voice, and the bait photograph names who was kept.
-
-Full-run review: the confession read as a summary ("Daniel admits that he helped write JANUS. He says he tried to
-stop it..."), and "She was not lost. She was kept here for Daniel to find" garbled the fact that Claire was the one
-left free on purpose.
+"""The 2B confession is spoken in $theorist.first\'s voice, and the bait photograph\
+ names who was kept.\n\nFull-run review: the confession read as a summary ("$the\
+orist.first admits that he helped write JANUS. He says he tried to\nstop it...")\
+, and "She was not lost. She was kept here for $theorist.first to find" garbled \
+the fact that $player.first was the one\nleft free on purpose.\n\
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ def test_the_confession_is_in_his_own_voice() -> None:
     assert "He says he tried to stop it" not in SOURCE
 
 
-def test_the_photograph_lines_name_claire_as_the_one_left_free() -> None:
+def test_the_photograph_lines_name_player_as_the_one_left_free() -> None:
     assert "kept here for $theorist to find" not in SOURCE
     assert "$player was not missed when the others were taken" in SOURCE
     assert "$player was left behind as bait, free on purpose so she would lead them to $theorist." in SOURCE

@@ -8,6 +8,7 @@ from storygame.runtime.observation_verifier import relations_from_context
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.models import Item, ItemPlacement
+from tests.story_words import sw
 from tests.test_observation_preview import _synthetic_package
 from tests.test_observation_prompt import PACKAGE, _capture_drawer_observation_prompt, boarding_probe
 
@@ -73,7 +74,7 @@ def test_closed_real_drawer_gets_conditional_public_contents_line() -> None:
 
     assert OPEN_LINE in user
     assert "- Show these in your reply:" not in user
-    assert "Josephine's memory card" not in user
+    assert sw("$friend.first's memory card") not in user
     assert user.index(OPEN_LINE) > user.index("CONSTRAINTS:")
 
 

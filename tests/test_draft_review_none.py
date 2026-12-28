@@ -6,6 +6,7 @@ from pathlib import Path
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,7 +18,7 @@ def _state() -> RuntimeState:
 
 
 def test_person_addition_does_not_request_a_review() -> None:
-    prose = "Claire notices a guard by the door."
+    prose = sw("$player.first notices a guard by the door.")
     reply = {
         "prose": prose,
         "attempt": {"about": ["outside"], "relocates": []},

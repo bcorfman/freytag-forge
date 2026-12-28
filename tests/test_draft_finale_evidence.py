@@ -8,10 +8,11 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 EVIDENCE_REPLY = {
-    "prose": ("Claire plugs the data case into the broadcast mast and the evidence goes out."),
+    "prose": (sw("$player.first plugs the data case into the broadcast mast and the evidence goes out.")),
     "attempt": {"about": ["data case", "broadcast mast"], "relocates": []},
     "clarify": [],
     "additions": [],

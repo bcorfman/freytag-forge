@@ -11,6 +11,7 @@ from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
 from tests.story_source.helpers import compiled_story_copy, patch_source
+from tests.story_words import sw
 
 LIVE_PACKAGE = Path("data/stories/continuity-initiative")
 
@@ -118,15 +119,16 @@ def test_an_earned_mouthing_may_be_echoed_in_1b() -> None:
     assert "k_sl_1c_g_r1" not in KnowledgeGuards(state).earned_ids
 
     mouthing = re.split(r"(?<=[.!?])\s+", story_text("claim:k_sl_1b_g_r1.says"))[0]
-    narration = (
-        f"{mouthing} His eyes are fixed on Claire. "
-        '"...all citizens are advised to remain calm..." The stranger\'s gaze lingers on Claire as the moment passes. '
-        "Claire stays still and watches him."
+    narration = sw(
+        f"{mouthing} His eyes are fixed on $player.first. "
+        '"...all citizens are advised to remain calm..." The stranger\'s gaze lingers on $'
+        "player.first as the moment passes. "
+        "$player.first stays still and watches him."
     )
     result = RuntimeEngine(
         state,
         lambda _: {"segments": [{"kind": "narration", "text": narration}]},
-    ).turn("Ask the man about Josephine.")
+    ).turn(sw("Ask the man about $friend.first."))
 
     assert isinstance(result.segments[0].text, str)
     assert "emergency statement" in result.segments[0].text

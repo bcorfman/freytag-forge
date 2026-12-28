@@ -8,6 +8,7 @@ from storygame.runtime.draft_history import record_to_log, records_from_log
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.world_model import world_for
+from tests.story_words import sw
 from tests.test_draft_record import base
 from tests.test_draft_request import _state
 from tests.test_draft_request_limit import _invented_things
@@ -18,7 +19,7 @@ STORY_ROOT = ROOT / "data" / "stories" / "continuity-initiative"
 
 def _reply() -> dict:
     return {
-        "prose": "Josephine inspects the room.",
+        "prose": sw("$friend.first inspects the room."),
         "attempt": {"about": [], "relocates": []},
         "clarify": [],
         "additions": [],

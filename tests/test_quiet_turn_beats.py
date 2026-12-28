@@ -1,6 +1,6 @@
 """A beat flagged waits_for_quiet_turn is held on a turn that delivered a find and fires on the next quiet turn.
 
-Live 3A: the reunion embrace was followed by Daniel's "Roll call" joke on the same turn, and the vouch by the
+Live 3A: the reunion embrace was followed by $theorist.first's "Roll call" joke on the same turn, and the vouch by the
 "one word" joke. A held beat is never lost (it fires once, later) and never delays an unflagged deadline beat.
 """
 
@@ -18,6 +18,7 @@ from storygame.story_package.loader import load_story_package
 from storygame.story_source.diagnostics import SourceError
 from storygame.story_source.yamlio import dumps_document, load_document
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 SHIPPED = Path("data/stories/continuity-initiative")
 FLAGGED = (
@@ -54,7 +55,7 @@ def _model(wanted_claim: str | None = None):
             handle = next((h for h, claim in request.handles.items() if claim == wanted_claim), None)
         return json.dumps(
             {
-                "prose": "Claire acts.",
+                "prose": sw("$player.first acts."),
                 "attempt": {"about": [], "relocates": []},
                 "clarify": [],
                 "additions": [],
@@ -109,7 +110,7 @@ def test_a_find_holds_the_first_quiet_turn_beat(flagged_package) -> None:
         turn_index=2,
     )
     engine._activate_pacing()
-    find = _turn(state, "Ask Josephine about the lemon cake.", "k_sl_3a_h_r1")
+    find = _turn(state, sw("Ask $friend.first about the lemon cake."), "k_sl_3a_h_r1")
     assert find
     assert "loop_word_3a" not in state.fired_event_ids
     later = _turn(state, "Wait.")
@@ -126,7 +127,7 @@ def test_each_held_line_prints_at_most_once(flagged_package) -> None:
         turn_index=2,
     )
     engine._activate_pacing()
-    texts = [_turn(state, "Ask Josephine about the lemon cake.", "k_sl_3a_h_r1")]
+    texts = [_turn(state, sw("Ask $friend.first about the lemon cake."), "k_sl_3a_h_r1")]
     for _ in range(12):
         if state.current_scene_id != "3A":
             break

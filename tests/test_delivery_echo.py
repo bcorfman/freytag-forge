@@ -23,13 +23,15 @@ def _entries(package_path: Path) -> dict[str, object]:
 
 def _rename_legacy_ids(value):
     if isinstance(value, str):
+        # These are the names as stored in the frozen data, so they are plain literals.
         for old, new in (
-            ("frank_tillman", "neighbor"),
-            ("castillo", "friend"),
-            ("josephine", "friend"),
-            ("diana", "executive"),
-            ("daniel", "theorist"),
             ("claire", "player"),
+            ("josephine", "friend"),
+            ("daniel", "theorist"),
+            ("preston", "antagonist"),
+            ("diana", "executive"),
+            ("patrol_officer", "officer"),
+            ("frank_tillman", "neighbor"),
         ):
             if value == old or value.startswith(old + "_"):
                 return new + value[len(old) :]

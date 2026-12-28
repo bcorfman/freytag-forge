@@ -15,6 +15,7 @@ from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -28,8 +29,8 @@ NEGATION_CASES = (
         id="copied-files-restraint",
     ),
     pytest.param(
-        "Search Daniel's hideout for leaked documents, but do not copy anything yet.",
-        "Search Daniel's hideout for leaked documents",
+        sw("Search $theorist.first's hideout for leaked documents, but do not copy anything yet."),
+        sw("Search $theorist.first's hideout for leaked documents"),
         id="hideout-restraint",
     ),
     pytest.param("Open the drawer but not the cabinet.", "Open the drawer", id="different-object-restraint"),

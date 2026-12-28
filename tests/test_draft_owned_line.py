@@ -10,6 +10,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.world_model import world_for
+from tests.story_words import sw
 from tests.test_draft_request import _state
 
 ROOT = Path(__file__).parents[1]
@@ -68,7 +69,7 @@ def test_owned_line_is_not_sent_when_owned_thing_is_left_out_of_narrowed_pool():
 
 
 def test_owned_line_survives_repair_request_when_owned_flag_is_set():
-    instructions = instruction_lines("Josephine", {"owned": True, "repair": True})
+    instructions = instruction_lines(sw("$friend.first"), {"owned": True, "repair": True})
     repaired = repair_payload(
         {"instructions": instructions},
         previous_reply="{}",
@@ -93,7 +94,7 @@ def test_owned_line_continuity_initiative_first_scene_sets_flag(monkeypatch):
 
     assert captured_flags["owned"] is True
     assert payload["instructions"].count(OWNED_LINE) == 1
-    assert any(row["name"] == "Josephine's phone" for row in payload["scene"]["things"])
+    assert any(row["name"] == sw("$friend.first's phone") for row in payload["scene"]["things"])
 
 
 def test_owned_line_does_not_change_rendered_things_rows():

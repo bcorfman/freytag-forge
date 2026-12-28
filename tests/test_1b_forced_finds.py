@@ -11,10 +11,11 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-IGNORED = reply("Claire glances around and moves on.", attempt={"about": [], "relocates": []})
+IGNORED = reply(sw("$player.first glances around and moves on."), attempt={"about": [], "relocates": []})
 
 
 def _has(state, predicate: str) -> bool:
@@ -46,7 +47,12 @@ def test_showing_the_photograph_to_the_stranger_lands(command: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "command", ["Ask the man about my friend.", "Ask the stranger about Josephine.", "Question the man about Josephine."]
+    "command",
+    [
+        "Ask the man about my friend.",
+        sw("Ask the stranger about $friend.first."),
+        sw("Question the man about $friend.first."),
+    ],
 )
 def test_asking_about_the_friend_still_lands_on_its_own_claim(command: str) -> None:
     state, result = _run(command, ("bench_clues_recovered",), 5, "SL-1B-B")
@@ -55,11 +61,11 @@ def test_asking_about_the_friend_still_lands_on_its_own_claim(command: str) -> N
 
 
 CODE_PHRASES = [
-    "Ask Daniel for the gate code.",
-    "Ask Daniel to open the gate.",
-    "Tell Daniel to use the gate code.",
-    "Tell Daniel to open the gate.",
-    "Ask Daniel for the access code.",
+    sw("Ask $theorist.first for the gate code."),
+    sw("Ask $theorist.first to open the gate."),
+    sw("Tell $theorist.first to use the gate code."),
+    sw("Tell $theorist.first to open the gate."),
+    sw("Ask $theorist.first for the access code."),
 ]
 
 
@@ -72,7 +78,7 @@ def test_asking_the_theorist_for_the_gate_code_lands(command: str) -> None:
     assert _has(state, "park_pursuit_resolved")
 
 
-@pytest.mark.parametrize("command", ["Follow Daniel.", "Open the gate.", "Go through the storm drain."])
+@pytest.mark.parametrize("command", [sw("Follow $theorist.first."), "Open the gate.", "Go through the storm drain."])
 def test_the_follow_forms_still_land_on_their_own_claim(command: str) -> None:
     state, result = _run(
         command, ("theorist_identified", "missing_may_be_alive", "bench_clues_recovered"), 6, "SL-1B-C"

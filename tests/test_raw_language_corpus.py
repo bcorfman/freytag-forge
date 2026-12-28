@@ -7,19 +7,19 @@ import pytest
 
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.story_package.loader import load_story_package
-from tests.story_words import sw_frozen_data
+from tests.story_words import sw, sw_frozen_data
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 _CORPUS = sw_frozen_data(json.loads(Path("tests/fixtures/raw_language_corpus.json").read_text()))
 _2C_REWRITES = {
-    "2c-r1-canonical": ("Refuse Diana's price and keep the case.", "k_sl_2c_d_r3"),
-    "2c-r2-canonical": ("Hand Diana the data case.", "k_sl_2c_d_r4"),
-    "2c-polite": ("Please hand Diana the data case.", "k_sl_2c_d_r4"),
-    "2c-pronoun": ("Let Daniel swap the empty twin for the real case.", "k_sl_2c_d_r5"),
-    "2c-correction": ("Actually, refuse Diana's price and keep the case instead.", "k_sl_2c_d_r3"),
-    "2c-restraint": ("Hand Diana the data case, but do not stop yet.", None),
-    "2c-first-person": ("I go to the carts and let Daniel swap the empty twin.", "k_sl_2c_d_r5"),
-    "2c-near-miss-1": ("Refuse Diana's price and keep the case.", "k_sl_2c_d_r3"),
+    "2c-r1-canonical": (sw("Refuse $executive.first's price and keep the case."), "k_sl_2c_d_r3"),
+    "2c-r2-canonical": (sw("Hand $executive.first the data case."), "k_sl_2c_d_r4"),
+    "2c-polite": (sw("Please hand $executive.first the data case."), "k_sl_2c_d_r4"),
+    "2c-pronoun": (sw("Let $theorist.first swap the empty twin for the real case."), "k_sl_2c_d_r5"),
+    "2c-correction": (sw("Actually, refuse $executive.first's price and keep the case instead."), "k_sl_2c_d_r3"),
+    "2c-restraint": (sw("Hand $executive.first the data case, but do not stop yet."), None),
+    "2c-first-person": (sw("I go to the carts and let $theorist.first swap the empty twin."), "k_sl_2c_d_r5"),
+    "2c-near-miss-1": (sw("Refuse $executive.first's price and keep the case."), "k_sl_2c_d_r3"),
 }
 CORPUS = [
     {

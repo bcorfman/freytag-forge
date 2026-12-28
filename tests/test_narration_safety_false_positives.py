@@ -9,6 +9,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -41,30 +42,33 @@ def test_1a_drawer_pointer_does_not_guard_the_gap() -> None:
     _narrate(
         state,
         (
-            "Claire pulls open the drawer with her fingers. Her eyes are drawn to the thin gap beneath the drawer's "
-            "lower edge."
+            sw(
+                "$player.first pulls open the drawer with her fingers. Her eyes are drawn to the "
+                "thin gap beneath the drawer's "
+                "lower edge."
+            )
         ),
         "Pull open the drawer with my fingers.",
     )
-    error = _rejects(state, "Claire finds Josephine's memory card taped beneath the drawer.")
+    error = _rejects(state, sw("$player.first finds $friend.first's memory card taped beneath the drawer."))
     assert error.code == "narration_known_term_leak"
 
 
 def test_1a_card_remains_guarded_while_drawer_gap_wording_is_allowed() -> None:
-    _narrate(_scene_state("1A"), "Claire notices the thin gap beneath the drawer.")
+    _narrate(_scene_state("1A"), sw("$player.first notices the thin gap beneath the drawer."))
 
-    error = _rejects(_scene_state("1A"), "Claire picks up the card.")
+    error = _rejects(_scene_state("1A"), sw("$player.first picks up the card."))
     assert error.code == "narration_known_term_leak"
 
 
 def test_1c_alias_and_phase_boundaries_are_narrow() -> None:
     _narrate(
         _scene_state("1C"),
-        "Claire asks Daniel where they can enter the facility without being seen.",
-        "Ask Daniel where we can enter the facility without being seen.",
+        sw("$player.first asks $theorist.first where they can enter the facility without being seen."),
+        sw("Ask $theorist.first where we can enter the facility without being seen."),
     )
 
-    error = _rejects(_scene_state("1C"), "Daniel says the plan needs deeper access.")
+    error = _rejects(_scene_state("1C"), sw("$theorist.first says the plan needs deeper access."))
     assert error.code == "narration_known_term_leak"
 
     _narrate(_scene_state("1C"), "The next phase of the search starts at the shaft.")
@@ -73,11 +77,11 @@ def test_1c_alias_and_phase_boundaries_are_narrow() -> None:
 
 
 def test_1a_scene_entry_allows_the_door_glimpse() -> None:
-    _narrate(_scene_state("1A"), "Claire sees the back door standing ajar.")
+    _narrate(_scene_state("1A"), sw("$player.first sees the back door standing ajar."))
 
 
 def test_1a_forced_entry_wording_is_guarded_until_inspection() -> None:
-    text = "The back door has been forced, and Claire takes in the splintered lock."
+    text = sw("The back door has been forced, and $player.first takes in the splintered lock.")
     state = _scene_state("1A")
     assert _rejects(state, text).code == "disclosure_guard_leak"
     state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
@@ -85,7 +89,7 @@ def test_1a_forced_entry_wording_is_guarded_until_inspection() -> None:
 
 
 def test_servers_are_scoped_to_the_hideout_item() -> None:
-    _narrate(_scene_state("1C"), "Claire looks over the servers in the control room.")
+    _narrate(_scene_state("1C"), sw("$player.first looks over the servers in the control room."))
 
     state = _scene_state("2A")
     apply_scene_placements(PACKAGE, state.facts, "2A")
@@ -100,7 +104,7 @@ def test_servers_are_scoped_to_the_hideout_item() -> None:
     assert provider._resolve_name(provider._world(), "servers") == "hideout_servers"
     _narrate(
         state,
-        "Claire sorts through the servers in Daniel's hideout.",
+        sw("$player.first sorts through the servers in $theorist.first's hideout."),
         "Search the servers for the leaked files.",
     )
 

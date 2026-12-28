@@ -16,10 +16,11 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-IDLE_PROSE = "Claire waits."
+IDLE_PROSE = sw("$player.first waits.")
 IDLE = reply(IDLE_PROSE, attempt={"about": [], "relocates": []})
 CHOICE = "friend_calls_the_choice_3c"
 
@@ -100,7 +101,7 @@ def test_1a_tea_line_waits_until_the_player_is_back_in_the_kitchen() -> None:
     assert "steam has stopped rising" in result.published
 
 
-def test_3a_loop_word_line_fires_after_josephine_is_reached_before_the_count() -> None:
+def test_3a_loop_word_line_fires_after_friend_is_reached_before_the_count() -> None:
     state, engine = scene_engine(PACKAGE, "3A", true_facts=("friend_reached",), turn_index=2)
     engine._activate_pacing()
     seen = set(state.fired_event_ids)

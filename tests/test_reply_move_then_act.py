@@ -1,4 +1,4 @@
-"""A reply that moves Claire and then acts on something there is checked as the player would live it."""
+"""A reply that moves $player.first and then acts on something there is checked as the player would live it."""
 
 from __future__ import annotations
 
@@ -10,12 +10,20 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 REVIEW = json.dumps({"discovery_met": "yes", "answers_command": "yes", "changes_match": "yes", "conflicts": []})
-PROSE = "Claire walks toward the house and heads for the kitchen, where she expects to find the reading glasses."
-MOVE = {"op": "place", "thing": "Claire", "to": "kitchen", "by": "Claire"}
-TAKE = {"op": "place", "thing": "Josephine's reading glasses", "to": "Claire", "by": "Claire"}
+PROSE = sw(
+    "$player.first walks toward the house and heads for the kitchen, where she expects to find the reading glasses."
+)
+MOVE = {"op": "place", "thing": sw("$player.first"), "to": "kitchen", "by": sw("$player.first")}
+TAKE = {
+    "op": "place",
+    "thing": sw("$friend.first's reading glasses"),
+    "to": sw("$player.first"),
+    "by": sw("$player.first"),
+}
 
 
 def _play(changes: list[dict]):
@@ -41,7 +49,7 @@ def _play(changes: list[dict]):
             }
         )
 
-    result = run_draft_line(state, "Pick up Josephine's reading glasses.", model, earlier=[])
+    result = run_draft_line(state, sw("Pick up $friend.first's reading glasses."), model, earlier=[])
     return state, result
 
 

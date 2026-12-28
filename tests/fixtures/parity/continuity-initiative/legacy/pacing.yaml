@@ -12,7 +12,7 @@ events:
     equals: true
   realizations:
   - verbatim: true
-    text: "Claire makes herself stop and look properly. Josephine's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged."
+    text: "Dana makes herself stop and look properly. Laura's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged."
 - id: patrol_arrives_1a
   scene_id: 1A
   trailing: true
@@ -22,7 +22,7 @@ events:
     equals: true
   realizations:
   - verbatim: true
-    text: "A federal emergency patrol pulls up outside Josephine's house. Two officers get out. One walks to the front door. The other looks over the street."
+    text: "A federal emergency patrol pulls up outside Laura's house. Two officers get out. One walks to the front door. The other looks over the street."
 - id: patrol_enters_1a
   scene_id: 1A
   trailing: true
@@ -35,7 +35,7 @@ events:
     equals: true
   realizations:
   - verbatim: true
-    text: "The front door opens. An officer walks in and heads straight for Josephine's workstation."
+    text: "The front door opens. An officer walks in and heads straight for Laura's workstation."
 - id: officer_presses_1a
   scene_id: 1A
   at_turn: 7
@@ -66,7 +66,7 @@ events:
     equals: true
   realizations:
   - verbatim: true
-    text: "Delgado tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for Claire's fingers. Delgado never looks down. Only Claire sees it."
+    text: "Moreno tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for Dana's fingers. Moreno never looks down. Only Dana sees it."
 - id: patrol_leaves_1a
   scene_id: 1A
   trailing: true
@@ -102,7 +102,7 @@ events:
     verbatim: true
     text: "The patrol is coming back to the house."
   - verbatim: true
-    text: "A federal emergency patrol turns onto Josephine's street."
+    text: "A federal emergency patrol turns onto Laura's street."
 - id: pursuit_1b
   scene_id: 1B
   at_turn: 4
@@ -113,7 +113,7 @@ events:
   - when:
     - fact_id: player_marked_by_patrol
       equals: true
-    text: The pursuers already have a description of Claire. They are closing in through the park.
+    text: The pursuers already have a description of Dana. They are closing in through the park.
   - text: The pursuers are closing in through the park. The pursuit is not over.
 - id: transfer_window_1c
   scene_id: 1C
@@ -125,7 +125,7 @@ events:
   - verbatim: true
     text: >-
       The view down the observation shaft goes dark.
-      Daniel says, "That chance is gone. We can still try the service entrance.
+      Victor says, "That chance is gone. We can still try the service entrance.
       Follow me through it if you want to try. We will have to risk the sweep."
 - id: transfer_nudge_1c
   scene_id: 1C
@@ -141,7 +141,7 @@ events:
   realizations:
   - verbatim: true
     text: >-
-      A siren sounds somewhere below. The sweep is coming closer. Daniel grabs Claire's arm. "We are almost out of time," he says. "The service entrance is still open. Follow me through it, or we leave with nothing."
+      A siren sounds somewhere below. The sweep is coming closer. Victor grabs Dana's arm. "We are almost out of time," he says. "The service entrance is still open. Follow me through it, or we leave with nothing."
 - id: transfer_withdrawal_1c
   scene_id: 1C
   at_turn: 8
@@ -156,7 +156,7 @@ events:
   realizations:
   - verbatim: true
     text: >-
-      The sweep reaches the loading docks. Daniel pulls Claire away from the observation shaft. "We are leaving. Now," he says. They slip out the way they came, with no numbers and no route. Daniel says, "We will have to find another way in."
+      The sweep reaches the loading docks. Victor pulls Dana away from the observation shaft. "We are leaving. Now," he says. They slip out the way they came, with no numbers and no route. Victor says, "We will have to find another way in."
 - id: inspection_window_2a
   scene_id: 2A
   at_turn: 5
@@ -164,7 +164,7 @@ events:
   - fact_id: inspection_window_missed
     equals: true
   realizations:
-  - text: The shift supervisor's patience ends. He escorts Claire and Daniel in to watch the inspection.
+  - text: The shift supervisor's patience ends. He escorts Dana and Victor in to watch the inspection.
 - id: inspection_nudge_2a
   scene_id: 2A
   at_turn: 6
@@ -177,7 +177,7 @@ events:
   - fact_id: supervisor_escorting
     equals: true
   realizations:
-  - text: The shift supervisor stays close. He tells Claire to prove what is wrong with the cooling water.
+  - text: The shift supervisor stays close. He tells Dana to prove what is wrong with the cooling water.
 - id: inspection_recovery_2a
   scene_id: 2A
   at_turn: 7
@@ -202,13 +202,13 @@ events:
     - {fact_id: evidence_gap_processing_numbers, equals: true}
     verbatim: true
     text: >-
-      Water seeps under the outer doors. Claire could not copy the full set of prisoner numbers from the processing line.
+      Water seeps under the outer doors. Dana could not copy the full set of prisoner numbers from the processing line.
   - when:
     - {fact_id: evidence_gap_development_record, equals: true}
     verbatim: true
     text: >-
-      Water seeps under the outer doors. Claire left without a copy of the development record bearing Daniel's name.
-  - text: Water seeps under the outer doors. Preston's emergency deluge is becoming real.
+      Water seeps under the outer doors. Dana left without a copy of the development record bearing Victor's name.
+  - text: Water seeps under the outer doors. Martin's emergency deluge is becoming real.
 - id: evacuation_window_3c
   scene_id: 3C
   at_turn: 9
@@ -265,7 +265,7 @@ events:
   - fact_id: audit_reaches_stacks
     equals: true
   realizations:
-  - text: The shift supervisor is close to the archive stacks. Claire must keep her confrontation with Daniel to a whisper.
+  - text: The shift supervisor is close to the archive stacks. Dana must keep her confrontation with Victor to a whisper.
 - id: audit_recovery_2b
   scene_id: 2B
   at_turn: 8
@@ -288,7 +288,7 @@ events:
   - fact_id: purge_window_missed
     equals: true
   realizations:
-  - text: The purge alarm forces Claire and Daniel out. A maintenance ticket scrolls across the nearest wall panel and opens a way forward.
+  - text: The purge alarm forces Dana and Victor out. A maintenance ticket scrolls across the nearest wall panel and opens a way forward.
 - id: purge_nudge_2c
   scene_id: 2C
   at_turn: 6
@@ -303,7 +303,7 @@ events:
   - fact_id: purge_alarm_active
     equals: true
   realizations:
-  - text: The purge alarm is active. A maintenance channel is open. Claire must follow it without making a commitment here.
+  - text: The purge alarm is active. A maintenance channel is open. Dana must follow it without making a commitment here.
 - id: purge_recovery_2c
   scene_id: 2C
   at_turn: 6
@@ -333,7 +333,7 @@ events:
   - fact_id: facility_destruction_threat
     equals: true
   realizations:
-  - text: Preston has opened the emergency deluge in the outer access level. Water is spreading toward the command routes.
+  - text: Martin has opened the emergency deluge in the outer access level. Water is spreading toward the command routes.
 - id: home_search_narrows_1a
   scene_id: 1A
   at_turn: 11
@@ -365,7 +365,7 @@ events:
   - fact_id: relay_power_failing
     equals: true
   realizations:
-  - text: Preston's countermeasures make the relay lights flicker. The open connection will not hold much longer.
+  - text: Martin's countermeasures make the relay lights flicker. The open connection will not hold much longer.
 - id: routes_collapse_3c
   scene_id: 3C
   at_turn: 10
@@ -377,7 +377,7 @@ events:
     - {fact_id: evidence_gap_marked_site_list, equals: true}
     verbatim: true
     text: >-
-      Rising water is closing routes through the facility. Diana gave Claire the locations, but Claire left without a copy of her marked site list.
+      Rising water is closing routes through the facility. Helen gave Dana the locations, but Dana left without a copy of her marked site list.
   - text: Rising water is closing routes through the facility. The remaining routes are narrowing fast.
 scenes:
 - scene_id: 1A
@@ -492,9 +492,9 @@ ending:
   when:
     - {fact_id: evacuation_complete, equals: true}
   text: >-
-    Dawn finds Josephine alive and Claire reunited with her. The captives are out.
-    Daniel was last seen holding the relay, and no one knows what happened to him.
-    Preston is still out there. Their old lives are gone.
+    Dawn finds Laura alive and Dana reunited with her. The captives are out.
+    Victor was last seen holding the relay, and no one knows what happened to him.
+    Martin is still out there. Their old lives are gone.
   variants:
   - requires: [barrier_held]
     text: The lower levels stand, and every cart came through.
@@ -503,11 +503,11 @@ ending:
   - requires: [surge_forced_evacuation]
     text: The surge, not a plan, carried the captives out. No one yet knows how many.
   - requires: [archive_copies_distributed, executive_captured]
-    text: Copies are with independent networks. The prisoners hold Diana.
+    text: Copies are with independent networks. The prisoners hold Helen.
   - requires: [theorist_name_kept]
-    text: Daniel's confession stood beside the record.
+    text: Victor's confession stood beside the record.
   - requires: [theorist_name_erased]
-    text: Daniel's confession was the only proof.
+    text: Victor's confession was the only proof.
   - requires: [phase_two_conflict_plan_known]
     text: The recovered file labels the operation Phase One and shows Phase Two.
   marker: "The story ends here."

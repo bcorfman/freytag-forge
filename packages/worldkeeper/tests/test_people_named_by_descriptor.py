@@ -9,8 +9,8 @@ def _world():
                 {"id": "kitchen", "name": "kitchen", "kind": "area"},
                 {"id": "porch", "name": "porch", "kind": "area"},
                 {"id": "yard", "name": "yard", "kind": "area"},
-                {"id": "hero", "name": "Claire", "kind": "character"},
-                {"id": "officer", "name": "Officer Delgado", "kind": "character", "aliases": ["the officer"]},
+                {"id": "hero", "name": "Dana", "kind": "character"},
+                {"id": "officer", "name": "Officer Moreno", "kind": "character", "aliases": ["the officer"]},
                 {"id": "crew", "name": "the crew", "kind": "people"},
                 {"id": "door", "name": "the door", "kind": "thing"},
                 {"id": "key", "name": "key", "kind": "thing"},
@@ -50,7 +50,7 @@ def test_the_possessive_still_names_the_person():
     """The old possessive match keeps working next to the new forms."""
     world = _world()
     assert world.named_in("Take the officer's radio.", {"officer"}) == {"officer"}
-    assert world.named_in("Take Officer Delgado's radio.", {"officer"}) == {"officer"}
+    assert world.named_in("Take Officer Moreno's radio.", {"officer"}) == {"officer"}
 
 
 def test_a_thing_is_not_named_by_dropping_its_article_or_adding_a_plural_stem():
@@ -67,7 +67,7 @@ def test_a_longer_word_does_not_name_a_person():
 
 
 def test_people_elsewhere_lists_named_people_in_other_reachable_areas():
-    """Someone on the porch is 'elsewhere' for Claire in the kitchen; the crew in the yard only if the yard is reachable."""
+    """Someone on the porch is 'elsewhere' for Dana in the kitchen; the crew in the yard only if the yard is reachable."""
     world = _world()
     ids = {"officer", "crew", "hero", "door"}
     assert world.people_elsewhere("hero", ids, {"kitchen", "porch"}) == {"officer"}

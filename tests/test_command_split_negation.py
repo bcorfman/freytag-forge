@@ -12,6 +12,7 @@ from storygame.runtime.command_split import split_command
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -24,8 +25,8 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
             ["Open the drawer, but do not take anything yet."],
         ),
         (
-            "Search Daniel's hideout for leaked documents, but do not copy anything yet.",
-            ["Search Daniel's hideout for leaked documents, but do not copy anything yet."],
+            sw("Search $theorist.first's hideout for leaked documents, but do not copy anything yet."),
+            [sw("Search $theorist.first's hideout for leaked documents, but do not copy anything yet.")],
         ),
         (
             "Check the copied JANUS files, but do not send anything yet.",
@@ -77,8 +78,8 @@ def test_mixed_positive_and_negated_coordinated_verbs_do_not_promote_negation() 
             ["Open the drawer, but do not.", "Take anything yet."],
         ),
         (
-            "Search Daniel's hideout for leaked documents, but do not copy anything yet.",
-            ["Search Daniel's hideout for leaked documents, but do not.", "Copy anything yet."],
+            sw("Search $theorist.first's hideout for leaked documents, but do not copy anything yet."),
+            [sw("Search $theorist.first's hideout for leaked documents, but do not."), "Copy anything yet."],
         ),
         (
             "Check the copied JANUS files, but do not send anything yet.",

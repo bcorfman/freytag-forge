@@ -1,4 +1,4 @@
-"""Blind-17 fixes: the waiting man in 1B, the officer at the door in 1A, and Josephine's photograph by one name."""
+"""Blind-17 fixes: the waiting man in 1B, the officer at the door in 1A, and $friend.first's photograph by one name."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import authored_handoff, scene_engine
+from tests.story_words import sw
 
 STORY = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(STORY)
@@ -40,8 +41,8 @@ def test_the_waiting_man_answers_with_a_glance_at_the_bench_not_model_filler(com
     assert "bench" in handoff.delivery_text
 
 
-def test_asking_the_waiting_man_about_josephine_still_gets_the_full_answer() -> None:
-    handoff = _handoff("1B", "Ask the waiting man about Josephine.", 3)
+def test_asking_the_waiting_man_about_friend_still_gets_the_full_answer() -> None:
+    handoff = _handoff("1B", sw("Ask the waiting man about $friend.first."), 3)
     assert handoff is not None and handoff.candidate.id == "k_sl_1b_b_r2"
 
 
@@ -64,7 +65,7 @@ def test_answering_the_officer_before_he_is_in_the_house_gets_the_door_not_a_den
 
 def test_the_photograph_goes_by_one_name_everywhere() -> None:
     names = {item.name for item in PACKAGE.world.items if "photograph" in item.name.casefold()}
-    assert "Josephine's photograph" in names
+    assert sw("$friend.first's photograph") in names
     assert not any("unknown person" in name for name in names)
 
 

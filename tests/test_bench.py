@@ -108,7 +108,7 @@ def test_bench_put_uses_recovered_photograph_without_retaking(monkeypatch):
     assert not any(
         sw("picked up $friend.first's photograph from the park bench") in request["user"] for request in requests
     )
-    assert turn["item_facts_before"]["Josephine's photograph"]["place"] == sw("$player.first")
+    assert turn["item_facts_before"][sw("$friend.first's photograph")]["place"] == sw("$player.first")
     assert providers[0].prior_steps == ()
 
 
@@ -279,7 +279,7 @@ def test_overlay_changes_effective_package_hash_and_assembled_prompt(tmp_path) -
     assert overlay["_package_hash"] != example["_package_hash"]
     package = load_compiled_copy(compiled_root)
     assert all(
-        "CJD initials carved in drawer" not in detail
+        sw("$player.initials.upper initials carved in drawer") not in detail
         for scene in package.scenes
         for beat in scene.beats.values()
         for detail in beat.details

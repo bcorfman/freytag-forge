@@ -17,7 +17,7 @@ claims:
   k_sl_1a_b_r0:
     accept: []
     reject:
-      - search beneath the CJD drawer for Josephine's taped memory card
+      - search beneath the DQW drawer for Laura's taped memory card
 shared: {}
 """,
         encoding="utf-8",

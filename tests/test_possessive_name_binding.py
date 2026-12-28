@@ -5,16 +5,17 @@ from __future__ import annotations
 import pytest
 
 from storygame.runtime.draft_names import bind_name
+from tests.story_words import sw
 from tests.test_1a_five_run_fixes import _state
 
 
 @pytest.mark.parametrize(
     ("name", "entity_id"),
     [
-        ("Josephine's reading glasses", "friend_reading_glasses"),
-        ("Claire's truck", "player_truck"),
-        ("Josephine's phone", "friend_phone"),
-        ("Claire's phone", "player_phone"),
+        (sw("$friend.first's reading glasses"), "friend_reading_glasses"),
+        (sw("$player.first's truck"), "player_truck"),
+        (sw("$friend.first's phone"), "friend_phone"),
+        (sw("$player.first's phone"), "player_phone"),
     ],
 )
 def test_the_right_owner_still_binds(name: str, entity_id: str) -> None:
@@ -26,7 +27,7 @@ def test_the_right_owner_still_binds(name: str, entity_id: str) -> None:
     assert binding.entity_id == entity_id
 
 
-@pytest.mark.parametrize("name", ["Josephine's truck", "Frank's phone"])
+@pytest.mark.parametrize("name", [sw("$friend.first's truck"), sw("$neighbor.first's phone")])
 def test_the_wrong_owner_is_unavailable(name: str) -> None:
     state = _state(3, "kitchen")
 

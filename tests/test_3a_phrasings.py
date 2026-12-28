@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from tests.story_words import sw
 from tests.test_3a_the_word import _has, _say, _start
 
 ASK = "Ask the official for the gate authorization."
@@ -20,7 +21,7 @@ ASK = "Ask the official for the gate authorization."
         "Demand the authorization from the man behind the glass.",
     ],
 )
-def test_before_the_reunion_the_official_does_not_believe_a_stranger_and_points_at_josephine(command: str) -> None:
+def test_before_the_reunion_the_official_does_not_believe_a_stranger_and_points_at_friend(command: str) -> None:
     state = _start()
     text = _say(state, command)
     assert "Show me something they did not write for me" in text
@@ -55,7 +56,7 @@ def test_after_the_reunion_any_natural_approach_to_the_official_gets_the_paper(c
 def test_going_for_the_captives_first_plays_the_real_reunion(command: str) -> None:
     state = _start()
     text = _say(state, command)
-    assert "joins Josephine beside the captives" in text
+    assert sw("joins $friend.first beside the captives") in text
     assert _has(state, "friend_reached")
 
 
@@ -68,7 +69,7 @@ def test_going_for_the_captives_first_plays_the_real_reunion(command: str) -> No
         "Swipe the authorization at the detention block reader.",
     ],
 )
-def test_spending_the_paper_on_a_door_is_refused_by_josephine_not_improvised(command: str) -> None:
+def test_spending_the_paper_on_a_door_is_refused_by_friend_not_improvised(command: str) -> None:
     state = _start("friend_reached")
     _say(state, ASK)
     text = _say(state, command)
@@ -84,10 +85,10 @@ def test_spending_the_paper_on_a_door_is_refused_by_josephine_not_improvised(com
         "Broadcast the truth over my stolen radio.",
         "Send the word to the prisoners.",
         "Give the rise signal to the captives.",
-        "Tell Josephine to start the rise.",
+        sw("Tell $friend.first to start the rise."),
     ],
 )
-def test_giving_the_word_before_the_paper_is_answered_by_josephine(command: str) -> None:
+def test_giving_the_word_before_the_paper_is_answered_by_friend(command: str) -> None:
     state = _start("friend_reached")
     text = _say(state, command)
     assert "Not into a sealed building" in text
@@ -101,8 +102,8 @@ def test_giving_the_word_before_the_paper_is_answered_by_josephine(command: str)
         "Broadcast the truth over my stolen radio.",
         "Send the word to the prisoners.",
         "Give the rise signal to the captives.",
-        "Tell Josephine to start the rise.",
-        "Nod to Josephine.",
+        sw("Tell $friend.first to start the rise."),
+        sw("Nod to $friend.first."),
         "Start the uprising.",
     ],
 )
@@ -117,7 +118,7 @@ def test_giving_the_word_with_the_paper_in_hand_starts_the_uprising(command: str
 def test_the_spent_login_is_paid_off_in_3b_and_counted_in_3c_on_one_continuous_play() -> None:
     state = _start("friend_reached")
     _say(state, ASK)
-    free = _say(state, "Have Daniel open the treatment-wing door.")
+    free = _say(state, sw("Have $theorist.first open the treatment-wing door."))
     assert "swings wide" in free
     texts = [_say(state, "Give my word to the captives.")]
     assert state.current_scene_id == "3B"
@@ -149,14 +150,14 @@ def test_without_freeing_him_3b_and_3c_do_not_mention_a_spent_login() -> None:
 @pytest.mark.parametrize(
     "command",
     [
-        "Hand Josephine my surface-gate authorization.",
-        "Give Josephine the authorization.",
-        "Give the paper to Josephine.",
-        "Pass Josephine the one-use authorization.",
-        "Hand the authorization over to Josephine.",
+        sw("Hand $friend.first my surface-gate authorization."),
+        sw("Give $friend.first the authorization."),
+        sw("Give the paper to $friend.first."),
+        sw("Pass $friend.first the one-use authorization."),
+        sw("Hand the authorization over to $friend.first."),
     ],
 )
-def test_handing_the_paper_to_josephine_is_pushed_back_not_improvised(command: str) -> None:
+def test_handing_the_paper_to_friend_is_pushed_back_not_improvised(command: str) -> None:
     state = _start("friend_reached")
     _say(state, ASK)
     text = _say(state, command)
@@ -167,14 +168,14 @@ def test_handing_the_paper_to_josephine_is_pushed_back_not_improvised(command: s
 @pytest.mark.parametrize(
     "command",
     [
-        "Signal Josephine to start the evacuation.",
-        "Tell Josephine to start the uprising.",
-        "Give Josephine the go-ahead.",
-        "Cue Josephine to begin.",
-        "Motion to Josephine to move the captives.",
+        sw("Signal $friend.first to start the evacuation."),
+        sw("Tell $friend.first to start the uprising."),
+        sw("Give $friend.first the go-ahead."),
+        sw("Cue $friend.first to begin."),
+        sw("Motion to $friend.first to move the captives."),
     ],
 )
-def test_signalling_josephine_to_start_is_one_authored_turn_not_a_double_print(command: str) -> None:
+def test_signalling_friend_to_start_is_one_authored_turn_not_a_double_print(command: str) -> None:
     state = _start("friend_reached")
     _say(state, ASK)
     text = _say(state, command)

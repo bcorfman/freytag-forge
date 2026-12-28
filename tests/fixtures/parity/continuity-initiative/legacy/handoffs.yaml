@@ -4,13 +4,13 @@ deliveries:
   source_kind: message
   source_entity_id: friend
   must_convey:
-  - [Josephine's memory card, Josephine's files, Josephine's notes, Josephine's card, memory card, research files]
+  - [Laura's memory card, Laura's files, Laura's notes, Laura's card, memory card, research files]
   - [Continuity Initiative, federal emergency program, Continuity program, federal Continuity program, Continuity project, population-selection program]
   fallback_text: >-
-    Claire recovers Josephine's memory card from beneath the drawer and reads the files
+    Dana recovers Laura's memory card from beneath the drawer and reads the files
     on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to
     choose who remains.
-  cue_text: "Claire's initials, CJD, are carved into a drawer of Josephine's workstation."
+  cue_text: "Dana's initials, DQW, are carved into a drawer of Laura's workstation."
   costs:
   - {op: assert, fact_id: memory_card_recovered, value: true}
 - fact_id: park_pursuit_resolved
@@ -21,7 +21,7 @@ deliveries:
   - [escaped through the storm-drain system, storm-drain system, secured service gate, escaped through the storm drains, storm drains, service gate]
   - [park pursuit ended, tactical team lost their trail, pursuit ended, the pursuit was over, they lost the tactical team, the ambush was behind them]
   fallback_text: >-
-    Claire and Daniel escaped through the storm-drain system, and Daniel unlocked the secured service gate.
+    Dana and Victor escaped through the storm-drain system, and Victor unlocked the secured service gate.
     The park pursuit ended behind them when the tactical team lost their trail.
   cue_text: A tactical team is closing across the damaged park.
 - fact_id: transport_route_identified
@@ -33,28 +33,28 @@ deliveries:
   - [freight terminal, freight yard, old freight yard]
   fallback_text: >-
     The transport route leads toward the supposedly abandoned freight terminal and its evacuation tunnels.
-  cue_text: Josephine's trail points past this park, if Claire can work out where.
+  cue_text: Laura's trail points past this park, if Dana can work out where.
 - fact_id: theorist_identified
   scene_id: 1B
   source_kind: npc
   source_entity_id: theorist
   must_convey:
-  - [Daniel Voss, Daniel]
+  - [Victor Hale, Victor]
   - [identified himself, introduced himself, says his name is, said his name was]
   costs:
   - {op: retract, fact_id: trust_theorist, value: true}
   fallback_text: >-
-    The man identified himself as Daniel Voss, Josephine's contact.
-  cue_text: The man watching Claire waits near the service path.
+    The man identified himself as Victor Hale, Laura's contact.
+  cue_text: The man watching Dana waits near the service path.
 - fact_id: missing_may_be_alive
   scene_id: 1B
   source_kind: message
   source_entity_id: theorist
   must_convey:
-  - [Daniel claims, Daniel says, Daniel's warning, Daniel's claim, Daniel maintains, Daniel's account]
+  - [Victor claims, Victor says, Victor's warning, Victor's claim, Victor maintains, Victor's account]
   - [missing are still alive, missing people are alive, captives are alive, the disappeared are alive, people were taken alive, living survivors]
   fallback_text: >-
-    Daniel claims that the missing are still alive, though he refuses to explain how he knows. His warning gives Claire
+    Victor claims that the missing are still alive, though he refuses to explain how he knows. His warning gives Dana
     reason to believe the disappeared people are captives rather than casualties.
 - fact_id: facility_proof
   scene_id: 1C
@@ -67,19 +67,19 @@ deliveries:
     Fresh tire tracks, humming air vents, and heavy electrical service prove that the supposedly abandoned terminal hides
     an active facility. The signs point to an underground complex beneath the loading docks.
   cue_text: >-
-    Daniel says, "Check the loading docks for signs of activity."
+    Victor says, "Check the loading docks for signs of activity."
 - fact_id: captives_confirmed_alive
   scene_id: 1C
   source_kind: observation
   source_entity_id: player
   must_convey:
-  - [observation shaft, Claire sees, processing area, the observation shaft, saw the processing line, prisoner processing area]
+  - [observation shaft, Dana sees, processing area, the observation shaft, saw the processing line, prisoner processing area]
   - [sedated prisoners, captives are alive, prisoners alive, living prisoners, prisoners are alive, living captives]
   fallback_text: >-
-    From the observation shaft, Claire sees sedated prisoners moving through the processing area. The captives are alive,
-    even if the view is too brief to confirm whether Josephine is among them.
+    From the observation shaft, Dana sees sedated prisoners moving through the processing area. The captives are alive,
+    even if the view is too brief to confirm whether Laura is among them.
   cue_text: >-
-    Daniel says, "Study the people through the observation shaft."
+    Victor says, "Study the people through the observation shaft."
 - fact_id: processing_numbers_copied
   scene_id: 2A
   source_kind: observation
@@ -87,15 +87,15 @@ deliveries:
   must_convey:
   - [prisoner numbers, identification numbers]
   - [missing-person records, missing records]
-  fallback_text: Claire copies the prisoner numbers and matches them to missing-person records.
+  fallback_text: Dana copies the prisoner numbers and matches them to missing-person records.
 - fact_id: service_level_access_known
   scene_id: 2A
   source_kind: npc
   source_entity_id: theorist
   must_convey:
-  - [Daniel, Daniel's help]
+  - [Victor, Victor's help]
   - [transfer route, service entrance]
-  fallback_text: Daniel explains the transfer route and opens the service entrance.
+  fallback_text: Victor explains the transfer route and opens the service entrance.
 - fact_id: restricted_corridor_access
   scene_id: 2A
   source_kind: npc
@@ -106,7 +106,7 @@ deliveries:
   - [real ventilation fault, ventilation fault]
   - [restricted infrastructure corridors, restricted corridor access]
   fallback_text: >-
-    The shift supervisor walks Claire and Daniel to the cooling manifold.
+    The shift supervisor walks Dana and Victor to the cooling manifold.
     The real cooling-water pressure fault is present.
     The cooling-water pressure fault is real.
     A ventilation fault is present.
@@ -120,7 +120,7 @@ deliveries:
   - [supervisor, shift supervisor]
   - [clean access, restricted infrastructure corridors, access]
   fallback_text: >-
-    The shift supervisor is convinced that Claire's cooling diagnosis is genuine.
+    The shift supervisor is convinced that Dana's cooling diagnosis is genuine.
     He grants them clean access to the restricted infrastructure corridors.
 - fact_id: inspection_console_used
   scene_id: 2A
@@ -131,7 +131,7 @@ deliveries:
   - [report faults, cycle noncritical systems]
   - [cannot open detention cells, cannot change the main flood controls]
   fallback_text: >-
-    Claire uses the limited inspection console.
+    Dana uses the limited inspection console.
     It can report faults and cycle noncritical systems.
     It cannot open detention cells or change the main flood controls.
 - fact_id: executive_observing_infiltrators
@@ -139,8 +139,8 @@ deliveries:
   source_kind: inference
   must_convey:
   - [watch, watches, under watch, scrutiny]
-  - [camera, Daniel, marked, stays on him]
-  fallback_text: A camera keeps watching Daniel while the shift supervisor keeps the inspection team under scrutiny.
+  - [camera, Victor, marked, stays on him]
+  fallback_text: A camera keeps watching Victor while the shift supervisor keeps the inspection team under scrutiny.
 - fact_id: cover_suspected
   scene_id: 2A
   source_kind: npc
@@ -172,56 +172,56 @@ deliveries:
   source_kind: observation
   source_entity_id: player
   must_convey:
-  - [Claire's own file, Claire's file, RETAINED]
-  - [JANUS, JANUS build record, Daniel Voss]
-  - [predicted to lead investigators to Voss, left behind as bait]
+  - [Dana's own file, Dana's file, RETAINED]
+  - [JANUS, JANUS build record, Victor Hale]
+  - [predicted to lead investigators to Hale, left behind as bait]
   fallback_text: >-
-    Claire pulls her own file first.
-    It says she was retained to lead investigators to Voss.
-    It says she was predicted to lead investigators to Voss.
+    Dana pulls her own file first.
+    It says she was retained to lead investigators to Hale.
+    It says she was predicted to lead investigators to Hale.
     The file names JANUS.
-    The build record below names Daniel Voss.
+    The build record below names Victor Hale.
 - fact_id: theorist_janus_role_known
   scene_id: 2B
   source_kind: message
   source_entity_id: theorist
   must_convey:
-  - [Daniel admits, Daniel's confession, Daniel says]
+  - [Victor admits, Victor's confession, Victor says]
   - [helped write JANUS, helped build JANUS, helped develop the AI]
   fallback_text: >-
-    Daniel admits that he helped write JANUS.
+    Victor admits that he helped write JANUS.
     He says he tried to stop it after he learned its purpose.
 - fact_id: theorist_claimed_reform_motive
   scene_id: 2B
   source_kind: message
   source_entity_id: theorist
   must_convey:
-  - [Daniel says, Daniel's explanation, Daniel claims]
+  - [Victor says, Victor's explanation, Victor claims]
   - [tried to destroy the project, expose the program, stop JANUS]
   fallback_text: >-
-    Daniel says he tried to destroy JANUS after he learned its purpose.
+    Victor says he tried to destroy JANUS after he learned its purpose.
     He meant to expose the program and stop it from becoming a tool of political control.
 - fact_id: player_was_bait
   scene_id: 2B
   source_kind: observation
   source_entity_id: player
   must_convey:
-  - [Claire was bait, left Claire behind, retained]
-  - [lead investigators to Daniel, seek Daniel, lead investigators to Voss]
+  - [Dana was bait, left Dana behind, retained]
+  - [lead investigators to Victor, seek Victor, lead investigators to Hale]
   fallback_text: >-
-    Claire was bait.
-    Claire's file says she was left behind as bait.
-    Preston expected her to lead investigators to Daniel.
+    Dana was bait.
+    Dana's file says she was left behind as bait.
+    Martin expected her to lead investigators to Victor.
 - fact_id: theorist_name_kept
   scene_id: 2B
   source_kind: message
   source_entity_id: theorist
   must_convey:
-  - [keep Daniel's name, Daniel's name stays, name remains in the record]
+  - [keep Victor's name, Victor's name stays, name remains in the record]
   - [evidence intact, record stays intact, build record remains]
   fallback_text: >-
-    Daniel's name stays in the record.
-    Claire keeps Daniel's name in the JANUS build record.
+    Victor's name stays in the record.
+    Dana keeps Victor's name in the JANUS build record.
     Evidence intact.
     The development evidence remains intact.
 - fact_id: theorist_name_erased
@@ -229,11 +229,11 @@ deliveries:
   source_kind: message
   source_entity_id: theorist
   must_convey:
-  - [erase Daniel's name, Daniel's name erased, delete Daniel's name]
+  - [erase Victor's name, Victor's name erased, delete Victor's name]
   - [development record gap, name is gone from the record, record has a gap]
   fallback_text: >-
-    Daniel's name erased from the record.
-    Claire lets Daniel erase his name from the JANUS build record.
+    Victor's name erased from the record.
+    Dana lets Victor erase his name from the JANUS build record.
     The record has a gap.
     The development record now has a gap.
 - fact_id: friend_resistance_known
@@ -241,11 +241,11 @@ deliveries:
   source_kind: message
   source_entity_id: friend
   must_convey:
-  - [Josephine's resistance, resistance inside the facility, Josephine is active]
+  - [Laura's resistance, resistance inside the facility, Laura is active]
   - [coded maintenance messages, hidden resistance, sabotage]
   fallback_text: >-
-    Josephine's resistance is active inside the facility.
-    Josephine's maintenance reply confirms that her hidden resistance is active inside the facility.
+    Laura's resistance is active inside the facility.
+    Laura's maintenance reply confirms that her hidden resistance is active inside the facility.
     Her coded messages have been delaying the program and helping people survive.
 - fact_id: friend_reply_received
   scene_id: 2B
@@ -253,12 +253,12 @@ deliveries:
   source_entity_id: friend
   must_convey:
   - [medical terminal, maintenance line, terminal message]
-  - [Josie, Josephine]
-  - [answers once, replies once, answers Claire]
+  - [Lolly, Laura]
+  - [answers once, replies once, answers Dana]
   - [alive, working inside the facility, will send a route]
   fallback_text: >-
-    Claire replies to the maintenance line on the medical terminal.
-    Josephine answers once.
+    Dana replies to the maintenance line on the medical terminal.
+    Laura answers once.
     She is alive and working inside the facility.
     She will send a route.
 - fact_id: audit_window_missed
@@ -268,16 +268,16 @@ deliveries:
   must_convey:
   - [audit reaches the stacks, audit window closes, audit reaches them]
   - [archive, footsteps, aisles]
-  fallback_text: The audit reaches the stacks in the archive before Claire and Daniel finish.
+  fallback_text: The audit reaches the stacks in the archive before Dana and Victor finish.
 - fact_id: purge_clock_started
   scene_id: 2C
   source_kind: message
   source_entity_id: executive
   must_convey:
-  - [Preston's purge order, purge order, command order]
+  - [Martin's purge order, purge order, command order]
   - [purge begins within hours, purge deadline, hours remain before the purge]
   fallback_text: >-
-    Diana's tablet shows Preston's purge order.
+    Helen's tablet shows Martin's purge order.
     The purge begins within hours.
 - fact_id: purge_window_missed
   scene_id: 2C
@@ -286,7 +286,7 @@ deliveries:
   must_convey:
   - [purge alarm, purge window closes, purge forces them out]
   - [command corridor, corridor, guards]
-  fallback_text: The purge alarm forces Claire and Daniel out of the command corridor.
+  fallback_text: The purge alarm forces Dana and Victor out of the command corridor.
 - fact_id: evidence_ready_to_transmit
   scene_id: 2C
   source_kind: observation
@@ -295,18 +295,18 @@ deliveries:
   - [copied JANUS files, copied files, JANUS evidence]
   - [evidence in hand, ready to transmit, transmit the evidence]
   fallback_text: >-
-    Claire carries the copied JANUS files.
+    Dana carries the copied JANUS files.
     The evidence is ready to transmit.
 - fact_id: executive_office_required_for_broadcast
   scene_id: 2C
   source_kind: message
   source_entity_id: friend
   must_convey:
-  - [Josephine's route, maintenance route, route to Josephine]
-  - [Diana's secured office, Diana's office]
+  - [Laura's route, maintenance route, route to Laura]
+  - [Helen's secured office, Helen's office]
   - [manual broadcast controls, command controls]
   fallback_text: >-
-    Josephine's route leads to Diana's secured office.
+    Laura's route leads to Helen's secured office.
     The office contains the manual command controls.
 - fact_id: combined_broadcast_rescue_plan_known
   scene_id: 2C
@@ -315,9 +315,9 @@ deliveries:
   must_convey:
   - [broadcast the evidence, transmit the evidence]
   - [open the detention cells, rescue the captives]
-  - [Diana's office, Diana's secured office]
+  - [Helen's office, Helen's secured office]
   fallback_text: >-
-    Josephine says that Diana's office can broadcast the evidence.
+    Laura says that Helen's office can broadcast the evidence.
     It can also open the detention cells.
 - fact_id: committed_to_transmit
   scene_id: 2C
@@ -327,7 +327,7 @@ deliveries:
   - [heads to the uplink, goes to the uplink, starts sending]
   - [copied files, evidence]
   fallback_text: >-
-    Claire heads to the uplink and starts sending the copied files.
+    Dana heads to the uplink and starts sending the copied files.
 - fact_id: detention_sectors_sealed
   scene_id: 2C
   source_kind: observation
@@ -343,29 +343,29 @@ deliveries:
   must_convey:
   - [heads to the transfer carts, goes to the transfer carts, rescue]
   - [frees a cart of captives, frees captives, captives get out]
-  fallback_text: Claire heads to the transfer carts and frees a cart of captives.
+  fallback_text: Dana heads to the transfer carts and frees a cart of captives.
 - fact_id: evidence_not_transmitted
   scene_id: 2C
   source_kind: observation
   source_entity_id: player
   must_convey:
   - [evidence not transmitted, nothing has been sent, no evidence sent]
-  - [evidence in Claire's hands, copied files remain with Claire]
+  - [evidence in Dana's hands, copied files remain with Dana]
   fallback_text: >-
     Evidence not transmitted.
-    The evidence in Claire's hands remains with her.
-    Claire keeps the copied files with her.
+    The evidence in Dana's hands remains with her.
+    Dana keeps the copied files with her.
 - fact_id: friend_reached
   scene_id: 3A
   source_kind: observation
   source_entity_id: player
   must_convey:
-  - [Claire reaches Josephine, reunion with Josephine, Josephine is reached, Claire finds Josephine, they are reunited, Claire reaches her]
-  - [detention sector, holding blocks, Josephine's cell, prisoner block, detention holding block, the cell block]
+  - [Dana reaches Laura, reunion with Laura, Laura is reached, Dana finds Laura, they are reunited, Dana reaches her]
+  - [detention sector, holding blocks, Laura's cell, prisoner block, detention holding block, the cell block]
   fallback_text: >-
-    Claire reaches Josephine among the holding blocks in the detention sector. They embrace and share one unhurried moment before
-    Josephine turns back to the radio and the rescue.
-  cue_text: Josephine speaks into a stolen radio beside the captives.
+    Dana reaches Laura among the holding blocks in the detention sector. They embrace and share one unhurried moment before
+    Laura turns back to the radio and the rescue.
+  cue_text: Laura speaks into a stolen radio beside the captives.
 - fact_id: military_override_codes_available
   scene_id: 3A
   source_kind: npc
@@ -376,94 +376,94 @@ deliveries:
   - [authorization code, gate authorization, one-use authorization, override code]
   - [expires, deadline, new authority, time limit]
   fallback_text: >-
-    The senior official Preston framed gives Claire one-use authorization for the emergency surface gates. It will
-    expire when Preston activates his new authority, so it creates a narrow escape window rather than a solution.
+    The senior official Martin framed gives Dana one-use authorization for the emergency surface gates. It will
+    expire when Martin activates his new authority, so it creates a narrow escape window rather than a solution.
   cue_text: A prisoner with an official access seal watches the gate-status panel cycle toward expiry.
 - fact_id: detention_uprising_started
   scene_id: 3A
   source_kind: message
   source_entity_id: friend
   must_convey:
-  - [Josephine triggers, Josephine organizes prisoners, secret messages, Josephine sets it off, Josephine starts the disturbances, her secret messages, Claire gives the signal, Claire signals the prisoners, Josephine hands Claire the stolen radio, Claire radios the prisoners]
+  - [Laura triggers, Laura organizes prisoners, secret messages, Laura sets it off, Laura starts the disturbances, her secret messages, Dana gives the signal, Dana signals the prisoners, Laura hands Dana the stolen radio, Dana radios the prisoners]
   - [uprising begins, prisoners rise, detention uprising, the prisoners revolt, the uprising is underway, prisoners seize checkpoints]
   fallback_text: >-
-    Josephine hands Claire the stolen radio and Claire gives the signal. The uprising begins as prisoners rise,
+    Laura hands Dana the stolen radio and Dana gives the signal. The uprising begins as prisoners rise,
     disable cameras, and seize internal checkpoints.
-  cue_text: Josephine turns toward prisoners gathering at the checkpoints. Several cameras show no picture.
+  cue_text: Laura turns toward prisoners gathering at the checkpoints. Several cameras show no picture.
 - fact_id: relay_open
   scene_id: 3B
   source_kind: observation
   source_entity_id: theorist
   must_convey:
-  - [Daniel holds the relay open, Daniel's relay, external communications relay, Daniel kept the relay open, Daniel held the relay open, Daniel leaves the relay open]
+  - [Victor holds the relay open, Victor's relay, external communications relay, Victor kept the relay open, Victor held the relay open, Victor leaves the relay open]
   - [relay is open, relay open, broadcast connection, open communications relay, the connection stays open, relay remains open]
   fallback_text: >-
-    Daniel reaches the external communications relay and disconnects it from JANUS. Daniel holds the relay open so the
-    broadcast connection can carry Josephine's evidence.
+    Victor reaches the external communications relay and disconnects it from JANUS. Victor holds the relay open so the
+    broadcast connection can carry Laura's evidence.
   cue_text: The relay chamber lies beyond the broadcast controls. Its access panel shows fresh tool marks.
 - fact_id: human_security_control
   scene_id: 3B
   source_kind: observation
   source_entity_id: player
   must_convey:
-  - [Claire overloads JANUS, conflicting emergencies, human operators, JANUS is overloaded, too many emergencies, security emergencies conflict]
+  - [Dana overloads JANUS, conflicting emergencies, human operators, JANUS is overloaded, too many emergencies, security emergencies conflict]
   - [human operators take control, human security control, people control security, humans take over security, operators control the corridors, manual security takes over]
   fallback_text: >-
-    Claire overloads JANUS with conflicting emergencies until human operators take control. Human security control
+    Dana overloads JANUS with conflicting emergencies until human operators take control. Human security control
     replaces the system's predictions in the corridors.
-  cue_text: The cameras track Claire move by move. The inspection console can send false water-pressure alarms into empty service corridors.
+  cue_text: The cameras track Dana move by move. The inspection console can send false water-pressure alarms into empty service corridors.
 - fact_id: antagonist_abandoned_executive
   scene_id: 3B
   source_kind: message
   source_entity_id: executive
   must_convey:
-  - [Preston locks down Diana's office, Preston abandons Diana, Diana understands, Preston cuts Diana off, Diana learns he abandoned her, Preston seals her office]
-  - [was expendable, Diana is expendable, Preston left Diana, Diana was abandoned, Preston discarded Diana, he left her to die]
+  - [Martin locks down Helen's office, Martin abandons Helen, Helen understands, Martin cuts Helen off, Helen learns he abandoned her, Martin seals her office]
+  - [was expendable, Helen is expendable, Martin left Helen, Helen was abandoned, Martin discarded Helen, he left her to die]
   fallback_text: >-
-    Preston locks down Diana's office and abandons Diana while he transfers control of the national network. Diana
+    Martin locks down Helen's office and abandons Helen while he transfers control of the national network. Helen
     finally understands that she was expendable to him.
-  cue_text: The executive screen still carries a remote channel marked Preston. Security doors are sealing around the room.
+  cue_text: The executive screen still carries a remote channel marked Martin. Security doors are sealing around the room.
 - fact_id: detention_locations_secured
   scene_id: 3B
   source_kind: message
   source_entity_id: executive
   must_convey:
-  - [Diana offers, Diana's location data, Diana offers the locations, Diana gives, Diana's site list, the locations Diana offers]
+  - [Helen offers, Helen's location data, Helen offers the locations, Helen gives, Helen's site list, the locations Helen offers]
   - [detention locations, every detention site, locations of every detention site, detention-site locations, the prison sites, all detention facilities]
   fallback_text: >-
-    Diana offers the locations of every detention site in exchange for a chance to save herself. Her location data
-    gives Claire and Josephine the detention locations they need for the broadcast. Time runs out before Claire can copy Diana's marked site list.
+    Helen offers the locations of every detention site in exchange for a chance to save herself. Her location data
+    gives Dana and Laura the detention locations they need for the broadcast. Time runs out before Dana can copy Helen's marked site list.
   costs:
   - {op: assert, fact_id: evidence_gap_marked_site_list, value: true}
-  cue_text: A marked site list lies beside Diana's national network controls.
+  cue_text: A marked site list lies beside Helen's national network controls.
 - fact_id: theorist_confession_available
   scene_id: 3B
   source_kind: message
   source_entity_id: theorist
   must_convey:
-  - [Daniel's confession, Daniel admits, Daniel transmits, Daniel's admission, Daniel confesses, Daniel sends his confession]
-  - [helped create JANUS, role in creating JANUS, authenticate Josephine's evidence, helped build the AI, JANUS development role, his part in JANUS]
+  - [Victor's confession, Victor admits, Victor transmits, Victor's admission, Victor confesses, Victor sends his confession]
+  - [helped create JANUS, role in creating JANUS, authenticate Laura's evidence, helped build the AI, JANUS development role, his part in JANUS]
   fallback_text: >-
-    Daniel transmits a confession before security can lock down the relay chamber. He admits his role in creating JANUS,
-    and the statement helps authenticate Josephine's evidence.
-  cue_text: A voice channel marked Daniel is queued beside the broadcast controls.
+    Victor transmits a confession before security can lock down the relay chamber. He admits his role in creating JANUS,
+    and the statement helps authenticate Laura's evidence.
+  cue_text: A voice channel marked Victor is queued beside the broadcast controls.
 - fact_id: truth_no_longer_containable
   scene_id: 3C
   source_kind: broadcast
   must_convey:
   - [national broadcast, evidence package]
-  - [Preston speaks over Josephine, Preston's voice over Josephine]
-  fallback_text: The national broadcast stays live while Preston speaks over Josephine.
-  cue_text: The national broadcast is live. Preston speaks over Josephine while her evidence package waits to be sent.
+  - [Martin speaks over Laura, Martin's voice over Laura]
+  fallback_text: The national broadcast stays live while Martin speaks over Laura.
+  cue_text: The national broadcast is live. Martin speaks over Laura while her evidence package waits to be sent.
 - fact_id: executive_captured
   scene_id: 3C
   source_kind: observation
   source_entity_id: player
   must_convey:
-  - [Diana leaves the executive office, Diana is leaving the executive office]
+  - [Helen leaves the executive office, Helen is leaving the executive office]
   - [Portable data case, data case]
-  fallback_text: Diana leaves the executive office with the Portable data case.
-  cue_text: Diana is leaving the executive office with the Portable data case in her hands.
+  fallback_text: Helen leaves the executive office with the Portable data case.
+  cue_text: Helen is leaving the executive office with the Portable data case in her hands.
 - fact_id: evacuation_route_open
   scene_id: 3C
   source_kind: observation
@@ -479,7 +479,7 @@ deliveries:
   source_entity_id: player
   must_convey:
   - [reports from other detention sites, detention site reports]
-  - [broadcast chamber, Josephine's broadcast]
+  - [broadcast chamber, Laura's broadcast]
   fallback_text: Reports from other detention sites reach the broadcast chamber. Detention sites surrender or release prisoners as the national network breaks apart.
   cue_text: Reports from other detention sites reach the broadcast chamber.
 - fact_id: community_rescue_efforts_begun
@@ -490,13 +490,13 @@ deliveries:
   - [families of the missing, missing families]
   - [ask, for word]
   fallback_text: Families of the missing call the broadcast chamber for word. Families and communities organize independent rescue efforts. Many of the missing are still alive.
-  cue_text: Families of the missing call the broadcast chamber for word. Claire can answer the families with news of the captives.
+  cue_text: Families of the missing call the broadcast chamber for word. Dana can answer the families with news of the captives.
 - fact_id: phase_two_conflict_plan_known
   scene_id: 3C
   source_kind: observation
   source_entity_id: player
   must_convey:
   - [recovered document, recovered file]
-  - [Preston's signal, Preston's last remote channel]
-  fallback_text: A recovered document remains closed while Preston's signal runs through his last remote channel.
-  cue_text: A recovered document remains closed. Preston's signal still runs through his last remote channel.
+  - [Martin's signal, Martin's last remote channel]
+  fallback_text: A recovered document remains closed while Martin's signal runs through his last remote channel.
+  cue_text: A recovered document remains closed. Martin's signal still runs through his last remote channel.

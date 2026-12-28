@@ -1,172 +1,172 @@
 schema_version: '2.0'
 facts:
 - id: friend_abduction_suspicion
-  purpose: Claire has enough signs of forced entry and missing work materials to reasonably suspect Josephine might have been abducted.
+  purpose: Dana has enough signs of forced entry and missing work materials to reasonably suspect Laura might have been abducted.
 - id: facility_proof
-  purpose: Claire has confirmed that the supposedly abandoned terminal conceals an active underground detention facility.
+  purpose: Dana has confirmed that the supposedly abandoned terminal conceals an active underground detention facility.
 - id: false_identities_ready
-  purpose: Claire and Daniel have credible technical-inspector identities and a cooling-water/ventilation cover story for entering the facility.
+  purpose: Dana and Victor have credible technical-inspector identities and a cooling-water/ventilation cover story for entering the facility.
 - id: facility_perimeter_reached
-  purpose: Claire and Daniel have reached the facility perimeter and passed the initial identity checks.
+  purpose: Dana and Victor have reached the facility perimeter and passed the initial identity checks.
 - id: janus_evidence
-  purpose: Claire has secured archive material showing JANUS classified Americans for detention, leverage, and political control.
+  purpose: Dana has secured archive material showing JANUS classified Americans for detention, leverage, and political control.
 - id: purge_clock_started
-  purpose: Preston has ordered valuable captives transferred and the rest destroyed within hours after Josephine corrupts the records.
+  purpose: Martin has ordered valuable captives transferred and the rest destroyed within hours after Laura corrupts the records.
 - id: friend_reached
-  purpose: Claire has reached Josephine alive in the detention sector and joined her active prisoner resistance.
+  purpose: Dana has reached Laura alive in the detention sector and joined her active prisoner resistance.
 - id: relay_open
-  purpose: Daniel has manually disconnected the external communications relay from JANUS so the emergency broadcast can proceed.
+  purpose: Victor has manually disconnected the external communications relay from JANUS so the emergency broadcast can proceed.
 - id: broadcast_started
-  purpose: Claire and Josephine have begun transmitting evidence of the detention network through the opened emergency broadcast system.
+  purpose: Dana and Laura have begun transmitting evidence of the detention network through the opened emergency broadcast system.
 - id: continuity_initiative_known
-  purpose: Claire knows Josephine’s research into genetics led her to investigate suspicious
+  purpose: Dana knows Laura’s research into genetics led her to investigate suspicious
     secret contracts tied to the Continuity Initiative.
 - id: friend_warning_known
-  purpose: Claire has recovered Josephine’s warning not to trust emergency broadcasts.
+  purpose: Dana has recovered Laura’s warning not to trust emergency broadcasts.
 - id: kitchen_last_hour_read
-  purpose: Claire has read the kitchen as Josephine's last hour.
+  purpose: Dana has read the kitchen as Laura's last hour.
 - id: broadcast_loop_confirmed
-  purpose: Claire has timed the emergency broadcast and knows it repeats word for word.
+  purpose: Dana has timed the emergency broadcast and knows it repeats word for word.
 - id: neighbor_account_heard
-  purpose: Claire has heard what Frank Tillman saw before dawn.
+  purpose: Dana has heard what Ned Oakes saw before dawn.
 - id: friend_text_read
-  purpose: Claire has read Josephine's 4:07am text on her phone.
+  purpose: Dana has read Laura's 4:07am text on her phone.
 - id: player_calls_read
-  purpose: Claire has seen her own unanswered calls to Josephine on the phone.
+  purpose: Dana has seen her own unanswered calls to Laura on the phone.
 - id: drawer_opened
-  purpose: Claire has opened Josephine's workstation drawer.
+  purpose: Dana has opened Laura's workstation drawer.
 - id: officer_watched_text
-  purpose: Claire has read the text with the officer near.
+  purpose: Dana has read the text with the officer near.
 - id: memory_card_recovered
-  purpose: Claire has recovered Josephine’s memory card.
+  purpose: Dana has recovered Laura’s memory card.
 - id: drawer_gap_pointed_out
-  purpose: Claire has been pointed toward the thin gap beneath Josephine’s workstation drawer.
+  purpose: Dana has been pointed toward the thin gap beneath Laura’s workstation drawer.
 - id: drawer_gap_rechecked
-  purpose: Claire has looked the drawer over again after finding the gap.
+  purpose: Dana has looked the drawer over again after finding the gap.
 - id: bench_underside_pointed_out
-  purpose: Claire has been pointed toward the shadowed space beneath the park bench.
+  purpose: Dana has been pointed toward the shadowed space beneath the park bench.
 - id: park_left_behind_read
-  purpose: Claire has read the abandoned park as a moment cut short.
+  purpose: Dana has read the abandoned park as a moment cut short.
 - id: stranger_knows_script
-  purpose: Claire has seen the stranger mouth the emergency statement ahead of the loudspeaker.
+  purpose: Dana has seen the stranger mouth the emergency statement ahead of the loudspeaker.
 - id: emergency_water_label_read
-  purpose: Claire has read the emergency-water label on the picnic thermos.
+  purpose: Dana has read the emergency-water label on the picnic thermos.
 - id: dock_water_matched
-  purpose: Claire has matched the dock's water pallets to the lot number on the thermos from the park.
+  purpose: Dana has matched the dock's water pallets to the lot number on the thermos from the park.
 - id: theorist_watches_door
-  purpose: Claire has noticed Daniel watching the door and not the processing line.
+  purpose: Dana has noticed Victor watching the door and not the processing line.
 - id: line_broadcast_heard
-  purpose: Claire has heard the park's emergency statement played over the processing line.
+  purpose: Dana has heard the park's emergency statement played over the processing line.
 - id: official_interest_in_friend_known
-  purpose: Claire knows the welfare patrol was specifically interested in Josephine’s
+  purpose: Dana knows the welfare patrol was specifically interested in Laura’s
     research and findings.
 - id: house_marked_for_return
-  purpose: Josephine's house has been marked by the patrol for a likely return.
+  purpose: Laura's house has been marked by the patrol for a likely return.
 - id: bench_clues_recovered
-  purpose: Claire has recovered the three clues hidden under the park bench.
+  purpose: Dana has recovered the three clues hidden under the park bench.
 - id: transport_route_identified
-  purpose: Claire and Daniel have enough evidence to follow the removal operation’s
+  purpose: Dana and Victor have enough evidence to follow the removal operation’s
     physical transport route toward a specific industrial/freight destination.
 - id: theorist_face_known
-  purpose: Claire recognizes Daniel as the unidentified man in Josephine’s photograph.
+  purpose: Dana recognizes Victor as the unidentified man in Laura’s photograph.
 - id: theorist_identified
-  purpose: Claire knows the follower is Daniel Voss, Josephine’s contact.
+  purpose: Dana knows the follower is Victor Hale, Laura’s contact.
 - id: missing_may_be_alive
-  purpose: Claire has credible reason to believe at least some missing people are
+  purpose: Dana has credible reason to believe at least some missing people are
     alive.
 - id: theorist_retains_system_access
-  purpose: Claire has observed Daniel using retained Continuity-system access.
+  purpose: Dana has observed Victor using retained Continuity-system access.
 - id: service_level_access_known
-  purpose: Claire and Daniel know a credible service-level route into the regional
+  purpose: Dana and Victor know a credible service-level route into the regional
     facility.
 - id: captives_confirmed_alive
-  purpose: Claire has directly confirmed living captives inside the regional facility.
+  purpose: Dana has directly confirmed living captives inside the regional facility.
 - id: manifold_fault_found
-  purpose: Claire has found the cooling-water pressure fault at the manifold.
+  purpose: Dana has found the cooling-water pressure fault at the manifold.
 - id: badge_craft_noted
-  purpose: Claire has noticed how easily Daniel knows what the badge readers check.
+  purpose: Dana has noticed how easily Victor knows what the badge readers check.
 - id: badge_checks_read
-  purpose: Claire has read the three checks listed in the build record's access section.
+  purpose: Dana has read the three checks listed in the build record's access section.
 - id: held_transfers_seen
-  purpose: Claire has seen the prisoner transfers held under repeated sensor fault tickets.
+  purpose: Dana has seen the prisoner transfers held under repeated sensor fault tickets.
 - id: wrist_tags_read
-  purpose: Claire has read the wrist tags showing the captives were due out a week ago.
+  purpose: Dana has read the wrist tags showing the captives were due out a week ago.
 - id: radio_loop_known
-  purpose: Claire knows Josephine's code words ride inside the facility's repeating message.
+  purpose: Dana knows Laura's code words ride inside the facility's repeating message.
 - id: friend_private_proof
-  purpose: Josephine has answered Claire's private question about the kitchen calendar.
+  purpose: Laura has answered Dana's private question about the kitchen calendar.
 - id: checkpoint_opened
-  purpose: Claire has watched Daniel open the checkpoint reader on the first pass.
+  purpose: Dana has watched Victor open the checkpoint reader on the first pass.
 - id: lemon_cake_calendar_read
-  purpose: Claire has read the lemon cake note on the kitchen calendar.
+  purpose: Dana has read the lemon cake note on the kitchen calendar.
 - id: corridor_watch_lifted
-  purpose: The corridor camera has returned from watching Daniel to its normal sweep.
+  purpose: The corridor camera has returned from watching Victor to its normal sweep.
 - id: uplink_eye_seen
-  purpose: Claire has seen the uplink's monitor light over its one outbound channel.
+  purpose: Dana has seen the uplink's monitor light over its one outbound channel.
 - id: held_carts_known
-  purpose: Claire knows the transfer carts carry the held transfers.
+  purpose: Dana knows the transfer carts carry the held transfers.
 - id: ticket_header_matched
-  purpose: Claire has matched the maintenance line's ticket header to the held transfers.
+  purpose: Dana has matched the maintenance line's ticket header to the held transfers.
 - id: alarm_log_read
-  purpose: Claire has read the cooling alarm log on the supervisor's tablet.
+  purpose: Dana has read the cooling alarm log on the supervisor's tablet.
 - id: return_line_traced
-  purpose: Claire has traced the return line to the pumps and the heavy door.
+  purpose: Dana has traced the return line to the pumps and the heavy door.
 - id: camera_on_theorist_seen
-  purpose: Claire has seen the security camera turn and stay on Daniel.
+  purpose: Dana has seen the security camera turn and stay on Victor.
 - id: national_detention_network_known
-  purpose: Claire knows the Los Angeles site is part of a national detention network.
+  purpose: Dana knows the Los Angeles site is part of a national detention network.
 - id: architects_strategy_known
-  purpose: Claire knows Preston and Diana intend to leverage the manufactured catastrophe for political reconstruction/control.
+  purpose: Dana knows Martin and Helen intend to leverage the manufactured catastrophe for political reconstruction/control.
 - id: processing_numbers_copied
-  purpose: Claire copied the visible prisoner numbers from the processing line.
+  purpose: Dana copied the visible prisoner numbers from the processing line.
 - id: processing_numbers_used_in_confrontation
-  purpose: Claire used the copied prisoner numbers in the supervisor confrontation.
+  purpose: Dana used the copied prisoner numbers in the supervisor confrontation.
 - id: service_route_used_in_confrontation
-  purpose: Claire used the known service approach in the supervisor confrontation.
+  purpose: Dana used the known service approach in the supervisor confrontation.
 - id: transfer_window_missed
-  purpose: The transfer window closed before Claire resolved the incident.
+  purpose: The transfer window closed before Dana resolved the incident.
 - id: theorist_urges_retreat
-  purpose: Daniel urged Claire to take the service entrance before the sweep closed in.
+  purpose: Victor urged Dana to take the service entrance before the sweep closed in.
 - id: friend_possible_sighting
-  purpose: Claire has an obscured, unconfirmed possible sighting of Josephine inside
+  purpose: Dana has an obscured, unconfirmed possible sighting of Laura inside
     the facility.
 - id: theorist_prepared_before_event
-  purpose: Claire knows Daniel prepared for the disappearance before it occurred.
+  purpose: Dana knows Victor prepared for the disappearance before it occurred.
 - id: restricted_corridor_access
-  purpose: Claire and Daniel have access to restricted infrastructure corridors and the limited diagnostic console assigned to the inspection cover.
+  purpose: Dana and Victor have access to restricted infrastructure corridors and the limited diagnostic console assigned to the inspection cover.
 - id: player_file_read
-  purpose: Claire has pulled and read her own file in the archive.
+  purpose: Dana has pulled and read her own file in the archive.
 - id: executive_observing_infiltrators
-  purpose: Diana has quietly ordered the infiltrators observed; this fact is not
-    automatically known to Claire.
+  purpose: Helen has quietly ordered the infiltrators observed; this fact is not
+    automatically known to Dana.
 - id: player_deliberately_left_behind
-  purpose: JANUS records show Claire was deliberately left behind.
+  purpose: JANUS records show Dana was deliberately left behind.
 - id: player_was_bait
-  purpose: Claire knows Preston left Josephine’s evidence accessible so she would expose Daniel’s hidden network.
+  purpose: Dana knows Martin left Laura’s evidence accessible so she would expose Victor’s hidden network.
 - id: theorist_janus_role_known
-  purpose: Claire knows Daniel wrote JANUS AI software to identify threats.
+  purpose: Dana knows Victor wrote JANUS AI software to identify threats.
 - id: theorist_claimed_reform_motive
-  purpose: Daniel has claimed he broke with Preston after learning JANUS would be
+  purpose: Victor has claimed he broke with Martin after learning JANUS would be
     used for mass detention/control.
 - id: friend_resistance_known
-  purpose: Claire knows Josephine is actively sabotaging the facility from inside.
+  purpose: Dana knows Laura is actively sabotaging the facility from inside.
 - id: executive_offer_active
-  purpose: Diana has offered Daniel safety/Josephine’s release in exchange for helping
-    her displace Preston.
+  purpose: Helen has offered Victor safety/Laura’s release in exchange for helping
+    her displace Martin.
 - id: executive_offer_heard
-  purpose: Claire has answered Diana's offer and learned the purge order and Daniel's answer.
+  purpose: Dana has answered Helen's offer and learned the purge order and Victor's answer.
 - id: antagonist_split_known
-  purpose: Claire has legitimate evidence that Diana and Preston are in conflict.
+  purpose: Dana has legitimate evidence that Helen and Martin are in conflict.
 - id: combined_broadcast_rescue_plan_known
-  purpose: Claire and Daniel know Josephine’s plan to enter her detention sector through local maintenance access,
-    then combine evidence transmission with opening sealed detention sectors via Diana’s office.
+  purpose: Dana and Victor know Laura’s plan to enter her detention sector through local maintenance access,
+    then combine evidence transmission with opening sealed detention sectors via Helen’s office.
 - id: uprising_prepared
-  purpose: Claire knows Josephine has organized an active prisoner resistance network.
+  purpose: Dana knows Laura has organized an active prisoner resistance network.
 - id: conditioned_release_plan_known
-  purpose: Claire knows selected captives were being conditioned to support Preston’s
+  purpose: Dana knows selected captives were being conditioned to support Martin’s
     public explanation.
 - id: behavioral_experiments_known
-  purpose: Claire knows the facility conducted the authored neurological/behavioral
+  purpose: Dana knows the facility conducted the authored neurological/behavioral
     experiments.
 - id: military_override_codes_available
   purpose: The resistance has secured the authorization codes that can release the emergency surface gates once.
@@ -174,19 +174,19 @@ facts:
   purpose: JANUS can no longer reliably predict the group’s route and human operators
     have taken direct control.
 - id: executive_office_reached
-  purpose: Claire and Josephine have reached Diana’s office.
+  purpose: Dana and Laura have reached Helen’s office.
 - id: detention_locations_offer_known
-  purpose: Diana has offered detention-site location information as leverage.
+  purpose: Helen has offered detention-site location information as leverage.
 - id: antagonist_abandoned_executive
-  purpose: Preston has stripped Diana of local control and treated her as expendable.
+  purpose: Martin has stripped Helen of local control and treated her as expendable.
 - id: theorist_confession_available
-  purpose: Daniel’s confession authenticating his JANUS role is available for the
+  purpose: Victor’s confession authenticating his JANUS role is available for the
     broadcast.
 - id: truth_no_longer_containable
-  purpose: Enough independently verifiable evidence is public that Preston cannot
+  purpose: Enough independently verifiable evidence is public that Martin cannot
     contain the conspiracy by controlling one channel.
 - id: portable_archive_secured
-  purpose: The portable archive has been recovered from Diana’s sole control.
+  purpose: The portable archive has been recovered from Helen’s sole control.
 - id: archive_contains_prisoner_locations
   purpose: The recovered archive is known to contain prisoner locations as well as
     conspirator identities.
@@ -197,15 +197,15 @@ facts:
 - id: evacuation_complete
   purpose: The last captive has passed through the surface gates.
 - id: barrier_held
-  purpose: Claire held the watertight barrier until the last captive passed.
+  purpose: Dana held the watertight barrier until the last captive passed.
 - id: captives_out_costly
-  purpose: The captives passed through after Claire gave up the lower levels.
+  purpose: The captives passed through after Dana gave up the lower levels.
 - id: lower_levels_lost
   purpose: The lower levels were lost so the captives could pass.
 - id: surge_forced_evacuation
-  purpose: The surge carried the captives out without Claire directing the barrier.
+  purpose: The surge carried the captives out without Dana directing the barrier.
 - id: evacuation_window_missed
-  purpose: The final evacuation window closed before Claire resolved the incident.
+  purpose: The final evacuation window closed before Dana resolved the incident.
 - id: evacuation_surge_building
   purpose: The surge is building around the barrier and drainage pumps.
 - id: captives_reaching_surface
@@ -222,70 +222,70 @@ facts:
   purpose: The recovered JANUS material states Phase Two was designed to provoke conflict
     among those who remained.
 - id: antagonist_at_large
-  purpose: Preston remains at large after the Los Angeles exposure.
+  purpose: Martin remains at large after the Los Angeles exposure.
 - id: friend_lead_actionable
-  purpose: Claire has a concrete, credible lead from Josephine’s research that
+  purpose: Dana has a concrete, credible lead from Laura’s research that
     can be followed away from the house.
 - id: patrol_return_pressure
   purpose: Observable signs indicate the federal patrol is likely to return or intensify
-    scrutiny at Josephine's house.
+    scrutiny at Laura's house.
 - id: departure_held
-  purpose: Claire tried to drive to the park before the street was clear and held back.
+  purpose: Dana tried to drive to the park before the street was clear and held back.
 - id: patrol_on_scene
-  purpose: A federal emergency patrol has arrived at Josephine's house.
+  purpose: A federal emergency patrol has arrived at Laura's house.
 - id: patrol_in_house
-  purpose: A patrol officer is inside Josephine's house.
+  purpose: A patrol officer is inside Laura's house.
 - id: patrol_departed
-  purpose: The federal emergency patrol has left Josephine's house.
+  purpose: The federal emergency patrol has left Laura's house.
 - id: card_challenged
-  purpose: A patrol officer saw Claire take Josephine's memory card and challenged her.
+  purpose: A patrol officer saw Dana take Laura's memory card and challenged her.
 - id: officer_demanded_card
-  purpose: The officer has demanded the card from Claire.
+  purpose: The officer has demanded the card from Dana.
 - id: player_marked_by_patrol
-  purpose: The patrol has Claire marked as someone to watch.
+  purpose: The patrol has Dana marked as someone to watch.
 - id: pursuit_closing_in
-  purpose: The pursuit team is visibly closing in on Claire and Daniel in the park.
+  purpose: The pursuit team is visibly closing in on Dana and Victor in the park.
 - id: identity_scrutiny_visible
-  purpose: Facility staff are visibly scrutinizing Claire’s inspector identity.
+  purpose: Facility staff are visibly scrutinizing Dana’s inspector identity.
 - id: facility_collapse_escalating
-  purpose: Preston's emergency deluge is visibly spreading through the outer access level toward the escape route.
+  purpose: Martin's emergency deluge is visibly spreading through the outer access level toward the escape route.
 - id: evidence_gap_processing_numbers
-  purpose: Claire missed copying the full set of prisoner numbers from the processing line when time ran out.
+  purpose: Dana missed copying the full set of prisoner numbers from the processing line when time ran out.
 - id: evidence_gap_development_record
-  purpose: Claire missed copying the development record bearing Daniel's name when time ran out.
+  purpose: Dana missed copying the development record bearing Victor's name when time ran out.
 - id: evidence_gap_marked_site_list
-  purpose: Claire missed copying Diana's marked site list when time ran out.
+  purpose: Dana missed copying Helen's marked site list when time ran out.
 - id: facility_infiltration_needed
-  purpose: Claire and Daniel understand that direct rescue or observation is insufficient
+  purpose: Dana and Victor understand that direct rescue or observation is insufficient
     and that controlled deeper access to the facility is necessary.
 - id: cover_suspected
-  purpose: The doubtful inspection has put Claire and Daniel under closer watch for the archive audit.
+  purpose: The doubtful inspection has put Dana and Victor under closer watch for the archive audit.
 - id: supervisor_convinced
-  purpose: The shift supervisor accepts Claire's diagnosis of the real cooling fault.
+  purpose: The shift supervisor accepts Dana's diagnosis of the real cooling fault.
 - id: inspection_console_used
-  purpose: Claire has used the limited inspection console during the real fault diagnosis.
+  purpose: Dana has used the limited inspection console during the real fault diagnosis.
 - id: theorist_name_kept
-  purpose: Claire kept Daniel's name in the JANUS build record.
+  purpose: Dana kept Victor's name in the JANUS build record.
 - id: theorist_name_erased
-  purpose: Claire allowed Daniel's name to be erased from the JANUS build record.
+  purpose: Dana allowed Victor's name to be erased from the JANUS build record.
 - id: friend_reply_received
-  purpose: Josephine answered Claire once through the medical terminal.
+  purpose: Laura answered Dana once through the medical terminal.
 - id: committed_to_transmit
-  purpose: Claire physically committed to sending the JANUS evidence through the uplink.
+  purpose: Dana physically committed to sending the JANUS evidence through the uplink.
 - id: committed_to_rescue
-  purpose: Claire physically committed to freeing captives from the transfer carts.
+  purpose: Dana physically committed to freeing captives from the transfer carts.
 - id: detention_sectors_sealed
-  purpose: The detention sectors sealed when Claire began transmitting the evidence.
+  purpose: The detention sectors sealed when Dana began transmitting the evidence.
 - id: evidence_not_transmitted
-  purpose: Claire rescued captives before sending the copied evidence.
+  purpose: Dana rescued captives before sending the copied evidence.
 - id: inspection_window_missed
-  purpose: The supervisor's inspection window closed before Claire resolved the incident.
+  purpose: The supervisor's inspection window closed before Dana resolved the incident.
 - id: audit_window_missed
-  purpose: The archive audit reached the stacks before Claire resolved the incident.
+  purpose: The archive audit reached the stacks before Dana resolved the incident.
 - id: purge_window_missed
-  purpose: The purge alarm forced the group out before Claire made a commitment.
+  purpose: The purge alarm forced the group out before Dana made a commitment.
 - id: supervisor_escorting
-  purpose: The shift supervisor is escorting Claire and Daniel into the inspection under watch.
+  purpose: The shift supervisor is escorting Dana and Victor into the inspection under watch.
 - id: inspection_recovery_ready
   purpose: The escorted inspection has lasted long enough for the missed-window recovery to carry them into the corridors.
 - id: audit_recovery_ready
@@ -295,75 +295,75 @@ facts:
 - id: evacuation_recovery_ready
   purpose: The missed evacuation window has lasted long enough for the neutral route recovery to carry the captives out.
 - id: audit_reaches_stacks
-  purpose: The live audit has reached Claire and Daniel in the archive stacks.
+  purpose: The live audit has reached Dana and Victor in the archive stacks.
 - id: purge_alarm_active
-  purpose: The purge alarm is active while Josephine's neutral route remains open.
+  purpose: The purge alarm is active while Laura's neutral route remains open.
 - id: detention_uprising_started
-  purpose: Josephine’s resistance has openly begun coordinated action and the protagonists
+  purpose: Laura’s resistance has openly begun coordinated action and the protagonists
     are committed to moving toward the command/broadcast levels.
 - id: park_pursuit_resolved
-  purpose: Claire and Daniel have survived or otherwise resolved the park pursuit
+  purpose: Dana and Victor have survived or otherwise resolved the park pursuit
     and can depart together.
 - id: transport_route_departure_ready
-  purpose: Claire and Daniel have the transport lead, have resolved the park pursuit, have identified Daniel's connection to it,
+  purpose: Dana and Victor have the transport lead, have resolved the park pursuit, have identified Victor's connection to it,
     and can proceed to the industrial destination.
 - id: archive_crisis_understood
-  purpose: Claire has secured JANUS evidence, learned the bait/Daniel revelations,
-    and recognized Josephine’s active resistance, completing the archive crisis.
+  purpose: Dana has secured JANUS evidence, learned the bait/Victor revelations,
+    and recognized Laura’s active resistance, completing the archive crisis.
 - id: override_codes_deadline_known
-  purpose: Claire and Josephine understand that the senior official’s authorization to release the emergency surface gates
-    will expire when Preston activates his new authority, whether or not the codes are secured.
+  purpose: Dana and Laura understand that the senior official’s authorization to release the emergency surface gates
+    will expire when Martin activates his new authority, whether or not the codes are secured.
 - id: command_levels_assault_underway
-  purpose: Josephine’s uprising is active and the protagonists are moving from the detention
+  purpose: Laura’s uprising is active and the protagonists are moving from the detention
     levels toward the command/broadcast levels.
 - id: detention_locations_secured
   purpose: The protagonists have secured exact detention-site location information
-    for the national broadcast without treating Diana’s claims as trusted merely
+    for the national broadcast without treating Helen’s claims as trusted merely
     because she offered them.
 - id: executive_captured
-  purpose: Diana has been captured and no longer controls the portable archive or
+  purpose: Helen has been captured and no longer controls the portable archive or
     the local operation.
 - id: friend_publishing_archive
-  purpose: Josephine has begun distributing/publishing the Continuity Initiative archive
+  purpose: Laura has begun distributing/publishing the Continuity Initiative archive
     after the exposure.
 - id: player_joined_rescue_efforts
-  purpose: Claire has committed to helping locate and open remaining detention facilities.
+  purpose: Dana has committed to helping locate and open remaining detention facilities.
 - id: janus_known
-  purpose: Claire has identified JANUS as the selection system before its records expose Daniel's role.
+  purpose: Dana has identified JANUS as the selection system before its records expose Victor's role.
 - id: trust_theorist
-  purpose: Claire's trust in Daniel is a durable relationship state across his warning, betrayal, and confession.
+  purpose: Dana's trust in Victor is a durable relationship state across his warning, betrayal, and confession.
 - id: antagonist_framed_officials_known
-  purpose: Claire knows Preston framed imprisoned officials for the catastrophe before the override deadline.
+  purpose: Dana knows Martin framed imprisoned officials for the catastrophe before the override deadline.
 - id: evidence_ready_to_transmit
   purpose: The protagonists have enough authenticated evidence to attempt the combined exposure-and-rescue mission.
 - id: facility_destruction_threat
-  purpose: Preston has turned Claire's false water emergency into a real deluge, making escape urgent.
+  purpose: Martin has turned Dana's false water emergency into a real deluge, making escape urgent.
 - id: friend_selected_for_resistance_influence
-  purpose: Claire knows JANUS selected Josephine for her predicted ability to unite resistance.
+  purpose: Dana knows JANUS selected Laura for her predicted ability to unite resistance.
 - id: national_facility_locations_broadcast
   purpose: National detention-site locations have been broadcast to enable distributed rescue responses.
 - id: prisoner_records_corrupted
-  purpose: Josephine's resistance has corrupted prisoner records, triggering Preston's purge order.
+  purpose: Laura's resistance has corrupted prisoner records, triggering Martin's purge order.
 - id: executive_experiment_approval_confronted
-  purpose: Diana's personal approval of the experiments has been confronted before her capture.
+  purpose: Helen's personal approval of the experiments has been confronted before her capture.
 - id: executive_office_required_for_broadcast
-  purpose: Diana's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
+  purpose: Helen's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
 - id: home_search_window_narrowing
-  purpose: The returning patrol is widening its search around Josephine's house, making a careful exit urgent.
+  purpose: The returning patrol is widening its search around Laura's house, making a careful exit urgent.
 - id: park_lockdown_spreading
-  purpose: Emergency teams are closing the park's paths and service exits around Claire and Daniel.
+  purpose: Emergency teams are closing the park's paths and service exits around Dana and Victor.
 - id: terminal_sweep_closing
   purpose: The terminal sweep is reaching the upper level.
 - id: inspector_cover_under_review
-  purpose: The facility is checking Claire and Daniel's inspection cover closely enough that a second mistake will expose them.
+  purpose: The facility is checking Dana and Victor's inspection cover closely enough that a second mistake will expose them.
 - id: archive_security_sweep
-  purpose: Archive security is auditing access and narrowing the time Claire and Daniel can remain among the records.
+  purpose: Archive security is auditing access and narrowing the time Dana and Victor can remain among the records.
 - id: purge_transfers_underway
   purpose: The purge has moved from an announced threat to visible prisoner transfers and killing preparations.
 - id: detention_lockdown_spreading
   purpose: Armed teams are sealing detention blocks and cutting the uprising's routes before it can reach the command levels.
 - id: relay_power_failing
-  purpose: The relay's power path is failing under Preston's countermeasures, shortening the time available to begin the broadcast.
+  purpose: The relay's power path is failing under Martin's countermeasures, shortening the time available to begin the broadcast.
 - id: escape_routes_collapsing
   purpose: Rising water and sealed bulkheads are closing maintenance routes through the facility.
 - id: scene_1a_entry_known
@@ -386,11 +386,11 @@ facts:
   purpose: The safe opening frame for scene 3C has been established.
 scene_frames:
 - scene_id: 1A
-  situation: "Josephine's home is otherwise untouched, but the back door has been forced. The deadbolt is still thrown. Josephine is missing, and her tablet and work bag are gone. Claire knows Josephine would not leave her kitchen like this. A drawer on Josephine's workstation has Claire's initials, CJD, newly carved into it. Claire did not carve them."
-  pressure: Find evidence of Josephine's disappearance
+  situation: "Laura's home is otherwise untouched, but the back door has been forced. The deadbolt is still thrown. Laura is missing, and her tablet and work bag are gone. Dana knows Laura would not leave her kitchen like this. A drawer on Laura's workstation has Dana's initials, DQW, newly carved into it. Dana did not carve them."
+  pressure: Find evidence of Laura's disappearance
 - scene_id: 1B
   situation: A damaged public park with an ordinary bench near the service path. Checkpoints and emergency patrols make a simple search feel exposed.
-  pressure: Follow Josephine's lead and survive the park
+  pressure: Follow Laura's lead and survive the park
 - scene_id: 1C
   situation: >-
     The freight terminal has loading docks above a service level.
@@ -401,22 +401,22 @@ scene_frames:
   situation: The facility gate at night. A shift supervisor has come out to meet two unscheduled inspectors. The facility's strained cooling-water and ventilation systems are the only pretext for the visit, and the fault is real.
   pressure: Prove the cooling system is failing to get inside
 - scene_id: 2B
-  situation: The facility's restricted records archive, with rows of terminals and a medical terminal tied to the detention levels. An audit sweep is working down the aisles toward Claire and Daniel.
+  situation: The facility's restricted records archive, with rows of terminals and a medical terminal tied to the detention levels. An audit sweep is working down the aisles toward Dana and Victor.
   pressure: Find the truth in the archive before the audit reaches them
 - scene_id: 2C
-  situation: "A command corridor on the command levels, closed at both ends by guards. Transfer orders for the captives are moving, and a maintenance network runs through the walls. Security activity is rising faster than Claire can explain."
+  situation: "A command corridor on the command levels, closed at both ends by guards. Transfer orders for the captives are moving, and a maintenance network runs through the walls. Security activity is rising faster than Dana can explain."
   pressure: Decide what to do before the purge begins
 - scene_id: 3A
-  situation: "The detention sector: rows of holding blocks, scattered stolen radios, and captives who are alert rather than passive. Security is tightening around the lower levels. Josephine is beside the captives."
+  situation: "The detention sector: rows of holding blocks, scattered stolen radios, and captives who are alert rather than passive. Security is tightening around the lower levels. Laura is beside the captives."
   pressure: Join the uprising
 - scene_id: 3B
-  situation: "JANUS is tracking Claire's moves."
+  situation: "JANUS is tracking Dana's moves."
   pressure: Reach the broadcast controls
 - scene_id: 3C
   pressure: Expose the network and escape
 knowledge:
 - id: k_sl_1a_a_r1
-  statement: 'Claire traces the forced entry, overturned chair, missing tablet and work bag, and Josephine’s undamaged phone to a removal too deliberate to be looting. The splinters point outward, so it looks staged.'
+  statement: 'Dana traces the forced entry, overturned chair, missing tablet and work bag, and Laura’s undamaged phone to a removal too deliberate to be looting. The splinters point outward, so it looks staged.'
   reach_entity_ids: [back_door]
   earn_when: searches the kitchen or back door for signs of what happened
   action_evidence:
@@ -449,9 +449,9 @@ knowledge:
   - [chair]
   - [door, forced entry]
   - [outward, from inside]
-  delivery_text: "Claire makes herself breathe and look. Josephine's phone is still here - damaged a bit but still working. Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged."
+  delivery_text: "Dana makes herself breathe and look. Laura's phone is still here - damaged a bit but still working. Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged."
 - id: k_sl_1a_g_r1
-  statement: "Claire reads the workstation as Josephine's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages."
+  statement: "Dana reads the workstation as Laura's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages."
   reach_entity_ids: [friend_workstation]
   earn_when: looks closely at the workstation, the mug, the reading glasses or the manuscript pages
   action_evidence:
@@ -479,9 +479,9 @@ knowledge:
   must_convey:
   - [tea, mug]
   - [glasses]
-  delivery_text: "A mug of tea sits on Josephine's workstation, the bag still in it, faintly warm. Her reading glasses lie folded on her manuscript pages, which are marked in red pen. She never goes anywhere without them. Josephine did not plan to be gone."
+  delivery_text: "A mug of tea sits on Laura's workstation, the bag still in it, faintly warm. Her reading glasses lie folded on her manuscript pages, which are marked in red pen. She never goes anywhere without them. Laura did not plan to be gone."
 - id: k_sl_1a_g_r2
-  statement: "Claire reads the kitchen walls as a life interrupted: the calendar with Saturday circled and the photograph of the two of them at a lake."
+  statement: "Dana reads the kitchen walls as a life interrupted: the calendar with Saturday circled and the photograph of the two of them at a lake."
   reach_entity_ids: [kitchen_calendar, lake_photograph]
   earn_when: looks closely at the wall calendar, the photograph or the refrigerator
   action_evidence:
@@ -512,7 +512,7 @@ knowledge:
   must_convey:
   - [calendar, lemon cake]
   - [photograph, photo, picture]
-  delivery_text: "On the wall calendar Saturday is circled in her handwriting: K, lemon cake. It is Claire's birthday. The photograph beside it shows the two of them laughing at a lake."
+  delivery_text: "On the wall calendar Saturday is circled in her handwriting: K, lemon cake. It is Dana's birthday. The photograph beside it shows the two of them laughing at a lake."
 - id: k_sl_1a_h_r1
   statement: "On the truck radio the emergency broadcast repeats the same ninety seconds word for word; timed twice, it is a loop, not a live voice."
   entity_ids: [player, truck_radio]
@@ -539,9 +539,9 @@ knowledge:
   - [listen, hear, turn up]
   - [radio, broadcast]
   - [time, timed, watch, repeat, second pass, two passes]
-  delivery_text: "Claire turns up the truck radio. The emergency statement ends, and a few minutes later it begins again. She times two passes on her watch. It is the same ninety seconds, word for word, down to the same breath before the last line. This is a recording on a loop, not a live voice. Josephine was right not to trust it."
+  delivery_text: "Dana turns up the truck radio. The emergency statement ends, and a few minutes later it begins again. She times two passes on her watch. It is the same ninety seconds, word for word, down to the same breath before the last line. This is a recording on a loop, not a live voice. Laura was right not to trust it."
 - id: k_sl_1a_i_r1
-  statement: "Frank Tillman saw unmarked vans near 3:40 and two men with a clipboard checking the addresses on the street; they skipped the house next door, and he is not sure what he saw."
+  statement: "Ned Oakes saw unmarked vans near 3:40 and two men with a clipboard checking the addresses on the street; they skipped the house next door, and he is not sure what he saw."
   entity_ids: [player, neighbor]
   aliases: [neighbor account heard]
   audience: {kind: public, player_visible: true}
@@ -556,21 +556,21 @@ knowledge:
     realization_id: SL-1A-I-R1
   relevance: {entity_ids: [neighbor], priority: 0}
   must_convey:
-  - [Frank, neighbor, Tillman]
+  - [Ned, neighbor, Oakes]
   - [vans, van]
   - [clipboard]
   - [skipped, did not stop, passed]
   action_evidence:
   - [talk, ask, speak, tell]
-  - [Frank, neighbor, Tillman]
-  earn_when: talks to Frank Tillman or asks the neighbor
-  delivery_text: "Frank Tillman stands at the fence with his hands in his jacket. His wife is one of the missing, and he has not slept. Near 3:40 he saw two vans with no markings he could read, and two men with a clipboard checking the addresses up and down the street. They skipped the house next door. He says he is not sure what he saw, and he asks Claire not to tell the patrol he talked."
+  - [Ned, neighbor, Oakes]
+  earn_when: talks to Ned Oakes or asks the neighbor
+  delivery_text: "Ned Oakes stands at the fence with his hands in his jacket. His wife is one of the missing, and he has not slept. Near 3:40 he saw two vans with no markings he could read, and two men with a clipboard checking the addresses up and down the street. They skipped the house next door. He says he is not sure what he saw, and he asks Dana not to tell the patrol he talked."
 - id: k_sl_1a_j_r1
-  statement: "Claire read Josephine's 4:07am text."
+  statement: "Dana read Laura's 4:07am text."
   voiceable: false
   reach_entity_ids: [friend_phone]
   entity_ids: [player, friend_phone]
-  aliases: [Josephine's 4:07am text, phone text read]
+  aliases: [Laura's 4:07am text, phone text read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
   requires:
@@ -589,20 +589,20 @@ knowledge:
   - [passcode]
   - [phone]
   - [single text, text]
-  - [Josephine]
+  - [Laura]
   - [4:07am]
   - ["Come to the house. Don't call."]
   action_evidence:
   - [unlock, enter, type, read, open, check, view, scroll, look at]
   - [phone, phone's, message, messages, text, texts, thread, passcode, password]
-  earn_when: reads Josephine's text on her phone
-  delivery_text: 'Claire enters Josephine''s passcode, the one she has known for years, and the phone opens on a single text from Josephine, sent at 4:07am: "Come to the house. Don''t call."'
+  earn_when: reads Laura's text on her phone
+  delivery_text: 'Dana enters Laura''s passcode, the one she has known for years, and the phone opens on a single text from Laura, sent at 4:07am: "Come to the house. Don''t call."'
 - id: k_sl_1a_j_r2
-  statement: "Claire read the text while watched."
+  statement: "Dana read the text while watched."
   voiceable: false
   reach_entity_ids: [friend_phone]
   entity_ids: [player, friend_phone]
-  aliases: [Josephine's 4:07am text with the patrol present, officer watches phone]
+  aliases: [Laura's 4:07am text with the patrol present, officer watches phone]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
   requires:
@@ -624,24 +624,24 @@ knowledge:
   - [passcode]
   - [phone]
   - [single text, text]
-  - [Josephine]
+  - [Laura]
   - [4:07am]
   - ["Come to the house. Don't call."]
-  - [Officer Delgado, officer]
+  - [Officer Moreno, officer]
   - [printed list]
   - [watching, eyes stay]
   - [uneasy]
   action_evidence:
   - [unlock, enter, type, read, open, check, view, scroll, look at]
   - [phone, phone's, message, messages, text, texts, thread, passcode, password]
-  earn_when: reads Josephine's text on her phone while the patrol is present
-  delivery_text: 'Claire enters Josephine''s passcode, the one she has known for years, and the phone opens on a single text from Josephine, sent at 4:07am: "Come to the house. Don''t call." Officer Delgado lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. Claire turns the screen toward herself, uneasy.'
+  earn_when: reads Laura's text on her phone while the patrol is present
+  delivery_text: 'Dana enters Laura''s passcode, the one she has known for years, and the phone opens on a single text from Laura, sent at 4:07am: "Come to the house. Don''t call." Officer Moreno lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. Dana turns the screen toward herself, uneasy.'
 - id: k_sl_1a_j_r3
-  statement: "Claire saw her unanswered calls."
+  statement: "Dana saw her unanswered calls."
   voiceable: false
   reach_entity_ids: [friend_phone]
   entity_ids: [player, friend_phone]
-  aliases: [Claire's unanswered calls, calls to Josephine read]
+  aliases: [Dana's unanswered calls, calls to Laura read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
   requires:
@@ -658,25 +658,25 @@ knowledge:
   relevance: {entity_ids: [friend_phone], priority: -1}
   must_convey:
   - [below the text]
-  - [Claire's own calls, calls]
-  - [Josephine]
+  - [Dana's own calls, calls]
+  - [Laura]
   - [fill the log, log]
   - [one after another]
   - [none of them were answered, unanswered]
   action_evidence:
   - [check, look at, open, read, view, scroll, see]
   - [calls, call, call log, call history, missed calls, recent calls]
-  earn_when: checks the call log on Josephine's phone
-  delivery_text: "Below the text, Claire's own calls to Josephine fill the log, one after another, and none of them were answered."
+  earn_when: checks the call log on Laura's phone
+  delivery_text: "Below the text, Dana's own calls to Laura fill the log, one after another, and none of them were answered."
 - id: k_sl_1a_b_r0
-  statement: "Claire finds Josephine's memory card taped beneath the drawer and pockets it."
+  statement: "Dana finds Laura's memory card taped beneath the drawer and pockets it."
   voiceable: false
   reach_entity_ids: [friend_drawer]
   earn_when: searches the drawer, the gap in the drawer, or the space beneath it
   action_evidence:
   - [look, search, inspect, check]
   - [under, beneath, underside, gap, lower edge, bottom edge]
-  - [drawer, CJD, workstation, "drawer's"]
+  - [drawer, DQW, workstation, "drawer's"]
   entity_ids: [player, friend, memory_card, friend_drawer]
   aliases:
   - memory card recovered
@@ -703,26 +703,26 @@ knowledge:
   - memory card
   - hidden memory card
   - hidden card
-  - Josephine's card
+  - Laura's card
   - the card
   - taped beneath the drawer
   - taped under the drawer
   - taped to the drawer
   - memory card recovered
   must_convey:
-  - [memory card, card, Josephine's card, the card, hidden card, hidden memory card]
+  - [memory card, card, Laura's card, the card, hidden card, hidden memory card]
   - [taped]
-  - [beneath the CJD drawer, under the CJD drawer, beneath the drawer]
-  - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Josie]
-  delivery_text: "Claire's fingers find something taped beneath the drawer. She peels it loose. It is Josephine's memory card, and she pockets it. Her laptop is still out in her truck."
+  - [beneath the DQW drawer, under the DQW drawer, beneath the drawer]
+  - [Laura, Laura's, Dr. Benton, Laura Benton, Lolly]
+  delivery_text: "Dana's fingers find something taped beneath the drawer. She peels it loose. It is Laura's memory card, and she pockets it. Her laptop is still out in her truck."
 - id: k_sl_1a_b_r0w
-  statement: An officer saw Claire take Josephine's memory card and asked what it is.
+  statement: An officer saw Dana take Laura's memory card and asked what it is.
   reach_entity_ids: [friend_drawer]
   earn_when: searches the drawer, the gap in the drawer, or the space beneath it
   action_evidence:
   - [look, search, inspect, check]
   - [under, beneath, underside, gap, lower edge, bottom edge]
-  - [drawer, CJD, workstation, "drawer's"]
+  - [drawer, DQW, workstation, "drawer's"]
   entity_ids: [player, friend, memory_card, friend_drawer]
   aliases:
   - memory card recovered in sight of the patrol
@@ -755,20 +755,20 @@ knowledge:
   - memory card
   - hidden memory card
   - hidden card
-  - Josephine's card
+  - Laura's card
   - the card
   - taped beneath the drawer
   - taped under the drawer
   - taped to the drawer
   - memory card recovered
   must_convey:
-  - [memory card, card, Josephine's card, the card, hidden card, hidden memory card]
+  - [memory card, card, Laura's card, the card, hidden card, hidden memory card]
   - [taped]
-  - [beneath the CJD drawer, under the CJD drawer, beneath the drawer]
-  - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Josie]
-  delivery_text: 'Claire''s fingers find something taped beneath the drawer. She peels it loose. It is Josephine''s memory card, and she pockets it. The officer turns at the sound. "What have you got there?" His hand is already out.'
+  - [beneath the DQW drawer, under the DQW drawer, beneath the drawer]
+  - [Laura, Laura's, Dr. Benton, Laura Benton, Lolly]
+  delivery_text: 'Dana''s fingers find something taped beneath the drawer. She peels it loose. It is Laura''s memory card, and she pockets it. The officer turns at the sound. "What have you got there?" His hand is already out.'
 - id: k_sl_1a_f_r1
-  statement: "Claire opens the drawer."
+  statement: "Dana opens the drawer."
   voiceable: false
   reach_entity_ids: [friend_drawer]
   earn_when: pulls or opens the drawer
@@ -799,13 +799,13 @@ knowledge:
     priority: 0
   delivery_text: "The drawer slides out. It holds a stapler, spare batteries, pens, and binder clips."
 - id: k_sl_1a_f_r2
-  statement: "Claire looks over the drawer."
+  statement: "Dana looks over the drawer."
   voiceable: false
   reach_entity_ids: [friend_drawer]
   earn_when: examines, inspects, searches or checks the drawer without going underneath it
   action_evidence:
   - [examine, inspect, search, check, look, study, read, trace, run my fingers]
-  - [drawer, "drawer's", CJD, initials, carved initials, carving, my initials]
+  - [drawer, "drawer's", DQW, initials, carved initials, carving, my initials]
   repeatable: true
   entity_ids: [player, friend_drawer]
   aliases:
@@ -831,9 +831,9 @@ knowledge:
   relevance:
     entity_ids: [player, friend_drawer]
     priority: 0
-  delivery_text: "The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for Claire's fingers."
+  delivery_text: "The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for Dana's fingers."
 - id: k_sl_1a_f_r3
-  statement: "Claire closes the drawer and finds a gap."
+  statement: "Dana closes the drawer and finds a gap."
   voiceable: false
   reach_entity_ids: [friend_drawer]
   earn_when: closes or shuts the drawer
@@ -864,11 +864,11 @@ knowledge:
   relevance:
     entity_ids: [player, friend_drawer]
     priority: 0
-  delivery_text: "Claire slides the drawer shut. It rides high in its frame. A thin gap beneath its lower edge is wide enough for Claire's fingers."
+  delivery_text: "Dana slides the drawer shut. It rides high in its frame. A thin gap beneath its lower edge is wide enough for Dana's fingers."
 - id: k_sl_1a_b_r1
   reach_entity_ids: [player_laptop]
-  statement: "Claire reads Josephine's memory card. Its damaged recording warns her not to trust emergency broadcasts, and the Continuity Initiative files point to a dead drop at a bench in the park."
-  earn_when: reads the files on Josephine's recovered memory card
+  statement: "Dana reads Laura's memory card. Its damaged recording warns her not to trust emergency broadcasts, and the Continuity Initiative files point to a dead drop at a bench in the park."
+  earn_when: reads the files on Laura's recovered memory card
   action_evidence:
   - [read, inspect, open, check, review, plug, insert, connect]
   - [memory card, card]
@@ -915,18 +915,18 @@ knowledge:
   - exchange point
   must_convey:
   - [memory card, card]
-  - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Josie]
+  - [Laura, Laura's, Dr. Benton, Laura Benton, Lolly]
   - [damaged recording, voice recording, recording]
   - [emergency broadcasts, broadcast]
   - [dead drop, exchange point]
   - [bench in the park, park bench]
   delivery_text: >-
-    The card holds Josephine's saved files and a damaged recording. The recording warns,
+    The card holds Laura's saved files and a damaged recording. The recording warns,
     "Do not trust the emergency broadcasts." The files name the Continuity Initiative and
     point to a dead drop at a bench in the park.
 - id: k_sl_1a_b_r2
-  statement: "Claire plays the damaged recording on Josephine's memory card. It warns her not to trust emergency broadcasts."
-  earn_when: plays Josephine's damaged recording
+  statement: "Dana plays the damaged recording on Laura's memory card. It warns her not to trust emergency broadcasts."
+  earn_when: plays Laura's damaged recording
   action_evidence:
   - [listen, play, hear]
   - [damaged recording, interrupted message, recording, message]
@@ -959,14 +959,14 @@ knowledge:
     priority: 10
   must_convey:
   - [memory card, card]
-  - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Josie]
+  - [Laura, Laura's, Dr. Benton, Laura Benton, Lolly]
   - [damaged recording, voice recording, recording]
   - [emergency broadcasts, broadcast]
   delivery_text: >-
-    The card holds a damaged recording. Josephine's voice warns, "Do not trust the
+    The card holds a damaged recording. Laura's voice warns, "Do not trust the
     emergency broadcasts."
 - id: k_sl_1a_d_r1
-  statement: 'Claire reads the remaining files on Josephine''s recovered memory card and learns the place she used to trade information.'
+  statement: 'Dana reads the remaining files on Laura''s recovered memory card and learns the place she used to trade information.'
   entity_ids: [player, friend, memory_card]
   aliases:
   - information drop
@@ -996,16 +996,16 @@ knowledge:
     entity_ids: [memory_card]
     priority: 10
   must_convey:
-  - [memory card, recovered card, card, the memory card, Josephine's card, card she is carrying]
-  - [research, research files, files, research material, Josephine's files, work files]
-  - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Dr. Josephine, Josie]
+  - [memory card, recovered card, card, the memory card, Laura's card, card she is carrying]
+  - [research, research files, files, research material, Laura's files, work files]
+  - [Laura, Laura's, Dr. Benton, Laura Benton, Dr. Laura, Lolly]
   - [place she used to trade information, exchange point, place to trade, the exchange point, her information drop, where she traded information]
   action_evidence:
   - [read, open, inspect, check, go through]
   - [files, rest of the files, remaining files, research files, fragments]
-  delivery_text: "The rest of the files on Josephine's memory card hold her research. They name the exchange point where she traded information."
+  delivery_text: "The rest of the files on Laura's memory card hold her research. They name the exchange point where she traded information."
 - id: k_sl_1a_c_r1
-  statement: 'The patrol’s interest in her research makes Claire doubt their "welfare check".'
+  statement: 'The patrol’s interest in her research makes Dana doubt their "welfare check".'
   entity_ids: []
   aliases:
   - official interest in friend known
@@ -1039,10 +1039,10 @@ knowledge:
   must_convey:
   - [officers, patrol, patrol's]
   - [research]
-  - [Josephine, Josephine's, Dr. Castillo]
-  delivery_text: "The officers ask about Josephine's research and what she found. Officer Delgado studies the lake photograph on the refrigerator a moment too long before he asks about her research. This is not a normal welfare check."
+  - [Laura, Laura's, Dr. Benton]
+  delivery_text: "The officers ask about Laura's research and what she found. Officer Moreno studies the lake photograph on the refrigerator a moment too long before he asks about her research. This is not a normal welfare check."
 - id: k_sl_1a_c_r2
-  statement: 'After the patrol leaves, Claire finds reflective tape on the gate, a warning that the house will be watched.'
+  statement: 'After the patrol leaves, Dana finds reflective tape on the gate, a warning that the house will be watched.'
   entity_ids: []
   aliases:
   - house marked for return
@@ -1087,9 +1087,9 @@ knowledge:
   action_evidence:
   - [watch, check, inspect, examine, look at]
   - [gate, front gate, reflective tape]
-  delivery_text: "After the patrol leaves, Claire finds a strip of reflective tape on the front gate. The officers marked the house. They plan to come back."
+  delivery_text: "After the patrol leaves, Dana finds a strip of reflective tape on the front gate. The officers marked the house. They plan to come back."
 - id: k_sl_1a_k_r1
-  statement: "Claire tries to drive to the park before the street is clear and holds back."
+  statement: "Dana tries to drive to the park before the street is clear and holds back."
   voiceable: false
   reach_entity_ids: [player_truck]
   earn_when: tries to drive or head to the park before the street is clear
@@ -1124,14 +1124,14 @@ knowledge:
   - [park]
   - [bench]
   - [waits, wait]
-  delivery_text: "Claire does not pull away yet. If anyone is watching the street, driving to the park now would lead them straight to the bench. She waits to see what the street does."
+  delivery_text: "Dana does not pull away yet. If anyone is watching the street, driving to the park now would lead them straight to the bench. She waits to see what the street does."
   delivery_variants:
   - requires: [patrol_on_scene]
-    text: "Claire does not pull away yet. The patrol is still at the house, and the truck would be the first thing they follow. If she drives to the park now, she leads them straight to the bench. She waits to see what the patrol does."
+    text: "Dana does not pull away yet. The patrol is still at the house, and the truck would be the first thing they follow. If she drives to the park now, she leads them straight to the bench. She waits to see what the patrol does."
   - requires: [patrol_departed]
-    text: "Claire does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she drives to the park now, she may lead it straight to the bench. She waits to see what the street does."
+    text: "Dana does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she drives to the park now, she may lead it straight to the bench. She waits to see what the street does."
 - id: k_sl_1b_d_r1
-  statement: Claire finds Josephine's transit token, handwritten number sequence and photograph under the park bench and keeps them with her.
+  statement: Dana finds Laura's transit token, handwritten number sequence and photograph under the park bench and keeps them with her.
   voiceable: false
   reach_entity_ids: [park_bench]
   earn_when: looks, searches, inspects or checks beneath the park bench
@@ -1160,12 +1160,12 @@ knowledge:
   - handwritten number sequence
   - number sequence
   - handwritten sequence
-  - Josephine's photograph
-  - Josephine's photo
+  - Laura's photograph
+  - Laura's photo
   - bench clues recovered
-  delivery_text: "Claire reaches beneath the park bench. She retrieves a transit token, a handwritten number sequence and Josephine's photograph. She keeps all three with her."
+  delivery_text: "Dana reaches beneath the park bench. She retrieves a transit token, a handwritten number sequence and Laura's photograph. She keeps all three with her."
 - id: k_sl_1b_e_r1
-  statement: "Claire looks over the park bench and is pointed toward the shadowed space beneath it."
+  statement: "Dana looks over the park bench and is pointed toward the shadowed space beneath it."
   voiceable: false
   reach_entity_ids: [park_bench]
   earn_when: examines, inspects, searches or checks the park bench without going underneath it
@@ -1195,9 +1195,9 @@ knowledge:
   relevance:
     entity_ids: [player, park_bench]
     priority: 0
-  delivery_text: "The bench is ordinary. The space beneath it is shadowed and deep enough for Claire to reach under."
+  delivery_text: "The bench is ordinary. The space beneath it is shadowed and deep enough for Dana to reach under."
 - id: k_sl_1b_a_r1
-  statement: 'Claire matches the transit token and number sequence to a freight route leading out of the city.'
+  statement: 'Dana matches the transit token and number sequence to a freight route leading out of the city.'
   earn_when: matches the transit token to the handwritten number sequence
   action_evidence:
   - [match, compare, line up, check]
@@ -1226,14 +1226,14 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    Claire matches the transit token and handwritten number sequence to a freight route out of the city.
+    Dana matches the transit token and handwritten number sequence to a freight route out of the city.
 - id: k_sl_1b_a_r2
-  statement: 'The photograph recovered from Josephine’s dead drop gives Claire the face of the man who has been following her.'
+  statement: 'The photograph recovered from Laura’s dead drop gives Dana the face of the man who has been following her.'
   voiceable: false
-  earn_when: examines Josephine's recovered photograph
+  earn_when: examines Laura's recovered photograph
   action_evidence:
   - [look at, inspect, examine, study, check]
-  - [Josephine's photograph, Josephine's photo, photograph, photo, picture]
+  - [Laura's photograph, Laura's photo, photograph, photo, picture]
   entity_ids: [friend_photograph]
   aliases:
   - theorist face known
@@ -1257,13 +1257,13 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    Josephine's photograph shows Claire the face of the man who has been following her.
+    Laura's photograph shows Dana the face of the man who has been following her.
 - id: k_sl_1b_b_r1
-  statement: 'Confronted with Josephine’s photograph, Daniel identifies himself and says the missing are being moved alive.'
-  earn_when: shows, holds up, hands, asks, questions, approaches, or confronts the man, watcher, or stranger with Josephine's photograph
+  statement: 'Confronted with Laura’s photograph, Victor identifies himself and says the missing are being moved alive.'
+  earn_when: shows, holds up, hands, asks, questions, approaches, or confronts the man, watcher, or stranger with Laura's photograph
   action_evidence:
   - [show, hold up, hand, give, ask, question, approach, confront]
-  - [Josephine's photograph, Josephine's photo, photograph, photo, picture]
+  - [Laura's photograph, Laura's photo, photograph, photo, picture]
   - [man, watcher, stranger, him]
   entity_ids: []
   aliases:
@@ -1299,14 +1299,14 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    The man says his name is Daniel Voss. He says the missing people are being moved alive. A tactical team is closing across the park. Daniel says he can open the secured service gate beside the storm drain. He tells Claire to follow him.
+    The man says his name is Victor Hale. He says the missing people are being moved alive. A tactical team is closing across the park. Victor says he can open the secured service gate beside the storm drain. He tells Dana to follow him.
 - id: k_sl_1b_b_r2
-  statement: 'Daniel admits he knew Josephine and insists the missing may still be alive, but his evasions leave Claire unsure whether he came to help or watch her.'
-  earn_when: asks, questions, or presses the man, watcher, or stranger about Josephine
+  statement: 'Victor admits he knew Laura and insists the missing may still be alive, but his evasions leave Dana unsure whether he came to help or watch her.'
+  earn_when: asks, questions, or presses the man, watcher, or stranger about Laura
   action_evidence:
   - [ask, question, press]
   - [man, watcher, stranger, him]
-  - [about Josephine]
+  - [about Laura]
   entity_ids: []
   aliases:
   - theorist identified
@@ -1332,13 +1332,13 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    Daniel says he knew Josephine. He insists the missing people may still be alive. His vague answers leave Claire unsure whether he came to help or watch her. A tactical team is closing across the park. Daniel says he can open the secured service gate beside the storm drain. He tells Claire to follow him.
+    Victor says he knew Laura. He insists the missing people may still be alive. His vague answers leave Dana unsure whether he came to help or watch her. A tactical team is closing across the park. Victor says he can open the secured service gate beside the storm drain. He tells Dana to follow him.
 - id: k_sl_1b_c_r1
-  statement: 'With patrols closing in, Daniel opens a secured service gate and leads Claire through the storm drain.'
-  earn_when: follows Daniel, flees or escapes through the service gate, opens or unlocks the gate, or goes into the storm drain or the tunnel
+  statement: 'With patrols closing in, Victor opens a secured service gate and leads Dana through the storm drain.'
+  earn_when: follows Victor, flees or escapes through the service gate, opens or unlocks the gate, or goes into the storm drain or the tunnel
   action_evidence:
   - [follow, flee, escape, run, run through, head into, go into, climb into, descend into, go through the gate, go through the storm drain, go through the drain, go through the tunnel, enter the gate, enter the storm drain, enter the drain, enter the tunnel, take the tunnel, take the storm drain, open, unlock, pick]
-  - [service gate, secured gate, gate, storm drain, drain, tunnel, Daniel, lock]
+  - [service gate, secured gate, gate, storm drain, drain, tunnel, Victor, lock]
   entity_ids: []
   aliases:
   - theorist retains system access
@@ -1372,13 +1372,13 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    As patrols close in, Daniel opens a secured service gate without looking at its keypad. The storm-drain grate lifts without a sound, its latch freshly oiled. He leads Claire through it.
+    As patrols close in, Victor opens a secured service gate without looking at its keypad. The storm-drain grate lifts without a sound, its latch freshly oiled. He leads Dana through it.
 - id: k_sl_1b_c_r2
-  statement: 'Daniel enters a code no civilian should know, getting them clear toward the freight route while deepening Claire’s suspicion.'
-  earn_when: asks or tells Daniel to use the gate code or to open the gate
+  statement: 'Victor enters a code no civilian should know, getting them clear toward the freight route while deepening Dana’s suspicion.'
+  earn_when: asks or tells Victor to use the gate code or to open the gate
   action_evidence:
   - [ask, tell, get]
-  - [Daniel]
+  - [Victor]
   - [gate code, access code, the code, open the gate, unlock the gate]
   entity_ids: []
   aliases:
@@ -1413,7 +1413,7 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    Daniel enters a code no civilian should know, his fingers moving without a glance at the keypad. It gets them clear toward the freight route. Claire trusts him less.
+    Victor enters a code no civilian should know, his fingers moving without a glance at the keypad. It gets them clear toward the freight route. Dana trusts him less.
 - id: k_sl_1b_f_r1
   statement: "The park is abandoned: a bicycle and a picnic were left behind."
   voiceable: false
@@ -1469,7 +1469,7 @@ knowledge:
   - [loudspeaker, broadcast]
   - [mouths, half-beat]
   - [stops, sees, watching]
-  delivery_text: "The loudspeaker on its pole starts the emergency statement again. The man by the service path mouths the words a half-beat ahead of it. When he sees Claire watching, he stops."
+  delivery_text: "The loudspeaker on its pole starts the emergency statement again. The man by the service path mouths the words a half-beat ahead of it. When he sees Dana watching, he stops."
 - id: k_sl_1b_h_r1
   statement: "The thermos carries a county emergency-water label."
   voiceable: false
@@ -1499,7 +1499,7 @@ knowledge:
   - [lot number]
   delivery_text: "The thermos carries a county emergency-water label, and a lot number is stamped on its cap. Its twin cup sits beside it, still half full. Someone sat here, drank, and was taken. The person beside them was not."
 - id: k_sl_1c_a_r1
-  statement: 'Claire finds electrical load, fresh ventilation, and recent work that prove the abandoned terminal is still operating.'
+  statement: 'Dana finds electrical load, fresh ventilation, and recent work that prove the abandoned terminal is still operating.'
   voiceable: false
   earn_when: inspects signs of activity at the loading docks
   action_evidence:
@@ -1528,11 +1528,11 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    Claire finds electrical load, fresh air from the vents, and signs of recent work.
-    The freight terminal is still running. Daniel says, "Study the people through
+    Dana finds electrical load, fresh air from the vents, and signs of recent work.
+    The freight terminal is still running. Victor says, "Study the people through
     the observation shaft. We need to know what is happening on the processing line."
 - id: k_sl_1c_b_r1
-  statement: 'From the processing area, Claire matches sedated prisoners to missing-person records and knows they are alive.'
+  statement: 'From the processing area, Dana matches sedated prisoners to missing-person records and knows they are alive.'
   voiceable: false
   earn_when: studies the prisoners and watches the shaft view
   action_evidence:
@@ -1563,18 +1563,18 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    Claire studies the sedated prisoners through the observation shaft. They are alive.
-    Daniel says, "Copy the prisoner numbers if you want stronger proof.
+    Dana studies the sedated prisoners through the observation shaft. They are alive.
+    Victor says, "Copy the prisoner numbers if you want stronger proof.
     Or ask me about the transfer route. I can help with the service entrance.
     That will cost us the chance to copy the full set of numbers.
     There is time for one choice before the transfer leaves."
 - id: k_sl_1c_b_r2
-  statement: Claire sees living captives in the processing line. She spots someone who looks like Josephine but cannot be sure.
+  statement: Dana sees living captives in the processing line. She spots someone who looks like Laura but cannot be sure.
   voiceable: false
-  earn_when: watches the processing line for Josephine
+  earn_when: watches the processing line for Laura
   action_evidence:
   - [watch, observe, look at, study, inspect, examine]
-  - [Josephine, woman who looks like Josephine]
+  - [Laura, woman who looks like Laura]
   - [processing line, processing area, observation shaft]
   entity_ids: []
   aliases:
@@ -1605,16 +1605,16 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    Claire watches the sedated captives in the processing line. They are alive.
-    She spots someone in the line who looks like Josephine, but she can't be sure.
-    The woman goes around the corner out of sight before Claire can be certain,
+    Dana watches the sedated captives in the processing line. They are alive.
+    She spots someone in the line who looks like Laura, but she can't be sure.
+    The woman goes around the corner out of sight before Dana can be certain,
     and guards standing over the prisoners block her from investigating further.
-    The transfer is still moving. Daniel says, "Copy the prisoner numbers if you
+    The transfer is still moving. Victor says, "Copy the prisoner numbers if you
     want stronger proof. Or ask me about the transfer route.
     I can help with the service entrance. That will cost us the chance to copy
     the full set of numbers. There is time for one choice before the transfer leaves."
 - id: k_sl_1c_c_copy_numbers
-  statement: Claire copies the visible prisoner numbers and matches them to missing-person records.
+  statement: Dana copies the visible prisoner numbers and matches them to missing-person records.
   voiceable: false
   earn_when: copies the prisoner numbers
   action_evidence:
@@ -1643,19 +1643,19 @@ knowledge:
   source: {kind: storylet_realization, storylet_id: SL-1C-C, realization_id: SL-1C-C-R1}
   relevance: {entity_ids: [], priority: 0}
   delivery_text: >-
-    Claire copies the visible prisoner numbers and matches them to missing-person records.
-    Daniel says, "That gives us stronger proof. We still need a way inside."
+    Dana copies the visible prisoner numbers and matches them to missing-person records.
+    Victor says, "That gives us stronger proof. We still need a way inside."
 - id: k_sl_1c_c_secure_route
-  statement: Daniel explains the transfer route and opens the service entrance with the transit token.
-  earn_when: asks Daniel about the transfer route or opens the service entrance with the transit token
+  statement: Victor explains the transfer route and opens the service entrance with the transit token.
+  earn_when: asks Victor about the transfer route or opens the service entrance with the transit token
   action_evidence:
   - [ask, talk to, question, open, unlock, use]
-  - [Daniel, transfer route, service entrance, transit token]
-  aliases: [ask Daniel about the transfer route]
+  - [Victor, transfer route, service entrance, transit token]
+  aliases: [ask Victor about the transfer route]
   leak_terms: []
   audience: {kind: public, player_visible: true}
   must_convey:
-  - [Daniel, Daniel's help]
+  - [Victor, Victor's help]
   - [transfer route, service entrance]
   available_in_scenes: [1C]
   requires:
@@ -1679,20 +1679,20 @@ knowledge:
   source: {kind: storylet_realization, storylet_id: SL-1C-C, realization_id: SL-1C-C-R2}
   relevance: {entity_ids: [theorist, service_entrance], priority: 0}
   delivery_text: >-
-    Daniel explains the transfer route and opens the service entrance with the transit token.
-    Claire loses the chance to copy the full set of prisoner numbers.
-    Daniel says, "We have an approach. Now we need to prepare."
+    Victor explains the transfer route and opens the service entrance with the transit token.
+    Dana loses the chance to copy the full set of prisoner numbers.
+    Victor says, "We have an approach. Now we need to prepare."
 - id: k_sl_1c_d_r1
-  statement: Daniel leads Claire through the service entrance while the sweep closes in.
-  earn_when: follows Daniel through the service entrance as the sweep closes in
+  statement: Victor leads Dana through the service entrance while the sweep closes in.
+  earn_when: follows Victor through the service entrance as the sweep closes in
   action_evidence:
   - [follow, enter, use, open, move through]
-  - [Daniel, service entrance, service level, sweep]
-  aliases: [follow Daniel through the service entrance]
+  - [Victor, service entrance, service level, sweep]
+  aliases: [follow Victor through the service entrance]
   leak_terms: []
   audience: {kind: public, player_visible: true}
   must_convey:
-  - [Daniel leads, follow Daniel]
+  - [Victor leads, follow Victor]
   - [service entrance, service level]
   available_in_scenes: [1C]
   establishes:
@@ -1714,9 +1714,9 @@ knowledge:
   source: {kind: storylet_realization, storylet_id: SL-1C-D, realization_id: SL-1C-D-R1}
   relevance: {entity_ids: [theorist, service_entrance], priority: 0}
   delivery_text: >-
-    Daniel leads Claire through the service entrance. He shows her the service approach.
+    Victor leads Dana through the service entrance. He shows her the service approach.
     The full set of prisoner numbers is lost. The sweep closes in.
-    Daniel says, "We have to pull back. We can prepare now that we know the approach."
+    Victor says, "We have to pull back. We can prepare now that we know the approach."
 - id: k_sl_1c_e_r1
   statement: "Pallets of county emergency water stand by the loading doors."
   voiceable: false
@@ -1746,15 +1746,15 @@ knowledge:
   - [thermos]
   delivery_text: "The pallets carry the county label on every bottle, and the lot number matches the one on the thermos in the park."
 - id: k_sl_1c_f_r1
-  statement: "Daniel keeps his back to the processing line and watches the door."
+  statement: "Victor keeps his back to the processing line and watches the door."
   voiceable: false
   reach_entity_ids: [theorist]
-  earn_when: watches Daniel while the shaft view is open
+  earn_when: watches Victor while the shaft view is open
   action_evidence:
   - [watch, study, look at, glance at, notice]
-  - [Daniel]
+  - [Victor]
   entity_ids: [player, theorist]
-  aliases: [Daniel watches door]
+  aliases: [Victor watches door]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1C]
   requires:
@@ -1769,10 +1769,10 @@ knowledge:
   source: {kind: storylet_realization, storylet_id: SL-1C-F, realization_id: SL-1C-F-R1}
   relevance: {entity_ids: [theorist], priority: -1}
   must_convey:
-  - [Daniel]
+  - [Victor]
   - [door]
   delivery_text: >-
-    Daniel says only, "Somebody has to watch the door."
+    Victor says only, "Somebody has to watch the door."
 - id: k_sl_1c_g_r1
   statement: "A speaker below plays the park's emergency statement."
   voiceable: false
@@ -1800,7 +1800,7 @@ knowledge:
   - [word for word]
   delivery_text: "Under the hum of the vents, a speaker below plays the emergency statement from the park, word for word. Nobody on the line looks up at it."
 - id: k_sl_2a_b_r1
-  statement: Claire finds the cooling-water pressure fault at the manifold.
+  statement: Dana finds the cooling-water pressure fault at the manifold.
   earn_when: feels the cooling lines, reads the gauge or traces the vent at the cooling manifold
   action_evidence:
   - [feel, touch, read, trace, inspect, check, test, examine, study]
@@ -1819,10 +1819,10 @@ knowledge:
   source: {kind: storylet_realization, storylet_id: SL-2A-B, realization_id: SL-2A-B-R1}
   relevance: {entity_ids: [shift_supervisor, regional_facility], priority: 10}
   delivery_text: >-
-    Claire feels the cooling lines, reads the gauge and traces the vent. The water pressure is falling on the return line,
+    Dana feels the cooling lines, reads the gauge and traces the vent. The water pressure is falling on the return line,
     and the ventilation is hiding the drop. The shift supervisor says, "Well? What is failing, and what happens if nobody fixes it?"
 - id: k_sl_2a_c_r5
-  statement: 'Claire proves that the cooling fault is real and gains access to the restricted infrastructure corridors.'
+  statement: 'Dana proves that the cooling fault is real and gains access to the restricted infrastructure corridors.'
   earn_when: diagnoses the cooling fault at the manifold and explains the pressure and ventilation problem to the shift supervisor
   action_evidence:
   - [feel, read, trace, inspect, check, test, diagnose, explain, tell, show, say]
@@ -1856,12 +1856,12 @@ knowledge:
   - [restricted infrastructure corridors, infrastructure corridors, restricted corridor access]
   - [limited console, console]
   delivery_text: >-
-    Claire proves that the genuine cooling-water pressure fault is real. She finds a ventilation fault.
+    Dana proves that the genuine cooling-water pressure fault is real. She finds a ventilation fault.
     The shift supervisor grants access to the restricted infrastructure corridors.
     The limited console can report faults and cycle noncritical systems.
     It cannot open detention cells or change the main flood controls.
 - id: k_sl_2a_c_r6
-  statement: 'Claire gives a vague or overlong diagnosis, and the shift supervisor lets them in under closer watch.'
+  statement: 'Dana gives a vague or overlong diagnosis, and the shift supervisor lets them in under closer watch.'
   earn_when: gives a vague or overlong explanation of the cooling and ventilation faults to the shift supervisor
   action_evidence:
   - [explain, explanation, describe, answer, diagnose, tell, warn, show]
@@ -1897,16 +1897,16 @@ knowledge:
   - [follow-up audit, closer watch, cover suspected]
   - [limited console, console]
   delivery_text: >-
-    Claire gives a vague account of the cooling-water pressure fault and the ventilation fault.
+    Dana gives a vague account of the cooling-water pressure fault and the ventilation fault.
     The shift supervisor logs them for a follow-up audit.
     He lets them enter the restricted infrastructure corridors under closer watch.
     The limited console can report faults and cycle noncritical systems.
     It cannot open detention cells or change the main flood controls.
 - id: k_sl_2a_e_r1
-  statement: "Daniel knows exactly what the badge readers check."
+  statement: "Victor knows exactly what the badge readers check."
   voiceable: false
   reach_entity_ids: [inspector_badges, theorist]
-  earn_when: looks closely at the inspector badges or asks Daniel how they were made
+  earn_when: looks closely at the inspector badges or asks Victor how they were made
   action_evidence:
   - [ask, check, look at, examine, inspect, study]
   - [badges, badge, readers]
@@ -1926,9 +1926,9 @@ knowledge:
   must_convey:
   - [badges]
   - [three things]
-  - [Daniel]
+  - [Victor]
   delivery_text: >-
-    The badges are good work. Daniel says, "The readers only check three things. I know which three."
+    The badges are good work. Victor says, "The readers only check three things. I know which three."
     He says it easily, and he does not say how he knows.
 - id: k_sl_2a_f_r1
   statement: "The cooling alarm has fired forty times in three weeks."
@@ -1985,10 +1985,10 @@ knowledge:
   - [pumps]
   - [heavy door]
   delivery_text: >-
-    Claire follows the return line upstream, away from the manifold. It shares its feed with the pumps that keep the lower levels dry, and a heavy door across the corridor beyond holds water back.
+    Dana follows the return line upstream, away from the manifold. It shares its feed with the pumps that keep the lower levels dry, and a heavy door across the corridor beyond holds water back.
     If the pressure fails, the pumps lose power first. She touches neither.
 - id: k_sl_2a_h_r1
-  statement: "The security camera has turned toward Daniel."
+  statement: "The security camera has turned toward Victor."
   voiceable: false
   reach_entity_ids: [security_camera, theorist]
   earn_when: looks at or watches the security camera
@@ -1996,7 +1996,7 @@ knowledge:
   - [look at, watch, study, check, examine, notice]
   - [camera, security camera]
   entity_ids: [player, theorist, security_camera]
-  aliases: [camera on Daniel seen]
+  aliases: [camera on Victor seen]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2A]
   requires:
@@ -2012,17 +2012,17 @@ knowledge:
   relevance: {entity_ids: [security_camera, theorist], priority: -1}
   must_convey:
   - [camera]
-  - [Daniel]
+  - [Victor]
   delivery_text: >-
-    The camera holds Daniel in its view. Daniel does not look up.
+    The camera holds Victor in its view. Victor does not look up.
 - id: k_sl_2b_a_r1
-  statement: Claire pulls and reads her own file in the archive.
-  earn_when: pulls Claire's own file at the archive terminals
+  statement: Dana pulls and reads her own file in the archive.
+  earn_when: pulls Dana's own file at the archive terminals
   action_evidence:
   - [pull, pull up, open, read, retrieve, check, examine, inspect, search, find, look up]
-  - [Claire's file, my file, own file, personnel file, her file, own record, my record]
+  - [Dana's file, my file, own file, personnel file, her file, own record, my record]
   entity_ids: [player, theorist, janus_archive, archive_terminals]
-  aliases: [Claire's file read, own file read]
+  aliases: [Dana's file read, own file read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
   requires:
@@ -2035,29 +2035,29 @@ knowledge:
   source: {kind: storylet_realization, storylet_id: SL-2B-A, realization_id: SL-2B-A-R1}
   relevance: {entity_ids: [player, theorist, janus_archive, archive_terminals], priority: 10}
   must_convey:
-  - [was bait, Claire was bait]
-  - [Daniel Voss, author]
+  - [was bait, Dana was bait]
+  - [Victor Hale, author]
   delivery_text: >-
-    Claire pulls her own file. It says she was retained to lead investigators to Voss. Claire was bait.
-    The build record for the system names Daniel Voss as an author. Daniel whispers, "Let me delete my name
+    Dana pulls her own file. It says she was retained to lead investigators to Hale. Dana was bait.
+    The build record for the system names Victor Hale as an author. Victor whispers, "Let me delete my name
     from the record before we copy the files. Or tell me to leave it. Your call."
 - id: k_sl_2b_b_r4
-  statement: 'Claire pulls her own JANUS file first, learns she was bait, and keeps Daniel’s name in the build record.'
-  earn_when: tells Daniel to leave his name in the build record after reading Claire's own file
+  statement: 'Dana pulls her own JANUS file first, learns she was bait, and keeps Victor’s name in the build record.'
+  earn_when: tells Victor to leave his name in the build record after reading Dana's own file
   action_evidence:
   - [keep, leave, refuse, refuse to erase, preserve]
-  - [Daniel's name, Daniel Voss, author's name, name in the build record, his name, name in the record, the record]
+  - [Victor's name, Victor Hale, author's name, name in the build record, his name, name in the record, the record]
   entity_ids: [player, theorist, janus_archive, archive_terminals, copied_janus_files]
-  aliases: [Daniel's name kept, Claire was bait, JANUS evidence]
+  aliases: [Victor's name kept, Dana was bait, JANUS evidence]
   leak_terms:
-  - Daniel's name kept
-  - Claire was bait
+  - Victor's name kept
+  - Dana was bait
   - JANUS evidence
-  - Claire's own file
-  - Claire's file
-  - predicted to lead investigators to VOSS
+  - Dana's own file
+  - Dana's file
+  - predicted to lead investigators to Hale.upper
   - JANUS build record
-  - Daniel Voss
+  - Victor Hale
   - built JANUS
   - helped write JANUS
   - was bait
@@ -2065,7 +2065,7 @@ knowledge:
   - expected to lead investigators
   - keeps his name
   - name stays
-  - keep Daniel's name
+  - keep Victor's name
   - JANUS files copied
   - copied files
   audience: {kind: public, player_visible: true}
@@ -2101,36 +2101,36 @@ knowledge:
   source: {kind: storylet_realization, storylet_id: SL-2B-B, realization_id: SL-2B-B-R4}
   relevance: {entity_ids: [player, theorist, janus_archive, archive_terminals, copied_janus_files], priority: 10}
   must_convey:
-  - [JANUS, JANUS build record, Daniel Voss, built JANUS, helped write JANUS]
-  - [keeps his name, name stays, keep Daniel's name]
+  - [JANUS, JANUS build record, Victor Hale, built JANUS, helped write JANUS]
+  - [keeps his name, name stays, keep Victor's name]
   - [JANUS files copied, copied files, JANUS evidence]
   delivery_text: >-
     The file names the system JANUS.
-    Daniel admits that he helped write JANUS.
+    Victor admits that he helped write JANUS.
     He says he tried to stop it after he learned its purpose.
-    Claire keeps his name in the record.
+    Dana keeps his name in the record.
     The JANUS files are copied.
-    Claire carries the copied files.
-    The medical terminal prints a maintenance line that ends with the name Josie.
-    Only Claire uses that name.
-    Before the audit reaches the aisle, Claire has time to type one reply on the medical terminal.
+    Dana carries the copied files.
+    The medical terminal prints a maintenance line that ends with the name Lolly.
+    Only Dana uses that name.
+    Before the audit reaches the aisle, Dana has time to type one reply on the medical terminal.
 - id: k_sl_2b_b_r5
-  statement: 'Claire pulls her own JANUS file first, learns she was bait, and lets Daniel erase his name from the build record.'
-  earn_when: lets Daniel erase his name from the build record after reading Claire's own file
+  statement: 'Dana pulls her own JANUS file first, learns she was bait, and lets Victor erase his name from the build record.'
+  earn_when: lets Victor erase his name from the build record after reading Dana's own file
   action_evidence:
   - [let, allow, permit, agree, erase, delete]
-  - [Daniel's name, Daniel Voss, author's name, name in the build record, his name, name in the record, the record]
+  - [Victor's name, Victor Hale, author's name, name in the build record, his name, name in the record, the record]
   entity_ids: [player, theorist, janus_archive, archive_terminals, copied_janus_files]
-  aliases: [Daniel's name erased, Claire was bait, JANUS evidence]
+  aliases: [Victor's name erased, Dana was bait, JANUS evidence]
   leak_terms:
-  - Daniel's name erased
-  - Claire was bait
+  - Victor's name erased
+  - Dana was bait
   - JANUS evidence
-  - Claire's own file
-  - Claire's file
-  - predicted to lead investigators to VOSS
+  - Dana's own file
+  - Dana's file
+  - predicted to lead investigators to Hale.upper
   - JANUS build record
-  - Daniel Voss
+  - Victor Hale
   - built JANUS
   - helped write JANUS
   - was bait
@@ -2180,29 +2180,29 @@ knowledge:
   source: {kind: storylet_realization, storylet_id: SL-2B-B, realization_id: SL-2B-B-R5}
   relevance: {entity_ids: [player, theorist, janus_archive, archive_terminals, copied_janus_files], priority: 10}
   must_convey:
-  - [JANUS, JANUS build record, Daniel Voss, built JANUS, helped write JANUS]
+  - [JANUS, JANUS build record, Victor Hale, built JANUS, helped write JANUS]
   - [erase his name, name is gone, delete his name]
   - [JANUS files copied, copied files, JANUS evidence]
   - [record now has a gap, development record gap, missing name from the development record]
   delivery_text: >-
     The file names the system JANUS.
-    Daniel admits that he helped write JANUS.
+    Victor admits that he helped write JANUS.
     He says he tried to stop it after he learned its purpose.
-    Claire lets him erase his name from the record.
+    Dana lets him erase his name from the record.
     The development record now has a gap.
     The JANUS files are copied.
-    Claire carries the copied files.
-    The medical terminal prints a maintenance line that ends with the name Josie.
-    Only Claire uses that name.
-    Before the audit reaches the aisle, Claire has time to type one reply on the medical terminal.
+    Dana carries the copied files.
+    The medical terminal prints a maintenance line that ends with the name Lolly.
+    Only Dana uses that name.
+    Before the audit reaches the aisle, Dana has time to type one reply on the medical terminal.
 - id: k_sl_2b_c_r3
-  statement: 'Josephine answers Claire once through the medical terminal and confirms that she is alive and active inside the facility.'
+  statement: 'Laura answers Dana once through the medical terminal and confirms that she is alive and active inside the facility.'
   earn_when: types one reply to the maintenance line on the medical terminal
   action_evidence:
   - [type, write, enter, send, reply, answer]
-  - [one reply, reply, message, maintenance line, medical terminal, Josie, Josephine]
+  - [one reply, reply, message, maintenance line, medical terminal, Lolly, Laura]
   entity_ids: [player, friend, janus_archive, medical_terminal]
-  aliases: [Josephine reply received, Josephine resistance known]
+  aliases: [Laura reply received, Laura resistance known]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
   requires:
@@ -2221,18 +2221,18 @@ knowledge:
   source: {kind: storylet_realization, storylet_id: SL-2B-C, realization_id: SL-2B-C-R3}
   relevance: {entity_ids: [friend, janus_archive, medical_terminal], priority: 10}
   must_convey:
-  - [Josephine, Josie, private phrasing]
+  - [Laura, Lolly, private phrasing]
   - [alive, alive inside the facility, still alive]
   - [active, working inside the facility, acting from inside]
   - [will send a route, send a route, route]
   delivery_text: >-
-    Claire types one reply to the maintenance line.
-    Josephine answers once.
+    Dana types one reply to the maintenance line.
+    Laura answers once.
     She is alive.
     She is working inside the facility.
     She will send a route.
 - id: k_sl_2b_e_r1
-  statement: The badge readers check exactly the three things Daniel said he knew.
+  statement: The badge readers check exactly the three things Victor said he knew.
   voiceable: false
   reach_entity_ids: [build_record]
   earn_when: reads the access section of the build record, or checks what the badge readers check
@@ -2258,10 +2258,10 @@ knowledge:
   must_convey:
   - [badge readers]
   - [three]
-  - [Daniel]
+  - [Victor]
   delivery_text: >-
     In the build record, the access section lists what the badge readers check.
-    There are three checks, the same three Daniel said he knew at the gate.
+    There are three checks, the same three Victor said he knew at the gate.
 - id: k_sl_2b_f_r1
   statement: Dozens of prisoner transfers are held under sensor fault tickets.
   voiceable: false
@@ -2322,13 +2322,13 @@ knowledge:
     The maintenance line carries the same ticket header and the same closing code, sensor fault, as the held transfers.
     Whoever held them wrote this.
 - id: k_sl_2c_c_r1
-  statement: Diana reveals the purge order, Daniel says yes, and the corridor opens onto two urgent moves.
-  earn_when: answers Diana's offer by speaking, bluffing, threatening, refusing, or staying silent
+  statement: Helen reveals the purge order, Victor says yes, and the corridor opens onto two urgent moves.
+  earn_when: answers Helen's offer by speaking, bluffing, threatening, refusing, or staying silent
   action_evidence:
   - [say, tell, ask, answer, reply, respond, speak, talk, bluff, threaten, refuse, demand, argue, warn, accuse, negotiate, stay silent, say nothing, wait, stand, watch]
-  - [Diana, Diana Whitlock, her, the guards, her offer, the offer]
+  - [Helen, Helen Ashby, her, the guards, her offer, the offer]
   entity_ids: [player, theorist, executive, purge_chamber, broadcast_uplink, transfer_carts]
-  aliases: [Diana's offer heard, purge order, Daniel says yes]
+  aliases: [Helen's offer heard, purge order, Victor says yes]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2C]
   requires:
@@ -2342,34 +2342,34 @@ knowledge:
   relevance: {entity_ids: [player, theorist, executive, purge_chamber], priority: 10}
   must_convey:
   - [purge order, purge begins within hours]
-  - [Daniel says yes, Daniel's yes, says, 'Yes.']
+  - [Victor says yes, Victor's yes, says, 'Yes.']
   - [broadcast uplink, uplink]
   delivery_text: >-
-    Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly."
+    Helen answers Dana without taking her eyes off Victor. "Trust is a luxury. Decide quickly."
     Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people
-    are on the list." Daniel looks at Claire, then says, "Yes." The guards
-    stand down, and Diana goes to move against Preston. Daniel says, "There is no time to argue. The broadcast
+    are on the list." Victor looks at Dana, then says, "Yes." The guards
+    stand down, and Helen goes to move against Martin. Victor says, "There is no time to argue. The broadcast
     uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end.
-    You can free a cart of captives before the guards react. Pick one, Claire."
+    You can free a cart of captives before the guards react. Pick one, Dana."
   delivery_variants:
   - requires: [theorist_name_kept]
     text: >-
-      Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly." Her tablet
+      Helen answers Dana without taking her eyes off Victor. "Trust is a luxury. Decide quickly." Her tablet
       chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the
-      list." Daniel says, "Yes." He says it coldly and avoids Claire's eyes. The guards stand down, and Diana goes
-      to move against Preston. Daniel says, "There is no time to argue. The broadcast uplink is at one end of this
+      list." Victor says, "Yes." He says it coldly and avoids Dana's eyes. The guards stand down, and Helen goes
+      to move against Martin. Victor says, "There is no time to argue. The broadcast uplink is at one end of this
       corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives
-      before the guards react. Pick one, Claire."
+      before the guards react. Pick one, Dana."
   - requires: [theorist_name_erased]
     text: >-
-      Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly." Her tablet
+      Helen answers Dana without taking her eyes off Victor. "Trust is a luxury. Decide quickly." Her tablet
       chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the
-      list." Daniel says, "Yes." He glances at Claire as he says it. The guards stand down, and Diana goes to move
-      against Preston. Daniel says, "There is no time to argue. The broadcast uplink is at one end of this corridor.
+      list." Victor says, "Yes." He glances at Dana as he says it. The guards stand down, and Helen goes to move
+      against Martin. Victor says, "There is no time to argue. The broadcast uplink is at one end of this corridor.
       We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before
-      the guards react. Pick one, Claire."
+      the guards react. Pick one, Dana."
 - id: k_sl_2c_d_r3
-  statement: 'Claire starts the uplink as the detention sectors seal and receives Josephine’s route to the combined plan.'
+  statement: 'Dana starts the uplink as the detention sectors seal and receives Laura’s route to the combined plan.'
   earn_when: heads to the uplink and starts sending the copied JANUS files
   action_evidence:
   - [head, go, move, start, begin, send, transmit, upload]
@@ -2411,25 +2411,25 @@ knowledge:
   must_convey:
   - [starts sending the evidence, transmit the evidence, uplink]
   - [detention sectors seal, detention sectors sealed]
-  - [Josephine's route, maintenance route, route to Josephine]
-  - [Diana's secured office, Diana's office]
+  - [Laura's route, maintenance route, route to Laura]
+  - [Helen's secured office, Helen's office]
   - [broadcast the evidence, open the detention cells, combined plan]
   delivery_text: >-
-    Claire heads to the uplink and starts sending the copied files.
+    Dana heads to the uplink and starts sending the copied files.
     The detention sectors seal.
     A maintenance ticket scrolls up the uplink's status panel.
-    Josephine's route leads to Diana's secured office.
+    Laura's route leads to Helen's secured office.
     The office can broadcast the evidence and open the detention cells.
   delivery_variants:
   - requires: [ticket_header_matched]
     text: >-
-      Claire heads to the uplink and starts sending the copied files.
+      Dana heads to the uplink and starts sending the copied files.
       The detention sectors seal.
       A maintenance ticket scrolls up the uplink's status panel with the archive header and the code sensor fault.
-      Josephine's route leads to Diana's secured office.
+      Laura's route leads to Helen's secured office.
       The office can broadcast the evidence and open the detention cells.
 - id: k_sl_2c_d_r4
-  statement: 'Claire commits to rescue, accepts that the evidence is not transmitted, and receives Josephine’s route to the combined plan.'
+  statement: 'Dana commits to rescue, accepts that the evidence is not transmitted, and receives Laura’s route to the combined plan.'
   earn_when: heads to the transfer carts and frees a cart of captives
   action_evidence:
   - [head, go, move, reach, free, release, open]
@@ -2470,26 +2470,26 @@ knowledge:
   relevance: {entity_ids: [player, theorist, friend, executive, purge_chamber, copied_janus_files], priority: 10}
   must_convey:
   - [rescue cart, frees a cart of captives, rescue]
-  - [evidence is not transmitted, evidence remains in Claire's hands]
-  - [Josephine's route, maintenance route, route to Josephine]
-  - [Diana's secured office, Diana's office]
+  - [evidence is not transmitted, evidence remains in Dana's hands]
+  - [Laura's route, maintenance route, route to Laura]
+  - [Helen's secured office, Helen's office]
   - [broadcast the evidence, open the detention cells, combined plan]
   delivery_text: >-
-    Claire heads to the transfer carts and frees a cart of captives.
+    Dana heads to the transfer carts and frees a cart of captives.
     The evidence is not transmitted.
     A maintenance ticket scrolls across the cart's latch display.
-    Josephine's route leads to Diana's secured office.
+    Laura's route leads to Helen's secured office.
     The office can broadcast the evidence and open the detention cells.
   delivery_variants:
   - requires: [ticket_header_matched]
     text: >-
-      Claire heads to the transfer carts and frees a cart of captives.
+      Dana heads to the transfer carts and frees a cart of captives.
       The evidence is not transmitted.
       A maintenance ticket scrolls across the cart's latch display with the archive header and the code sensor fault.
-      Josephine's route leads to Diana's secured office.
+      Laura's route leads to Helen's secured office.
       The office can broadcast the evidence and open the detention cells.
 - id: k_sl_2c_f_r1
-  statement: "The corridor camera lets go of Daniel and returns to its sweep."
+  statement: "The corridor camera lets go of Victor and returns to its sweep."
   voiceable: false
   reach_entity_ids: [corridor_camera]
   earn_when: looks up at or watches the corridor camera
@@ -2513,10 +2513,10 @@ knowledge:
   relevance: {entity_ids: [corridor_camera, theorist], priority: -1}
   must_convey:
   - [camera, corridor camera]
-  - [Daniel]
+  - [Victor]
   - [sweep]
   delivery_text: >-
-    The corridor camera over the guards swings off Daniel and goes back to its slow sweep. Daniel does not look up.
+    The corridor camera over the guards swings off Victor and goes back to its slow sweep. Victor does not look up.
 - id: k_sl_2c_g_r1
   statement: "The cart tags carry a week-old date and the code sensor fault."
   voiceable: false
@@ -2571,11 +2571,11 @@ knowledge:
   - [seen]
   delivery_text: Whatever goes out will be seen.
 - id: k_sl_3a_a_r1
-  statement: 'Claire and Josephine have reunited. Josephine coordinates the prisoners through stolen radios and secret messages.'
-  earn_when: "finds Josephine in detention, frees the captives, or helps Josephine"
+  statement: 'Dana and Laura have reunited. Laura coordinates the prisoners through stolen radios and secret messages.'
+  earn_when: "finds Laura in detention, frees the captives, or helps Laura"
   action_evidence:
   - [look, search, check, examine, inspect, read, study, find, trace, follow, enter, listen, free, help, use, organize, coordinate, rescue]
-  - [Josephine, Josephine's voice, radio voice, the radio voice, stolen radio, stolen radios, secret message, secret messages, holding block, holding blocks, captives, the captives, prisoners, the prisoners, prisoner escape, the prisoner escape, detention block]
+  - [Laura, Laura's voice, radio voice, the radio voice, stolen radio, stolen radios, secret message, secret messages, holding block, holding blocks, captives, the captives, prisoners, the prisoners, prisoner escape, the prisoner escape, detention block]
   entity_ids: []
   aliases:
   - friend reached
@@ -2600,17 +2600,17 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: 'Claire joins Josephine beside the captives. They are awake: the dose they were given is for the trip, and it wears off in the detention block. Josephine looks up, goes completely still, and then pulls Claire into a tight embrace. "You''re here," she says, her voice breaking. "You''re really here." Claire holds on just as hard, and for one unhurried moment nobody asks anything of either of them. Then Josephine wipes her eyes, turns back to her secret messages, and points toward the medical level, where the experiment records wait.'
+  delivery_text: 'Dana joins Laura beside the captives. They are awake: the dose they were given is for the trip, and it wears off in the detention block. Laura looks up, goes completely still, and then pulls Dana into a tight embrace. "You''re here," she says, her voice breaking. "You''re really here." Dana holds on just as hard, and for one unhurried moment nobody asks anything of either of them. Then Laura wipes her eyes, turns back to her secret messages, and points toward the medical level, where the experiment records wait.'
   speaker_text:
     friend: "I've been organizing everyone with secret announcements over our stolen radios."
-    theorist: "Dr. Castillo's been organizing everyone with secret announcements over the stolen radios."
-    senior_official: "Dr. Castillo's been organizing everyone with secret announcements over the stolen radios."
+    theorist: "Dr. Benton's been organizing everyone with secret announcements over the stolen radios."
+    senior_official: "Dr. Benton's been organizing everyone with secret announcements over the stolen radios."
 - id: k_sl_3a_a_r2
-  statement: 'Josephine has explained that freeing this block means little without exposing the other sites.'
-  earn_when: "asks Josephine about other sites"
+  statement: 'Laura has explained that freeing this block means little without exposing the other sites.'
+  earn_when: "asks Laura about other sites"
   action_evidence:
   - [ask, question, talk, speak, tell, press, discuss, inquire, probe, consult, listen, hear]
-  - [Josephine, other site, other sites, the other sites, more sites, other facility, hidden sites, the sites]
+  - [Laura, other site, other sites, the other sites, more sites, other facility, hidden sites, the sites]
   entity_ids: []
   aliases:
   - friend reached
@@ -2635,13 +2635,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: 'Josephine looks up, goes completely still, and pulls Claire into a tight embrace. "You''re really here," she says, her voice breaking. For one unhurried moment nobody asks anything of either of them. Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. Josephine points toward the medical level, where the experiment records wait.'
+  delivery_text: 'Laura looks up, goes completely still, and pulls Dana into a tight embrace. "You''re really here," she says, her voice breaking. For one unhurried moment nobody asks anything of either of them. Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. Laura points toward the medical level, where the experiment records wait.'
   speaker_text:
     friend: "Freeing this block doesn't mean much unless we expose the other sites too."
-    theorist: 'Dr. Castillo says freeing this block means little unless we expose the other sites.'
-    senior_official: 'Dr. Castillo says freeing this block means little unless we expose the other sites.'
+    theorist: 'Dr. Benton says freeing this block means little unless we expose the other sites.'
+    senior_official: 'Dr. Benton says freeing this block means little unless we expose the other sites.'
 - id: k_sl_3a_b_r1
-  statement: 'Josephine shows Claire experiment records proving planned "survivors" were conditioned to support Preston''s story.'
+  statement: 'Laura shows Dana experiment records proving planned "survivors" were conditioned to support Martin''s story.'
   earn_when: "reads the experiment records"
   action_evidence:
   - [look, search, check, examine, inspect, read, study, find, review, scan, open, take]
@@ -2671,17 +2671,17 @@ knowledge:
   relevance:
     entity_ids: [detention_medical_records]
     priority: 0
-  delivery_text: "Josephine shows Claire experiment records. They prove planned survivors were conditioned to support Preston's story. The senior official waits among the government prisoners."
+  delivery_text: "Laura shows Dana experiment records. They prove planned survivors were conditioned to support Martin's story. The senior official waits among the government prisoners."
   speaker_text:
-    friend: "Those records prove the \"survivors\" were planned. They were conditioned to support Preston's story."
-    theorist: "Those records prove the \"survivors\" were planned. They were conditioned to support Preston's story."
-    senior_official: "Those records prove the \"survivors\" were planned. They were conditioned to support Preston's story."
+    friend: "Those records prove the \"survivors\" were planned. They were conditioned to support Martin's story."
+    theorist: "Those records prove the \"survivors\" were planned. They were conditioned to support Martin's story."
+    senior_official: "Those records prove the \"survivors\" were planned. They were conditioned to support Martin's story."
 - id: k_sl_3a_b_r2
-  statement: 'Josephine shows Claire the medical level where prisoners were subjected to memory, compliance, and resistance experiments.'
+  statement: 'Laura shows Dana the medical level where prisoners were subjected to memory, compliance, and resistance experiments.'
   earn_when: "enters the medical level"
   action_evidence:
   - [walk, enter, go, follow, head, move, step, travel, proceed, visit, explore, tour]
-  - [medical level, the medical level, med level, the med level, Josephine]
+  - [medical level, the medical level, med level, the med level, Laura]
   entity_ids: []
   aliases:
   - behavioral experiments known
@@ -2704,13 +2704,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Josephine shows Claire the medical level. The prisoners were subjected to memory, compliance, and resistance experiments. The senior official waits among the government prisoners."
+  delivery_text: "Laura shows Dana the medical level. The prisoners were subjected to memory, compliance, and resistance experiments. The senior official waits among the government prisoners."
   speaker_text:
     friend: 'The medical level is where they ran memory, compliance, and resistance experiments on the prisoners.'
     theorist: 'The medical level is where they ran memory, compliance, and resistance experiments on the prisoners.'
     senior_official: 'The medical level is where they ran memory, compliance, and resistance experiments on the prisoners.'
 - id: k_sl_3a_e_r1
-  statement: 'Josephine shows Claire experiment records proving planned "survivors" were conditioned to support Preston''s story.'
+  statement: 'Laura shows Dana experiment records proving planned "survivors" were conditioned to support Martin''s story.'
   earn_when: "reads the experiment records"
   action_evidence:
   - [look, search, check, examine, inspect, read, study, find, review, scan, open, take]
@@ -2739,13 +2739,13 @@ knowledge:
   relevance:
     entity_ids: [detention_medical_records]
     priority: 10
-  delivery_text: "Josephine shows Claire experiment records. They prove planned survivors were conditioned to support Preston's story. The senior official waits among the government prisoners."
+  delivery_text: "Laura shows Dana experiment records. They prove planned survivors were conditioned to support Martin's story. The senior official waits among the government prisoners."
   speaker_text:
-    friend: "Those records prove the \"survivors\" were planned. They were conditioned to support Preston's story."
-    theorist: "Those records prove the \"survivors\" were planned. They were conditioned to support Preston's story."
-    senior_official: "Those records prove the \"survivors\" were planned. They were conditioned to support Preston's story."
+    friend: "Those records prove the \"survivors\" were planned. They were conditioned to support Martin's story."
+    theorist: "Those records prove the \"survivors\" were planned. They were conditioned to support Martin's story."
+    senior_official: "Those records prove the \"survivors\" were planned. They were conditioned to support Martin's story."
 - id: k_sl_3a_d_r1
-  statement: 'The senior official Preston framed gives Claire one-use authorization for the emergency surface gates, which will expire when Preston activates his new authority.'
+  statement: 'The senior official Martin framed gives Dana one-use authorization for the emergency surface gates, which will expire when Martin activates his new authority.'
   earn_when: "speaks with the senior official"
   action_evidence:
   - [ask, question, talk, speak, tell, press, interview, confront, consult, request, listen, meet]
@@ -2781,11 +2781,11 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "The senior official Preston framed gives Claire one-use authority for the emergency surface gates. It expires when Preston activates his new authority. Josephine turns toward the prisoners at the checkpoints."
+  delivery_text: "The senior official Martin framed gives Dana one-use authority for the emergency surface gates. It expires when Martin activates his new authority. Laura turns toward the prisoners at the checkpoints."
   speaker_text:
-    friend: "That authorization opens the emergency surface gates, but only once. It expires when Preston activates his new authority."
-    theorist: "That authorization opens the emergency surface gates, but only once. It expires when Preston activates his new authority."
-    senior_official: "That authorization opens the emergency surface gates, but only once. It expires when Preston activates his new authority."
+    friend: "That authorization opens the emergency surface gates, but only once. It expires when Martin activates his new authority."
+    theorist: "That authorization opens the emergency surface gates, but only once. It expires when Martin activates his new authority."
+    senior_official: "That authorization opens the emergency surface gates, but only once. It expires when Martin activates his new authority."
 - id: k_sl_3a_d_r2
   statement: 'The framed official proves the emergency gate authorization is real, but its brief response makes clear that the one-use code is about to expire.'
   earn_when: "checks the gate-status panel"
@@ -2823,13 +2823,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "The framed official proves the emergency gate authorization is real. The brief panel response shows the one-use code is about to expire. Josephine turns toward the prisoners at the checkpoints."
+  delivery_text: "The framed official proves the emergency gate authorization is real. The brief panel response shows the one-use code is about to expire. Laura turns toward the prisoners at the checkpoints."
   speaker_text:
     friend: "The authorization is real, but the panel's brief response shows the one-use code is about to expire."
     theorist: "The authorization is real, but the panel's brief response shows the one-use code is about to expire."
     senior_official: "The authorization is real, but the panel's brief response shows the one-use code is about to expire."
 - id: k_sl_3a_c_r1
-  statement: 'Josephine hands Claire the stolen radio and Claire gives the signal; prisoners seize checkpoints and open a fighting route toward the command and broadcast levels.'
+  statement: 'Laura hands Dana the stolen radio and Dana gives the signal; prisoners seize checkpoints and open a fighting route toward the command and broadcast levels.'
   earn_when: "Players may lead the prisoners to the checkpoints or surface gates."
   action_evidence:
   - [tell, signal, order, ask, direct, instruct, command, urge, call, rally, begin, start, lead, guide, escort, advance, follow, join, march]
@@ -2860,17 +2860,17 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Josephine hands Claire the stolen radio and Claire gives the signal. Prisoners seize checkpoints and open a fighting route toward the command and broadcast levels."
+  delivery_text: "Laura hands Dana the stolen radio and Dana gives the signal. Prisoners seize checkpoints and open a fighting route toward the command and broadcast levels."
   speaker_text:
     friend: "Your signal worked. The prisoners have the checkpoints, and they're fighting their way up toward the command and broadcast levels."
     theorist: "The signal worked. The prisoners have the checkpoints, and they're fighting their way up toward the command and broadcast levels."
     senior_official: "The signal worked. The prisoners have the checkpoints, and they're fighting their way up toward the command and broadcast levels."
 - id: k_sl_3a_c_r2
-  statement: 'With the emergency-gate authorization about to expire under Preston''s new authority, Josephine hands Claire the stolen radio and Claire gives the signal rather than wait.'
-  earn_when: "warns Josephine about expiring codes"
+  statement: 'With the emergency-gate authorization about to expire under Martin''s new authority, Laura hands Dana the stolen radio and Dana gives the signal rather than wait.'
+  earn_when: "warns Laura about expiring codes"
   action_evidence:
   - [warn, tell, alert, notify, advise, remind, caution, press, inform, report, check, watch]
-  - [code, codes, override code, override codes, emergency override code, emergency override codes, expiring code, expiring codes, code expiry, code expiration, gate authorization, emergency authorization, new authority, Preston's authority, deadline, code deadline, override deadline, authorization deadline, code time limit]
+  - [code, codes, override code, override codes, emergency override code, emergency override codes, expiring code, expiring codes, code expiry, code expiration, gate authorization, emergency authorization, new authority, Martin's authority, deadline, code deadline, override deadline, authorization deadline, code time limit]
   entity_ids: []
   aliases:
   - detention uprising started
@@ -2900,11 +2900,11 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Claire warns Josephine that the emergency-gate authorization is about to expire. Josephine hands Claire the stolen radio, and Claire gives the signal because the authorization is about to expire."
+  delivery_text: "Dana warns Laura that the emergency-gate authorization is about to expire. Laura hands Dana the stolen radio, and Dana gives the signal because the authorization is about to expire."
   speaker_text:
     friend: "Good thing we didn't wait. That authorization was about to run out."
-    theorist: "Dr. Castillo didn't wait. The authorization was about to expire."
-    senior_official: "Dr. Castillo didn't wait. The authorization was about to expire."
+    theorist: "Dr. Benton didn't wait. The authorization was about to expire."
+    senior_official: "Dr. Benton didn't wait. The authorization was about to expire."
 - id: k_sl_3a_f_r1
   statement: "The wrist tags show every captive was due out a week ago."
   aliases: [wrist tags read]
@@ -2930,13 +2930,13 @@ knowledge:
   - [tag, wrist tag]
   - [held]
   delivery_text: >-
-    Josephine says she held the transfer behind every tag, one ticket at a time, from a terminal in the archive, because it was all she could reach.
+    Laura says she held the transfer behind every tag, one ticket at a time, from a terminal in the archive, because it was all she could reach.
   delivery_variants:
   - requires: [held_transfers_seen]
     text: >-
-      The closing code on every tag is the same one on the held transfers Claire saw in the archive: sensor fault. Josephine says she held them all, one ticket at a time, from a terminal in the archive, because it was all she could reach.
+      The closing code on every tag is the same one on the held transfers Dana saw in the archive: sensor fault. Laura says she held them all, one ticket at a time, from a terminal in the archive, because it was all she could reach.
 - id: k_sl_3a_g_r1
-  statement: "Josephine's code words ride inside the facility's own repeating message."
+  statement: "Laura's code words ride inside the facility's own repeating message."
   aliases: [radio loop known]
   voiceable: false
   reach_entity_ids: [stolen_radio]
@@ -2961,16 +2961,16 @@ knowledge:
   - [code words, secret messages]
   - [one word]
   delivery_text: >-
-    Josephine's code words ride inside the message and change one word. The captives know it by heart, and the guards no longer hear it. Josephine says that when it stops, everyone will know.
+    Laura's code words ride inside the message and change one word. The captives know it by heart, and the guards no longer hear it. Laura says that when it stops, everyone will know.
   delivery_variants:
   - requires: [broadcast_loop_confirmed]
     text: >-
-      It is the same ninety seconds Claire timed on the truck radio. Josephine's code words ride inside it and change one word. The captives know it by heart, and the guards no longer hear it. Josephine says that when it stops, everyone will know.
+      It is the same ninety seconds Dana timed on the truck radio. Laura's code words ride inside it and change one word. The captives know it by heart, and the guards no longer hear it. Laura says that when it stops, everyone will know.
 - id: k_sl_3a_h_r1
-  statement: "Josephine answers a question about the kitchen calendar that the facility never saw."
-  aliases: [Josephine private proof]
+  statement: "Laura answers a question about the kitchen calendar that the facility never saw."
+  aliases: [Laura private proof]
   voiceable: false
-  earn_when: asks Josephine about the lemon cake or the calendar
+  earn_when: asks Laura about the lemon cake or the calendar
   action_evidence:
   - [ask, test, question, quiz, press, probe]
   - [lemon cake, the lemon cake, calendar, the calendar, kitchen calendar, birthday]
@@ -2994,9 +2994,9 @@ knowledge:
   - [lemon cake]
   - [Saturday, birthday]
   delivery_text: >-
-    Josephine answers without a pause and gets every detail right: Saturday, the circle, the lemon cake.
+    Laura answers without a pause and gets every detail right: Saturday, the circle, the lemon cake.
 - id: k_sl_3a_i_r1
-  statement: "Daniel opens the checkpoint reader on the first pass."
+  statement: "Victor opens the checkpoint reader on the first pass."
   aliases: [checkpoint opened]
   voiceable: false
   reach_entity_ids: [checkpoint_reader]
@@ -3020,17 +3020,17 @@ knowledge:
   - [checkpoint reader, reader]
   - [first pass]
   delivery_text: >-
-    Daniel steps up to the reader. It clears on the first pass and the door opens. Josephine's people watch Daniel instead of the door.
+    Victor steps up to the reader. It clears on the first pass and the door opens. Laura's people watch Victor instead of the door.
   delivery_variants:
   - requires: [badge_craft_noted]
     text: >-
-      Daniel steps up to the reader. It clears on the first pass and the door opens. Josephine's people watch Daniel instead of the door. It is the same ease he showed at the gate.
+      Victor steps up to the reader. It clears on the first pass and the door opens. Laura's people watch Victor instead of the door. It is the same ease he showed at the gate.
 - id: k_sl_3b_a_r1
-  statement: 'Claire feeds JANUS false water-pressure and ventilation alarms in empty service corridors until human operators must take control.'
+  statement: 'Dana feeds JANUS false water-pressure and ventilation alarms in empty service corridors until human operators must take control.'
   earn_when: "feeds JANUS false alarms, uses the inspection console, or traces, follows, or inspects water-pressure warnings"
   action_evidence:
   - [trigger, set off, sound, raise, create, plant, feed, send, report, fake, stage, simulate, cause, start, trip, activate, use, reset, flood, overwhelm, trace, follow, exploit, overload, manipulate, spoof, falsify, trigger, inspect, examine, read, check, study, watch, monitor, look at, access, open, enter, log into, log in to, go into]
-  - [false alarm, false alarms, fake alarm, fake alarms, water-pressure alarm, water-pressure alarms, false water-pressure alarm, false water-pressure alarms, ventilation alarm, ventilation alarms, fake ventilation alarm, fake ventilation alarms, service-corridor alarm, service-corridor alarms, inspection console, false alert, false alerts, fake alert, fake alerts, JANUS alert, JANUS alerts, Claire's alarm, Claire's alarms, Claire's decoy, Claire's decoys, empty service corridor, empty service corridors, false emergency, false emergencies, fake emergency, fake emergencies, false warning, false warnings, fake warning, fake warnings, ventilation warning, ventilation warnings, pressure alarm, pressure alarms, water-pressure warning, water-pressure warnings, pressure warning, pressure warnings, water and air alarm, water and air alarms, false water and air alarm, false water and air alarms, air alarm, air alarms, water alarm, water alarms]
+  - [false alarm, false alarms, fake alarm, fake alarms, water-pressure alarm, water-pressure alarms, false water-pressure alarm, false water-pressure alarms, ventilation alarm, ventilation alarms, fake ventilation alarm, fake ventilation alarms, service-corridor alarm, service-corridor alarms, inspection console, false alert, false alerts, fake alert, fake alerts, JANUS alert, JANUS alerts, Dana's alarm, Dana's alarms, Dana's decoy, Dana's decoys, empty service corridor, empty service corridors, false emergency, false emergencies, fake emergency, fake emergencies, false warning, false warnings, fake warning, fake warnings, ventilation warning, ventilation warnings, pressure alarm, pressure alarms, water-pressure warning, water-pressure warnings, pressure warning, pressure warnings, water and air alarm, water and air alarms, false water and air alarm, false water and air alarms, air alarm, air alarms, water alarm, water alarms]
   entity_ids: []
   aliases:
   - human security control
@@ -3051,13 +3051,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Claire feeds JANUS false alarms. Human operators take control. Diana's executive office waits beyond the security corridors."
+  delivery_text: "Dana feeds JANUS false alarms. Human operators take control. Helen's executive office waits beyond the security corridors."
 - id: k_sl_3b_a_r2
-  statement: 'By making the facility’s emergencies impossible to predict, Claire forces security to abandon JANUS’s guidance.'
+  statement: 'By making the facility’s emergencies impossible to predict, Dana forces security to abandon JANUS’s guidance.'
   earn_when: "makes JANUS guidance useless"
   action_evidence:
   - [cycle, reroute, take, choose, vary, change, switch, scramble, confuse, evade, outguess, mislead, zigzag, weave, reverse, turn on, turn off, bypass, open, close, flip]
-  - [empty corridor, empty corridors, unused door, unused doors, door cycle, door cycles, light cycle, light cycles, corridor light, corridor lights, unpredictable route, unpredictable routes, random route, random routes, JANUS guidance, JANUS prediction, JANUS predictions, JANUS forecast, JANUS forecasts, Claire's route, Claire's routes, Claire's zigzag, Claire's zigzags, on and off, random pattern, random patterns]
+  - [empty corridor, empty corridors, unused door, unused doors, door cycle, door cycles, light cycle, light cycles, corridor light, corridor lights, unpredictable route, unpredictable routes, random route, random routes, JANUS guidance, JANUS prediction, JANUS predictions, JANUS forecast, JANUS forecasts, Dana's route, Dana's routes, Dana's zigzag, Dana's zigzags, on and off, random pattern, random patterns]
   entity_ids: []
   aliases:
   - human security control
@@ -3078,13 +3078,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Claire makes the emergencies impossible to predict. Security leaves JANUS's guidance. Diana's executive office waits beyond the security corridors."
+  delivery_text: "Dana makes the emergencies impossible to predict. Security leaves JANUS's guidance. Helen's executive office waits beyond the security corridors."
 - id: k_sl_3b_e_r1
-  statement: 'Claire and Josephine are in the executive office. Daniel stays in the security corridors and holds off the security forces.'
+  statement: 'Dana and Laura are in the executive office. Victor stays in the security corridors and holds off the security forces.'
   earn_when: "enters, reaches, goes or proceeds to, or makes their way to the executive office"
   action_evidence:
   - ["go into", "walk into", "head into", "get into", "move into", "step into", "lead", "take", "bring", "guide", "enter", "break into", "slip into", "push into", "escort", "go to", "walk to", "head to", "reach", "go", "proceed to", "make my way to"]
-  - ["executive office", "executive offices", "executive suite", "executive suites", "Diana's office", "Diana's offices", "Diana office", "Diana offices", "Diana's suite", "Diana's suites", "Diana suite", "Diana suites", "her office", "her offices", "her suite", "her suites", "CEO's office", "CEO's offices", "CEO office", "CEO offices", "the CEO's office", "the CEO's offices", "CEO's suite", "CEO's suites", "CEO suite", "CEO suites", "the CEO's suite", "the CEO's suites", "chief executive's office", "chief executive's offices"]
+  - ["executive office", "executive offices", "executive suite", "executive suites", "Helen's office", "Helen's offices", "Helen office", "Helen offices", "Helen's suite", "Helen's suites", "Helen suite", "Helen suites", "her office", "her offices", "her suite", "her suites", "CEO's office", "CEO's offices", "CEO office", "CEO offices", "the CEO's office", "the CEO's offices", "CEO's suite", "CEO's suites", "CEO suite", "CEO suites", "the CEO's suite", "the CEO's suites", "chief executive's office", "chief executive's offices"]
   entity_ids: []
   aliases: [executive office reached]
   audience: {kind: public, player_visible: true}
@@ -3098,13 +3098,13 @@ knowledge:
     value: true
   source: {kind: storylet_realization, storylet_id: SL-3B-E, realization_id: SL-3B-E-R1}
   relevance: {entity_ids: [], priority: 0}
-  delivery_text: "Claire and Josephine enter the executive office. Daniel stays behind in the corridors and holds off the security forces. Diana's experiment approvals lie near the marked site list."
+  delivery_text: "Dana and Laura enter the executive office. Victor stays behind in the corridors and holds off the security forces. Helen's experiment approvals lie near the marked site list."
 - id: k_sl_3b_b_r1
-  statement: 'Josephine confronts Diana with the experiment approvals, and Diana offers every detention-site location as leverage.'
-  earn_when: "confronts Diana with approvals"
+  statement: 'Laura confronts Helen with the experiment approvals, and Helen offers every detention-site location as leverage.'
+  earn_when: "confronts Helen with approvals"
   action_evidence:
   - [show, confront, accuse, challenge, question, press, explain, present, reveal, expose, bring, hand, give, read, cite, prove, verify, ask]
-  - [experiments, experiment approval, experiment approvals, approved experiment, approved experiments, approval form, approval forms, signed approval, signed approvals, approval signature, approval signatures, Diana's approval, Diana's approvals, Diana approval, Diana approvals, her approval, her approvals, Diana's signature, Diana's signatures, her signature, her signatures, experiment file, experiment files, trial approval, trial approvals, human experiment, human experiments, test subject, test subjects, research approval, research approvals, project approval, project approvals, authorization form, authorization forms]
+  - [experiments, experiment approval, experiment approvals, approved experiment, approved experiments, approval form, approval forms, signed approval, signed approvals, approval signature, approval signatures, Helen's approval, Helen's approvals, Helen approval, Helen approvals, her approval, her approvals, Helen's signature, Helen's signatures, her signature, her signatures, experiment file, experiment files, trial approval, trial approvals, human experiment, human experiments, test subject, test subjects, research approval, research approvals, project approval, project approvals, authorization form, authorization forms]
   entity_ids: []
   aliases:
   - detention locations offer known
@@ -3136,13 +3136,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Josephine confronts Diana with the experiment approvals. Diana offers the detention-site locations as leverage. The executive screen carries a remote channel marked Preston."
+  delivery_text: "Laura confronts Helen with the experiment approvals. Helen offers the detention-site locations as leverage. The executive screen carries a remote channel marked Martin."
 - id: k_sl_3b_b_r2
-  statement: 'Diana offers the detention-site locations before the confrontation is complete, and Josephine secures them without treating Diana as trustworthy.'
+  statement: 'Helen offers the detention-site locations before the confrontation is complete, and Laura secures them without treating Helen as trustworthy.'
   earn_when: "examines, inspects, reads, checks, studies, or secures the marked site list"
   action_evidence:
   - [ask, request, demand, get, take, copy, save, secure, collect, retrieve, record, photograph, scan, download, write down, verify, send, examine, inspect, read, check, study]
-  - [detention site, detention sites, detention-site location, detention-site locations, site location, site locations, prison location, prison locations, prison address, prison addresses, holding site, holding sites, holding-site address, holding-site addresses, black site, black sites, black-site location, black-site locations, detention list, detention lists, Diana's list, Diana's lists, her list, her lists, Diana's locations, her locations, site directory, site directories, detention directory, detention directories, location sheet, location sheets, site map, site maps, site list, marked site list, Diana's marked site list, the site list, marked list]
+  - [detention site, detention sites, detention-site location, detention-site locations, site location, site locations, prison location, prison locations, prison address, prison addresses, holding site, holding sites, holding-site address, holding-site addresses, black site, black sites, black-site location, black-site locations, detention list, detention lists, Helen's list, Helen's lists, her list, her lists, Helen's locations, her locations, site directory, site directories, detention directory, detention directories, location sheet, location sheets, site map, site maps, site list, marked site list, Helen's marked site list, the site list, marked list]
   entity_ids: []
   aliases:
   - detention locations offer known
@@ -3171,13 +3171,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Diana offers the detention-site locations. Josephine secures them without trusting Diana. The executive screen carries a remote channel marked Preston."
+  delivery_text: "Helen offers the detention-site locations. Laura secures them without trusting Helen. The executive screen carries a remote channel marked Martin."
 - id: k_sl_3b_d_r1
-  statement: 'Preston locks down Diana''s office, abandons her, and turns the harmless water emergency into a real deluge through the outer access level.'
-  earn_when: "accesses, examines, inspects, reads, or checks Preston's remote channel or executive screen and learns he abandons Diana"
+  statement: 'Martin locks down Helen''s office, abandons her, and turns the harmless water emergency into a real deluge through the outer access level.'
+  earn_when: "accesses, examines, inspects, reads, or checks Martin's remote channel or executive screen and learns he abandons Helen"
   action_evidence:
   - [answer, ask, speak, call, reply, listen, hear, challenge, address, question, respond, contact, lock, unlock, open, close, talk, try, access, examine, inspect, read, check, confront, demand, message, use, connect to, patch into, tune into, dial]
-  - [remote channel, remote channels, Preston's channel, Preston's channels, his channel, his channels, remote call, remote calls, Preston's call, Preston's calls, his call, his calls, channel marked Preston, remote channel marked Preston, office lockdown, office lockdowns, office lock, office locks, executive-office lock, executive-office locks, remote screen, remote screens, Preston's screen, Preston's screens, his screen, his screens, Preston's voice, his voice, Preston's message, Preston's messages, his message, his messages, Diana's husband, her husband, come for her, Preston's betrayal, his betrayal, Diana's fate, her fate, executive screen, locked office door, remote Preston channel, Preston channel, Preston channels, channel to Preston]
+  - [remote channel, remote channels, Martin's channel, Martin's channels, his channel, his channels, remote call, remote calls, Martin's call, Martin's calls, his call, his calls, channel marked Martin, remote channel marked Martin, office lockdown, office lockdowns, office lock, office locks, executive-office lock, executive-office locks, remote screen, remote screens, Martin's screen, Martin's screens, his screen, his screens, Martin's voice, his voice, Martin's message, Martin's messages, his message, his messages, Helen's husband, her husband, come for her, Martin's betrayal, his betrayal, Helen's fate, her fate, executive screen, locked office door, remote Martin channel, Martin channel, Martin channels, channel to Martin]
   entity_ids: []
   aliases:
   - antagonist abandoned executive
@@ -3206,13 +3206,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Preston locks down Diana's office. He turns the harmless water emergency into a real deluge through the outer access level."
+  delivery_text: "Martin locks down Helen's office. He turns the harmless water emergency into a real deluge through the outer access level."
 - id: k_sl_3b_d_r2
-  statement: 'A remote order shows Preston has chosen to flood the outer access level rather than lose control of the evidence, trapping Diana with the people she endangered.'
-  earn_when: "finds Preston's flood order"
+  statement: 'A remote order shows Martin has chosen to flood the outer access level rather than lose control of the evidence, trapping Helen with the people she endangered.'
+  earn_when: "finds Martin's flood order"
   action_evidence:
   - [read, check, inspect, find, view, examine, trace, follow, uncover, review, confirm, verify, monitor, scan, look at, investigate]
-  - [Preston's remote order, Preston's remote orders, remote flood order, remote flood orders, flood order, flood orders, outer access level, flood alarm, flood alarms, outer access alarm, outer access alarms, outer-level alarm, outer-level alarms, floodgate order, floodgate orders, floodgate release, floodgate releases, deluge order, deluge orders, Preston's flood order, Preston's flood orders, his flood order, his flood orders, Preston's command, Preston's commands, his command, his commands, remote directive, remote directives, access-level flood, outer-level flood, flood notice, flood notices, Diana's trap, her trap, deluge warning, deluge warnings, flood warning, flood warnings]
+  - [Martin's remote order, Martin's remote orders, remote flood order, remote flood orders, flood order, flood orders, outer access level, flood alarm, flood alarms, outer access alarm, outer access alarms, outer-level alarm, outer-level alarms, floodgate order, floodgate orders, floodgate release, floodgate releases, deluge order, deluge orders, Martin's flood order, Martin's flood orders, his flood order, his flood orders, Martin's command, Martin's commands, his command, his commands, remote directive, remote directives, access-level flood, outer-level flood, flood notice, flood notices, Helen's trap, her trap, deluge warning, deluge warnings, flood warning, flood warnings]
   entity_ids: []
   aliases:
   - antagonist abandoned executive
@@ -3241,13 +3241,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Preston orders the outer access level flooded rather than lose control of the evidence. This traps Diana with the people she endangered."
+  delivery_text: "Martin orders the outer access level flooded rather than lose control of the evidence. This traps Helen with the people she endangered."
 - id: k_sl_3b_c_r1
-  statement: 'Daniel disconnects the external relay from JANUS and sends a confession that authenticates Josephine’s evidence.'
-  earn_when: "accesses, opens, activates, or uses Daniel's voice channel to have Daniel send a confession"
+  statement: 'Victor disconnects the external relay from JANUS and sends a confession that authenticates Laura’s evidence.'
+  earn_when: "accesses, opens, activates, or uses Victor's voice channel to have Victor send a confession"
   action_evidence:
-  - [tell, ask, order, direct, have, get, make, cut, cut off, disconnect, sever, detach, unlink, isolate, record, confess, write, sign, admit, state, send, access the Daniel voice channel, open the Daniel voice channel, open the voice channel, activate the voice channel, use the voice channel, voice channel, Daniel voice channel, Daniel channel, voice channel marked Daniel, channel marked Daniel]
-  - [the relay, external relay, Broadcast relay, relay link, relay links, relay connection, relay connections, JANUS link, JANUS links, JANUS connection, JANUS connections, JANUS tether, JANUS tethers, Daniel's relay, his relay, Daniel's confession, his confession, confession, signed confession, signed confessions, recorded confession, recorded confessions, video confession, video confessions, audio confession, audio confessions, builder confession, builder confessions, JANUS confession, JANUS confessions, creator confession, creator confessions, Daniel's statement, Daniel's statements, his statement, his statements, admission, admissions, relay chamber, part in JANUS, role in JANUS, voice]
+  - [tell, ask, order, direct, have, get, make, cut, cut off, disconnect, sever, detach, unlink, isolate, record, confess, write, sign, admit, state, send, access the Victor voice channel, open the Victor voice channel, open the voice channel, activate the voice channel, use the voice channel, voice channel, Victor voice channel, Victor channel, voice channel marked Victor, channel marked Victor]
+  - [the relay, external relay, Broadcast relay, relay link, relay links, relay connection, relay connections, JANUS link, JANUS links, JANUS connection, JANUS connections, JANUS tether, JANUS tethers, Victor's relay, his relay, Victor's confession, his confession, confession, signed confession, signed confessions, recorded confession, recorded confessions, video confession, video confessions, audio confession, audio confessions, builder confession, builder confessions, JANUS confession, JANUS confessions, creator confession, creator confessions, Victor's statement, Victor's statements, his statement, his statements, admission, admissions, relay chamber, part in JANUS, role in JANUS, voice]
   entity_ids: []
   aliases:
   - relay open
@@ -3278,13 +3278,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Daniel disconnects the external relay from JANUS. He sends a confession that authenticates Josephine's evidence."
+  delivery_text: "Victor disconnects the external relay from JANUS. He sends a confession that authenticates Laura's evidence."
 - id: k_sl_3b_c_r2
-  statement: 'Daniel holds the relay open against the security lockdown so Claire and Josephine can begin the broadcast.'
+  statement: 'Victor holds the relay open against the security lockdown so Dana and Laura can begin the broadcast.'
   earn_when: "begins the public broadcast"
   action_evidence:
   - [start, begin, launch, initiate, broadcast, air, transmit, stream, send, publish, release, share, play, turn on, open, activate, go live]
-  - [broadcast, public broadcast, live broadcast, emergency broadcast, open broadcast, broadcast feed, broadcast feeds, broadcast channel, broadcast channels, public channel, public channels, live channel, live channels, broadcast signal, broadcast signals, public signal, public signals, broadcast stream, broadcast streams, live stream, live streams, transmission, transmissions, public transmission, public transmissions, to the world, Josephine's broadcast, her broadcast, Josephine's evidence, her evidence, broadcast launch, broadcast start, open relay, held relay, Josephine's transmission, her transmission]
+  - [broadcast, public broadcast, live broadcast, emergency broadcast, open broadcast, broadcast feed, broadcast feeds, broadcast channel, broadcast channels, public channel, public channels, live channel, live channels, broadcast signal, broadcast signals, public signal, public signals, broadcast stream, broadcast streams, live stream, live streams, transmission, transmissions, public transmission, public transmissions, to the world, Laura's broadcast, her broadcast, Laura's evidence, her evidence, broadcast launch, broadcast start, open relay, held relay, Laura's transmission, her transmission]
   entity_ids: []
   aliases:
   - relay open
@@ -3315,13 +3315,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Daniel holds the relay open against the security lockdown. Claire and Josephine can begin the broadcast."
+  delivery_text: "Victor holds the relay open against the security lockdown. Dana and Laura can begin the broadcast."
 - id: k_sl_3c_a_r1
-  statement: 'Josephine broadcasts captives, JANUS records, planning sessions, and detention locations to independent networks.'
+  statement: 'Laura broadcasts captives, JANUS records, planning sessions, and detention locations to independent networks.'
   earn_when: sends the evidence to networks
   action_evidence:
   - [ask, talk to, send, broadcast, air, play, show, share, transmit, stream, publish, release, upload, present, display, project, screen, put on, run, relay]
-  - [detention-site locations, detention site locations, captives' video, captive video, captive videos, prisoner video, prisoner videos, captives' footage, captive footage, prisoner footage, JANUS records, JANUS selection records, selection records, planning sessions, planning session, Preston and Diana, Preston's planning, Diana's planning, broadcast evidence, national broadcast, national broadcasts, independent networks, independent network, outside networks, outside network, public broadcast, public broadcasts, evidence package, evidence packages, detention locations, prisoner locations, captive locations, detention-site list, detention site list, behavioral experiments, behavioral experiment, experiments, experiment records, experiment record, detention site map, detention-site map, detention map]
+  - [detention-site locations, detention site locations, captives' video, captive video, captive videos, prisoner video, prisoner videos, captives' footage, captive footage, prisoner footage, JANUS records, JANUS selection records, selection records, planning sessions, planning session, Martin and Helen, Martin's planning, Helen's planning, broadcast evidence, national broadcast, national broadcasts, independent networks, independent network, outside networks, outside network, public broadcast, public broadcasts, evidence package, evidence packages, detention locations, prisoner locations, captive locations, detention-site list, detention site list, behavioral experiments, behavioral experiment, experiments, experiment records, experiment record, detention site map, detention-site map, detention map]
   entity_ids: []
   aliases:
   - truth no longer containable
@@ -3347,13 +3347,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Josephine broadcasts video of the captives, JANUS records, planning sessions, and detention locations to independent networks. Diana is leaving the executive office with the Portable data case."
+  delivery_text: "Laura broadcasts video of the captives, JANUS records, planning sessions, and detention locations to independent networks. Helen is leaving the executive office with the Portable data case."
 - id: k_sl_3c_a_r2
-  statement: 'When Preston calls her a terrorist, Josephine answers with live revolts that make the truth impossible to contain.'
-  earn_when: answers Preston's terrorist claim
+  statement: 'When Martin calls her a terrorist, Laura answers with live revolts that make the truth impossible to contain.'
+  earn_when: answers Martin's terrorist claim
   action_evidence:
   - [ask, talk to, answer, respond, reply, counter, challenge, refute, reject, deny, expose, show, display, broadcast, air, play, announce, address, confront, rebut, tell, call, put, cut to, switch to]
-  - [Preston's terrorist claim, terrorist claim, terrorist claims, terrorist charge, terrorist charges, terrorist label, terrorist labels, Preston's accusation, Preston's accusations, his accusation, his accusations, his terrorist claim, his terrorist claims, live revolts, live revolt, facility revolts, facility revolt, prison revolts, prison revolt, uprisings, uprising, live uprisings, live uprising, revolt footage, uprising footage, revolt images, uprising images, prisoner revolt, prisoner revolts, captive revolt, captive revolts, live feeds, live feed, revolts, revolt, riots, riot, the riots, a liar, is lying, his lies, Preston's lies, Preston's claim, his claim]
+  - [Martin's terrorist claim, terrorist claim, terrorist claims, terrorist charge, terrorist charges, terrorist label, terrorist labels, Martin's accusation, Martin's accusations, his accusation, his accusations, his terrorist claim, his terrorist claims, live revolts, live revolt, facility revolts, facility revolt, prison revolts, prison revolt, uprisings, uprising, live uprisings, live uprising, revolt footage, uprising footage, revolt images, uprising images, prisoner revolt, prisoner revolts, captive revolt, captive revolts, live feeds, live feed, revolts, revolt, riots, riot, the riots, a liar, is lying, his lies, Martin's lies, Martin's claim, his claim]
   entity_ids: []
   aliases:
   - truth no longer containable
@@ -3376,13 +3376,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "When Preston calls Josephine a terrorist, she answers with live revolts. The truth is impossible to contain. Diana still holds the Portable data case in her hands."
+  delivery_text: "When Martin calls Laura a terrorist, she answers with live revolts. The truth is impossible to contain. Helen still holds the Portable data case in her hands."
 - id: k_sl_3c_b_r1
-  statement: 'Claire stops Diana fleeing with the archive, and Josephine sends its prisoner locations to independent networks.'
-  earn_when: takes the data case from Diana
+  statement: 'Dana stops Helen fleeing with the archive, and Laura sends its prisoner locations to independent networks.'
+  earn_when: takes the data case from Helen
   action_evidence:
   - [ask, talk to, stop, block, hold, grab, take, seize, chase, tackle, corner, run after, catch, pin, restrain, confront, intercept, prevent, secure, wrest, wrestle, wrestle away, follow]
-  - [data case, data cases, portable data case, portable data cases, Diana's data case, Diana's data cases, Diana data case, Diana data cases, her data case, her data cases, Diana's escape, Diana escapes, Diana fleeing, Diana's flight, Diana's exit, Diana exits, her escape, her flight, her exit, Diana's hands, her hands, Diana's bag, Diana's bags, her bag, her bags, archive case, archive cases, portable case, portable cases, data briefcase, data briefcases, Diana's arm, her arm, follow Diana, Diana's escape route]
+  - [data case, data cases, portable data case, portable data cases, Helen's data case, Helen's data cases, Helen data case, Helen data cases, her data case, her data cases, Helen's escape, Helen escapes, Helen fleeing, Helen's flight, Helen's exit, Helen exits, her escape, her flight, her exit, Helen's hands, her hands, Helen's bag, Helen's bags, her bag, her bags, archive case, archive cases, portable case, portable cases, data briefcase, data briefcases, Helen's arm, her arm, follow Helen, Helen's escape route]
   entity_ids: []
   aliases:
   - portable archive secured
@@ -3417,13 +3417,13 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Claire takes the Portable data case from Diana. Josephine sends its prisoner locations to independent networks. The drainage pumps need power. Water rises around the drainage pump controls."
+  delivery_text: "Dana takes the Portable data case from Helen. Laura sends its prisoner locations to independent networks. The drainage pumps need power. Water rises around the drainage pump controls."
 - id: k_sl_3c_b_r2
-  statement: 'The prisoners capture Diana after her archive is copied beyond her reach, while Preston escapes his remote command site.'
-  earn_when: copies the archive beyond Diana's reach
+  statement: 'The prisoners capture Helen after her archive is copied beyond her reach, while Martin escapes his remote command site.'
+  earn_when: copies the archive beyond Helen's reach
   action_evidence:
   - [ask, talk to, copy, send, upload, share, publish, release, transmit, distribute, broadcast, hand, give, turn over, let, give up, deliver, expose, spread, save, push, turn, leave]
-  - [Diana's archive, her archive, portable archive, portable archives, archive copies, archive copy, archive backup, archive backups, independent networks, independent network, outside networks, outside network, public servers, public server, the prisoners, those prisoners, prisoner group, prisoner groups, Diana's capture, Diana captures, her capture, remote command site, remote command sites, Preston's command site, his command site, Preston's escape, his escape, archive upload, archive uploads, archive release, archive releases, copies of the archive]
+  - [Helen's archive, her archive, portable archive, portable archives, archive copies, archive copy, archive backup, archive backups, independent networks, independent network, outside networks, outside network, public servers, public server, the prisoners, those prisoners, prisoner group, prisoner groups, Helen's capture, Helen captures, her capture, remote command site, remote command sites, Martin's command site, his command site, Martin's escape, his escape, archive upload, archive uploads, archive release, archive releases, copies of the archive]
   entity_ids: []
   aliases:
   - portable archive secured
@@ -3458,9 +3458,9 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "The prisoners capture Diana after the archive is copied beyond her reach. Preston escapes his remote command site."
+  delivery_text: "The prisoners capture Helen after the archive is copied beyond her reach. Martin escapes his remote command site."
 - id: k_sl_3c_c_r1
-  statement: 'Claire restores the pumps and holds the watertight barrier until the last captive passes.'
+  statement: 'Dana restores the pumps and holds the watertight barrier until the last captive passes.'
   earn_when: restores the pumps and braces the watertight barrier
   action_evidence:
   - [restore, hold, brace, close, repair, fix, start, activate, use, operate]
@@ -3497,9 +3497,9 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Claire restores the pumps and holds the barrier until the last captive is through. The lower levels still stand."
+  delivery_text: "Dana restores the pumps and holds the barrier until the last captive is through. The lower levels still stand."
 - id: k_sl_3c_c_r2
-  statement: 'Claire gives the lower levels to the water so the captives can pass.'
+  statement: 'Dana gives the lower levels to the water so the captives can pass.'
   earn_when: gives up the lower levels so the captives can pass
   action_evidence:
   - [give up, abandon, sacrifice, flood, seal, let go, give, release, accept]
@@ -3541,9 +3541,9 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    Claire gives the lower levels to the water so the captives can pass.
-    Josephine uses the authorization to release the surface gates.
-    Daniel remains at the relay.
+    Dana gives the lower levels to the water so the captives can pass.
+    Laura uses the authorization to release the surface gates.
+    Victor remains at the relay.
 - id: k_evacuation_recovery_ready
   statement: The missed evacuation window is ready for the neutral route recovery.
   aliases: [evacuation recovery ready]
@@ -3676,11 +3676,11 @@ knowledge:
     priority: 0
   delivery_text: "A recovered JANUS file calls the disappearances Phase One. It names a second plan to provoke conflict among survivors."
 - id: k_sl_3c_e_r2
-  statement: 'From an unknown location, Preston watches the unrest and believes frightened people may still ask him to restore order.'
-  earn_when: traces Preston's unknown location
+  statement: 'From an unknown location, Martin watches the unrest and believes frightened people may still ask him to restore order.'
+  earn_when: traces Martin's unknown location
   action_evidence:
   - [ask, talk to, trace, search, find, track, locate, follow, scan, watch, monitor, check, look for, hunt, seek, investigate, pursue, probe, map, pinpoint]
-  - [Preston's location, Preston's locations, his location, his locations, the feeds, video feeds, video feed, remote feeds, remote feed, Preston's feed, Preston's feeds, his feed, his feeds, unknown location, unknown locations, hiding place, hiding places, Preston's hiding place, his hiding place, last known location, last known locations, Preston's signal, Preston's signals, his signal, his signals, remote signal, remote signals, the unrest, national unrest, public unrest, restore order, restored order, Preston at large, where Preston, Preston went, Preston is hiding, Preston's last remote channel, his last remote channel]
+  - [Martin's location, Martin's locations, his location, his locations, the feeds, video feeds, video feed, remote feeds, remote feed, Martin's feed, Martin's feeds, his feed, his feeds, unknown location, unknown locations, hiding place, hiding places, Martin's hiding place, his hiding place, last known location, last known locations, Martin's signal, Martin's signals, his signal, his signals, remote signal, remote signals, the unrest, national unrest, public unrest, restore order, restored order, Martin at large, where Martin, Martin went, Martin is hiding, Martin's last remote channel, his last remote channel]
   entity_ids: []
   aliases:
   - phase two conflict plan known
@@ -3713,9 +3713,9 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "A partially recovered JANUS file labels the disappearances Phase One. Phase Two was designed to provoke conflict among those who remained. From an unknown location, Preston watches the unrest, believing frightened people may yet ask him to restore order."
+  delivery_text: "A partially recovered JANUS file labels the disappearances Phase One. Phase Two was designed to provoke conflict among those who remained. From an unknown location, Martin watches the unrest, believing frightened people may yet ask him to restore order."
 - id: k_bridge_1b_departure
-  statement: Claire and Daniel can depart along the identified transport route.
+  statement: Dana and Victor can depart along the identified transport route.
   entity_ids: [player, theorist, transit_card]
   aliases: [transport departure, departure route]
   audience: {kind: public, player_visible: true}
@@ -3732,10 +3732,10 @@ knowledge:
   establishes: [{op: assert, fact_id: facility_infiltration_needed, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: bridge_1c_infiltration_needed}
 - id: k_bridge_2b_archive_crisis
-  statement: "The archive crisis is understood: the evidence, betrayal, and Josephine's resistance converge here."
+  statement: "The archive crisis is understood: the evidence, betrayal, and Laura's resistance converge here."
   entity_ids: [player, friend, theorist, janus_archive]
-  aliases: [archive crisis, Josephine's resistance]
-  leak_terms: [Josephine's resistance]
+  aliases: [archive crisis, Laura's resistance]
+  leak_terms: [Laura's resistance]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
   establishes: [{op: assert, fact_id: archive_crisis_understood, value: true}]
@@ -3765,15 +3765,15 @@ knowledge:
   establishes: [{op: assert, fact_id: captives_reaching_surface, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: resolution_escape}
 - id: k_resolution_friend_publishing
-  statement: Josephine has begun publishing the recovered archive.
+  statement: Laura has begun publishing the recovered archive.
   entity_ids: [friend, janus_archive]
-  aliases: [Josephine publishing, archive publication]
+  aliases: [Laura publishing, archive publication]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3C]
   establishes: [{op: assert, fact_id: friend_publishing_archive, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: resolution_network_consequences}
 - id: k_resolution_antagonist_at_large
-  statement: Preston remains at large after the national network consequences land.
+  statement: Martin remains at large after the national network consequences land.
   entity_ids: []
   aliases: [antagonist at large]
   audience: {kind: world_only, player_visible: false}
@@ -3781,7 +3781,7 @@ knowledge:
   establishes: [{op: assert, fact_id: antagonist_at_large, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: resolution_network_consequences}
 - id: k_resolution_player_rescue
-  statement: Claire has joined the wider rescue effort to find remaining detention sites.
+  statement: Dana has joined the wider rescue effort to find remaining detention sites.
   entity_ids: [player]
   aliases: [rescue efforts, remaining detention sites]
   leak_terms: [remaining detention sites]
@@ -3790,9 +3790,9 @@ knowledge:
   establishes: [{op: assert, fact_id: player_joined_rescue_efforts, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: resolution_network_consequences}
 - id: k_scene_1a_entry
-  statement: Josephine is missing.
+  statement: Laura is missing.
   entity_ids: [player, friend, friend_phone]
-  aliases: [Josephine's phone, kitchen floor, empty house]
+  aliases: [Laura's phone, kitchen floor, empty house]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
   establishes: [{op: assert, fact_id: scene_1a_entry_known, value: true}]
@@ -3823,7 +3823,7 @@ knowledge:
   establishes: [{op: assert, fact_id: scene_1c_entry_known, value: true}]
   source: {kind: scene_entry}
 - id: k_scene_2a_entry
-  statement: Claire and Daniel are at the facility gate and must prove the cooling system is failing to get inside.
+  statement: Dana and Victor are at the facility gate and must prove the cooling system is failing to get inside.
   entity_ids: [player, regional_facility]
   aliases: [facility entrance, facility gate]
   audience: {kind: public, player_visible: true}
@@ -3839,7 +3839,7 @@ knowledge:
   establishes: [{op: assert, fact_id: scene_2b_entry_known, value: true}]
   source: {kind: scene_entry}
 - id: k_scene_2c_entry
-  statement: Claire fears a possible purge. She must choose her next move.
+  statement: Dana fears a possible purge. She must choose her next move.
   entity_ids: [player, purge_chamber]
   aliases: [purge]
   audience: {kind: public, player_visible: true}
@@ -3849,13 +3849,13 @@ knowledge:
 - id: k_scene_3a_entry
   statement: Supporting the uprising is the immediate priority.
   entity_ids: [player, friend, detention_level]
-  aliases: [Josephine, uprising]
+  aliases: [Laura, uprising]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3A]
   establishes: [{op: assert, fact_id: scene_3a_entry_known, value: true}]
   source: {kind: scene_entry}
 - id: k_scene_3b_entry
-  statement: JANUS is tracking Claire's group through the security corridors.
+  statement: JANUS is tracking Dana's group through the security corridors.
   entity_ids: [player, security_corridors]
   aliases: [JANUS]
   audience: {kind: public, player_visible: true}
@@ -3872,7 +3872,7 @@ knowledge:
   establishes: [{op: assert, fact_id: scene_3c_entry_known, value: true}]
   source: {kind: scene_entry}
 - id: k_inspection_window_missed
-  statement: The supervisor's inspection window closed before Claire resolved the facility-gate incident.
+  statement: The supervisor's inspection window closed before Dana resolved the facility-gate incident.
   aliases: [inspection window missed, inspection window closes]
   leak_terms: []
   audience: {kind: public, player_visible: true}
@@ -3880,7 +3880,7 @@ knowledge:
   establishes: [{op: assert, fact_id: inspection_window_missed, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: bridge_2a_missed_window_recovery}
 - id: k_supervisor_escorting
-  statement: The shift supervisor escorts Claire and Daniel into the inspection under watch.
+  statement: The shift supervisor escorts Dana and Victor into the inspection under watch.
   aliases: [supervisor escorting, inspection under watch]
   leak_terms: []
   audience: {kind: public, player_visible: true}
@@ -3888,7 +3888,7 @@ knowledge:
   establishes: [{op: assert, fact_id: supervisor_escorting, value: true}]
   source: {kind: storylet_realization, storylet_id: SL-2A-D, realization_id: SL-2A-D-R1}
 - id: k_inspection_recovery_ready
-  statement: The escorted inspection is ready to carry Claire and Daniel into the corridors.
+  statement: The escorted inspection is ready to carry Dana and Victor into the corridors.
   entity_ids: [shift_supervisor, regional_facility, infrastructure_corridors]
   aliases: [recovery ready]
   audience: {kind: world_only, player_visible: false}
@@ -3999,7 +3999,7 @@ knowledge:
   must_convey: [[purge recovery, route effects]]
   source: {kind: storylet_realization, storylet_id: SL-2C-E, realization_id: SL-2C-E-R1}
 - id: k_audit_window_missed
-  statement: The archive audit reached the stacks before Claire resolved the archive incident.
+  statement: The archive audit reached the stacks before Dana resolved the archive incident.
   aliases: [audit window missed, audit reaches the stacks]
   leak_terms: []
   audience: {kind: public, player_visible: true}
@@ -4007,7 +4007,7 @@ knowledge:
   establishes: [{op: assert, fact_id: audit_window_missed, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: bridge_2b_missed_window_recovery}
 - id: k_purge_window_missed
-  statement: The purge window closed before Claire resolved the command-corridor incident.
+  statement: The purge window closed before Dana resolved the command-corridor incident.
   aliases: [purge window missed, purge alarm]
   leak_terms: []
   audience: {kind: public, player_visible: true}

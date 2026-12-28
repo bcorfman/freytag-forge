@@ -7,10 +7,34 @@ import json
 import pytest
 
 from storygame.runtime.narration_json import escape_stray_quotes
+from tests.story_words import sw
 
-FIXTURE_1 = '{"segments":[{"kind":"narration","text":"Claire looks around the truck, her eyes falling on her laptop on the passenger seat."},{"kind":"narration","text":"She says to herself, "I need to find some clues about Josie\'s disappearance.""},{"kind":"narration","text":"She reaches for her laptop, saying, "Maybe I can find something on here.""}],"selected_knowledge_ids":[],"item_facts":{"Claire":{"place":"driver\'s seat"},"Claire\'s laptop":{"place":"passenger seat"}}}'  # noqa: E501
-FIXTURE_2 = '{"segments":[{"kind":"narration","text":"Claire looks around the truck, taking in her surroundings."},{"kind":"narration","text":"Her eyes land on her laptop, which is sitting on the passenger seat."},{"kind":"narration","text":"She says to herself, "I should check if I have any messages from Josie," and reaches for the laptop."}],"selected_knowledge_ids":[],"item_facts":{"Claire":{"place":"driver\'s seat"},"Claire\'s laptop":{"place":"passenger seat"}}}'  # noqa: E501
-FIXTURE_3 = '{"segments":[{"kind":"narration","text":"Claire looks around the truck, taking in her surroundings."},{"kind":"narration","text":"Her eyes land on her laptop, which is sitting on the passenger seat."},{"kind":"narration","text":"She says to herself, "I should check if I have any messages from Josie.""}],"selected_knowledge_ids":[],"item_facts":{"Claire":{"place":"driver\'s seat"},"Claire\'s laptop":{"place":"passenger seat"}}}'  # noqa: E501
+FIXTURE_1 = sw(
+    '{"segments":[{"kind":"narration","text":"$player.first looks around the truck, h'
+    'er eyes falling on her laptop on the passenger seat."},{"kind":"narration","text'
+    '":"She says to herself, "I need to find some clues about $friend.nickname\'s disa'
+    'ppearance.""},{"kind":"narration","text":"She reaches for her laptop, saying, "M'
+    'aybe I can find something on here.""}],"selected_knowledge_ids":[],"item_facts":'
+    '{"$player.first":{"place":"driver\'s seat"},"$player.first\'s laptop":{"place":"pa'
+    'ssenger seat"}}}'
+)  # noqa: E501
+FIXTURE_2 = sw(
+    '{"segments":[{"kind":"narration","text":"$player.first looks around the truck, t'
+    'aking in her surroundings."},{"kind":"narration","text":"Her eyes land on her la'
+    'ptop, which is sitting on the passenger seat."},{"kind":"narration","text":"She '
+    'says to herself, "I should check if I have any messages from $friend.nickname," '
+    'and reaches for the laptop."}],"selected_knowledge_ids":[],"item_facts":{"$playe'
+    'r.first":{"place":"driver\'s seat"},"$player.first\'s laptop":{"place":"passenger '
+    'seat"}}}'
+)  # noqa: E501
+FIXTURE_3 = sw(
+    '{"segments":[{"kind":"narration","text":"$player.first looks around the truck, t'
+    'aking in her surroundings."},{"kind":"narration","text":"Her eyes land on her la'
+    'ptop, which is sitting on the passenger seat."},{"kind":"narration","text":"She '
+    'says to herself, "I should check if I have any messages from $friend.nickname.""'
+    '}],"selected_knowledge_ids":[],"item_facts":{"$player.first":{"place":"driver\'s '
+    'seat"},"$player.first\'s laptop":{"place":"passenger seat"}}}'
+)  # noqa: E501
 
 
 @pytest.mark.parametrize(
@@ -18,7 +42,7 @@ FIXTURE_3 = '{"segments":[{"kind":"narration","text":"Claire looks around the tr
     [
         '{"outer":{"inner":["a",{"value":"b"}]}}',
         '{"text":"She said \\"hi\\""}',
-        '{"text":"Claire\'s laptop"}',
+        sw('{"text":"$player.first\'s laptop"}'),
         '{"empty":"","nested":{"empty":""}}',
         r'{"text":"ends with backslash\\"}',
         '{"text":"comma, colon: stay inside"}',
@@ -35,7 +59,7 @@ def test_provider_fixtures_become_valid_json(fixture: str) -> None:
 
     decoded = json.loads(repaired)
 
-    assert decoded["item_facts"]["Claire's laptop"]["place"] == "passenger seat"
+    assert decoded["item_facts"][sw("$player.first's laptop")]["place"] == "passenger seat"
 
 
 def test_repaired_speech_preserves_quoted_words() -> None:
@@ -44,10 +68,10 @@ def test_repaired_speech_preserves_quoted_words() -> None:
     third = json.loads(escape_stray_quotes(FIXTURE_3))
 
     assert first["segments"][1]["text"] == (
-        'She says to herself, "I need to find some clues about Josie\'s disappearance."'
+        sw('She says to herself, "I need to find some clues about $friend.nickname\'s disappearance."')
     )
-    assert second["segments"][2]["text"].endswith('Josie," and reaches for the laptop.')
-    assert third["segments"][2]["text"].endswith('Josie."')
+    assert second["segments"][2]["text"].endswith(sw('$friend.nickname," and reaches for the laptop.'))
+    assert third["segments"][2]["text"].endswith(sw('$friend.nickname."'))
 
 
 def test_quote_followed_by_comma_and_word_is_stray() -> None:

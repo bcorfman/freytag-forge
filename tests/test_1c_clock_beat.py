@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from storygame.runtime.engine import RuntimeEngine
+from tests.story_words import sw
 from tests.test_1c_stall_exit import PACKAGE, _provider, _state
 from tests.test_continuity_1c_incident import _facts
 
@@ -22,7 +23,7 @@ def test_the_clock_beat_comes_after_the_long_shot_and_before_the_last_chance() -
     turns = _wait_path(6)
 
     assert "Otherwise that door is looking better every minute" in turns[2]
-    assert "Claire, the clock is ticking." in turns[3] and "He points to his watch." in turns[3]
+    assert sw("$player.first, the clock is ticking.") in turns[3] and "He points to his watch." in turns[3]
     assert "Last chance, and the engine's loud." in turns[4]
     assert "the ramp door rolls shut" in turns[5]
 

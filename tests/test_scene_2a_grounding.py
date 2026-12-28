@@ -11,6 +11,7 @@ from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -51,16 +52,17 @@ def test_scene_2a_narration_uses_gate_grounding() -> None:
             "segments": [
                 {
                     "kind": "narration",
-                    "text": "Claire stands at the facility gate while the shift supervisor checks the work order.",
+                    "text": sw(
+                        "$player.first stands at the facility gate while the shift supervisor checks the work order."
+                    ),
                 }
             ],
             "selected_knowledge_ids": [],
         },
     ).turn("Explain the cooling-water fault to the supervisor.")
 
-    assert (
-        proposal.segments[0].text
-        == "Claire stands at the facility gate while the shift supervisor checks the work order."
+    assert proposal.segments[0].text == sw(
+        "$player.first stands at the facility gate while the shift supervisor checks the work order."
     )
 
 
@@ -70,7 +72,7 @@ def test_scene_2a_narration_rejects_a_sibling_facility_area() -> None:
         RuntimeEngine(
             state,
             lambda _command: {
-                "segments": [{"kind": "narration", "text": "Claire looks down toward the detention level."}],
+                "segments": [{"kind": "narration", "text": sw("$player.first looks down toward the detention level.")}],
                 "selected_knowledge_ids": [],
             },
         ).turn("Search the servers for the leaked files.")
@@ -89,18 +91,18 @@ def test_scene_2a_narration_allows_things_from_entered_scenes() -> None:
     state = _scene_2a_state()
     assert state.facts.matching("scene_1a_entry_known")
 
-    _scene_2a_narration(state, "Claire sits down at a workstation beside the servers.")
+    _scene_2a_narration(state, sw("$player.first sits down at a workstation beside the servers."))
 
 
 def test_scene_2a_narration_needs_the_earlier_scene_to_be_entered() -> None:
     state = _scene_2a_state()
     with pytest.raises(ProposalValidationError) as caught:
-        _scene_2a_narration(state, "Claire thinks about the dock ramp.")
+        _scene_2a_narration(state, sw("$player.first thinks about the dock ramp."))
     assert caught.value.code == "narration_known_term_leak"
 
     state = _scene_2a_state()
     state.facts.assert_fact(Fact(predicate="scene_1c_entry_known", subject="story", value="true"))
-    _scene_2a_narration(state, "Claire thinks about the dock ramp.")
+    _scene_2a_narration(state, sw("$player.first thinks about the dock ramp."))
 
 
 def test_scene_entry_uses_protagonist_placement_parent() -> None:
@@ -147,8 +149,11 @@ def test_warning_the_supervisor_earns_corridor_access_by_handoff(monkeypatch: py
                     {
                         "kind": "narration",
                         "text": (
-                            "Claire proves the genuine cooling-water pressure fault and the real ventilation fault "
-                            "to the supervisor."
+                            sw(
+                                "$player.first proves the genuine cooling-water pressure fault and the real venti"
+                                "lation fault "
+                                "to the supervisor."
+                            )
                         ),
                         "grounding_ids": ["k_sl_2a_c_r5"],
                     }
@@ -174,7 +179,10 @@ def test_warning_the_supervisor_earns_corridor_access_by_handoff(monkeypatch: py
     assert observation.selected_knowledge_ids == ("k_sl_2a_b_r1",)
     assert proposal.selected_knowledge_ids == ("k_sl_2a_c_r5",)
     assert proposal.segments[0].text == (
-        "Claire proves the genuine cooling-water pressure fault and the real ventilation fault to the supervisor."
+        sw(
+            "$player.first proves the genuine cooling-water pressure fault and the real venti"
+            "lation fault to the supervisor."
+        )
     )
     assert state.facts.matching("restricted_corridor_access")
     assert state.facts.matching("executive_observing_infiltrators")

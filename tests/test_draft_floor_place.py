@@ -8,6 +8,7 @@ from storygame.runtime.draft_reply import Change, parse_draft_reply
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_draft_additions import reply
 
 
@@ -17,7 +18,7 @@ def _state() -> RuntimeState:
 
 def _apply(state: RuntimeState, destination: str, *, thing: str = "manuscript pages"):
     change = parse_draft_reply(
-        json.dumps(reply(changes=[{"op": "place", "thing": thing, "to": destination, "by": "Claire"}]))
+        json.dumps(reply(changes=[{"op": "place", "thing": thing, "to": destination, "by": sw("$player.first")}]))
     ).changes[0]
     return apply_changes(state, (change,))
 
@@ -45,10 +46,10 @@ def test_a_bare_floor_with_no_area_drops_the_person_move():
     world = world_for(state.package, state.facts)
     assert world.set_unplaced("player", "somewhere").ok
 
-    applied = _apply(state, "floor", thing="Claire")
+    applied = _apply(state, "floor", thing=sw("$player.first"))
 
     assert applied.refusals == ()
-    assert applied.dropped_moves == ({"person": "Claire", "target": "floor", "reason": "no_such_place"},)
+    assert applied.dropped_moves == ({"person": sw("$player.first"), "target": "floor", "reason": "no_such_place"},)
 
 
 def test_other_unbound_destinations_keep_the_refusal():
@@ -59,7 +60,7 @@ def test_other_unbound_destinations_keep_the_refusal():
 
 def test_a_place_without_a_destination_keeps_the_refusal():
     state = _state()
-    change = Change(op="place", thing="manuscript pages", by="Claire", to=None, under=None, value=None)
+    change = Change(op="place", thing="manuscript pages", by=sw("$player.first"), to=None, under=None, value=None)
 
     applied = apply_changes(state, (change,))
 

@@ -12,6 +12,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.yamlio import load_document
+from tests.story_words import sw
 
 STORY = Path("data/stories/continuity-initiative")
 SCENE = load_document(STORY / "source/scenes/1C.yaml")
@@ -141,7 +142,13 @@ def test_the_whole_pre_van_command_prints_the_authored_proof_line(command: str) 
 
     state = state_from_snapshot(PACKAGE, load_entry_snapshot(STORY, "1C"), _Path("data/stories/continuity-initiative"))
     model = FakeModel(
-        [{"kind": "draft", "piece": 1, "reply": reply("Claire peers around.", attempt={"about": [], "relocates": []})}]
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(sw("$player.first peers around."), attempt={"about": [], "relocates": []}),
+            }
+        ]
         * 3
     )
     result = run_draft_line(state, command, model, earlier=[], line_index=1)

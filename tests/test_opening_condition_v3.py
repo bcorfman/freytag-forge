@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1]
-SCRIPT = ROOT / "scripts/ringer/environment_narration/opening_condition_v3.py"
+SCRIPT = ROOT / "scripts/probes/environment_narration/opening_condition_v3.py"
 
 
 def _tool():

@@ -8,20 +8,21 @@ from storygame.story_cli import main
 from storygame.story_package.loader import _compile_knowledge_indexes
 from storygame.story_package.models import KnowledgeCatalog, Npc, WorldSource
 from storygame.story_source.reader import read_source_tree
+from tests.story_words import sw
 
 
 def _tree(tmp_path: Path) -> Path:
     root = tmp_path / "source"
     root.mkdir()
     (root / "catalog.yaml").write_text(
-        """schema: 1
+        sw("""schema: 1
 places: {}
 characters:
   friend:
-    name: Dr. Josephine Castillo
+    name: $friend.full
     aliases:
-    - Josephine
-    nickname: Josie
+    - $friend.first
+    nickname: $friend.nickname
 groups: {}
 items: {}
 kinds: {}
@@ -29,7 +30,7 @@ connections: {}
 protected_knowledge: []
 disclosure_guards: {}
 unplaced_facts: {}
-""",
+"""),
         encoding="utf-8",
     )
     (root / "story.yaml").write_text("schema: 1\nstory: demo\n", encoding="utf-8")
@@ -45,7 +46,7 @@ def test_every_variable_form_resolves(tmp_path: Path):
     tree, diagnostics = read_source_tree(root)
     assert not diagnostics
     assert tree.files["scene.yaml"]["text"] == (
-        "Josephine|Dr. Josephine Castillo|Josephine|Castillo|Josie|josephine|Josephine."
+        sw("$friend.first|$friend.full|$friend.first|$friend.last|$friend.nickname|$friend.first.lower|$friend.first.")
     )
 
 
@@ -121,7 +122,7 @@ def test_names_convert_case_variants_keep_case_suffixes(tmp_path: Path, monkeypa
 
 def test_names_check_fails_for_typed_name_and_real_story_passes(tmp_path: Path, monkeypatch):
     root = _tree(tmp_path)
-    (root / "scene.yaml").write_text("text: Josephine\n", encoding="utf-8")
+    (root / "scene.yaml").write_text(sw("text: $friend.first\n"), encoding="utf-8")
     monkeypatch.chdir(root)
     assert main(["names", "--check"]) == 1
     monkeypatch.chdir(Path(__file__).parents[1])
@@ -131,7 +132,7 @@ def test_names_check_fails_for_typed_name_and_real_story_passes(tmp_path: Path, 
 def test_names_convert_is_idempotent(tmp_path: Path, monkeypatch):
     root = _tree(tmp_path)
     scene = root / "scene.yaml"
-    scene.write_text("text: Josephine Castillo\n", encoding="utf-8")
+    scene.write_text(sw("text: $friend.first $friend.last\n"), encoding="utf-8")
     monkeypatch.chdir(root)
     assert main(["names", "--convert"]) == 0
     first = scene.read_text(encoding="utf-8")
@@ -159,12 +160,14 @@ def test_known_noncharacter_variable_is_a_build_error(tmp_path: Path):
 def test_names_convert_leaves_match_from_references_untouched(tmp_path: Path, monkeypatch):
     root = _tree(tmp_path)
     match = root / "scene.match.yaml"
-    match.write_text("claims:\n  clue:\n    action_evidence:\n      - from:\n          - Josephine\n", encoding="utf-8")
+    match.write_text(
+        sw("claims:\n  clue:\n    action_evidence:\n      - from:\n          - $friend.first\n"), encoding="utf-8"
+    )
     monkeypatch.chdir(root)
 
     assert main(["names", "--convert"]) == 0
     converted = match.read_text(encoding="utf-8")
-    assert "Josephine" in converted
+    assert sw("$friend.first") in converted
     assert "$friend" not in converted
 
 
@@ -197,8 +200,10 @@ def test_item_forms_and_own_name_resolve(tmp_path: Path):
     tree, diagnostics = read_source_tree(root)
     assert not diagnostics
     assert tree.files["scene.yaml"]["text"] == (
-        "Josephine's memory card|memory card|memory cards|a memory card|A memory card|"
-        "Memory cards|Memory Card|MEMORY CARD"
+        sw(
+            "$friend.first's memory card|memory card|memory cards|a memory card|A memory card|"
+            "Memory cards|Memory Card|MEMORY CARD"
+        )
     )
 
 

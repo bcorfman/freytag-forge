@@ -8,6 +8,7 @@ from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source import SourceError
 from tests.story_source.helpers import compiled_story_copy, patch_source
+from tests.story_words import sw
 from tests.test_taking import Item, make_world, package
 
 ROOT = Path(__file__).parents[1]
@@ -32,12 +33,12 @@ def test_taking_any_drawer_item_uses_the_drawer_line(item_name: str) -> None:
 
 def test_an_item_with_its_own_take_text_ignores_the_container_line() -> None:
     drawer = Item("drawer", "drawer", fixed=True, contents_take_text="The drawer line.", kind="container")
-    item = Item("item", "widget", take_text="Claire picked up the widget.")
+    item = Item("item", "widget", take_text=sw("$player.first picked up the widget."))
     world = make_world([drawer, item], {"drawer": "park_bench", "item": "drawer"})
 
     result = take_before_put(world, package([drawer, item]), "Take the widget.", lambda *_: True)
 
-    assert result.steps == ("Claire picked up the widget.",)
+    assert result.steps == (sw("$player.first picked up the widget."),)
 
 
 def test_a_container_without_the_field_keeps_the_plain_sentence() -> None:
@@ -47,7 +48,7 @@ def test_a_container_without_the_field_keeps_the_plain_sentence() -> None:
 
     result = take_before_put(world, package([drawer, item]), "Take the widget.", lambda *_: True)
 
-    assert result.steps == ("Claire picked up the widget from the drawer.",)
+    assert result.steps == (sw("$player.first picked up the widget from the drawer."),)
 
 
 def test_contents_take_text_round_trips_through_story_source(tmp_path: Path) -> None:

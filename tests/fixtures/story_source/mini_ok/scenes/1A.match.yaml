@@ -5,16 +5,16 @@ shared:
     action_evidence:
       - [look, search, inspect, check]
       - [under, beneath, underside, gap, lower edge, bottom edge]
-      - [drawer, CJD, workstation, "drawer's"]
+      - [drawer, DQW, workstation, "drawer's"]
     must_convey:
-      - [memory card, card, "Josephine's card", the card, hidden card, hidden memory card]
+      - [memory card, card, "Laura's card", the card, hidden card, hidden memory card]
       - [taped]
-      - [beneath the CJD drawer, under the CJD drawer, beneath the drawer]
-      - [Josephine, "Josephine's", Dr. Castillo, Josephine Castillo, Josie]
-    leak_terms: [memory card, hidden memory card, hidden card, "Josephine's card", the card, taped beneath the drawer, taped under the drawer, taped to the drawer, memory card recovered]
+      - [beneath the DQW drawer, under the DQW drawer, beneath the drawer]
+      - [Laura, "Laura's", Dr. Benton, Laura Benton, Lolly]
+    leak_terms: [memory card, hidden memory card, hidden card, "Laura's card", the card, taped beneath the drawer, taped under the drawer, taped to the drawer, memory card recovered]
 claims:
   k_scene_1a_entry:
-    aliases: [Josephine's phone, kitchen floor, empty house]
+    aliases: [Laura's phone, kitchen floor, empty house]
   k_sl_1a_b_r0:
     use: drawer_search
     aliases: [memory card recovered]
@@ -24,5 +24,5 @@ claims:
 deliveries:
   continuity_initiative_known:
     must_convey:
-      - ["Josephine's memory card", "Josephine's files", "Josephine's notes", "Josephine's card", memory card, research files]
+      - ["Laura's memory card", "Laura's files", "Laura's notes", "Laura's card", memory card, research files]
       - [Continuity Initiative, federal emergency program, Continuity program, federal Continuity program, Continuity project, population-selection program]

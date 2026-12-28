@@ -13,6 +13,7 @@ from storygame.runtime.seating import _command_names_thing
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 STORY = ROOT / "data" / "stories" / "continuity-initiative"
@@ -108,7 +109,8 @@ def test_3a_authorization_commands_match_the_carried_item_and_show_it_to_narrato
     held_lines = narrator._things_block(narration=True).splitlines()
 
     assert any(
-        "one-use authorization" in line.casefold() and "held by: claire" in line.casefold() for line in held_lines
+        "one-use authorization" in line.casefold() and sw("held by: $player.first.lower") in line.casefold()
+        for line in held_lines
     )
 
 

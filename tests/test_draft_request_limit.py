@@ -12,6 +12,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.world_model import world_for
+from tests.story_words import sw
 from tests.test_draft_request import _state
 
 ROOT = Path(__file__).parents[1]
@@ -156,7 +157,7 @@ def test_piece_request_is_trimmed_before_model_call():
     state = _state(STORY_ROOT, "1A")
     _invented_things(state, 40)
     replies = {
-        "prose": "Josephine inspects the room.",
+        "prose": sw("$friend.first inspects the room."),
         "attempt": {"about": [], "relocates": []},
         "clarify": [],
         "additions": [],

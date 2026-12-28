@@ -28,6 +28,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from tests import journey_prefix
 from tests.journey_prefix import run as run_with_prefix
+from tests.story_words import sw
 
 # Pins the route through the current story; re-enable with --run-in-flux once the story is locked.
 pytestmark = pytest.mark.story_in_flux
@@ -90,9 +91,9 @@ journey_prefix.ACTION_COMMANDS.update(
         "k_sl_2b_b_r4": "Keep the theorist's name on the plate.",
         "k_sl_2b_b_r5": "Let the theorist scrape his name off the plate.",
         "k_sl_2b_c_r3": "Write one word back on the note.",
-        "k_sl_2c_c_r1": "Tell Diana my answer to her offer.",
+        "k_sl_2c_c_r1": sw("Tell $executive.first my answer to her offer."),
         "k_sl_2c_d_r3": "Refuse the data case.",
-        "k_sl_2c_d_r4": "Hand the data case to Diana.",
+        "k_sl_2c_d_r4": sw("Hand the data case to $executive.first."),
         "k_sl_2c_d_r5": "Swap the decoy for the data case.",
         "k_sl_2c_g_r1": "Ask the captives in the carts what they were told.",
         "k_sl_2c_i_r2": "Force the stair door.",

@@ -1,10 +1,12 @@
-"""Run 3 naming fixes: the officer is never named before the player learns it, and the story's nouns are things.
-
-Run 3, 1A: "Approach the federal officer" listed no officer to the model (his own name was a leak term for the phone
-find, so he counted as protected), the model picked the only person it was shown outside, Frank, and four turns went on a
-neighbor who never spoke. Two authored lines also said "Delgado" before the player ever heard it. In 2B the authored note
-line named a folded note and a runner that were not things, so the note find was refused; 3A called the runner a
-messenger, 3B said "broadcast console" and 1A "small white object".
+"""Run 3 naming fixes: the officer is never named before the player learns it, and \
+the story\'s nouns are things.\n\nRun 3, 1A: "Approach the federal officer" list\
+ed no officer to the model (his own name was a leak term for the phone\nfind, so\
+ he counted as protected), the model picked the only person it was shown outside\
+, $neighbor.first, and four turns went on a\nneighbor who never spoke. Two autho\
+red lines also said "$officer.last" before the player ever heard it. In 2B the a\
+uthored note\nline named a folded note and a runner that were not things, so the\
+ note find was refused; 3A called the runner a\nmessenger, 3B said "broadcast co\
+nsole" and 1A "small white object".\n\
 """
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.yamlio import load_document
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative/source")
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -49,7 +52,7 @@ def test_no_authored_1a_line_names_the_officer() -> None:
     text = json.dumps([document["beats"], document["reveals"], document["lines"]])
     assert "$officer.last" not in text
     assert "$officer lowers" not in text
-    assert "Delgado" not in text
+    assert sw("$officer.last") not in text
 
 
 def test_the_phone_find_has_its_own_leak_terms_without_the_officer() -> None:

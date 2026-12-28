@@ -12,11 +12,12 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_1a_five_run_fixes import _parent, _state
 from tests.test_draft_missing_move import _reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-STAYS = "Claire looks toward the door and waits."
+STAYS = sw("$player.first looks toward the door and waits.")
 
 
 @pytest.fixture(autouse=True)
@@ -114,7 +115,7 @@ def test_a_command_that_is_not_a_go_command_is_never_walked() -> None:
 def test_a_go_command_in_the_finale_is_left_to_the_model() -> None:
     state, _engine = scene_engine(PACKAGE, "3C", turn_index=3)
     before = world_for(PACKAGE, state.facts).area("player")
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Claire stays at the controls.")}])
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first stays at the controls."))}])
 
     run_draft_line(state, "Go to the maintenance network.", fake)
 

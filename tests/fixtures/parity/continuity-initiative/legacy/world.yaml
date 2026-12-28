@@ -9,22 +9,22 @@ kinds:
   enterable: true
 locations:
 - id: friend_home
-  name: Josephine's house
-  aliases: [Josephine's home, the house, inside, indoors, the living room, the front room, the hallway]
+  name: Laura's house
+  aliases: [Laura's home, the house, inside, indoors, the living room, the front room, the hallway]
 - id: kitchen
-  name: Josephine's kitchen
+  name: Laura's kitchen
   aliases: [kitchen, the kitchen]
   parent: friend_home
 - id: outside_house
   name: outside the house
   aliases: [outside, the yard, the driveway, the street, the curb, the front of the house]
-  description: "Josephine's house stands behind a low gate. Claire's truck is parked at the curb, and sirens carry from the next street."
+  description: "Laura's house stands behind a low gate. Dana's truck is parked at the curb, and sirens carry from the next street."
 - id: patrol_staging
   name: patrol staging area
 - id: los_angeles_park
   name: Los Angeles park
 - id: theorist_hideout
-  name: Daniel's hideout
+  name: Victor's hideout
   aliases: [hideout, communications center]
 - id: regional_facility
   name: Regional facility
@@ -90,50 +90,50 @@ locations:
   parent: service_level
 npcs:
 - id: player
-  name: Claire Donovan
+  name: Dana Whitfield
   aliases:
-  - Claire
-  - Claire Donovan
-  # plot.md gives Claire's expertise a future role in the conspiracy's facilities.
+  - Dana
+  - Dana Whitfield
+  # plot.md gives Dana's expertise a future role in the conspiracy's facilities.
   # This narrator-safe bio preserves her characterisation without previewing that role. It names no goal: each scene's pressure line gives the current one.
   narrator_bio: A 47-year-old former assessment lead for the U.S. Army with a background in Army intelligence, infrastructure, and operations who is practical, persistent, and reluctant to trust conspiracy theories.
 - id: friend
-  name: Dr. Josephine Castillo
+  name: Dr. Laura Benton
   aliases:
-  - Josephine
-  - Dr. Castillo
-  - Josephine Castillo
-  - Josie
-  # plot.md gives Josephine's concealed discoveries and captivity to the narrator before the player earns them.
+  - Laura
+  - Dr. Benton
+  - Laura Benton
+  - Lolly
+  # plot.md gives Laura's concealed discoveries and captivity to the narrator before the player earns them.
   # This narrator-safe bio preserves her characterisation while keeping those revelations in plot.md alone.
-  narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is Claire's closest friend; Claire alone calls her "Josie", while everyone else addresses her as Dr. Castillo.
+  narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is Dana's closest friend; Dana alone calls her "Lolly", while everyone else addresses her as Dr. Benton.
 - id: theorist
-  name: Daniel Voss
+  name: Victor Hale
   aliases:
-  - Daniel
-  - Daniel Voss
-  unnamed_label: the man watching Claire
+  - Victor
+  - Victor Hale
+  unnamed_label: the man watching Dana
   named_by: theorist_identified
   axes:
   - {conscious: [awake], unconscious: [knocked out]}
   unavailable: unconscious
-  # plot.md states that Daniel conceals his own past involvement in the program.
+  # plot.md states that Victor conceals his own past involvement in the program.
   # That is theorist_history, which is protected_knowledge, so the narrator is given
   # a bio that stops short of it. plot.md remains the canonical characterisation.
   narrator_bio: A 54-year-old former software developer who now lives as an isolated
     conspiracy researcher estranged from his family. His warnings about a shadow emergency
-    program were widely dismissed before the disappearances. He helps Claire, though
+    program were widely dismissed before the disappearances. He helps Dana, though
     he is guarded about his own past.
 - id: antagonist
-  name: Preston Whitlock
-  # plot.md identifies Preston as the architect of the conspiracy and gives him future political aims.
-  # This narrator-safe bio keeps his public role, competence, temperament, and relationship to Diana without those revelations.
-  narrator_bio: A 58-year-old former senior government official with a forceful, disciplined manner and experience directing complex operations. He is Diana Whitlock's husband.
+  name: Martin Ashby
+  # plot.md identifies Martin as the architect of the conspiracy and gives him future political aims.
+  # This narrator-safe bio keeps his public role, competence, temperament, and relationship to Helen without those revelations.
+  narrator_bio: A 58-year-old former senior government official with a forceful, disciplined manner and experience directing complex operations. He is Helen Ashby's husband.
 - id: executive
-  name: Diana Whitlock
-  aliases: [Diana]
-  # This narrator-safe substitution preserves Diana's introduction while withholding later revelations.
-  narrator_bio: Preston's 56-year-old wife and the chief executive of a biotechnology and defense contractor. She is exacting and technically capable.
+  name: Helen Ashby
+  aliases: [Helen]
+  # This narrator-safe substitution preserves Helen's introduction while withholding later revelations.
+  narrator_bio: Martin's 56-year-old wife and the chief executive of a biotechnology and defense contractor. She is exacting and technically capable.
 - id: shift_supervisor
   name: Shift supervisor
   aliases: [shift supervisor, supervisor]
@@ -144,18 +144,18 @@ npcs:
   - senior official
   - imprisoned official
   - government prisoner
-  narrator_bio: A senior government official whom Preston has publicly blamed for the catastrophe. He is exhausted and observant.
+  narrator_bio: A senior government official whom Martin has publicly blamed for the catastrophe. He is exhausted and observant.
 - id: patrol_officer
-  name: Officer Delgado
+  name: Officer Moreno
   aliases:
   - federal patrol officer
   - patrol officer
   - the officer
-  - Delgado
+  - Moreno
   narrator_bio: A young, polite federal patrol officer who works from a printed list and does not like what the list asks of him.
 - id: neighbor
-  name: Frank Tillman
-  aliases: [Frank, Mr. Tillman, the neighbor]
+  name: Ned Oakes
+  aliases: [Ned, Mr. Oakes, the neighbor]
   narrator_bio: A retired bus driver in his seventies whose wife is one of the missing. He is tired, careful with his words, and unsure what he saw.
 groups:
 - id: captives
@@ -166,21 +166,21 @@ groups:
   scoped_aliases: [guards, guard]
 items:
 - id: memory_card
-  name: Josephine's memory card
+  name: Laura's memory card
   aliases:
   - memory card
   fallback_ids:
   - friend_phone
   hidden: true
 - id: friend_phone
-  name: Josephine's phone
+  name: Laura's phone
 - id: player_laptop
-  name: Claire's laptop
+  name: Dana's laptop
   axes:
   - {closed: [shut], open: []}
   use_seated: true
-  take_text: Claire picked up her laptop.
-  notice_text: Claire's laptop sat on the passenger seat.
+  take_text: Dana picked up her laptop.
+  notice_text: Dana's laptop sat on the passenger seat.
 - id: friend_drawer
   name: drawer
   fixed: true
@@ -197,7 +197,7 @@ items:
   scoped_aliases: [front gate, gate]
   fixed: true
 - id: player_truck
-  name: Claire's truck
+  name: Dana's truck
   kind: vehicle
   owner: player
 - id: friend_workstation
@@ -212,9 +212,9 @@ items:
   - {overturned: [], upright: [standing]}
   enter_pole: upright
   seat_for: friend_workstation
-  right_text: Claire set the workstation chair upright.
-  enter_text: Claire sat down in the workstation chair.
-  leave_text: Claire stood up from the workstation chair.
+  right_text: Dana set the workstation chair upright.
+  enter_text: Dana sat down in the workstation chair.
+  leave_text: Dana stood up from the workstation chair.
 - id: friend_tea_mug
   name: mug of tea
   aliases: [tea mug]
@@ -311,8 +311,8 @@ items:
   kind: seat
   fixed: true
   seat_for: player_truck
-  enter_text: Claire sat down in the driver's seat.
-  leave_text: Claire got out of the truck.
+  enter_text: Dana sat down in the driver's seat.
+  leave_text: Dana got out of the truck.
 - id: truck_passenger_seat
   name: passenger seat
   kind: seat
@@ -327,7 +327,7 @@ items:
 - id: friend_photograph
   name: photograph of an unknown person
   hidden: true
-  scoped_aliases: [photograph, photo, "Josephine's photograph", "Josephine's photo"]
+  scoped_aliases: [photograph, photo, "Laura's photograph", "Laura's photo"]
 - id: number_sequence
   name: handwritten number sequence
   hidden: true
@@ -479,7 +479,7 @@ items:
   scoped_aliases: [medical records, survivor records]
 - id: executive_desk
   name: executive desk
-  aliases: [Diana's executive desk]
+  aliases: [Helen's executive desk]
   kind: desk
   owner: executive
 - id: drainage_pump_controls
@@ -531,11 +531,11 @@ facts:
 - friend_warning_known
 - id: memory_card_recovered
   on_assert:
-  - {move: memory_card, parent: player, text: with Claire}
+  - {move: memory_card, parent: player, text: with Dana}
   - {reveal: memory_card}
 - id: processing_numbers_copied
   on_assert:
-  - {move: prisoner_number_record, parent: player, text: with Claire}
+  - {move: prisoner_number_record, parent: player, text: with Dana}
   - {reveal: prisoner_number_record}
 - drawer_gap_pointed_out
 - drawer_gap_rechecked
@@ -545,11 +545,11 @@ facts:
 - departure_held
 - id: bench_clues_recovered
   on_assert:
-  - {move: transit_card, parent: player, text: with Claire}
+  - {move: transit_card, parent: player, text: with Dana}
   - {reveal: transit_card}
-  - {move: number_sequence, parent: player, text: with Claire}
+  - {move: number_sequence, parent: player, text: with Dana}
   - {reveal: number_sequence}
-  - {move: friend_photograph, parent: player, text: with Claire}
+  - {move: friend_photograph, parent: player, text: with Dana}
   - {reveal: friend_photograph}
 - transport_route_identified
 - theorist_face_known
@@ -643,7 +643,7 @@ facts:
   - {move: patrol_officer, parent: outside_house, text: by the front door}
 - id: patrol_in_house
   on_assert:
-  - {move: patrol_officer, parent: kitchen, text: at Josephine's workstation}
+  - {move: patrol_officer, parent: kitchen, text: at Laura's workstation}
 - id: patrol_departed
   on_assert:
   - {move: patrol_officer, parent: patrol_staging}
@@ -662,11 +662,11 @@ facts:
 - inspection_console_used
 - id: theorist_name_kept
   on_assert:
-  - {move: copied_janus_files, parent: player, text: with Claire}
+  - {move: copied_janus_files, parent: player, text: with Dana}
   - {reveal: copied_janus_files}
 - id: theorist_name_erased
   on_assert:
-  - {move: copied_janus_files, parent: player, text: with Claire}
+  - {move: copied_janus_files, parent: player, text: with Dana}
   - {reveal: copied_janus_files}
 - friend_reply_received
 - committed_to_transmit
@@ -684,7 +684,7 @@ facts:
 - purge_alarm_active
 - id: detention_uprising_started
   on_assert:
-  - {move: stolen_radio, parent: player, text: with Claire}
+  - {move: stolen_radio, parent: player, text: with Dana}
 - park_pursuit_resolved
 - park_left_behind_read
 - stranger_knows_script

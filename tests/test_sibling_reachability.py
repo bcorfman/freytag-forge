@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from types import SimpleNamespace
 
-from scripts.ringer.affordance.sibling_reachability import _state, report
+from scripts.probes.affordance.sibling_reachability import _state, report
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import (

@@ -7,6 +7,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from tests.story_source.helpers import copy_fixture, load_tree, patch_source, require_story_source
+from tests.story_words import sw
 
 
 @dataclass(frozen=True)
@@ -32,7 +33,7 @@ def test_fixture_changes_only_the_reviewed_title(tmp_path: Path) -> None:
     root = copy_fixture("mini_ok", tmp_path)
     baseline = load_tree(root)
     expected = deepcopy(baseline)
-    changed_title = "The CJD Mark (review digest seed)"
+    changed_title = sw("The $player.initials.upper Mark (review digest seed)")
 
     patch_source(root, "scenes/1A.yaml", "reveals[find_card].title", changed_title)
     expected["scenes/1A.yaml"]["reveals"][0]["title"] = changed_title
@@ -48,13 +49,13 @@ def test_stale_compiled_digest_is_unreviewed_and_fails(tmp_path: Path) -> None:
     assert story_source.check_source_tree(clean_root) == []
 
     path = "storylets[SL-1A-E].title"
-    legacy_value = "The CJD Mark"
-    compiled_value = "The CJD Mark (compiled)"
+    legacy_value = sw("The $player.initials.upper Mark")
+    compiled_value = sw("The $player.initials.upper Mark (compiled)")
     stale_review = {
         "path": path,
         "class": "reader_only",
         "legacy": _digest(legacy_value),
-        "compiled": _digest("The CJD Mark (old compiled value)"),
+        "compiled": _digest(sw("The $player.initials.upper Mark (old compiled value)")),
         "reason": "The title is intentionally reviewed.",
     }
     report = story_source.check_parity(

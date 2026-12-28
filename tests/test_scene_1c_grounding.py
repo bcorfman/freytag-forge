@@ -8,6 +8,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -69,14 +70,16 @@ def test_scene_1c_narration_allows_related_facility_areas() -> None:
             "segments": [
                 {
                     "kind": "narration",
-                    "text": "Claire and Daniel cross the loading docks toward the dock ramp.",
+                    "text": sw("$player.first and $theorist.first cross the loading docks toward the dock ramp."),
                 }
             ],
             "selected_knowledge_ids": [],
         },
     ).turn("Search the loading docks for a way into the service level.")
 
-    assert proposal.segments[0].text == "Claire and Daniel cross the loading docks toward the dock ramp."
+    assert proposal.segments[0].text == sw(
+        "$player.first and $theorist.first cross the loading docks toward the dock ramp."
+    )
 
 
 def test_scene_1c_narration_allows_entering_the_service_level() -> None:
@@ -87,14 +90,14 @@ def test_scene_1c_narration_allows_entering_the_service_level() -> None:
             "segments": [
                 {
                     "kind": "narration",
-                    "text": "Claire and Daniel climb down into the service level.",
+                    "text": sw("$player.first and $theorist.first climb down into the service level."),
                 }
             ],
             "selected_knowledge_ids": [],
         },
     ).turn("Search the loading docks for a way into the service level.")
 
-    assert proposal.segments[0].text == "Claire and Daniel climb down into the service level."
+    assert proposal.segments[0].text == sw("$player.first and $theorist.first climb down into the service level.")
 
 
 def test_scene_1c_narration_rejects_a_sibling_facility_area() -> None:
@@ -103,7 +106,7 @@ def test_scene_1c_narration_rejects_a_sibling_facility_area() -> None:
         RuntimeEngine(
             state,
             lambda _command: {
-                "segments": [{"kind": "narration", "text": "Claire looks down toward the detention level."}],
+                "segments": [{"kind": "narration", "text": sw("$player.first looks down toward the detention level.")}],
                 "selected_knowledge_ids": [],
             },
         ).turn("Search the loading docks for a way into the service level.")
@@ -115,7 +118,7 @@ def _neutral_turn(state: RuntimeState) -> None:
     RuntimeEngine(
         state,
         lambda _command: {
-            "segments": [{"kind": "narration", "text": "Claire checks the loading docks."}],
+            "segments": [{"kind": "narration", "text": sw("$player.first checks the loading docks.")}],
             "selected_knowledge_ids": [],
         },
     ).turn("Search the loading docks for guards.")

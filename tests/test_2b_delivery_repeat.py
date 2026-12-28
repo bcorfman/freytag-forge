@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from scripts.ringer.phase1 import act2_probe
+from scripts.probes.phase1 import act2_probe
 from storygame.runtime.validation import unconveyed_terms
 from storygame.story_package.loader import load_legacy_story_package, load_story_package
 from tests.story_words import sw, sw_frozen, sw_frozen_data
@@ -11,7 +11,7 @@ from tests.story_words import sw, sw_frozen, sw_frozen_data
 LIVE_PACKAGE = Path("data/stories/continuity-initiative")
 FROZEN_PACKAGE = Path("bench/frozen/continuity-pre-richer-2b")
 ENTRY_IDS = ("k_sl_2b_b_r4", "k_sl_2b_b_r5")
-REPEAT_TERMS = ("bait", "retained", "pulls her own file", "voss as an author")
+REPEAT_TERMS = ("bait", "retained", "pulls her own file", sw("$theorist.last.lower as an author"))
 
 
 def _collapse_whitespace(text: str) -> str:
@@ -27,9 +27,9 @@ def _entries(package_path: Path) -> dict[str, object]:
 
 def _rename_legacy_ids(value):
     if isinstance(value, str):
+        # These are the names as stored in the frozen data, so they are plain literals.
         for old, new in (
             ("frank_tillman", "neighbor"),
-            ("castillo", "friend"),
             ("josephine", "friend"),
             ("diana", "executive"),
             ("daniel_janus_role_known", "theorist_secret_system_role_known"),
@@ -118,12 +118,12 @@ def test_the_entries_still_guard_every_leak_term_they_guarded_before() -> None:
 
     retired_terms = {
         # The theorist's own name is no longer a leak term: a person is never hidden by his own name (run 3).
-        "daniel voss",
+        sw("$theorist.full.lower"),
         "copied files",
         "janus build record",
         "janus files copied",
-        "claire's file",
-        "claire's own file",
+        sw("$player.first.lower's file"),
+        sw("$player.first.lower's own file"),
         "development record gap",
         "missing name from the development record",
         "record now has a gap",

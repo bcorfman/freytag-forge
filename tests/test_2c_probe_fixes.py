@@ -52,23 +52,35 @@ def test_what_the_case_and_cart_things_show_lives_in_their_placement_text() -> N
 def test_the_case_change_is_reflected_in_the_scene_details() -> None:
     live = sw_frozen_data([list(beat.details) for beat in _scene(PACKAGE).beats.values()])
     assert live == [
-        ["command corridor", "Diana in person", "guards at both ends", "offer to Daniel", "Josephine's release"],
         [
-            "Diana's tablet",
+            "command corridor",
+            sw("$executive.first in person"),
+            "guards at both ends",
+            sw("offer to $theorist.first"),
+            sw("$friend.first's release"),
+        ],
+        [
+            sw("$executive.first's tablet"),
             "purge order",
             "corrupted JANUS records",
             "her own people",
-            "Preston's broadcast",
-            "Daniel's yes",
+            sw("$antagonist.first's broadcast"),
+            sw("$theorist.first's yes"),
         ],
-        ["the carts", "cart latches", "data case", "the empty twin", "Diana's price"],
-        ["sealed detention sectors", "freed captives", "Daniel's guilt", "Diana's offer", "distrust"],
+        ["the carts", "cart latches", "data case", "the empty twin", sw("$executive.first's price")],
+        [
+            "sealed detention sectors",
+            "freed captives",
+            sw("$theorist.first's guilt"),
+            sw("$executive.first's offer"),
+            "distrust",
+        ],
         [
             "coded message",
             "maintenance network",
             "holding block route",
             "emergency broadcast system",
-            "Diana’s secured office",
+            sw("$executive.first’s secured office"),
             "combined mission",
         ],
     ]
@@ -77,17 +89,53 @@ def test_the_case_change_is_reflected_in_the_scene_details() -> None:
 
 def test_the_case_route_sentence_is_short_and_complete() -> None:
     entries = _entries()
+    expected_lengths = {
+        "k_sl_2c_d_r3": len(
+            sw(
+                '$player.first tightens her arms around the data case. "No." $executive.first\'s mouth thins. '
+                "She lifts two fingers, and the guard at the first cart hauls the latch back. The carts roll through "
+                "the far doors in a line, loaded and strapped, and somewhere below them the detention sectors seal "
+                "with a thud felt through the floor. $executive.first does not watch them go. She watches "
+                '$player.first. "Then we are not partners," she says. "Go find $friend.first. I will find you." '
+                "A maintenance worker wheeling a mop bucket presses a folded ticket into $player.first's palm and "
+                "does not look up. It is in $friend.first's hand: a route into her holding block, down the stairs "
+                "behind the notched door at the far end of the corridor. The route leads on to $executive.first's "
+                "secured office, where the broadcast can be started by hand and the detention cells opened."
+            )
+        ),
+        "k_sl_2c_d_r4": len(
+            sw(
+                "$player.first puts the data case into $executive.first's hands. She weighs it, tips her head at "
+                'the guard at the first cart, and the guard takes his hand off the latch. "They stay where they are," '
+                'she says. "I do not waste what I hold." $theorist.first does not look at $player.first. The guard '
+                "cuts the straps. The people strapped into the carts climb down and are walked back toward the lower "
+                'blocks. "My office, when you have her," $executive.first says. "$antagonist.first goes on the air '
+                'at dawn. So do we." A maintenance worker wheeling a mop bucket presses a folded ticket into '
+                "$player.first's palm and does not look up. It is in $friend.first's hand: a route into her holding "
+                "block, down the stairs behind the notched door at the far end of the corridor. The route leads on "
+                "to $executive.first's secured office, where the broadcast can be started by hand and the detention "
+                "cells opened."
+            )
+        ),
+        "k_sl_2c_d_r5": len(
+            sw(
+                "$player.first turns to $executive.first as if to hand the data case across, and "
+                "$theorist.first slides "
+                "the empty twin from his strap into $executive.first's hands instead. She takes it without opening it, "
+                'tips her head at the guard, and the guard takes his hand off the latch. "I will see it opened in my '
+                "office,\" she says. The real data case stays against $player.first's ribs. The guard cuts the straps, "
+                "and the people strapped into the carts climb down and are walked back toward the lower blocks. A "
+                "maintenance worker wheeling a mop bucket presses a folded ticket into $player.first's palm and does "
+                "not look up. It is in $friend.first's hand: a route into her holding block, down the stairs behind "
+                "the notched door at the far end of the corridor. The route leads on to $executive.first's secured "
+                "office, where the broadcast can be started by hand and the detention cells opened."
+            )
+        ),
+    }
     for entry_id in ("k_sl_2c_d_r3", "k_sl_2c_d_r4", "k_sl_2c_d_r5"):
         entry = entries[entry_id]
         text = _collapse(entry.delivery_text).casefold()
-        assert (
-            len(_collapse(entry.delivery_text))
-            == {
-                "k_sl_2c_d_r3": 800,
-                "k_sl_2c_d_r4": 826,
-                "k_sl_2c_d_r5": 824,
-            }[entry_id]
-        )
+        assert len(_collapse(entry.delivery_text)) == expected_lengths[entry_id]
         assert "folded ticket" in text and "holding block" in text and "secured office" in text, entry_id
         assert "maintenance ticket" not in text and "ticket header" not in text, entry_id
 

@@ -994,13 +994,13 @@ def test_every_state_failure_reason(term, reason, mutator):
     elif term == "same_id(temporary person)":
         bad_package, bad = package, dict(good)
         after = sw_data(json.loads(bad["after"]))
-        claire_name = next(
+        player_name = next(
             fact
             for fact in after["facts"]["asserted"]
             if fact["predicate"] == "wk_name" and fact["value"] == "temporary person"
         )
         replacement_id = "replacement_person"
-        claire_name["subject"] = replacement_id
+        player_name["subject"] = replacement_id
         after["facts"]["asserted"].append({"predicate": "wk_kind", "subject": replacement_id, "value": "character"})
         bad["after"] = json.dumps(after)
     elif term.startswith("created(") and reason in {"wrong_kind", "wrong_parent"} or term == "not_created(new box)":

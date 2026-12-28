@@ -11,7 +11,7 @@ from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts/ringer/transcript_1a/live_baseline.py"
+SCRIPT = ROOT / "scripts/probes/transcript_1a/live_baseline.py"
 PACKAGE_ROOT = ROOT / "data/stories/continuity-initiative"
 
 

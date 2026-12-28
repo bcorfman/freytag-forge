@@ -1,7 +1,7 @@
-"""Staging replay 7: the cart tipped twice, and Diana's technician line read as a stray aside.
+"""Staging replay 7: the cart tipped twice, and $executive.first's technician line read as a stray aside.
 
-The player shoves the cart and the model narrates it going over; the authored beat then had Daniel tip it
-again. And Diana's closing line about the county technician never said why she raised it.
+The player shoves the cart and the model narrates it going over; the authored beat then had $theorist.first tip it
+again. And $executive.first's closing line about the county technician never said why she raised it.
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ def test_the_cart_beat_finishes_the_job_instead_of_tipping_it_again() -> None:
         assert "Binders skid" not in text
 
 
-def test_dianas_technician_line_is_leverage_not_an_aside() -> None:
+def test_executives_technician_line_is_leverage_not_an_aside() -> None:
     scene = load((ROOT / "2C.yaml").read_text())
     added = [a["text"] for a in scene["entry_additions"] if "tech_found" in (a.get("when") or [])]
     assert len(added) == 1

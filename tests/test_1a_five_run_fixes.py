@@ -1,9 +1,9 @@
-"""Fixes found by five scripted staging playthroughs of scene 1A.
-
-Idle players got a card-falls line that put an officer at a door he had already left, and left them in the kitchen
-"in the truck". "Drive to the park." depended on the model claiming the street-not-clear hold, "Talk to Frank." lost
-his clue when the model did not claim it, the placement text said the pages were stacked, and "Call Josephine on my
-phone." had no phone to call on.
+"""Fixes found by five scripted staging playthroughs of scene 1A.\n\nIdle players g\
+ot a card-falls line that put an officer at a door he had already left, and left\
+ them in the kitchen\n"in the truck". "Drive to the park." depended on the model\
+ claiming the street-not-clear hold, "Talk to $neighbor.first." lost\nhis clue w\
+hen the model did not claim it, the placement text said the pages were stacked, \
+and "Call $friend.first on my\nphone." had no phone to call on.\n\
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 REVIEW = json.dumps({"discovery_met": "yes", "answers_command": "yes", "changes_match": "yes", "conflicts": []})
@@ -25,7 +26,7 @@ def _model(request):
         return REVIEW
     return json.dumps(
         {
-            "prose": "Claire waits.",
+            "prose": sw("$player.first waits."),
             "attempt": {"about": [], "relocates": []},
             "clarify": [],
             "additions": [],
@@ -55,7 +56,7 @@ def _model_about(name: str):
             return REVIEW
         return json.dumps(
             {
-                "prose": "Claire tries.",
+                "prose": sw("$player.first tries."),
                 "attempt": {"about": [name], "relocates": []},
                 "clarify": [],
                 "additions": [],
@@ -86,7 +87,7 @@ def test_the_pages_are_strewn_not_stacked() -> None:
     assert "strewn" in text
 
 
-def test_idle_card_falls_names_no_officer_and_puts_claire_in_the_truck() -> None:
+def test_idle_card_falls_names_no_officer_and_puts_player_in_the_truck() -> None:
     state = _state(11, **IDLE_FACTS)
     text = _play(state, "Wait.")
     assert "already at the front door" not in text
@@ -97,11 +98,11 @@ def test_idle_card_falls_names_no_officer_and_puts_claire_in_the_truck() -> None
 def test_card_falls_from_the_side_yard_reaches_the_workstation_first() -> None:
     state = _state(11, "side_yard", **IDLE_FACTS)
     text = _play(state, "Wait.")
-    assert "By the time Claire reaches the workstation" in text
+    assert sw("By the time $player.first reaches the workstation") in text
     assert _parent(state) == "truck_driver_seat"
 
 
-def test_card_unread_default_line_puts_claire_in_the_truck() -> None:
+def test_card_unread_default_line_puts_player_in_the_truck() -> None:
     state = _state(11, key_evidence_recovered=True, **IDLE_FACTS)
     _play(state, "Wait.")
     assert _parent(state) == "truck_driver_seat"
@@ -119,9 +120,9 @@ def test_the_hold_never_competes_with_the_exit_turn() -> None:
     ]
 
 
-def test_talk_to_frank_gets_his_clue_without_the_model_claiming_it() -> None:
+def test_talk_to_neighbor_gets_his_clue_without_the_model_claiming_it() -> None:
     state = _state(8, "truck_driver_seat", friend_warning_known=True, patrol_on_scene=True, patrol_in_house=True)
-    assert "Near 3:40" in _play(state, "Talk to Frank.")
+    assert "Near 3:40" in _play(state, sw("Talk to $neighbor.first."))
 
 
 def test_the_calendar_line_waits_for_a_quiet_turn() -> None:

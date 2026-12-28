@@ -8,6 +8,7 @@ from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 PROJECTOR = KnowledgeProjector()
@@ -38,20 +39,20 @@ def _proposal(*knowledge_ids: str, game_break: GameBreakWarning | None = None) -
 def test_realization_is_sayable_only_after_narration() -> None:
     state = _state_3a()
 
-    before = PROJECTOR.project(state, "friend", "Ask Josephine what happened.")
+    before = PROJECTOR.project(state, "friend", sw("Ask $friend.first what happened."))
     assert "k_sl_3a_a_r1" not in _ids(before.sayable_knowledge)
     assert "k_sl_3a_a_r1" in _ids(before.committed_knowledge)
 
     state.apply_proposal(_proposal("k_sl_3a_a_r1"))
 
-    after = PROJECTOR.project(state, "friend", "Ask Josephine what happened.")
+    after = PROJECTOR.project(state, "friend", sw("Ask $friend.first what happened."))
     assert "k_sl_3a_a_r1" in _ids(after.sayable_knowledge)
 
 
 def test_committed_knowledge_still_includes_unnarrated_established_realization() -> None:
     state = _state_3a()
 
-    projection = PROJECTOR.project(state, "friend", "Ask Josephine what happened.")
+    projection = PROJECTOR.project(state, "friend", sw("Ask $friend.first what happened."))
 
     assert "k_sl_3a_a_r1" in _ids(projection.committed_knowledge)
     assert "k_sl_3a_a_r1" not in _ids(projection.sayable_knowledge)
@@ -61,7 +62,7 @@ def test_narrating_one_realization_does_not_make_its_sibling_sayable() -> None:
     state = _state_3a()
     state.apply_proposal(_proposal("k_sl_3a_a_r1"))
 
-    projection = PROJECTOR.project(state, "friend", "Ask Josephine what happened.")
+    projection = PROJECTOR.project(state, "friend", sw("Ask $friend.first what happened."))
     assert "k_sl_3a_a_r1" in _ids(projection.sayable_knowledge)
     assert "k_sl_3a_a_r2" not in _ids(projection.sayable_knowledge)
 
@@ -118,6 +119,6 @@ def test_narration_fact_survives_save_load_and_gate_holds(tmp_path: Path) -> Non
 
     restored = store.load("session", PACKAGE)
     assert restored.facts.matching("knowledge_narrated", "k_sl_3a_a_r1")
-    projection = PROJECTOR.project(restored, "friend", "Ask Josephine what happened.")
+    projection = PROJECTOR.project(restored, "friend", sw("Ask $friend.first what happened."))
     assert "k_sl_3a_a_r1" in _ids(projection.sayable_knowledge)
     assert "k_sl_3a_a_r2" not in _ids(projection.sayable_knowledge)

@@ -14,7 +14,7 @@ def _thing(entity_id, name, *aliases):
 
 def test_the_words_may_skip_a_middle_word_of_a_longer_name():
     world = _world(
-        {"id": "officer", "name": "Officer Delgado", "kind": "character", "aliases": ["federal patrol officer"]},
+        {"id": "officer", "name": "Officer Moreno", "kind": "character", "aliases": ["federal patrol officer"]},
         _thing("radio", "stolen radio"),
     )
 

@@ -2042,7 +2042,7 @@
    "delivered_before": [],
    "ending_requires": [],
    "non_voiceable_says": [
-    "Claire feeds JANUS false alarms until operators take control."
+    "$player.first feeds JANUS false alarms until operators take control."
    ],
    "unlearned_terms": [],
    "epilogue_candidates": []
@@ -2076,7 +2076,7 @@
     {
      "turn": 2,
      "input": "Send the alarms.",
-     "text": "Daniel says, \"Claire feeds JANUS false alarms until operators take control.\"",
+     "text": "$theorist.first says, \"$player.first feeds JANUS false alarms until operators take control.\"",
      "outcome": "committed",
      "rejected": false,
      "game_break": null,
@@ -2162,8 +2162,8 @@
     },
     {
      "turn": 2,
-     "input": "Ask Josephine.",
-     "text": "Josephine says, \"Then Phase Two begins.\"",
+     "input": "Ask $friend.first.",
+     "text": "$friend.first says, \"Then Phase Two begins.\"",
      "outcome": "committed",
      "rejected": false,
      "game_break": null,
@@ -2249,8 +2249,8 @@
     },
     {
      "turn": 2,
-     "input": "Ask Josephine.",
-     "text": "Josephine says, \"Then Phase Two begins.\"",
+     "input": "Ask $friend.first.",
+     "text": "$friend.first says, \"Then Phase Two begins.\"",
      "outcome": "committed",
      "rejected": false,
      "game_break": null,

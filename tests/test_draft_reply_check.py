@@ -13,10 +13,11 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 STORY = ROOT / "data" / "stories" / "continuity-initiative"
-LETTERS = "Three letters are scratched beside the handle, small enough to miss: CJD."
+LETTERS = sw("Three letters are scratched beside the handle, small enough to miss: $player.initials.upper.")
 
 
 def _state() -> RuntimeState:
@@ -25,7 +26,7 @@ def _state() -> RuntimeState:
 
 def _draft(discovery=None):
     return {
-        "prose": "Claire examines the drawer.",
+        "prose": sw("$player.first examines the drawer."),
         "attempt": {"about": ["drawer"], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -53,7 +54,7 @@ def _card_state(*, laptop_reachable=True):
 
 def _card_draft(discovery="o:k_sl_1a_b_r1"):
     return {
-        "prose": "Claire plugs the memory card into the laptop.",
+        "prose": sw("$player.first plugs the memory card into the laptop."),
         "attempt": {"about": ["memory card", "laptop"], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -121,7 +122,7 @@ def test_a_denied_discovery_still_runs_the_command():
     assert state.turn_index == 1
     assert result.records[0].outcome == "committed"
     assert result.records[0].refusals[0].code == "discovery_denied"
-    assert "Claire examines the drawer." in result.published
+    assert sw("$player.first examines the drawer.") in result.published
 
 
 def test_a_conflict_or_unanswered_verdict_from_the_reviewer_refuses_nothing():
@@ -158,8 +159,8 @@ def test_a_reviewer_no_or_uncertain_commits_without_the_discovery():
         record = result.records[0]
 
         assert record.outcome == "committed"
-        assert record.text.startswith("Claire examines the drawer.")
-        assert "Claire examines the drawer." in result.published
+        assert record.text.startswith(sw("$player.first examines the drawer."))
+        assert sw("$player.first examines the drawer.") in result.published
         assert record.discovery.granted is False
         assert record.discovery.verdict == verdict
         assert [call.kind for call in record.model_calls] == ["draft", "review"]
@@ -179,7 +180,7 @@ def test_an_unreadable_review_still_runs_the_command():
     record = result.records[0]
 
     assert record.outcome == "committed"
-    assert "Claire examines the drawer." in result.published
+    assert sw("$player.first examines the drawer.") in result.published
     assert record.discovery.granted is False
     assert record.discovery.verdict == "uncertain"
     assert record.review.requested is True
@@ -213,8 +214,8 @@ def test_please_plug_the_card_is_granted_without_a_review(monkeypatch):
 
     assert result.records[0].outcome == "committed"
     assert result.records[0].discovery.granted is True
-    assert result.published.startswith("The card holds Josephine's saved files and a damaged recording.")
-    assert "Claire plugs the memory card into the laptop." not in result.published
+    assert result.published.startswith(sw("The card holds $friend.first's saved files and a damaged recording."))
+    assert sw("$player.first plugs the memory card into the laptop.") not in result.published
     assert [request.kind for request in fake.requests] == ["draft"]
 
     state = _card_state()
@@ -243,7 +244,7 @@ def test_the_opening_names_the_drawer_without_the_letters():
     entry = scene.metadata.entry_text
 
     assert "drawer" in entry
-    assert "CJD" not in entry
+    assert sw("$player.initials.upper") not in entry
 
 
 def test_looking_at_the_drawer_shows_the_letters():
@@ -263,7 +264,7 @@ def test_looking_at_the_drawer_shows_the_letters():
 @pytest.mark.parametrize("command", ("Examine the workstation.", "Examine the markings.", "Look at the drawer handle."))
 def test_direct_inspection_delivers_the_authored_drawer_letters(command):
     state = _state()
-    prose = "Claire cannot make sense of the scratches."
+    prose = sw("$player.first cannot make sense of the scratches.")
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": {**_draft(), "prose": prose}}])
 
     result = run_draft_line(state, command, fake)
@@ -323,17 +324,20 @@ def test_a_model_claim_outside_an_exact_command_still_requires_review():
 @pytest.mark.parametrize(
     ("discovery", "letters"),
     (
-        (None, "CJD"),
-        ("o:k_sl_1a_m_r1", "CJD"),
-        (None, "C J D"),
-        (None, "C-J-D"),
-        (None, "C, J, and D"),
-        (None, "C.J.D."),
+        (None, sw("$player.initials.upper")),
+        ("o:k_sl_1a_m_r1", sw("$player.initials.upper")),
+        (None, sw("$player.initials_spaced.upper")),
+        (None, sw("$player.initials_hyphen.upper")),
+        (None, sw("$player.initials_and")),
+        (None, sw("$player.initials_dotted.upper") + "."),
     ),
 )
 def test_the_draft_cannot_tell_the_letters_without_an_approved_discovery(discovery, letters):
     state = _state()
-    draft = {**_draft(discovery), "prose": f"Claire reads her initials {letters} scratched beside the handle."}
+    draft = {
+        **_draft(discovery),
+        "prose": sw(f"$player.first reads her initials {letters} scratched beside the handle."),
+    }
     replies = [{"kind": "draft", "piece": 1, "reply": draft}]
     if discovery:
         replies.append({"kind": "review", "piece": 1, "reply": _review("no")})
@@ -360,12 +364,12 @@ def test_a_follow_up_inspection_supplies_the_letters_after_they_are_read():
     state = _state()
     first = FakeModel([{"kind": "draft", "piece": 1, "reply": _draft()}])
     assert LETTERS in run_draft_line(state, "Examine the workstation.", first).published
-    assert not any("CJD" in fact for fact in first.requests[0].payload.get("known", ()))
+    assert not any(sw("$player.initials.upper") in fact for fact in first.requests[0].payload.get("known", ()))
 
     followup = FakeModel([{"kind": "draft", "piece": 1, "reply": _draft()}])
     run_draft_line(state, "Examine the markings.", followup)
 
-    assert any("CJD" in fact for fact in followup.requests[0].payload["known"])
+    assert any(sw("$player.initials.upper") in fact for fact in followup.requests[0].payload["known"])
 
 
 def test_the_letters_are_not_offered_after_the_gap_or_the_card():

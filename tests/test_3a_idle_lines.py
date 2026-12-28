@@ -1,6 +1,6 @@
-"""A player who only waits in 3A gets an authored line on every turn, in order, with no repeats.
-
-Run 3 staging: turns 2 to 7 of 3A printed only the model's generic "Claire waits" prose. The clock is now T1 to T6.
+"""A player who only waits in 3A gets an authored line on every turn, in order, wit\
+h no repeats.\n\nRun 3 staging: turns 2 to 7 of 3A printed only the model\'s gen\
+eric "$player.first waits" prose. The clock is now T1 to T6.\n\
 """
 
 from __future__ import annotations
@@ -15,11 +15,12 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
-IDLE_PROSE = "Claire waits."
+IDLE_PROSE = sw("$player.first waits.")
 IDLE = reply(IDLE_PROSE, attempt={"about": [], "relocates": []})
 REACHED = ("friend_reached", "watch_with_friend")
 UNREACHED_ORDER = [
@@ -51,7 +52,7 @@ def _idle(true_facts, turn_index: int = 0, limit: int = 20):
     return state, rows
 
 
-def test_an_idle_player_who_reached_josephine_gets_the_clock_lines_in_order_and_leaves_by_turn_six() -> None:
+def test_an_idle_player_who_reached_friend_gets_the_clock_lines_in_order_and_leaves_by_turn_six() -> None:
     state, rows = _idle(REACHED)
     fired = [event for _, events, _ in rows for event in events]
     assert [event for event in fired if event in UNREACHED_ORDER] == REACHED_ORDER
@@ -61,7 +62,7 @@ def test_an_idle_player_who_reached_josephine_gets_the_clock_lines_in_order_and_
     assert state.current_scene_id != "3A" and state.turn_index <= 6
 
 
-def test_an_idle_player_who_never_crosses_to_josephine_gets_a_line_every_turn_and_the_reunion_anyway() -> None:
+def test_an_idle_player_who_never_crosses_to_friend_gets_a_line_every_turn_and_the_reunion_anyway() -> None:
     state, rows = _idle(())
     fired = [event for _, events, _ in rows for event in events]
     assert [event for event in fired if event in UNREACHED_ORDER] == UNREACHED_ORDER
@@ -70,7 +71,7 @@ def test_an_idle_player_who_never_crosses_to_josephine_gets_a_line_every_turn_an
 
 
 @pytest.mark.parametrize("reach_turn", [1, 2, 3, 4])
-def test_one_timed_line_per_turn_wherever_the_player_reaches_josephine(reach_turn: int) -> None:
+def test_one_timed_line_per_turn_wherever_the_player_reaches_friend(reach_turn: int) -> None:
     state, engine = scene_engine(PACKAGE, "3A", turn_index=0)
     engine._activate_pacing()
     seen = set(state.fired_event_ids)

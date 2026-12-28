@@ -91,8 +91,8 @@ def test_makes_without_a_named_source_makes_nothing():
 
 def test_a_source_that_is_a_person_makes_nothing():
     _, _, world = _made_result(
-        "Fold Josephine into a paper airplane.",
-        {"about": ["Josephine"], "relocates": [], "makes": ["paper airplane"]},
+        sw("Fold $friend.first into a paper airplane."),
+        {"about": [sw("$friend.first")], "relocates": [], "makes": ["paper airplane"]},
     )
     assert not world.matching_ids("paper airplane")
 
@@ -134,7 +134,7 @@ def test_a_dropped_part_name_keeps_the_prose_when_the_thing_was_made():
             addition("strip from wall calendar", parent=sw("$player.first")),
             bookmark,
         ],
-        prose="Claire tears a strip from the wall calendar and keeps it as a bookmark.",
+        prose=sw("$player.first tears a strip from the wall calendar and keeps it as a bookmark."),
     )
 
     assert world.matching_ids("bookmark")
@@ -149,7 +149,7 @@ def test_a_dropped_part_is_not_a_source_of_the_thing_made():
     bookmark = addition("bookmark", parent=sw("$player.first"), made_from=["strip from wall calendar"])
     bookmark["ref"] = "new2"
     draft_reply = reply(
-        prose="Claire tears a strip from the wall calendar and keeps it as a bookmark.",
+        prose=sw("$player.first tears a strip from the wall calendar and keeps it as a bookmark."),
         attempt={"about": ["wall calendar"], "relocates": [], "makes": ["bookmark"]},
         additions=[
             addition("strip from wall calendar", parent=sw("$player.first")),

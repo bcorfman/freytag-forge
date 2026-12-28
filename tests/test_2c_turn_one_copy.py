@@ -8,6 +8,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from tests._legacy_package import legacy_package
+from tests.story_words import sw
 from tests.test_canon_journey import PACKAGE as LOADED_PACKAGE
 from tests.test_canon_journey import _ScriptedProvider
 
@@ -44,14 +45,14 @@ def test_transmitting_secret_system_evidence_does_not_credit_a_2c_case_choice() 
         (("theorist_name_kept", "theorist_name_erased"), None),
     ],
 )
-def test_daniel_ledger_colours_the_single_diana_observation_delivery(
+def test_theorist_ledger_colours_the_single_executive_observation_delivery(
     facts: tuple[str, ...], expected_delivery: bool | None
 ) -> None:
     state, engine = _scene_2c_first_turn()
     for fact_id in facts:
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
 
-    command = "Tell Diana my answer to her offer."
+    command = sw("Tell $executive.first my answer to her offer.")
     projection = engine.projector.project(state, PLAYER_AUDIENCE, command)
     exact_ids = frozenset(
         candidate.id
@@ -85,15 +86,15 @@ def test_reading_transfer_orders_does_not_offer_2c_d_r3_on_turn_one() -> None:
 @pytest.mark.parametrize(
     "command",
     [
-        "Demand Josephine from Diana Whitlock.",
-        "Demand Josephine from Diana.",
-        "Ask Diana where Josephine is.",
-        "Ask Diana about Josephine.",
-        "Tell Diana to release Josephine.",
-        "Press Diana for Josephine.",
+        sw("Demand $friend.first from $executive.full."),
+        sw("Demand $friend.first from $executive.first."),
+        sw("Ask $executive.first where $friend.first is."),
+        sw("Ask $executive.first about $friend.first."),
+        sw("Tell $executive.first to release $friend.first."),
+        sw("Press $executive.first for $friend.first."),
     ],
 )
-def test_asking_diana_for_josephine_matches_the_offer_exchange(command: str) -> None:
+def test_asking_executive_for_friend_matches_the_offer_exchange(command: str) -> None:
     state, engine = _scene_2c_first_turn()
 
     projection = engine.projector.project(state, PLAYER_AUDIENCE, command)

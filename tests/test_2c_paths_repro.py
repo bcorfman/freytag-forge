@@ -15,6 +15,7 @@ from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 COPY_REVEALS = {"k_sl_2c_d_r3", "k_sl_2c_d_r4", "k_sl_2c_d_r5"}
@@ -91,7 +92,7 @@ def _run_until_exit(
 def _continue_3a(state: RuntimeState, engine: RuntimeEngine) -> tuple[tuple[str, ...], object]:
     selected: list[str] = []
     commands = (
-        "Find Josephine by the stolen radio.",
+        sw("Find $friend.first by the stolen radio."),
         "Read the experiment records.",
         "Interview the senior official about the surface gates.",
         "Start the coordinated uprising.",

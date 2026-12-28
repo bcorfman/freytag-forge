@@ -37,7 +37,7 @@ def _variation(path: Path, turns: int = 3, inputs: list[str] | None = None) -> d
     variation["scripts"]["1A"][0]["inputs"] = inputs or [
         "Open the drawer with my initials carved into it.",
         sw("Pick up $friend.first's phone and put it in my pocket."),
-        "Look beneath the CJD drawer.",
+        sw("Look beneath the $player.initials.upper drawer."),
     ]
     return variation
 

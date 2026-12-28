@@ -34,7 +34,7 @@ def _scene_prompts(scene: str) -> list[str]:
         ]
     if scene == "2C":
         return [
-            "Tell Diana my answer to her offer.",
+            sw("Tell $executive.first my answer to her offer."),
             "Refuse the data case.",
         ]
     return prompts

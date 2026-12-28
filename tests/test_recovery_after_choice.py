@@ -8,6 +8,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 # Runs the whole real story; re-enable with --run-in-flux once the story is locked.
 pytestmark = pytest.mark.story_in_flux
@@ -27,17 +28,28 @@ class _ScriptedProvider:
             text = {
                 "k_sl_2b_a_r1": knowledge.statement,
                 "k_sl_2c_d_r3": (
-                    "The carts roll and the detention sectors seal. Josephine's route reaches Diana's secured office. "
-                    "The broadcast can open the detention cells."
+                    sw(
+                        "The carts roll and the detention sectors seal. $friend.first's route reaches $ex"
+                        "ecutive.first's secured office. "
+                        "The broadcast can open the detention cells."
+                    )
                 ),
                 "k_sl_2c_d_r4": (
-                    "Claire puts the data case into Diana's hands. The guard takes his hand off the latch. "
-                    "Josephine's route reaches Diana's secured office. The broadcast can open the detention cells."
+                    sw(
+                        "$player.first puts the data case into $executive.first's hands. The guard takes "
+                        "his hand off the latch. "
+                        "$friend.first's route reaches $executive.first's secured office. The broadcast c"
+                        "an open the detention cells."
+                    )
                 ),
                 "k_sl_2c_d_r5": (
-                    "Daniel gives Diana the empty twin decoy while Claire keeps the real data case. "
-                    "The carts stay. Josephine's route reaches Diana's secured office. The broadcast can open the "
-                    "detention cells."
+                    sw(
+                        "$theorist.first gives $executive.first the empty twin decoy while $player.first "
+                        "keeps the real data case. "
+                        "The carts stay. $friend.first's route reaches $executive.first's secured office."
+                        " The broadcast can open the "
+                        "detention cells."
+                    )
                 ),
             }.get(knowledge.id, knowledge.delivery_text or knowledge.statement)
         return {
@@ -53,9 +65,9 @@ def _drive(engine: RuntimeEngine, provider: _ScriptedProvider, selection: str | 
         assert world.move("player", "outside_house").ok
         assert world.move("player", "truck_driver_seat").ok
     command = {
-        "k_sl_1a_b_r1": "Read the files on Josephine's memory card.",
+        "k_sl_1a_b_r1": sw("Read the files on $friend.first's memory card."),
         "k_sl_1b_d_r1": "Look under the park bench.",
-        "k_sl_1b_b_r2": "Ask the man about Josephine.",
+        "k_sl_1b_b_r2": sw("Ask the man about $friend.first."),
         "k_sl_1b_c_r1": "Open the service gate.",
     }.get(selection, "Act on the strongest available lead.")
     engine.turn(command)

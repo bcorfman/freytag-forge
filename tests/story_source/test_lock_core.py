@@ -31,7 +31,7 @@ def _write_lexicon(root: Path) -> None:
         "schema": 1,
         "entities": {
             "memory_card": {
-                "names": ["memory card", "card", "Josephine's card", "the card", "new card name"],
+                "names": ["memory card", "card", "Laura's card", "the card", "new card name"],
                 "hidden_names": ["hidden card", "hidden memory card"],
             }
         },
@@ -64,7 +64,7 @@ def _stale_fixture(tmp_path: Path) -> Path:
         "schema": 1,
         "scene": "1A",
         "generated_by": "story lock",
-        "claims": {"k_sl_1a_b_r0": {"aliases": ["memory card", "card", "Josephine's card", "the card"]}},
+        "claims": {"k_sl_1a_b_r0": {"aliases": ["memory card", "card", "Laura's card", "the card"]}},
         "deliveries": {},
     }
     (root / "scenes/1A.match.lock.yaml").write_text(

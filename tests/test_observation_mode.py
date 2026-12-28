@@ -16,7 +16,7 @@ from tests.test_boarding import _synthetic_vehicle_world
 
 ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
-PROBE_PATH = ROOT / "scripts/ringer/transcript_1a/boarding_probe.py"
+PROBE_PATH = ROOT / "scripts/probes/transcript_1a/boarding_probe.py"
 PROBE_SPEC = importlib.util.spec_from_file_location("observation_mode_boarding_probe", PROBE_PATH)
 assert PROBE_SPEC is not None and PROBE_SPEC.loader is not None
 boarding_probe = importlib.util.module_from_spec(PROBE_SPEC)

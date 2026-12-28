@@ -1,4 +1,4 @@
-"""Daniel's walk to the relay reads true whether or not Claire told him to go.
+"""$theorist.first's walk to the relay reads true whether or not $player.first told him to go.
 
 Full-run review (3B commands 9 and 10): the player told him to authenticate the relay, he answered "heading to the
 relay chamber now", and the next beat said "He does not wait to be told."

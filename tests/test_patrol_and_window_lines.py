@@ -1,6 +1,6 @@
 """Opus's review of the 1A patrol lines and the 2A/2B timed lines (run 2).
 
-The patrol lines must be true wherever Claire is, the officer must leave the way he came, and the 2A/2B timed
+The patrol lines must be true wherever $player.first is, the officer must leave the way he came, and the 2A/2B timed
 lines must not describe a missed window or an undecided plate after the player has already settled it.
 """
 
@@ -12,6 +12,7 @@ from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.yamlio import load_document
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 SCENES = Path("data/stories/continuity-initiative/source/scenes")
@@ -35,7 +36,7 @@ def _turn_text(scene: str, facts: tuple[str, ...], turn_index: int, *, fired: tu
     return " ".join(segment.text for segment in engine.turn("Wait.").segments)
 
 
-def test_the_returning_patrol_lines_are_true_wherever_claire_is() -> None:
+def test_the_returning_patrol_lines_are_true_wherever_player_is() -> None:
     says = _beat("1A", "patrol_returns_1a")["say"]
     assert says[0]["text"] == "Down the street, the patrol car that left is turning back toward $friend's house."
     assert says[1]["text"] == (
@@ -73,7 +74,7 @@ def test_a_player_with_access_gets_no_lost_patience_line_and_no_escort_nudge() -
     assert "patience ends" not in text
     assert "checks his watch again" not in text
     later = _turn_text("2A", ("restricted_corridor_access", "inspection_window_missed"), turn_index=5)
-    assert "tells Claire to prove what is wrong" not in later
+    assert sw("tells $player.first to prove what is wrong") not in later
 
 
 def test_the_inspection_window_still_closes_on_a_player_without_access() -> None:

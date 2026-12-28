@@ -1,7 +1,8 @@
-"""A thing the player names that exists elsewhere in a reachable place is located, never denied.
-
-Replay 10: "Get my laptop from my truck." got "Claire finds no laptop here." The laptop is on the truck's console, so
-the refusal now says so. Things in unreachable places and hidden things keep the plain "finds no X here" line.
+"""A thing the player names that exists elsewhere in a reachable place is located, \
+never denied.\n\nReplay 10: "Get my laptop from my truck." got "$player.first fi\
+nds no laptop here." The laptop is on the truck\'s console, so\nthe refusal now \
+says so. Things in unreachable places and hidden things keep the plain "finds no\
+ X here" line.\n\
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ import pytest
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -22,7 +24,7 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 def test_a_laptop_in_the_truck_is_located(turn: int, name: str) -> None:
     state, _engine = scene_engine(PACKAGE, "1A", true_facts=("key_evidence_recovered",), turn_index=turn)
     line = fallback_line(state, (), missing_name=name)
-    assert "center console of Claire's truck" in line
+    assert sw("center console of $player.first's truck") in line
     assert "finds no" not in line
     assert "looks for the" not in line
     assert "That did not work" not in line

@@ -4,13 +4,13 @@ claims:
   k_scene_2c_entry:
     aliases: [purge]
   k_sl_2c_c_r1:
-    aliases: [Diana's offer heard, purge order, Daniel says yes]
+    aliases: [Helen's offer heard, purge order, Victor says yes]
     action_evidence:
       - [say, tell, ask, answer, reply, respond, speak, talk, bluff, threaten, refuse, demand, argue, warn, accuse, negotiate, stay silent, say nothing, wait, stand, watch]
-      - [Diana, Diana Whitlock, her, the guards, her offer, the offer]
+      - [Helen, Helen Ashby, her, the guards, her offer, the offer]
     must_convey:
       - [purge order, purge begins within hours]
-      - [Daniel says yes, Daniel's yes, says, 'Yes.']
+      - [Victor says yes, Victor's yes, says, 'Yes.']
       - [broadcast uplink, uplink]
   k_sl_2c_d_r3:
     aliases: [committed to transmit, detention sectors sealed, combined broadcast rescue plan known]
@@ -20,8 +20,8 @@ claims:
     must_convey:
       - [starts sending the evidence, transmit the evidence, uplink]
       - [detention sectors seal, detention sectors sealed]
-      - [Josephine's route, maintenance route, route to Josephine]
-      - [Diana's secured office, Diana's office]
+      - [Laura's route, maintenance route, route to Laura]
+      - [Helen's secured office, Helen's office]
       - [broadcast the evidence, open the detention cells, combined plan]
   k_sl_2c_d_r4:
     aliases: [committed to rescue, evidence not transmitted, combined broadcast rescue plan known]
@@ -30,9 +30,9 @@ claims:
       - [transfer carts, rescue cart, cart of captives, frees a cart of captives, free a cart of captives, prisoners, rescue]
     must_convey:
       - [rescue cart, frees a cart of captives, rescue]
-      - [evidence is not transmitted, evidence remains in Claire's hands]
-      - [Josephine's route, maintenance route, route to Josephine]
-      - [Diana's secured office, Diana's office]
+      - [evidence is not transmitted, evidence remains in Dana's hands]
+      - [Laura's route, maintenance route, route to Laura]
+      - [Helen's secured office, Helen's office]
       - [broadcast the evidence, open the detention cells, combined plan]
   k_purge_recovery_ready:
     aliases: [purge recovery ready]
@@ -43,7 +43,7 @@ claims:
 deliveries:
   purge_clock_started:
     must_convey:
-      - [Preston's purge order, purge order, command order]
+      - [Martin's purge order, purge order, command order]
       - [purge begins within hours, purge deadline, hours remain before the purge]
   evidence_ready_to_transmit:
     must_convey:
@@ -51,14 +51,14 @@ deliveries:
       - [evidence in hand, ready to transmit, transmit the evidence]
   executive_office_required_for_broadcast:
     must_convey:
-      - [Josephine's route, maintenance route, route to Josephine]
-      - [Diana's secured office, Diana's office]
+      - [Laura's route, maintenance route, route to Laura]
+      - [Helen's secured office, Helen's office]
       - [manual broadcast controls, command controls]
   combined_broadcast_rescue_plan_known:
     must_convey:
       - [broadcast the evidence, transmit the evidence]
       - [open the detention cells, rescue the captives]
-      - [Diana's office, Diana's secured office]
+      - [Helen's office, Helen's secured office]
   committed_to_transmit:
     must_convey:
       - [heads to the uplink, goes to the uplink, starts sending]
@@ -74,7 +74,7 @@ deliveries:
   evidence_not_transmitted:
     must_convey:
       - [evidence not transmitted, nothing has been sent, no evidence sent]
-      - [evidence in Claire's hands, copied files remain with Claire]
+      - [evidence in Dana's hands, copied files remain with Dana]
   purge_window_missed:
     must_convey:
       - [purge alarm, purge window closes, purge forces them out]

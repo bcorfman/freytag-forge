@@ -8,6 +8,7 @@ import pytest
 
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -36,10 +37,10 @@ from tests.test_draft_turn import reply  # noqa: E402
 
 EARLIER_BEATS = {"stranger_glances_1b": 3, "pursuit_1b": 4, "stranger_mouths_hint_1b": 5, "stranger_takes_over_1b": 7}
 LATER_ONLY: set[str] = set()
-IGNORED = reply("Claire glances around and moves on.", attempt={"about": [], "relocates": []})
+IGNORED = reply(sw("$player.first glances around and moves on."), attempt={"about": [], "relocates": []})
 NAMED = ("theorist_identified", "missing_may_be_alive")
-GATE_CODE = "Ask Daniel for the gate code."
-FOLLOW = "Follow Daniel."
+GATE_CODE = sw("Ask $theorist.first for the gate code.")
+FOLLOW = sw("Follow $theorist.first.")
 
 
 def _has(state, predicate: str) -> bool:

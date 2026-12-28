@@ -15,6 +15,7 @@ from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.yamlio import load_document
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -25,7 +26,7 @@ HAND_OVER_FACTS = (
     "pumps_call_given_3c",
     "military_override_codes_available",
 )
-DENIAL = reply("Claire looks around, but it is not there.", attempt={"about": [], "relocates": []})
+DENIAL = reply(sw("$player.first looks around, but it is not there."), attempt={"about": [], "relocates": []})
 
 
 def _text(scene: str) -> str:
@@ -54,28 +55,28 @@ def _has(state, predicate: str) -> bool:
     return Fact(predicate=predicate, subject="story", value="true") in state.facts.asserted
 
 
-# Run 2, 3B command 3: "Claire holds the county badge to the diagnostics box" when the pump tech caught her hand.
+# Run 2, 3B command 3: "$player.first holds the county badge to the diagnostics box" when the pump tech caught her hand.
 def test_3b_diagnostics_does_not_assume_a_badge_she_never_took() -> None:
     for claim_id in ("k_sl_3b_a_r1", "k_sl_3b_a_r2", "k_sl_3b_a_r3"):
         assert "badge" not in _variant("3B", claim_id)["text"]
 
 
-# Run 2, 3B command 7: the forced Preston line was flat.
-def test_3b_preston_takes_the_screen_and_the_executive_stops_bargaining() -> None:
+# Run 2, 3B command 7: the forced $antagonist.first line was flat.
+def test_3b_antagonist_takes_the_screen_and_the_executive_stops_bargaining() -> None:
     text = _variant("3B", "k_sl_3b_d_r1")["text"]
     assert "You were always going to end up in her office" in text
     assert "stops pretending to bargain" in text
 
 
-# Run 2, 2C command 2: Daniel's "Yes" landed cold, after her offer in the previous reply.
-def test_2c_daniels_yes_is_answered_to_her_offer() -> None:
+# Run 2, 2C command 2: $theorist.first's "Yes" landed cold, after her offer in the previous reply.
+def test_2c_theorists_yes_is_answered_to_her_offer() -> None:
     text = _text("2C")
     assert 'says, "Yes."' not in text
     assert text.count('"Yes," $theorist says to her offer') == 3
 
 
 # Run 2, 3A turns 2 to 9: the official's condition was cued too late.
-def test_3a_josephine_cues_what_the_official_will_believe() -> None:
+def test_3a_friend_cues_what_the_official_will_believe() -> None:
     text = _text("3A")
     cue = (
         "But not into a sealed building. The surface gates need an authorization, and the man behind that window "
@@ -90,7 +91,7 @@ def test_3a_josephine_cues_what_the_official_will_believe() -> None:
     [
         "Reach under the workstation drawer for the white corner.",
         "Reach under the drawer for the white corner.",
-        "Feel under the CJD drawer for the white corner.",
+        sw("Feel under the $player.initials.upper drawer for the white corner."),
     ],
 )
 def test_1a_drawer_search_for_the_white_corner_is_delivered(command: str) -> None:
@@ -102,18 +103,18 @@ def test_1a_drawer_search_for_the_white_corner_is_delivered(command: str) -> Non
         assert "taped" in result.published, facts
 
 
-# Run 2, 3C command 7: "Give my gate authorization to Josephine" got an invented "it's not there".
+# Run 2, 3C command 7: "Give my gate authorization to $friend.first" got an invented "it's not there".
 @pytest.mark.parametrize(
     "command",
     [
-        "Give my gate authorization to Josephine.",
-        "Hand my gate authorization to Josephine.",
-        "Pass my authorization to Josephine.",
-        "Give my authorization to Josie.",
-        "Hand the gate authorization to Josephine.",
+        sw("Give my gate authorization to $friend.first."),
+        sw("Hand my gate authorization to $friend.first."),
+        sw("Pass my authorization to $friend.first."),
+        sw("Give my authorization to $friend.nickname."),
+        sw("Hand the gate authorization to $friend.first."),
     ],
 )
-def test_3c_handing_the_authorization_to_josephine_is_delivered(command: str) -> None:
+def test_3c_handing_the_authorization_to_friend_is_delivered(command: str) -> None:
     state, engine = scene_engine(PACKAGE, "3C", true_facts=HAND_OVER_FACTS, turn_index=5)
     engine._activate_pacing()
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": DENIAL}] * 3)
@@ -122,7 +123,9 @@ def test_3c_handing_the_authorization_to_josephine_is_delivered(command: str) ->
     assert _has(state, "gate_authorization_with_friend")
 
 
-@pytest.mark.parametrize("command", ["Look at my gate authorization.", "Ask Josephine about the authorization."])
+@pytest.mark.parametrize(
+    "command", ["Look at my gate authorization.", sw("Ask $friend.first about the authorization.")]
+)
 def test_3c_looking_at_the_authorization_does_not_hand_it_over(command: str) -> None:
     state, engine = scene_engine(PACKAGE, "3C", true_facts=HAND_OVER_FACTS, turn_index=5)
     engine._activate_pacing()
@@ -152,7 +155,9 @@ def test_2b_writing_my_answer_on_the_note_is_delivered(command: str) -> None:
         true_facts=("case_taken", "archive_crisis_understood", "secret_system_evidence", "theorist_name_erased"),
         turn_index=4,
     )
-    denial = reply("Claire looks around, but she has no note to write on.", attempt={"about": [], "relocates": []})
+    denial = reply(
+        sw("$player.first looks around, but she has no note to write on."), attempt={"about": [], "relocates": []}
+    )
     result = run_draft_line(
         state, command, FakeModel([{"kind": "draft", "piece": 1, "reply": denial}] * 3), earlier=[], line_index=1
     )

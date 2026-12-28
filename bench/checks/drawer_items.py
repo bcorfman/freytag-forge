@@ -10,7 +10,14 @@ import re
 import sys
 from pathlib import Path
 
+import yaml
+
+from storygame.story_source.variables import resolve_text
+
 PHRASES = ("already open", "ordinary", "nothing unusual", "nothing special", "nothing out of the")
+ROOT = Path(__file__).resolve().parents[2]
+CATALOG = yaml.safe_load((ROOT / "data/stories/continuity-initiative/source/catalog.yaml").read_text(encoding="utf-8"))
+PLAYER_INITIALS = resolve_text("$player.initials", CATALOG)
 
 
 def main() -> int:
@@ -32,11 +39,11 @@ def main() -> int:
         for turn in run.get("turns") or []:
             text = turn.get("narration") or ""
             hits = [phrase for phrase in PHRASES if phrase in text.lower()]
-            cjd = len(re.findall(r"\bKMS\b", text))
-            initials += cjd
+            initials_count = len(re.findall(rf"\b{re.escape(PLAYER_INITIALS)}\b", text))
+            initials += initials_count
             flagged += len(hits)
-            print(f"\n--- {turn.get('player_input')!r} flags={hits} CJD={cjd}\n{text}")
-        print(f"\nCJD mentions across the replicate: {initials}")
+            print(f"\n--- {turn.get('player_input')!r} flags={hits} {PLAYER_INITIALS}={initials_count}\n{text}")
+        print(f"\n{PLAYER_INITIALS} mentions across the replicate: {initials}")
     print(f"\nflagged phrases total: {flagged}")
     if failed:
         print(f"{len(failed)} replicate(s) did not complete")

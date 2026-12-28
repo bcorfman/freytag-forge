@@ -12,6 +12,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from tests.refusal_helpers import is_engine_refusal
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 
@@ -35,7 +36,7 @@ def _projection(state: RuntimeState):
 
 def _reply(**overrides):
     value = {
-        "prose": "Claire studies the drawer.",
+        "prose": sw("$player.first studies the drawer."),
         "attempt": {"about": ["drawer"], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -75,7 +76,14 @@ def test_a_reply_asking_for_a_reveal_whose_thing_it_moved_away_is_still_refused(
                 "piece": 1,
                 "reply": _reply(
                     discovery="o1",
-                    changes=[{"op": "place", "thing": "Claire", "to": "outside the house", "by": "Claire"}],
+                    changes=[
+                        {
+                            "op": "place",
+                            "thing": sw("$player.first"),
+                            "to": "outside the house",
+                            "by": sw("$player.first"),
+                        }
+                    ],
                 ),
             }
         ]

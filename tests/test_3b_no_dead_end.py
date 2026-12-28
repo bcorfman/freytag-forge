@@ -189,15 +189,15 @@ def test_3b_ladder_beats_guard_costs_and_set_their_route_facts() -> None:
     scene = _source_scene("3B")
     login = _beat(scene, "theorist_login_used_3b")
     office = _beat(scene, "office_auto_3b")
-    preston = _beat(scene, "antagonist_speaks_3b")
+    charleｓ = _beat(scene, "antagonist_speaks_3b")
     goes = _beat(scene, "theorist_goes_3b")
 
-    assert all(beat is not None for beat in (login, office, preston, goes))
-    if any(beat is None for beat in (login, office, preston, goes)):
+    assert all(beat is not None for beat in (login, office, charleｓ, goes))
+    if any(beat is None for beat in (login, office, charleｓ, goes)):
         return
     assert {"human_security_control", "theorist_flagged"} <= set(login.get("sets", {}))
     assert office.get("sets", {}).get("executive_office_reached") is True
-    assert {"detention_locations_secured", "case_recovered", "relay_call_pending_3b"} <= set(preston.get("sets", {}))
+    assert {"detention_locations_secured", "case_recovered", "relay_call_pending_3b"} <= set(charleｓ.get("sets", {}))
     assert goes.get("when") == {"relay_call_pending_3b": True}
     assert {"relay_open", "theorist_confession_available", "theorist_hurt_at_relay"} <= set(goes.get("sets", {}))
 
@@ -295,7 +295,7 @@ def test_3b_case_handed_over_at_entry_is_recovered_before_exit() -> None:
 
 
 def test_3b_fast_path_uses_the_decoy_then_the_canonical_storylets() -> None:
-    """Preston speaks on his own after the bargain, so decoy, arrival, bargain and relay exit in the minimum."""
+    "$antagonist.first speaks on his own after the bargain, so decoy, arrival, bargain and relay exit in the minimum."
     selections = tuple(
         _knowledge_id(storylet_id, variant)
         for storylet_id, variant in (

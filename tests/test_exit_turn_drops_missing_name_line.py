@@ -7,6 +7,7 @@ import json
 import pytest
 
 from storygame.runtime.draft_turn import run_draft_line
+from tests.story_words import sw
 from tests.test_1a_five_run_fixes import REVIEW, _state
 
 READY = {
@@ -24,7 +25,7 @@ def _model_inventing_a_park(request):
         return REVIEW
     return json.dumps(
         {
-            "prose": "Claire drives toward the park.",
+            "prose": sw("$player.first drives toward the park."),
             "attempt": {"about": [], "relocates": ["park"]},
             "clarify": [],
             "additions": [

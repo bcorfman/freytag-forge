@@ -102,7 +102,7 @@ def test_continuity_initiative_presence_matrix(monkeypatch: pytest.MonkeyPatch) 
         assert actual == EXPECTED_PRESENCE[scene_id]
 
 
-def test_1a_speaker_context_excludes_josephine(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_1a_speaker_context_excludes_friend(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CLOUDFLARE_WORKER_URL", "https://w.example")
     monkeypatch.delenv("CLOUDFLARE_WORKER_TOKEN", raising=False)
     state = RuntimeState.bootstrap(PACKAGE)
@@ -144,7 +144,7 @@ def test_1a_officer_placed_elsewhere_is_not_present(monkeypatch: pytest.MonkeyPa
     assert provider._is_present("officer") is False
 
 
-def test_1a_unplaced_josephine_is_absent(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_1a_unplaced_friend_is_absent(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CLOUDFLARE_WORKER_URL", "https://w.example")
     monkeypatch.delenv("CLOUDFLARE_WORKER_TOKEN", raising=False)
     state = RuntimeState.bootstrap(PACKAGE)

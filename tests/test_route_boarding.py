@@ -11,11 +11,12 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_1a_five_run_fixes import _parent, _state
 from tests.test_draft_missing_move import _reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-STAYS = "Claire looks toward the door and waits."
+STAYS = sw("$player.first looks toward the door and waits.")
 GO = "Go out to the truck."
 
 
@@ -115,7 +116,7 @@ def test_the_walk_does_not_decide_a_command_that_only_names_the_truck_in_passing
 
 def test_a_reply_that_lists_a_move_the_walk_already_made_needs_no_repair() -> None:
     state = _state(2, "kitchen")
-    first = _reply(STAYS, relocates=("Claire",))
+    first = _reply(STAYS, relocates=(sw("$player.first"),))
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": first}])
 
     result = run_draft_line(state, "Walk to the truck.", fake)

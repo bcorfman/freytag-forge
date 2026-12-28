@@ -15,10 +15,11 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-IGNORED = reply("Claire glances around and moves on.", attempt={"about": [], "relocates": []})
+IGNORED = reply(sw("$player.first glances around and moves on."), attempt={"about": [], "relocates": []})
 
 
 def _has(state, predicate: str) -> bool:

@@ -111,7 +111,7 @@ def test_outline_instruction_keeps_following_lines_in_position():
 
 
 def test_outline_instruction_is_selected_without_shifting_later_lines():
-    protagonist = "Claire"
+    protagonist = sw("$player.first")
     without_outline = instruction_lines(protagonist, {"outline": False})
     without_outline_default = instruction_lines(protagonist, {})
     with_outline = instruction_lines(protagonist, {"outline": True})
@@ -277,8 +277,8 @@ def test_1a_turn_leaves_out_the_missing_person_fact_except_for_the_lake_photogra
     calm = build_draft_payload(state, command="Pour a glass of water at the sink.", projection=projection)
     photograph = build_draft_payload(state, command="Study the lake photograph closely.", projection=projection)
 
-    assert "Josephine is missing." not in calm.get("known", [])
-    assert "Josephine is missing." in photograph["known"]
+    assert sw("$friend.first is missing.") not in calm.get("known", [])
+    assert sw("$friend.first is missing.") in photograph["known"]
 
 
 def test_request_names_bind_back():
@@ -338,7 +338,7 @@ def test_request_omits_placed_for_held_things_but_keeps_phone_placement():
     )
 
     _, phone_payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
-    phone = next(row for row in phone_payload["scene"]["things"] if row["name"] == "Josephine's phone")
+    phone = next(row for row in phone_payload["scene"]["things"] if row["name"] == sw("$friend.first's phone"))
 
     assert memory_card["held_by"] == sw("$player.first")
     assert "placed" not in memory_card
@@ -451,7 +451,7 @@ def test_scripted_opening_scene_sends_no_just_shown_on_its_first_turn():
     assert "just_shown" not in payload
     _system, user = render_draft(payload)
     assert "Just shown" not in user
-    assert all(text not in user for text in ("Not knowing", "too frantic", "calls for Josie"))
+    assert all(text not in user for text in ("Not knowing", "too frantic", sw("calls for $friend.nickname")))
 
 
 def test_scene_without_a_scripted_opening_still_sends_its_entry_text_on_the_first_turn():
@@ -478,7 +478,7 @@ def test_first_turn_photograph_command_still_recalls_missing():
         projection=projection,
     )
 
-    assert "Josephine is missing." in payload["known"]
+    assert sw("$friend.first is missing.") in payload["known"]
 
 
 def test_just_shown_never_carries_an_earlier_turn_prose():
@@ -556,7 +556,7 @@ def test_compound_second_piece_still_gets_the_first_piece():
 def test_request_includes_placed_authored_phone_placement():
     _state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
 
-    phone = next(row for row in payload["scene"]["things"] if row["name"] == "Josephine's phone")
+    phone = next(row for row in payload["scene"]["things"] if row["name"] == sw("$friend.first's phone"))
 
     assert phone["placed"] == "on the kitchen floor"
 
@@ -564,7 +564,7 @@ def test_request_includes_placed_authored_phone_placement():
 def test_friend_phone_row_carries_the_passcode():
     _state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
 
-    phone = next(row for row in payload["scene"]["things"] if row["name"] == "Josephine's phone")
+    phone = next(row for row in payload["scene"]["things"] if row["name"] == sw("$friend.first's phone"))
 
     assert "known its passcode for years" in phone["description"]
 
@@ -586,7 +586,7 @@ def test_request_omits_placed_authored_phone_placement_after_wk_moved():
     projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     payload = build_draft_payload(state, command="Inspect the room.", projection=projection)
 
-    phone = next(row for row in payload["scene"]["things"] if row["name"] == "Josephine's phone")
+    phone = next(row for row in payload["scene"]["things"] if row["name"] == sw("$friend.first's phone"))
 
     assert "placed" not in phone
 
@@ -602,4 +602,4 @@ def test_rendered_request_includes_placed_phone_text():
 
     _system, user = render_draft(payload)
 
-    assert "- Josephine's phone. Place: Josephine's kitchen. It is on the kitchen floor." in user
+    assert sw("- $friend.first's phone. Place: $friend.first's kitchen. It is on the kitchen floor.") in user

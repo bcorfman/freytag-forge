@@ -14,6 +14,7 @@ from storygame.story_source.diagnostics import SourceError
 from storygame.story_source.lookup import story_text
 from storygame.story_source.variables import VariableError
 from storygame.story_source.yamlio import dumps_document, load_document
+from tests.story_words import sw
 
 SOURCE = Path(__file__).resolve().parents[2] / "data" / "stories" / "continuity-initiative" / "source"
 
@@ -64,7 +65,9 @@ def test_scene_line_resolves_inside_text_with_exact_spacing(tmp_path: Path) -> N
     write_scene(root, "1C", scene)
     package = compile_source_tree(root)
 
-    assert story_text("beat:transfer_nudge_1c.say[0].text", package=package) == 'A siren. Daniel says, "Wait."'
+    assert story_text("beat:transfer_nudge_1c.say[0].text", package=package) == sw(
+        'A siren. $theorist.first says, "Wait."'
+    )
     assert "$lines.warning_x" in story_text("beat:transfer_nudge_1c.say[0].text", package=package, source=True)
 
 
@@ -143,7 +146,7 @@ def test_set_creates_and_show_reads_a_scene_line(tmp_path: Path, monkeypatch, ca
     monkeypatch.chdir(root)
     assert main(["set", "scene:1C.lines.warning_x", '$theorist says, "Wait."']) == 0
     assert main(["show", "scene:1C.lines.warning_x"]) == 0
-    assert 'Daniel says, "Wait."' in capsys.readouterr().out
+    assert sw('$theorist.first says, "Wait."') in capsys.readouterr().out
     assert main(["fmt", "--check"]) == 0
 
 

@@ -13,6 +13,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 STORY = ROOT / "data" / "stories" / "continuity-initiative"
@@ -37,8 +38,8 @@ def _start(scene_id: str, facts: tuple[str, ...] = ()) -> tuple[RuntimeState, Ru
     ("knowledge_id", "fact_id", "command"),
     [
         ("k_sl_2c_d_r3", "case_kept", "Refuse to hand over the data case."),
-        ("k_sl_2c_d_r4", "case_handed_over", "Hand the data case to Diana."),
-        ("k_sl_2c_d_r5", "case_swapped", "Have Daniel give Diana the empty twin."),
+        ("k_sl_2c_d_r4", "case_handed_over", sw("Hand the data case to $executive.first.")),
+        ("k_sl_2c_d_r5", "case_swapped", sw("Have $theorist.first give $executive.first the empty twin.")),
     ],
 )
 def test_each_case_choice_is_credited_on_the_first_turn_without_the_offer_scene(
@@ -55,12 +56,12 @@ def test_each_case_choice_is_credited_on_the_first_turn_without_the_offer_scene(
     assert _fact(state, fact_id)
 
 
-def test_a_credited_swap_moves_the_twin_to_diana_and_keeps_the_case() -> None:
-    """A credited swap gives Diana the empty twin while the player keeps the real case."""
+def test_a_credited_swap_moves_the_twin_to_executive_and_keeps_the_case() -> None:
+    """A credited swap gives $executive.first the empty twin while the player keeps the real case."""
     state, engine, provider = _start("2C")
     provider.selected = ("k_sl_2c_d_r5",)
     try:
-        engine.turn("Have Daniel give Diana the empty twin.")
+        engine.turn(sw("Have $theorist.first give $executive.first the empty twin."))
     except ProposalValidationError:
         raise AssertionError("the swap was rejected before its world placement could be checked") from None
     world = world_for(PACKAGE, state.facts)
@@ -92,13 +93,13 @@ def test_the_offer_scene_closes_once_a_case_choice_was_made() -> None:
     provider.selected = ("k_sl_2c_c_r1",)
     try:
         with pytest.raises(ProposalValidationError, match="not eligible"):
-            engine.turn("Demand that Diana release Josephine.")
+            engine.turn(sw("Demand that $executive.first release $friend.first."))
     except pytest.fail.Exception:
         raise AssertionError("the offer storylet remained eligible after a case choice") from None
 
     control, control_engine, control_provider = _start("2C")
     control_provider.selected = ("k_sl_2c_c_r1",)
-    control_engine.turn("Demand that Diana release Josephine.")
+    control_engine.turn(sw("Demand that $executive.first release $friend.first."))
     assert _fact(control, "executive_offer_heard")
 
 
@@ -137,7 +138,7 @@ def test_a_decided_path_never_records_a_missed_purge_window() -> None:
     """After a choice the alarm still sounds, but the purge window is not marked missed."""
     state, engine, provider = _start("2C")
     provider.selected = ("k_sl_2c_d_r4",)
-    engine.turn("Hand the data case to Diana.")
+    engine.turn(sw("Hand the data case to $executive.first."))
     provider.selected = ()
     narration: list[str] = []
     for _ in range(5):

@@ -9,6 +9,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -53,7 +54,7 @@ def _run(state, command, reply):
 def test_sitting_in_the_workstation_chair_does_not_append_a_second_sitting_line():
     state = _state()
     assert world_for(PACKAGE, state.facts).set_axis("workstation_chair", "upright").ok
-    prose = "Claire sits down in the wooden chair."
+    prose = sw("$player.first sits down in the wooden chair.")
 
     result = _run(
         state,
@@ -61,8 +62,8 @@ def test_sitting_in_the_workstation_chair_does_not_append_a_second_sitting_line(
         _reply(
             prose,
             about=("wooden chair",),
-            relocates=("Claire",),
-            changes=({"op": "place", "thing": "Claire", "to": "wooden chair", "by": "Claire"},),
+            relocates=(sw("$player.first"),),
+            changes=({"op": "place", "thing": sw("$player.first"), "to": "wooden chair", "by": sw("$player.first")},),
         ),
     )
 
@@ -75,7 +76,7 @@ def test_examining_the_mug_while_seated_does_not_repeat_sitting():
     world = world_for(PACKAGE, state.facts)
     assert world.set_axis("workstation_chair", "upright").ok
     assert world.move("player", "workstation_chair").ok
-    prose = "Claire looks at the mug."
+    prose = sw("$player.first looks at the mug.")
 
     result = _run(state, "Examine the mug.", _reply(prose, about=("mug",)))
 
@@ -88,7 +89,7 @@ def test_going_to_the_truck_from_indoors_seats_her():
     result = _run(
         state,
         "Go to the truck.",
-        _reply("Claire goes to her truck.", about=("truck",), relocates=("Claire",), changes=()),
+        _reply(sw("$player.first goes to her truck."), about=("truck",), relocates=(sw("$player.first"),), changes=()),
     )
     assert world_for(PACKAGE, state.facts).parent("player") == "truck_driver_seat"
     assert result.records[0].outcome == "committed"
@@ -100,10 +101,10 @@ def test_naming_the_drivers_seat_from_indoors_seats_her():
         state,
         "Go to the driver's seat.",
         _reply(
-            "Claire takes the driver's seat.",
+            sw("$player.first takes the driver's seat."),
             about=("driver's seat",),
-            relocates=("Claire",),
-            changes=({"op": "place", "thing": "Claire", "to": "driver's seat", "by": "Claire"},),
+            relocates=(sw("$player.first"),),
+            changes=({"op": "place", "thing": sw("$player.first"), "to": "driver's seat", "by": sw("$player.first")},),
         ),
     )
     assert world_for(PACKAGE, state.facts).parent("player") == "truck_driver_seat"
@@ -115,14 +116,14 @@ def test_route_walk_already_boards_before_the_model_reply():
     result = _run(
         state,
         "Go to the truck.",
-        _reply("Claire goes to her truck.", about=("truck",), relocates=("Claire",), changes=()),
+        _reply(sw("$player.first goes to her truck."), about=("truck",), relocates=(sw("$player.first"),), changes=()),
     )
     assert not result.records[0].changes
 
 
 def test_going_to_the_truck_seats_her_when_the_reply_reports_no_move():
     state = _state()
-    result = _run(state, "Head out to the truck.", _reply("Claire stays in the kitchen."))
+    result = _run(state, "Head out to the truck.", _reply(sw("$player.first stays in the kitchen.")))
 
     assert world_for(PACKAGE, state.facts).parent("player") == "truck_driver_seat"
     assert result.records[0].outcome == "committed"
@@ -134,8 +135,8 @@ def test_a_reported_walk_outside_still_seats_her():
         state,
         "Go to the truck.",
         _reply(
-            "Claire walks outside.",
-            changes=({"op": "place", "thing": "Claire", "to": "outside", "by": "Claire"},),
+            sw("$player.first walks outside."),
+            changes=({"op": "place", "thing": sw("$player.first"), "to": "outside", "by": sw("$player.first")},),
         ),
     )
 
@@ -145,16 +146,16 @@ def test_a_reported_walk_outside_still_seats_her():
 
 def test_part_of_the_vehicles_name_does_not_seat_her():
     state = _state()
-    result = _run(state, "Go to Claire's old apartment.", _reply("Claire goes to her apartment."))
+    result = _run(state, sw("Go to $player.first's old apartment."), _reply(sw("$player.first goes to her apartment.")))
 
     assert world_for(PACKAGE, state.facts).parent("player") == "kitchen"
     assert result.records[0].outcome == "committed"
 
 
 def test_looking_or_asking_about_the_truck_moves_nobody():
-    for command in ("Look at the truck.", "Ask Frank about the truck."):
+    for command in ("Look at the truck.", sw("Ask $neighbor.first about the truck.")):
         state = _state()
-        result = _run(state, command, _reply("Claire considers the truck."))
+        result = _run(state, command, _reply(sw("$player.first considers the truck.")))
 
         assert world_for(PACKAGE, state.facts).parent("player") == "kitchen"
         assert result.records[0].outcome == "committed"
@@ -162,7 +163,7 @@ def test_looking_or_asking_about_the_truck_moves_nobody():
 
 def test_looking_at_the_truck_adds_no_move():
     state = _state()
-    result = _run(state, "Look at the truck.", _reply("Claire looks at her truck.", about=("truck",)))
+    result = _run(state, "Look at the truck.", _reply(sw("$player.first looks at her truck."), about=("truck",)))
     assert world_for(PACKAGE, state.facts).parent("player") == "kitchen"
     assert result.records[0].outcome == "committed"
 
@@ -173,10 +174,10 @@ def test_getting_out_of_the_truck_does_not_reseat_her():
         state,
         "Get out of the truck.",
         _reply(
-            "Claire gets out of the truck.",
+            sw("$player.first gets out of the truck."),
             about=("truck",),
-            relocates=("Claire",),
-            changes=({"op": "place", "thing": "Claire", "to": "outside", "by": "Claire"},),
+            relocates=(sw("$player.first"),),
+            changes=({"op": "place", "thing": sw("$player.first"), "to": "outside", "by": sw("$player.first")},),
         ),
     )
     assert world_for(PACKAGE, state.facts).parent("player") == "outside_house"
@@ -189,7 +190,7 @@ def test_reading_the_card_indoors_without_the_laptop_moves_nobody_and_offers_not
     state.active_event_ids.add("SL-1A-B")
     world = world_for(PACKAGE, state.facts)
     assert world.move("friend_phone", "player").ok
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Claire looks at the card.")}])
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first looks at the card."))}])
     result = run_draft_line(state, "Read the files on the memory card.", fake)
     assert world_for(PACKAGE, state.facts).parent("player") == "kitchen"
     assert world_for(PACKAGE, state.facts).parent("friend_phone") == "player"
@@ -207,9 +208,9 @@ def test_the_card_is_readable_indoors_once_she_brings_the_laptop_in():
         state,
         "Take my laptop.",
         _reply(
-            "Claire picks up her laptop.",
+            sw("$player.first picks up her laptop."),
             about=("laptop",),
-            changes=({"op": "place", "thing": "laptop", "to": "Claire", "by": "Claire"},),
+            changes=({"op": "place", "thing": "laptop", "to": sw("$player.first"), "by": sw("$player.first")},),
         ),
     )
     assert take.records[0].outcome == "committed"
@@ -218,15 +219,15 @@ def test_the_card_is_readable_indoors_once_she_brings_the_laptop_in():
         state,
         "Go inside.",
         _reply(
-            "Claire goes back inside.",
+            sw("$player.first goes back inside."),
             about=("inside",),
-            relocates=("Claire",),
-            changes=({"op": "place", "thing": "Claire", "to": "inside", "by": "Claire"},),
+            relocates=(sw("$player.first"),),
+            changes=({"op": "place", "thing": sw("$player.first"), "to": "inside", "by": sw("$player.first")},),
         ),
     )
     fake = FakeModel(
         [
-            {"kind": "draft", "piece": 1, "reply": _reply("Claire reads the card.")},
+            {"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first reads the card."))},
             {"kind": "review", "piece": 1, "reply": _review()},
         ]
     )
@@ -247,7 +248,7 @@ def test_plugging_the_card_in_from_the_seat_opens_the_laptop_and_offers_the_file
             {
                 "kind": "draft",
                 "piece": 1,
-                "reply": _reply("Claire plugs in the card.", discovery="o:k_sl_1a_b_r1"),
+                "reply": _reply(sw("$player.first plugs in the card."), discovery="o:k_sl_1a_b_r1"),
             },
             {"kind": "review", "piece": 1, "reply": _review()},
         ]
@@ -269,7 +270,7 @@ def test_plugging_the_card_in_reads_it_whatever_the_reviewer_says():
             {
                 "kind": "draft",
                 "piece": 1,
-                "reply": _reply("Claire plugs in the card.", discovery="o:k_sl_1a_b_r1"),
+                "reply": _reply(sw("$player.first plugs in the card."), discovery="o:k_sl_1a_b_r1"),
             },
             {"kind": "review", "piece": 1, "reply": _review(conflicts=(True,))},
         ]
@@ -290,7 +291,7 @@ def test_reading_the_card_at_the_laptop_needs_no_claim_from_the_reply():
     assert world.move("friend_phone", "player").ok
     fake = FakeModel(
         [
-            {"kind": "draft", "piece": 1, "reply": _reply("Claire reads the card.")},
+            {"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first reads the card."))},
             {"kind": "review", "piece": 1, "reply": _review()},
         ]
     )
@@ -311,7 +312,7 @@ def test_nothing_is_granted_when_the_laptop_is_out_of_reach_or_the_card_is_not_u
         assert world.move("friend_phone", "player").ok
         if move_laptop:
             assert world.move("player_laptop", "kitchen").ok
-        fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Claire looks at the card.")}])
+        fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first looks at the card."))}])
 
         result = run_draft_line(state, command, fake)
 
@@ -334,11 +335,11 @@ def test_phone_name_is_required_for_laptop_preparation():
     assert world.move("friend_phone", "player").ok
     fake = FakeModel(
         [
-            {"kind": "draft", "piece": 1, "reply": _reply("Claire checks the laptop.")},
+            {"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first checks the laptop."))},
             {"kind": "review", "piece": 1, "reply": _review()},
         ]
     )
-    run_draft_line(state, "Read Josephine's phone.", fake)
+    run_draft_line(state, sw("Read $friend.first's phone."), fake)
     assert "k_sl_1a_b_r1" in fake.requests[0].handles.values()
     assert world_for(PACKAGE, state.facts).axis_values("player_laptop")["closed"] == "open"
 
@@ -381,9 +382,9 @@ def test_the_reply_says_she_is_in_the_drivers_seat():
     result = _run(
         state,
         "Go to the truck.",
-        _reply("Claire goes to her truck.", about=("truck",), relocates=("Claire",)),
+        _reply(sw("$player.first goes to her truck."), about=("truck",), relocates=(sw("$player.first"),)),
     )
-    assert "Claire gets into the driver's seat of her truck." in result.published
+    assert sw("$player.first gets into the driver's seat of her truck.") in result.published
 
 
 def test_from_the_drivers_seat_the_files_are_offered_without_holding_the_laptop():
@@ -394,7 +395,7 @@ def test_from_the_drivers_seat_the_files_are_offered_without_holding_the_laptop(
     assert world.move("friend_phone", "player").ok
     fake = FakeModel(
         [
-            {"kind": "draft", "piece": 1, "reply": _reply("Claire reads the card.")},
+            {"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first reads the card."))},
             {"kind": "review", "piece": 1, "reply": _review()},
         ]
     )
@@ -405,10 +406,10 @@ def test_from_the_drivers_seat_the_files_are_offered_without_holding_the_laptop(
 
 def test_the_player_line_names_her_seat():
     state = _state(seated=True)
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Claire checks the truck.")}])
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first checks the truck."))}])
     run_draft_line(state, "Look at the truck.", fake)
     _, user = render_draft(dict(fake.requests[0].payload))
-    assert "- Claire. Place: driver's seat, outside the house." in user
+    assert sw("- $player.first. Place: driver's seat, outside the house.") in user
 
 
 def test_she_can_walk_back_into_the_house_from_the_seat():
@@ -417,10 +418,10 @@ def test_she_can_walk_back_into_the_house_from_the_seat():
         state,
         "Go inside.",
         _reply(
-            "Claire goes back inside.",
+            sw("$player.first goes back inside."),
             about=("inside",),
-            relocates=("Claire",),
-            changes=({"op": "place", "thing": "Claire", "to": "inside", "by": "Claire"},),
+            relocates=(sw("$player.first"),),
+            changes=({"op": "place", "thing": sw("$player.first"), "to": "inside", "by": sw("$player.first")},),
         ),
     )
     assert world_for(PACKAGE, state.facts).parent("player") == "friend_home"
@@ -432,10 +433,10 @@ def test_an_unreachable_vehicle_is_still_refused():
     world = world_for(PACKAGE, state.facts)
     assert world.move("player_truck", "los_angeles_park").ok
     reply = _reply(
-        "Claire cannot get there.",
+        sw("$player.first cannot get there."),
         about=("truck",),
-        relocates=("Claire",),
-        changes=({"op": "place", "thing": "Claire", "to": "truck", "by": "Claire"},),
+        relocates=(sw("$player.first"),),
+        changes=({"op": "place", "thing": sw("$player.first"), "to": "truck", "by": sw("$player.first")},),
     )
     result = run_draft_line(
         state,

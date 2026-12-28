@@ -15,6 +15,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -24,11 +25,13 @@ def _state() -> RuntimeState:
 
 
 def _change(op: str = "state", *, thing: str = "back door", value: str = "open") -> dict[str, str]:
-    return {"op": op, "thing": thing, "value": value, "by": "Claire"}
+    return {"op": op, "thing": thing, "value": value, "by": sw("$player.first")}
 
 
 def _parsed_change(**kwargs):
-    return parse_draft_reply(json.dumps(_reply("Claire looks around the kitchen.", (_change(**kwargs),)))).changes[0]
+    return parse_draft_reply(
+        json.dumps(_reply(sw("$player.first looks around the kitchen."), (_change(**kwargs),)))
+    ).changes[0]
 
 
 def _reply(prose: str, changes: tuple[dict[str, str], ...] = ()) -> dict:
@@ -70,7 +73,7 @@ def test_an_unknown_place_change_keeps_its_refusal() -> None:
 
     result = apply_changes(
         state,
-        (Change("place", "cooling water pressure", "Claire", "kitchen", None, None),),
+        (Change("place", "cooling water pressure", sw("$player.first"), "kitchen", None, None),),
     )
 
     assert result.dropped_changes == ()
@@ -89,7 +92,7 @@ def test_a_missing_state_value_is_dropped(monkeypatch) -> None:
 
     monkeypatch.setattr(type(world), "axis_for_value", spy_axis_for_value)
 
-    result = apply_changes(state, (Change("state", "back door", "Claire", None, None, None),))
+    result = apply_changes(state, (Change("state", "back door", sw("$player.first"), None, None, None),))
 
     assert result.refusals == ()
     assert seen_values[-1] == ""
@@ -106,7 +109,7 @@ def test_a_dropped_state_change_needs_no_repair_call() -> None:
                 "kind": "draft",
                 "piece": 1,
                 "reply": _reply(
-                    "Claire looks around the kitchen.",
+                    sw("$player.first looks around the kitchen."),
                     (_change(thing="cooling water pressure", value="failing"),),
                 ),
             }
@@ -115,7 +118,7 @@ def test_a_dropped_state_change_needs_no_repair_call() -> None:
 
     result = run_draft_line(state, "Look around the kitchen.", fake)
 
-    assert result.published == "Claire looks around the kitchen."
+    assert result.published == sw("$player.first looks around the kitchen.")
     assert len(fake.log) == 1
     assert result.records[0].dropped_changes[0].reason == "unknown_thing"
 
@@ -157,7 +160,7 @@ def test_listed_text_in_includes_nested_thing_and_place_text() -> None:
     payload = {
         "scene": {
             "things": [{"name": "wrist tags", "description": "same transfer date, already past"}],
-            "people": [{"name": "Claire"}],
+            "people": [{"name": sw("$player.first")}],
         },
         "PLACES": {"loading dock": {"description": "the emergency broadcasts are active"}},
     }
@@ -165,7 +168,7 @@ def test_listed_text_in_includes_nested_thing_and_place_text() -> None:
     listed = listed_text_in(payload)
 
     assert "wrist tags" in listed
-    assert "Claire" in listed
+    assert sw("$player.first") in listed
     assert "same transfer date, already past" in listed
     assert "the emergency broadcasts are active" in listed
 
@@ -207,9 +210,9 @@ def test_the_repair_names_the_blocked_words() -> None:
             {
                 "kind": "draft",
                 "piece": 1,
-                "reply": _reply("Claire hears the emergency broadcasts."),
+                "reply": _reply(sw("$player.first hears the emergency broadcasts.")),
             },
-            {"kind": "draft", "piece": 1, "reply": _reply("Claire looks around the kitchen.")},
+            {"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first looks around the kitchen."))},
         ]
     )
 
@@ -256,8 +259,8 @@ def test_narration_safety_without_a_code_uses_the_fallback(monkeypatch) -> None:
     monkeypatch.setattr(draft_judge, "_validated_proposal", raise_uncoded_error)
     fake = FakeModel(
         [
-            {"kind": "draft", "piece": 1, "reply": _reply("Claire looks around the kitchen.")},
-            {"kind": "draft", "piece": 1, "reply": _reply("Claire looks around the kitchen.")},
+            {"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first looks around the kitchen."))},
+            {"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first looks around the kitchen."))},
         ]
     )
 

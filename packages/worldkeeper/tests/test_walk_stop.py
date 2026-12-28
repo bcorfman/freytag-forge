@@ -3,20 +3,20 @@ from worldkeeper import MemoryBackend, World, WorldSchema
 HOPS = ("back_hall", "outside", "side_yard")
 
 
-def make_world(*, officer_in: str | None = None, frank_in: str | None = None):
+def make_world(*, officer_in: str | None = None, neighbor_in: str | None = None):
     entities = [
         {"id": "house", "name": "house", "kind": "area"},
         {"id": "kitchen", "name": "kitchen", "kind": "area", "parent": "house"},
         {"id": "back_hall", "name": "back hall", "kind": "area", "parent": "house"},
         {"id": "outside", "name": "outside", "kind": "area"},
         {"id": "side_yard", "name": "side yard", "kind": "area", "parent": "outside"},
-        {"id": "claire", "name": "Claire", "kind": "character"},
+        {"id": "dana", "name": "Dana", "kind": "character"},
         {"id": "officer", "name": "officer", "kind": "character"},
-        {"id": "frank", "name": "Frank", "kind": "character"},
+        {"id": "ned", "name": "Ned", "kind": "character"},
     ]
     world = World(WorldSchema.from_data({"entities": entities}), MemoryBackend())
     assert world.seed().ok
-    for entity_id, place in (("claire", "kitchen"), ("officer", officer_in), ("frank", frank_in)):
+    for entity_id, place in (("dana", "kitchen"), ("officer", officer_in), ("ned", neighbor_in)):
         if place is not None:
             assert world.move(entity_id, place).ok
     return world
@@ -64,7 +64,7 @@ def test_a_blocking_person_in_the_place_she_starts_in_does_not_stop_her():
 
 
 def test_a_person_who_is_not_a_blocker_never_stops_her():
-    world = make_world(frank_in="outside")
+    world = make_world(neighbor_in="outside")
 
     assert world.walk_stop("kitchen", HOPS, closed=frozenset(), blockers=BLOCKERS) == ("side_yard", None, None)
 

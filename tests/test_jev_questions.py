@@ -16,6 +16,7 @@ from storygame.runtime.jev_questions import (
     thing_command_kind,
     uses_thing,
 )
+from tests.story_words import sw
 
 
 class _Response:
@@ -38,19 +39,19 @@ def test_runtime_questions_post_same_input_through_jev_client() -> None:
         (
             ask_uses_thing,
             uses_thing,
-            ("Read the files on my laptop.", "Claire's laptop"),
+            ("Read the files on my laptop.", sw("$player.first's laptop")),
             "uses_thing",
         ),
         (
             ask_moves_thing,
             moves_thing,
-            ("Put Josephine's photograph in my pocket.", "Josephine's photograph"),
+            (sw("Put $friend.first's photograph in my pocket."), sw("$friend.first's photograph")),
             "moves_thing",
         ),
         (
             ask_needs_to_stand,
             needs_to_stand,
-            ("Go out to the truck.", "wooden chair", ("workstation", "Claire's laptop")),
+            ("Go out to the truck.", "wooden chair", ("workstation", sw("$player.first's laptop"))),
             "needs_to_stand",
         ),
         (
@@ -61,7 +62,7 @@ def test_runtime_questions_post_same_input_through_jev_client() -> None:
                 "The guard points to the desk.",
                 "Are the desk and the console the same thing?",
                 "the desk and the console are the same thing",
-                {"name": "Claire"},
+                {"name": sw("$player.first")},
                 {"name": "console"},
             ),
             "same_or_part",
@@ -95,7 +96,7 @@ def test_runtime_questions_post_same_input_through_jev_client() -> None:
 
 def test_runtime_questions_fail_closed() -> None:
     functions = (
-        (uses_thing, ("Read the files on my laptop.", "Claire's laptop"), "uses_thing"),
+        (uses_thing, ("Read the files on my laptop.", sw("$player.first's laptop")), "uses_thing"),
         (moves_thing, ("Put the photograph in my pocket.", "photograph"), "moves_thing"),
         (needs_to_stand, ("Go out to the truck.", "chair", ()), "needs_to_stand"),
         (same_or_part, ("Search the desk.", "", "Are they the same?", "they are the same", {}, {}), "same_or_part"),

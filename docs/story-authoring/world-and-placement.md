@@ -68,7 +68,7 @@ placements:
   key_evidence: {parent: friend_drawer, under: true}
   friend_drawer: {parent: friend_workstation, part_of: true}
   prisoners: {parent: yard}
-  josephine: {parent: prisoners}
+  friend: {parent: prisoners}
 ```
 
 An item placement is a string or a mapping with `parent` (a place, item or

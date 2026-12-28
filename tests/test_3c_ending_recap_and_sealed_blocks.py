@@ -1,4 +1,4 @@
-"""3C: the recap opens with Daniel's confession, and the sealed blocks get a moment where they matter.
+"""3C: the recap opens with $theorist.first's confession, and the sealed blocks get a moment where they matter.
 
 Run 3: the recap printed "The lower levels stand." beside "went under" and "Two holding blocks never opened", and put
 the burned hand ("His ... clamped on the relay") after lines that had nothing to do with him. The two blocks the 3A
@@ -20,7 +20,7 @@ from tests.test_draft_turn import reply
 
 ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
-IDLE = reply("Claire waits.", attempt={"about": [], "relocates": []})
+IDLE = reply(sw("$player.first waits."), attempt={"about": [], "relocates": []})
 BURNED_HAND = "His burned hand had held the relay open long enough for that confession to go out."
 
 

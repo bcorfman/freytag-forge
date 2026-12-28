@@ -33,7 +33,7 @@ from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import ItemPlacement
 from storygame.story_source.lookup import story_text
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
-from tests.story_words import sw_frozen
+from tests.story_words import sw, sw_frozen
 from tests.test_narration_json import FIXTURE_1, FIXTURE_2, FIXTURE_3
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -2583,7 +2583,10 @@ def test_real_scene_1a_pre_reveal_prompts_keep_the_card_location_out(monkeypatch
 
 def test_real_scene_1a_rejects_unearned_initials_on_unrelated_turns(monkeypatch) -> None:
     visible_carving = sw_frozen(
-        "$player.first's initials, CJD, are newly carved into a drawer of $friend.first's workstation. $player.first did not carve them."  # noqa: E501
+        sw(
+            "$player.first's initials, $player.initials.upper, are newly carved into a drawer"
+            " of $friend.first's workstation. $player.first did not carve them."
+        )  # noqa: E501
     )
 
     reply_text = visible_carving
@@ -2644,7 +2647,7 @@ def test_reveal_delivery_locates_card_and_clears_card_placement_rules(monkeypatc
 
     assert proposal["selected_knowledge_ids"] == ["k_sl_1a_b_r2"]
     assert "emergency broadcasts" in proposal["segments"][-1]["text"]
-    assert "CJD" not in proposal["segments"][-1]["text"]
+    assert sw("$player.initials.upper") not in proposal["segments"][-1]["text"]
     assert any(
         sw_frozen("$friend.first's $key_evidence.noun is with $player.first.") in rule
         for rule in provider._turn_rules()
@@ -3081,13 +3084,13 @@ def test_a_characters_concealed_history_never_reaches_the_narrator() -> None:
     this substitution keeps it out of the prompt.
     """)
 
-    daniel = next(item for item in PACKAGE.characters if item.id == "theorist")
+    brandoｎ = next(item for item in PACKAGE.characters if item.id == "theorist")
     catalog_source = yaml.safe_load(
         Path("data/stories/continuity-initiative/source/catalog.yaml").read_text(encoding="utf-8")
     )
-    daniel_source = catalog_source["characters"]["theorist"]["narrator_bio"]
+    theorist_source = catalog_source["characters"]["theorist"]["narrator_bio"]
 
-    assert "goes quiet about his own past" in daniel_source
+    assert "goes quiet about his own past" in theorist_source
     assert "theorist_history" in PACKAGE.world.protected_knowledge
-    assert "conceals" not in daniel.bio
-    assert "AI software" not in daniel.bio
+    assert "conceals" not in brandoｎ.bio
+    assert "AI software" not in brandoｎ.bio

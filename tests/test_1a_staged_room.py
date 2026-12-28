@@ -10,6 +10,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_draft_player_named import addition
 
 STORY = Path(__file__).parents[1] / "data/stories/continuity-initiative"
@@ -22,7 +23,7 @@ def state():
     return RuntimeState.bootstrap(load_story_package(STORY))
 
 
-def _turn(state, command, *, prose="Claire takes a breath.", changes=(), additions=(), about=()):
+def _turn(state, command, *, prose=sw("$player.first takes a breath."), changes=(), additions=(), about=()):  # noqa: B008
     requests = []
 
     def model(request):
@@ -34,7 +35,7 @@ def _turn(state, command, *, prose="Claire takes a breath.", changes=(), additio
         return json.dumps(
             {
                 "prose": prose,
-                "attempt": {"about": list(about), "relocates": ["Claire"] if changes else []},
+                "attempt": {"about": list(about), "relocates": [sw("$player.first")] if changes else []},
                 "clarify": [],
                 "additions": list(additions),
                 "changes": list(changes),
@@ -71,7 +72,7 @@ def test_the_mug_cools_on_the_third_committed_turn(state):
         return set(world_for(state.package, state.facts).axis_values("friend_tea_mug").values())
 
     assert temperature() == {"steaming"}
-    for command in ("Check the chair.", "Call for Josephine."):
+    for command in ("Check the chair.", sw("Call for $friend.first.")):
         _turn(state, command)
         assert temperature() == {"steaming"}
     _turn(state, "Search the kitchen.")
@@ -81,7 +82,7 @@ def test_the_mug_cools_on_the_third_committed_turn(state):
 @pytest.mark.parametrize("command", ("Inspect the back door.", "Check the door frame.", "Examine the deadbolt."))
 def test_inspection_in_the_back_hall_gives_the_deduction_once_without_walking_again(state, command):
     world_for(state.package, state.facts).move("player", "back_hall")
-    approach = "Claire steps up to the back door."
+    approach = sw("$player.first steps up to the back door.")
     first, _ = _turn(state, command, prose=approach)
     assert DOOR_EVIDENCE in first.casefold()
     assert _has(state, "back_door_examined")
@@ -96,12 +97,12 @@ def test_inspection_in_the_back_hall_gives_the_deduction_once_without_walking_ag
 
 
 @pytest.mark.parametrize("place", ("kitchen", "back_hall", "side_yard", "truck_driver_seat"))
-def test_turn_four_deduction_depends_on_where_claire_can_see_the_door(state, place):
+def test_turn_four_deduction_depends_on_where_player_can_see_the_door(state, place):
     if place != "kitchen":
         world_for(state.package, state.facts).move("player", place)
     replies = [
         _turn(state, command)[0]
-        for command in ("Call for Josephine.", "Check the floor.", "Scan the room.", "Look around the house.")
+        for command in (sw("Call for $friend.first."), "Check the floor.", "Scan the room.", "Look around the house.")
     ]
     assert all(DOOR_EVIDENCE not in text.casefold() for text in replies[:3])
     if place == "truck_driver_seat":
@@ -124,7 +125,7 @@ def test_the_calendar_and_drawer_pointer_follow_the_door_in_the_kitchen(state):
 
     world_for(state.package, state.facts).move("player", "kitchen")
     followups = " ".join(
-        _turn(state, command)[0] for command in ("Look at the wall.", "Check the chair.", "Call for Josephine.")
+        _turn(state, command)[0] for command in ("Look at the wall.", "Check the chair.", sw("Call for $friend.first."))
     )
     assert followups.casefold().count("lemon cake") == 1
     assert followups.casefold().count(DRAWER_CUE) == 1
@@ -134,7 +135,7 @@ def test_the_calendar_and_drawer_pointer_follow_the_door_in_the_kitchen(state):
 
 def test_the_timed_kitchen_route_gets_both_followup_clues_before_the_patrol(state):
     commands = (
-        "Call for Josephine.",
+        sw("Call for $friend.first."),
         "Inspect the wooden chair.",
         "Search the kitchen.",
         "Check the kitchen floor.",
@@ -198,7 +199,7 @@ def test_narrator_cannot_publish_the_unexamined_door_deduction(state, prose):
 
 def test_authored_drawer_cue_cannot_publish_guarded_knowledge(state):
     deliveries = tuple(
-        delivery.model_copy(update={"cue_text": "The drawer reads CJD."})
+        delivery.model_copy(update={"cue_text": sw("The drawer reads $player.initials.upper.")})
         if delivery.fact_id == "federal_program_known"
         else delivery
         for delivery in state.package.deliveries
@@ -209,25 +210,25 @@ def test_authored_drawer_cue_cannot_publish_guarded_knowledge(state):
     published, _ = _turn(state, "Check the kitchen floor.")
 
     assert "lemon cake" in published
-    assert "CJD" not in published
+    assert sw("$player.initials.upper") not in published
     assert not _has(state, "drawer_initials_found")
     assert "federal_program_known" not in state.delivered_cue_ids
     assert state.turn_index == 1
 
 
 def test_dropped_umbrella_keeps_the_calendar_and_drawer_cue(state):
-    for command in ("Call for Josephine.", "Inspect the chair.", "Check the floor.", "Search the kitchen."):
+    for command in (sw("Call for $friend.first."), "Inspect the chair.", "Check the floor.", "Search the kitchen."):
         _turn(state, command)
 
     published, _ = _turn(
         state,
         "Search for an umbrella.",
-        prose="Claire finds an umbrella beside the workstation.",
+        prose=sw("$player.first finds an umbrella beside the workstation."),
         additions=(addition("umbrella"),),
         about=("umbrella",),
     )
 
-    assert "Claire searches, but finds no umbrella." in published
+    assert sw("$player.first searches, but finds no umbrella.") in published
     assert "finds an umbrella" not in published
     assert published.index("lemon cake") < published.index(DRAWER_CUE)
     assert _has(state, "lemon_cake_calendar_read")
@@ -237,21 +238,21 @@ def test_dropped_umbrella_keeps_the_calendar_and_drawer_cue(state):
 def test_player_can_walk_to_the_side_yard_for_the_timed_view(state):
     world = world_for(state.package, state.facts)
     assert world.move("player", "outside_house").ok
-    for command in ("Call for Josephine.", "Check the front gate.", "Scan the driveway."):
+    for command in (sw("Call for $friend.first."), "Check the front gate.", "Scan the driveway."):
         text, _ = _turn(state, command)
         assert DOOR_EVIDENCE not in text.casefold()
 
     text, _ = _turn(
         state,
         "Walk to the side yard.",
-        prose="Claire walks into the side yard.",
-        changes=({"op": "place", "thing": "Claire", "to": "side yard", "by": "Claire"},),
+        prose=sw("$player.first walks into the side yard."),
+        changes=({"op": "place", "thing": sw("$player.first"), "to": "side yard", "by": sw("$player.first")},),
         about=("side yard",),
     )
 
     assert world_for(state.package, state.facts).parent("player") == "side_yard"
     assert DOOR_EVIDENCE in text.casefold()
-    assert text.count("Claire walks into the side yard.") == 1
+    assert text.count(sw("$player.first walks into the side yard.")) == 1
 
 
 @pytest.mark.parametrize(

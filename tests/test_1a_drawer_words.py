@@ -18,7 +18,7 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 CUE_TEXT = sw(
     "Fresh initials are scratched into the drawer at $friend.first's workstation. In college they used to leave notes for each other under desk drawers."  # noqa: E501
 )
-JOSEPHINE_KNEW_SENTENCE = sw("$friend.first always knew where $player.first would look.")
+FRIEND_KNEW_SENTENCE = sw("$friend.first always knew where $player.first would look.")
 
 
 @pytest.mark.parametrize(
@@ -28,15 +28,15 @@ JOSEPHINE_KNEW_SENTENCE = sw("$friend.first always knew where $player.first woul
         "claim:k_sl_1a_b_r0w.text",
     ],
 )
-def test_1a_josephine_codes_reach_the_player(address: str) -> None:
-    assert JOSEPHINE_KNEW_SENTENCE in story_text(address, package=PACKAGE)
+def test_1a_friend_codes_reach_the_player(address: str) -> None:
+    assert FRIEND_KNEW_SENTENCE in story_text(address, package=PACKAGE)
     assert sw(
         "$friend.first titled the folders after their old dorm, so only $player.first would read them as a message."
     ) in story_text("claim:k_sl_1a_b_r1.text", package=PACKAGE)
 
 
 def test_1a_handoff_does_not_repeat_the_card_find() -> None:
-    assert JOSEPHINE_KNEW_SENTENCE not in story_text("delivery:federal_program_known.fallback_text", package=PACKAGE)
+    assert FRIEND_KNEW_SENTENCE not in story_text("delivery:federal_program_known.fallback_text", package=PACKAGE)
 
 
 def _projected_handoff(player_input: str):
@@ -83,12 +83,12 @@ def _captured_engine(monkeypatch) -> tuple[RuntimeEngine, list[dict[str, object]
         "Examine the drawer's lower edge.",
         "Feel along the drawer's lower edge.",
         "Inspect the bottom edge of the drawer.",
-        "Check the lower edge of the CJD drawer.",
+        sw("Check the lower edge of the $player.initials.upper drawer."),
         sw("Search the lower edge of $friend.first's workstation."),
         "Feel the drawer's lower edge.",
-        "Inspect the gap beneath the CJD drawer.",
+        sw("Inspect the gap beneath the $player.initials.upper drawer."),
         "Search beneath the drawer.",
-        "Look under the CJD drawer.",
+        sw("Look under the $player.initials.upper drawer."),
         "Look underneath the drawer.",
         "Check the underside of the workstation.",
         "Feel beneath the drawer.",
@@ -105,14 +105,14 @@ def test_1a_drawer_words_select_drawer_reveal(player_input: str) -> None:
 @pytest.mark.parametrize(
     "player_input",
     [
-        "Open the CJD drawer.",
+        sw("Open the $player.initials.upper drawer."),
         "Open the high-riding drawer.",
         "Inspect the workstation.",
         "Inspect the drawer.",
         "Examine the drawer's top edge.",
         "Inspect the edge of the drawer.",
         "Pull the drawer open.",
-        "Lift the CJD drawer.",
+        sw("Lift the $player.initials.upper drawer."),
         "Open the workstation drawer.",
         "Take the note.",
     ],
@@ -133,7 +133,7 @@ def test_1a_handoff_cue_points_to_the_drawer_without_revealing_the_clue() -> Non
 
     assert handoff.cue_text == CUE_TEXT
     assert "gap" not in handoff.cue_text
-    assert "CJD" not in handoff.cue_text
+    assert sw("$player.initials.upper") not in handoff.cue_text
 
 
 def test_1a_drawer_cue_is_only_composed_once_at_the_provider_boundary(monkeypatch) -> None:
@@ -149,7 +149,7 @@ def test_1a_drawer_cue_is_only_composed_once_at_the_provider_boundary(monkeypatc
             continue
         scene_material = user_prompt.split("SCENE:\n", 1)[1].split("\n\nCONSTRAINTS:", 1)[0]
         assert "newly carved into it" not in scene_material
-        assert "CJD initials carved in drawer" not in scene_material
+        assert sw("$player.initials.upper initials carved in drawer") not in scene_material
         assert CUE_TEXT not in user_prompt
         guarded = user_prompt.casefold()
         assert sw("$key_evidence.noun") not in guarded

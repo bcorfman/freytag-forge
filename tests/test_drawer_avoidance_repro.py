@@ -11,12 +11,13 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 DRAWER_REVEAL_IDS = {"k_sl_1a_b_r0", "k_sl_1a_f_r1", "k_sl_1a_f_r2"}
 NON_DRAWER_COMMANDS = (
     "Look around.",
-    "Examine Josephine's phone.",
+    sw("Examine $friend.first's phone."),
     "Search the truck.",
     "Walk around the building.",
 )

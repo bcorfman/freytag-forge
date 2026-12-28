@@ -146,14 +146,14 @@ def test_non_boolean_fact_values_are_not_retracted() -> None:
 
 def test_boolean_facts_for_different_subjects_do_not_replace_each_other() -> None:
     story_fact = fact("patrol_in_house", "story", "true")
-    diana_false = fact("patrol_in_house", "executive", "false")
-    diana_true = fact("patrol_in_house", "executive", "true")
-    store = FactStore(asserted={story_fact, diana_false})
+    executive_false = fact("patrol_in_house", "executive", "false")
+    executive_true = fact("patrol_in_house", "executive", "true")
+    store = FactStore(asserted={story_fact, executive_false})
 
-    store.assert_fact(diana_true)
+    store.assert_fact(executive_true)
 
     assert store.matching("patrol_in_house", "story") == (story_fact,)
-    assert store.matching("patrol_in_house", "executive") == (diana_true,)
+    assert store.matching("patrol_in_house", "executive") == (executive_true,)
 
 
 def test_clone_and_model_copy_keep_boolean_replacement_indexes_working() -> None:

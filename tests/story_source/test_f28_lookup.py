@@ -6,11 +6,14 @@ import pytest
 import yaml
 
 from tests.story_source.helpers import copy_fixture, load_tree, require_story_source
+from tests.story_words import sw
 
 _LOOKUP_BRIDGE = {
     "id": "bridge_1a_lookup",
     "commits": {"memory_card_recovered": True},
-    "fallback_text": "Claire starts the truck and heads for the park, avoiding checkpoints and emergency patrols.",
+    "fallback_text": sw(
+        "$player.first starts the truck and heads for the park, avoiding checkpoints and emergency patrols."
+    ),
 }
 
 

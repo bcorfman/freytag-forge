@@ -82,8 +82,8 @@ def test_named_in_ignores_shorter_names_inside_other_entity_names():
                 {"id": "bench", "name": "park bench", "kind": "thing"},
                 {"id": "gate", "name": "gate", "kind": "thing"},
                 {"id": "keypad", "name": "gate keypad", "kind": "thing"},
-                {"id": "josephine", "name": "Josephine", "kind": "character"},
-                {"id": "tablet", "name": "Josephine's tablet", "kind": "thing"},
+                {"id": "laura", "name": "Laura", "kind": "character"},
+                {"id": "tablet", "name": "Laura's tablet", "kind": "thing"},
             ]
         }
     )
@@ -91,4 +91,4 @@ def test_named_in_ignores_shorter_names_inside_other_entity_names():
     assert world.seed().ok
     assert world.named_in("park bench", {"park", "bench"}) == {"bench"}
     assert world.named_in("gate keypad and gate", {"gate", "keypad"}) == {"gate", "keypad"}
-    assert world.named_in("Josephine's tablet", {"josephine", "tablet"}) == {"josephine", "tablet"}
+    assert world.named_in("Laura's tablet", {"laura", "tablet"}) == {"laura", "tablet"}

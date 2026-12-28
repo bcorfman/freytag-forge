@@ -16,7 +16,7 @@ def _characters(state, command: str) -> str:
 
 
 def test_a_participant_who_is_not_in_the_scene_is_not_introduced():
-    # Diana is a 3A participant only by name: she is not placed on the detention level.
+    # $executive.first is a 3A participant only by name: she is not placed on the detention level.
     state, _engine = test_richer_3a._engine()
     characters = _characters(state, "Look at the captives.")
     assert sw("$player.full") in characters
@@ -42,7 +42,7 @@ def test_an_absent_character_the_player_names_is_introduced_for_that_turn():
 
 
 def test_a_character_the_scene_objective_names_is_introduced_even_when_absent():
-    # 1A is about finding Josephine, who is not in the room: the objective brings her up.
+    # 1A is about finding $friend.first, who is not in the room: the objective brings her up.
     package = test_richer_3a.PACKAGE
     state = RuntimeState.bootstrap(package)
     for command in ("Search the kitchen.", "Look around."):
@@ -50,7 +50,8 @@ def test_a_character_the_scene_objective_names_is_introduced_even_when_absent():
 
 
 def test_a_character_an_earned_statement_names_is_introduced_even_when_absent():
-    # k_sl_3b_d_r1 names Diana. In 3B she is not placed, but once the player has earned it the story has brought
+    # k_sl_3b_d_r1 names $executive.first. In 3B she is not placed, but once the player has earned it the
+    # story has brought
     # her up and she is introduced, whatever the command says.
     package = test_richer_3a.PACKAGE
     state = RuntimeState.bootstrap(package)
@@ -64,6 +65,7 @@ def test_a_character_an_earned_statement_names_is_introduced_even_when_absent():
 
 
 def test_a_character_no_one_has_brought_up_stays_out():
-    # Preston is a later character: nothing the objective, the command or any earned statement says names him in 3A.
+    # $antagonist.first is a later character: nothing the objective, the command or any earned statement
+    # says names him in 3A.
     state, _engine = test_richer_3a._engine()
     assert sw("$antagonist.full") not in _characters(state, "Look at the captives.")

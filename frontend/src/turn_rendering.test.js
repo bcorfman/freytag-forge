@@ -43,7 +43,7 @@ test("uses structured narration before compatibility lines", () => {
 
 test("renders an authored handoff as ordinary narration", () => {
   const authoredText =
-    "Josephine's hidden memory card holds a damaged recording that warns Claire not to trust emergency broadcasts.";
+    "Laura's hidden memory card holds a damaged recording that warns Dana not to trust emergency broadcasts.";
   const blocks = turnBlocks({
     lines: [authoredText],
     segments: [{ kind: "narration", text: authoredText, grounding_ids: ["k_sl_1a_b_r2"] }],

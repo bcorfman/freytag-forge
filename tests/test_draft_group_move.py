@@ -21,7 +21,7 @@ def _state(scene: str = "3C"):
 def _reply(changes: list[dict]) -> dict:
     return {
         "prose": sw("$player.first walks there with $friend.first."),
-        "attempt": {"about": ["executive office"], "relocates": ["Claire", "Josephine"]},
+        "attempt": {"about": ["executive office"], "relocates": [sw("$player.first"), sw("$friend.first")]},
         "clarify": [],
         "additions": [],
         "changes": changes,
@@ -40,19 +40,19 @@ def _run(state, changes):
 
     return run_draft_line(
         state,
-        "Walk to the executive office with Josephine.",
+        sw("Walk to the executive office with $friend.first."),
         model,
         repair_used=True,
     )
 
 
 def _move(thing: str, destination: str = "executive office") -> dict:
-    return {"op": "place", "thing": thing, "to": destination, "by": "Claire"}
+    return {"op": "place", "thing": thing, "to": destination, "by": sw("$player.first")}
 
 
 def test_moving_the_player_then_the_companion_commits():
     state = _state()
-    result = _run(state, [_move("Claire"), _move("Josephine")])
+    result = _run(state, [_move(sw("$player.first")), _move(sw("$friend.first"))])
 
     assert result.records[0].refusals == []
     world = world_for(state.package, state.facts)
@@ -62,7 +62,7 @@ def test_moving_the_player_then_the_companion_commits():
 
 def test_moving_the_companion_then_the_player_still_commits():
     state = _state()
-    result = _run(state, [_move("Josephine"), _move("Claire")])
+    result = _run(state, [_move(sw("$friend.first")), _move(sw("$player.first"))])
 
     assert result.records[0].refusals == []
     world = world_for(state.package, state.facts)
@@ -72,7 +72,7 @@ def test_moving_the_companion_then_the_player_still_commits():
 
 def test_a_companion_sent_elsewhere_after_the_player_leaves_is_still_refused():
     state = _state()
-    result = _run(state, [_move("Claire"), _move("Josephine", "maintenance network")])
+    result = _run(state, [_move(sw("$player.first")), _move(sw("$friend.first"), "maintenance network")])
 
     assert [refusal.code for refusal in result.records[0].refusals] == ["out_of_reach"]
 
@@ -80,7 +80,7 @@ def test_a_companion_sent_elsewhere_after_the_player_leaves_is_still_refused():
 def test_an_absent_person_still_cannot_be_moved():
     state = _state()
     before = world_for(state.package, state.facts).parent("player")
-    result = _run(state, [_move("Claire"), _move("Daniel")])
+    result = _run(state, [_move(sw("$player.first")), _move(sw("$theorist.first"))])
 
     assert [refusal.code for refusal in result.records[0].refusals] == ["out_of_reach"]
     assert world_for(state.package, state.facts).parent("player") == before

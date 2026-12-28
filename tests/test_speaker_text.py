@@ -108,22 +108,24 @@ def test_loader_rejects_unknown_speaker_and_accepts_declared_speaker(tmp_path: P
 
 def test_speaker_lines_use_only_the_listed_speaker_text() -> None:
     item = _definition(
-        speaker_text={"friend": "I saw it.", "theorist": "Dr. Castillo saw it."},
+        speaker_text={"friend": "I saw it.", "theorist": sw("Dr. $friend.last saw it.")},
     )
     provider = CloudflareTurnProvider(worker_url="", token="", state=RuntimeState.bootstrap(_package_with(item)))
     speakers = {
         "friend": {"sayable_knowledge": [{"id": item.id, "statement": item.statement, "spoken": "I saw it."}]},
         "theorist": {
-            "sayable_knowledge": [{"id": item.id, "statement": item.statement, "spoken": "Dr. Castillo saw it."}]
+            "sayable_knowledge": [
+                {"id": item.id, "statement": item.statement, "spoken": sw("Dr. $friend.last saw it.")}
+            ]
         },
     }
     lines = provider._speaker_constraint_lines(speakers, sw("Ask $friend.first and $theorist.first."))
     assert lines == [
         sw("$friend.full may say this aloud: I saw it."),
-        sw("$theorist.full may say this aloud:") + " Dr. Castillo saw it.",
+        sw("$theorist.full may say this aloud:") + sw(" Dr. $friend.last saw it."),
     ]
     assert item.statement not in "\n".join(lines)
-    assert "Dr. Castillo saw it." not in lines[0]
+    assert sw("Dr. $friend.last saw it.") not in lines[0]
 
 
 def test_speaker_lines_fall_back_to_the_statement_without_authored_text() -> None:

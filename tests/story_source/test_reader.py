@@ -31,8 +31,7 @@ def test_duplicate_key_is_reported_with_lines(tmp_path: Path) -> None:
     scene = root / "scenes/1A.yaml"
     original = scene.read_text(encoding="utf-8")
     needle = (
-        "        intent: Claire searches beneath the CJD drawer, finds Josephine's hidden "
-        "memory card, and keeps it with her."
+        "        intent: Dana searches beneath the DQW drawer, finds Laura's hidden memory card, and keeps it with her."
     )
     scene.write_text(original.replace(needle, needle + "\n        intent: duplicate intent"), encoding="utf-8")
     duplicate_line = scene.read_text(encoding="utf-8").splitlines().index("        intent: duplicate intent") + 1

@@ -234,14 +234,14 @@ def test_the_new_reveals_are_quiet_short_and_exact():
     )
 
 
-def test_josephine_glimpse_contract_is_uncertain_and_preserves_its_metadata():
+def test_friend_glimpse_contract_is_uncertain_and_preserves_its_metadata():
     entries = _entries()
     entry = entries["k_sl_1c_b_r2"]
     assert entry.voiceable is False
     assert entry.earn_when == sw("searches the ramp or the captives for $friend.first")
     assert entry.action_evidence == (
         ("search", "watch", "look for", "look at", "study", "scan"),
-        (sw("$friend.first"), "Josie", "woman", "hooded woman"),
+        (sw("$friend.first"), sw("$friend.nickname"), "woman", "hooded woman"),
         ("ramp", "captives", "prisoners", "van"),
     )
     assert entry.entity_ids == ()
@@ -266,7 +266,14 @@ def test_josephine_glimpse_contract_is_uncertain_and_preserves_its_metadata():
     uncertain_text = f"{entry.statement} {entry.delivery_text}".casefold()
     assert not any(
         term in uncertain_text
-        for term in ("is josephine", "was josephine", "it was her", "found josephine", "confirmed", "recogni")
+        for term in (
+            sw("is $friend.first.lower"),
+            sw("was $friend.first.lower"),
+            "it was her",
+            sw("found $friend.first.lower"),
+            "confirmed",
+            "recogni",
+        )
     )
     routes_text = repr(PACKAGE.storylet_routes.model_dump()).casefold()
     assert "friend_confirmed" not in routes_text
@@ -312,7 +319,7 @@ def test_the_water_pallets_are_earned_only_after_the_thermos_label():
         assert handoff is None or handoff.candidate.id != "k_sl_1c_e_r1"
 
 
-def test_watching_daniel_and_listening_to_the_vents_reach_their_reveals():
+def test_watching_theorist_and_listening_to_the_vents_reach_their_reveals():
     state, engine = _engine(true_facts=("facility_proof",))
     handoff = _handoff(engine, state, sw("Watch $theorist.first."))
     assert handoff is not None and handoff.candidate.id == "k_sl_1c_f_r1"

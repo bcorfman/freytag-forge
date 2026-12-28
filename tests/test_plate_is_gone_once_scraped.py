@@ -1,4 +1,4 @@
-"""Once Daniel scrapes his name off the brass plate, the plate no longer sits glinting on the case.
+"""Once $theorist.first scrapes his name off the brass plate, the plate no longer sits glinting on the case.
 
 Full-run review: after the scrape, 2B, 3A and 3C narration kept describing "the brass plate on the lid", because the
 plate stayed placed on the case for the rest of the story.

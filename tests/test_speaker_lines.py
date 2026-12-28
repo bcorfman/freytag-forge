@@ -40,7 +40,7 @@ def _sayable(*statements: str) -> dict:
 
 
 def test_each_present_speaker_gets_one_line_per_statement_they_may_say():
-    # Grouping the speakers under one header or one line moved the narrator's lead-in (it stopped letting Josephine
+    # Grouping the speakers under one header or one line moved the narrator's lead-in (it stopped letting $friend.first
     # speak first on the proof turn, 0/6 against 16/16 for one line per speaker per statement), so the format stays.
     provider, context = _provider_and_context()
     lines = _constraint_lines(context, provider)

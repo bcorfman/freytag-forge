@@ -168,7 +168,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "camera": "security_camera",
     },
     "2B": {
-        "Josephine's note": "reply_note",
+        sw("$friend.first's note"): "reply_note",
         "note": "reply_note",
         "access panel": "cooling_service_archive_panel",
         "hidden panel": "cooling_service_archive_panel",
@@ -242,7 +242,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "valves": "relief_valves",
         "valve": "relief_valves",
         "valve wheels": "relief_valves",
-        "Diana's door": "executive_office_door",
+        sw("$executive.first's door"): "executive_office_door",
         "executive office door": "executive_office_door",
         "screen": "executive_screen",
         "channel": "executive_screen",

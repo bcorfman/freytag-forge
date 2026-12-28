@@ -1,16 +1,16 @@
 schema: 1
 places:
   friend_home:
-    name: Josephine's house
-    aliases: [Josephine's home, the house, inside, indoors, the living room, the front room, the hallway]
+    name: Laura's house
+    aliases: [Laura's home, the house, inside, indoors, the living room, the front room, the hallway]
   kitchen:
-    name: Josephine's kitchen
+    name: Laura's kitchen
     aliases: [kitchen, the kitchen]
     parent: friend_home
   outside_house:
     name: outside the house
     aliases: [outside, the yard, the driveway, the street, the curb, the front of the house]
-    description: "Josephine's house stands behind a low gate. Claire's truck is parked at the curb, and sirens carry from the next street."
+    description: "Laura's house stands behind a low gate. Dana's truck is parked at the curb, and sirens carry from the next street."
   regional_facility:
     name: Regional facility
   purge_chamber:
@@ -30,35 +30,35 @@ places:
     owner: executive
 characters:
   player:
-    name: Claire Donovan
-    aliases: [Claire, Claire Donovan]
+    name: Dana Whitfield
+    aliases: [Dana, Dana Whitfield]
     narrator_bio: A 47-year-old former assessment lead for the U.S. Army with a background in Army intelligence, infrastructure, and operations who is practical, persistent, and reluctant to trust conspiracy theories.
   friend:
-    name: Dr. Josephine Castillo
-    aliases: [Josephine, Dr. Castillo, Josephine Castillo, Josie]
-    narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is Claire's closest friend; Claire alone calls her "Josie", while everyone else addresses her as Dr. Castillo.
+    name: Dr. Laura Benton
+    aliases: [Laura, Dr. Benton, Laura Benton, Lolly]
+    narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is Dana's closest friend; Dana alone calls her "Lolly", while everyone else addresses her as Dr. Benton.
   theorist:
-    name: Daniel Voss
-    aliases: [Daniel, Daniel Voss]
-    unnamed_label: the man watching Claire
+    name: Victor Hale
+    aliases: [Victor, Victor Hale]
+    unnamed_label: the man watching Dana
     named_by: theorist_identified
     axes: [{conscious: [awake], unconscious: [knocked out]}]
     unavailable: unconscious
-    narrator_bio: A 54-year-old former software developer who now lives as an isolated conspiracy researcher estranged from his family. His warnings about a shadow emergency program were widely dismissed before the disappearances. He helps Claire, though he is guarded about his own past.
+    narrator_bio: A 54-year-old former software developer who now lives as an isolated conspiracy researcher estranged from his family. His warnings about a shadow emergency program were widely dismissed before the disappearances. He helps Dana, though he is guarded about his own past.
   executive:
-    name: Diana Whitlock
-    aliases: [Diana]
-    narrator_bio: Preston's 56-year-old wife and the chief executive of a biotechnology and defense contractor. She is exacting and technically capable.
+    name: Helen Ashby
+    aliases: [Helen]
+    narrator_bio: Martin's 56-year-old wife and the chief executive of a biotechnology and defense contractor. She is exacting and technically capable.
   antagonist:
-    name: Preston Whitlock
-    narrator_bio: A 58-year-old former senior government official with a forceful, disciplined manner and experience directing complex operations. He is Diana Whitlock's husband.
+    name: Martin Ashby
+    narrator_bio: A 58-year-old former senior government official with a forceful, disciplined manner and experience directing complex operations. He is Helen Ashby's husband.
   patrol_officer:
-    name: Officer Delgado
-    aliases: [federal patrol officer, patrol officer, the officer, Delgado]
+    name: Officer Moreno
+    aliases: [federal patrol officer, patrol officer, the officer, Moreno]
     narrator_bio: A young, polite federal patrol officer who works from a printed list and does not like what the list asks of him.
   neighbor:
-    name: Frank Tillman
-    aliases: [Frank, Mr. Tillman, the neighbor]
+    name: Ned Oakes
+    aliases: [Ned, Mr. Oakes, the neighbor]
     narrator_bio: A retired bus driver in his seventies whose wife is one of the missing. He is tired, careful with his words, and unsure what he saw.
 groups:
   corridor_guards:
@@ -66,18 +66,18 @@ groups:
     scoped_aliases: [guards, guard]
 items:
   memory_card:
-    name: Josephine's memory card
+    name: Laura's memory card
     aliases: [memory card]
     fallback_ids: [friend_phone]
     hidden: true
   friend_phone:
-    name: Josephine's phone
+    name: Laura's phone
   player_laptop:
-    name: Claire's laptop
+    name: Dana's laptop
     axes: [{closed: [shut], open: []}]
     use_seated: true
-    take_text: Claire picked up her laptop.
-    notice_text: Claire's laptop sat on the passenger seat.
+    take_text: Dana picked up her laptop.
+    notice_text: Dana's laptop sat on the passenger seat.
   friend_drawer:
     name: drawer
     fixed: true
@@ -94,7 +94,7 @@ items:
     scoped_aliases: [front gate, gate]
     fixed: true
   player_truck:
-    name: Claire's truck
+    name: Dana's truck
     kind: vehicle
     owner: player
   truck_driver_seat:
@@ -102,8 +102,8 @@ items:
     kind: seat
     fixed: true
     seat_for: player_truck
-    enter_text: Claire sat down in the driver's seat.
-    leave_text: Claire got out of the truck.
+    enter_text: Dana sat down in the driver's seat.
+    leave_text: Dana got out of the truck.
   truck_passenger_seat:
     name: passenger seat
     kind: seat
@@ -120,9 +120,9 @@ items:
     axes: [{overturned: [], upright: [standing]}]
     enter_pole: upright
     seat_for: friend_workstation
-    right_text: Claire set the workstation chair upright.
-    enter_text: Claire sat down in the workstation chair.
-    leave_text: Claire stood up from the workstation chair.
+    right_text: Dana set the workstation chair upright.
+    enter_text: Dana sat down in the workstation chair.
+    leave_text: Dana stood up from the workstation chair.
   friend_tea_mug:
     name: mug of tea
     aliases: [tea mug]

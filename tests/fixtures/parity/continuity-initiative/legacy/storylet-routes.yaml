@@ -37,7 +37,7 @@ pacing_event_review:
     fact_id: drawer_gap_pointed_out
     value: true
   status: approved
-  reason: Reveals the drawer gap through Delgado's failed attempt without stating that he finds the card.
+  reason: Reveals the drawer gap through Moreno's failed attempt without stating that he finds the card.
 - event_id: player_steadies_1a
   scene_id: 1A
   at_turn: 3
@@ -46,7 +46,7 @@ pacing_event_review:
     fact_id: friend_abduction_suspicion
     value: true
   status: approved
-  reason: 'Lets Claire read the forced back door once the first shock passes, without naming who broke in.'
+  reason: 'Lets Dana read the forced back door once the first shock passes, without naming who broke in.'
 - event_id: pursuit_1b
   scene_id: 1B
   at_turn: 4
@@ -109,19 +109,19 @@ pacing_event_review:
     fact_id: facility_collapse_escalating
     value: true
   status: approved
-  reason: Makes Preston's emergency deluge visibly worsen during the escape.
+  reason: Makes Martin's emergency deluge visibly worsen during the escape.
 - event_id: home_search_narrows_1a
   scene_id: 1A
   at_turn: 11
   effect: {op: assert, fact_id: home_search_window_narrowing, value: true}
   status: approved
-  reason: Makes the patrol's widening search visible without forcing Claire to leave before she has investigated Josephine's house.
+  reason: Makes the patrol's widening search visible without forcing Dana to leave before she has investigated Laura's house.
 - event_id: park_lockdown_1b
   scene_id: 1B
   at_turn: 8
   effect: {op: assert, fact_id: park_lockdown_spreading, value: true}
   status: approved
-  reason: Turns the park pursuit into a shrinking physical space after the dead-drop and Daniel encounter have had room to play.
+  reason: Turns the park pursuit into a shrinking physical space after the dead-drop and Victor encounter have had room to play.
 - event_id: audit_window_2b
   scene_id: 2B
   at_turn: 5
@@ -148,7 +148,7 @@ pacing_event_review:
     fact_id: purge_window_missed
     value: true
   status: approved
-  reason: Lets the purge alarm force the group out while Josephine's neutral route arrives.
+  reason: Lets the purge alarm force the group out while Laura's neutral route arrives.
 - event_id: purge_nudge_2c
   scene_id: 2C
   at_turn: 6
@@ -157,7 +157,7 @@ pacing_event_review:
     fact_id: purge_alarm_active
     value: true
   status: approved
-  reason: Keeps a missed purge moving toward Josephine's route without asserting a commitment.
+  reason: Keeps a missed purge moving toward Laura's route without asserting a commitment.
 - event_id: detention_lockdown_3a
   scene_id: 3A
   at_turn: 8
@@ -178,52 +178,52 @@ pacing_event_review:
   reason: Keeps the escape active after the broadcast contest and archive confrontation have had time to unfold.
 new_fact_ids:
 - id: continuity_initiative_known
-  definition: Claire knows Dr. Castillo was researching a suspicious emergency program called the Continuity Initiative.
+  definition: Dana knows Dr. Benton was researching a suspicious emergency program called the Continuity Initiative.
   used_by_storylets:
   - SL-1A-B
   used_by_transitions: []
 - id: friend_warning_known
-  definition: Claire has recovered Josephine’s warning not to trust emergency broadcasts.
+  definition: Dana has recovered Laura’s warning not to trust emergency broadcasts.
   used_by_storylets:
   - SL-1A-B
   used_by_transitions: []
 - id: kitchen_last_hour_read
-  definition: Claire has read the kitchen as Josephine's last hour.
+  definition: Dana has read the kitchen as Laura's last hour.
   used_by_storylets:
   - SL-1A-G
   used_by_transitions: []
 - id: broadcast_loop_confirmed
-  definition: Claire has timed the emergency broadcast and knows it repeats word for word.
+  definition: Dana has timed the emergency broadcast and knows it repeats word for word.
   used_by_storylets:
   - SL-1A-H
   used_by_transitions: []
 - id: neighbor_account_heard
-  definition: Claire has heard what Frank Tillman saw before dawn.
+  definition: Dana has heard what Ned Oakes saw before dawn.
   used_by_storylets:
   - SL-1A-I
   used_by_transitions: []
 - id: friend_text_read
-  definition: Claire has read Josephine's 4:07am text on her phone.
+  definition: Dana has read Laura's 4:07am text on her phone.
   used_by_storylets:
   - SL-1A-J
   used_by_transitions: []
 - id: player_calls_read
-  definition: Claire has seen her own unanswered calls to Josephine on the phone.
+  definition: Dana has seen her own unanswered calls to Laura on the phone.
   used_by_storylets:
   - SL-1A-J
   used_by_transitions: []
 - id: drawer_opened
-  definition: Claire has opened Josephine's workstation drawer.
+  definition: Dana has opened Laura's workstation drawer.
   used_by_storylets:
   - SL-1A-F
   used_by_transitions: []
 - id: officer_watched_text
-  definition: Claire has read the text with the officer near.
+  definition: Dana has read the text with the officer near.
   used_by_storylets:
   - SL-1A-J
   used_by_transitions: []
 - id: memory_card_recovered
-  definition: Claire has recovered Josephine's memory card.
+  definition: Dana has recovered Laura's memory card.
   used_by_storylets:
   - SL-1A-E
   - SL-1A-F
@@ -232,54 +232,54 @@ new_fact_ids:
   used_by_transitions:
   - t_1a_1b
 - id: card_challenged
-  definition: A patrol officer saw Claire take Josephine's memory card and challenged her.
+  definition: A patrol officer saw Dana take Laura's memory card and challenged her.
   used_by_storylets:
   - SL-1A-E
   used_by_transitions: []
 - id: officer_demanded_card
-  definition: The officer has demanded the card from Claire.
+  definition: The officer has demanded the card from Dana.
   used_by_storylets:
   - SL-1A-E
   used_by_transitions: []
 - id: player_marked_by_patrol
-  definition: The patrol has Claire marked as someone to watch.
+  definition: The patrol has Dana marked as someone to watch.
   used_by_storylets:
   - SL-1A-E
   used_by_transitions: []
 - id: drawer_gap_pointed_out
-  definition: Claire has been pointed toward the thin gap beneath Josephine's workstation drawer.
+  definition: Dana has been pointed toward the thin gap beneath Laura's workstation drawer.
   used_by_storylets:
   - SL-1A-F
   used_by_transitions: []
 - id: drawer_gap_rechecked
-  definition: Claire has looked the drawer over again after finding the gap.
+  definition: Dana has looked the drawer over again after finding the gap.
   used_by_storylets:
   - SL-1A-F
   used_by_transitions: []
 - id: bench_underside_pointed_out
-  definition: Claire has been pointed toward the shadowed space beneath the park bench.
+  definition: Dana has been pointed toward the shadowed space beneath the park bench.
   used_by_storylets:
   - SL-1B-E
   used_by_transitions: []
 - id: official_interest_in_friend_known
-  definition: Claire knows the welfare patrol was specifically interested in Dr. Castillo’s research.
+  definition: Dana knows the welfare patrol was specifically interested in Dr. Benton’s research.
   used_by_storylets:
   - SL-1A-C
   used_by_transitions: []
 - id: house_marked_for_return
-  definition: Josephine’s home has been marked by the patrol for a likely return.
+  definition: Laura’s home has been marked by the patrol for a likely return.
   used_by_storylets:
   - SL-1A-C
   used_by_transitions: []
 - id: bench_clues_recovered
-  definition: Claire has recovered the three clues hidden under the park bench.
+  definition: Dana has recovered the three clues hidden under the park bench.
   used_by_storylets:
   - SL-1B-D
   - SL-1B-A
   - SL-1B-B
   used_by_transitions: []
 - id: transport_route_identified
-  definition: Claire and Daniel have enough evidence to follow the removal operation’s physical transport route
+  definition: Dana and Victor have enough evidence to follow the removal operation’s physical transport route
     toward a specific industrial/freight destination.
   used_by_storylets:
   - SL-1B-A
@@ -287,173 +287,173 @@ new_fact_ids:
   - SL-1B-C
   used_by_transitions: []
 - id: theorist_face_known
-  definition: Claire recognizes Daniel as the unidentified man in Josephine’s photograph.
+  definition: Dana recognizes Victor as the unidentified man in Laura’s photograph.
   used_by_storylets:
   - SL-1B-A
   used_by_transitions: []
 - id: theorist_identified
-  definition: Claire knows the follower is Daniel Voss, Josephine’s contact.
+  definition: Dana knows the follower is Victor Hale, Laura’s contact.
   used_by_storylets:
   - SL-1B-B
   used_by_transitions: []
 - id: missing_may_be_alive
-  definition: Claire has credible reason to believe at least some missing people are alive.
+  definition: Dana has credible reason to believe at least some missing people are alive.
   used_by_storylets:
   - SL-1B-B
   used_by_transitions: []
 - id: theorist_retains_system_access
-  definition: Claire has observed Daniel using retained Continuity-system access.
+  definition: Dana has observed Victor using retained Continuity-system access.
   used_by_storylets:
   - SL-1B-C
   used_by_transitions: []
 - id: service_level_access_known
-  definition: Claire and Daniel know a credible service-level route into the regional facility.
+  definition: Dana and Victor know a credible service-level route into the regional facility.
   used_by_storylets:
   - SL-1C-A
   used_by_transitions: []
 - id: captives_confirmed_alive
-  definition: Claire has directly confirmed living captives inside the regional facility.
+  definition: Dana has directly confirmed living captives inside the regional facility.
   used_by_storylets:
   - SL-1C-B
   used_by_transitions: []
 - id: manifold_fault_found
-  definition: Claire has found the cooling-water pressure fault at the manifold.
+  definition: Dana has found the cooling-water pressure fault at the manifold.
   used_by_storylets:
   - SL-2A-B
   - SL-2A-C
   used_by_transitions: []
 - id: national_detention_network_known
-  definition: Claire knows the Los Angeles site is part of a national detention network.
+  definition: Dana knows the Los Angeles site is part of a national detention network.
   used_by_storylets: []
   used_by_transitions: []
 - id: architects_strategy_known
-  definition: Claire knows Preston and Diana intend to leverage the manufactured catastrophe for political reconstruction/control.
+  definition: Dana knows Martin and Helen intend to leverage the manufactured catastrophe for political reconstruction/control.
   used_by_storylets: []
   used_by_transitions: []
 - id: processing_numbers_copied
-  definition: Claire copied the visible prisoner numbers from the processing line.
+  definition: Dana copied the visible prisoner numbers from the processing line.
   used_by_storylets:
   - SL-1C-C
   used_by_transitions: []
 - id: transfer_window_missed
-  definition: The transfer window closed before Claire resolved the incident.
+  definition: The transfer window closed before Dana resolved the incident.
   used_by_storylets: []
   used_by_transitions: []
 - id: theorist_urges_retreat
-  definition: Daniel urged Claire to take the service entrance before the sweep closed in.
+  definition: Victor urged Dana to take the service entrance before the sweep closed in.
   used_by_storylets: []
   used_by_transitions: []
 - id: friend_possible_sighting
-  definition: Claire has an obscured, unconfirmed possible sighting of Josephine inside the facility.
+  definition: Dana has an obscured, unconfirmed possible sighting of Laura inside the facility.
   used_by_storylets:
   - SL-1C-B
   used_by_transitions: []
 - id: theorist_prepared_before_event
-  definition: Claire knows Daniel prepared for the disappearance before it occurred.
+  definition: Dana knows Victor prepared for the disappearance before it occurred.
   used_by_storylets: []
   used_by_transitions: []
 - id: facility_perimeter_reached
-  definition: Claire and Daniel have reached the facility perimeter and passed the initial identity checks.
+  definition: Dana and Victor have reached the facility perimeter and passed the initial identity checks.
   used_by_storylets: []
   used_by_transitions: []
 - id: restricted_corridor_access
-  definition: Claire and Daniel have access to restricted infrastructure corridors.
+  definition: Dana and Victor have access to restricted infrastructure corridors.
   used_by_storylets:
   - SL-2A-C
   - SL-2A-D
   used_by_transitions:
   - t_2a_2b
 - id: player_file_read
-  definition: Claire has pulled and read her own file in the archive.
+  definition: Dana has pulled and read her own file in the archive.
   used_by_storylets:
   - SL-2B-A
   - SL-2B-B
   used_by_transitions: []
 - id: supervisor_convinced
-  definition: The shift supervisor is convinced that Claire's cooling diagnosis is genuine and grants clean access.
+  definition: The shift supervisor is convinced that Dana's cooling diagnosis is genuine and grants clean access.
   used_by_storylets: [SL-2A-C]
   used_by_transitions: []
 - id: executive_observing_infiltrators
-  definition: Diana has quietly ordered the infiltrators observed; this fact is not automatically known to Claire.
+  definition: Helen has quietly ordered the infiltrators observed; this fact is not automatically known to Dana.
   used_by_storylets:
   - SL-2A-C
   - SL-2A-D
   used_by_transitions: []
 - id: player_deliberately_left_behind
-  definition: JANUS records show Claire was deliberately left behind.
+  definition: JANUS records show Dana was deliberately left behind.
   used_by_storylets:
   - SL-2B-B
   - SL-2B-D
   used_by_transitions: []
 - id: player_was_bait
-  definition: Preston left Josephine’s evidence accessible so Claire would expose Daniel’s hidden network.
+  definition: Martin left Laura’s evidence accessible so Dana would expose Victor’s hidden network.
   used_by_storylets:
   - SL-2B-B
   - SL-2B-D
   used_by_transitions: []
 - id: theorist_janus_role_known
-  definition: Claire knows Daniel helped develop JANUS.
+  definition: Dana knows Victor helped develop JANUS.
   used_by_storylets:
   - SL-2B-B
   - SL-2B-D
   used_by_transitions: []
 - id: theorist_claimed_reform_motive
-  definition: Daniel has claimed he broke with Preston after learning JANUS would be used for mass detention/control.
+  definition: Victor has claimed he broke with Martin after learning JANUS would be used for mass detention/control.
   used_by_storylets:
   - SL-2B-B
   - SL-2B-D
   used_by_transitions: []
 - id: friend_resistance_known
-  definition: Claire knows Josephine is actively sabotaging the facility from inside.
+  definition: Dana knows Laura is actively sabotaging the facility from inside.
   used_by_storylets:
   - SL-2B-C
   - SL-2B-D
   used_by_transitions: []
 - id: executive_offer_active
-  definition: Diana has offered Daniel safety/Josephine’s release in exchange for helping her displace Preston.
+  definition: Helen has offered Victor safety/Laura’s release in exchange for helping her displace Martin.
   used_by_storylets:
   - SL-2C-D
   - SL-2C-E
   used_by_transitions: []
 - id: executive_offer_heard
-  definition: Claire has answered Diana's offer and learned the purge order and Daniel's answer.
+  definition: Dana has answered Helen's offer and learned the purge order and Victor's answer.
   used_by_storylets:
   - SL-2C-C
   - SL-2C-D
   used_by_transitions: []
 - id: antagonist_split_known
-  definition: Claire has legitimate evidence that Diana and Preston are in conflict.
+  definition: Dana has legitimate evidence that Helen and Martin are in conflict.
   used_by_storylets:
   - SL-2C-D
   - SL-2C-E
   used_by_transitions: []
 - id: executive_office_required_for_broadcast
-  definition: Diana's secured office is the manual activation point for broadcasting the evidence and opening the detention sectors.
+  definition: Helen's secured office is the manual activation point for broadcasting the evidence and opening the detention sectors.
   used_by_storylets:
   - SL-2C-D
   - SL-2C-E
   used_by_transitions:
   - t_2c_3a
 - id: combined_broadcast_rescue_plan_known
-  definition: Claire and Daniel know Josephine’s plan to enter her detention sector through local maintenance access,
-    then combine evidence transmission with opening sealed detention sectors via Diana’s office.
+  definition: Dana and Victor know Laura’s plan to enter her detention sector through local maintenance access,
+    then combine evidence transmission with opening sealed detention sectors via Helen’s office.
   used_by_storylets:
   - SL-2C-D
   - SL-2C-E
   used_by_transitions:
   - t_2c_3a
 - id: uprising_prepared
-  definition: Claire knows Josephine has organized an active prisoner resistance network.
+  definition: Dana knows Laura has organized an active prisoner resistance network.
   used_by_storylets:
   - SL-3A-A
   used_by_transitions: []
 - id: conditioned_release_plan_known
-  definition: Claire knows selected captives were being conditioned to support Preston’s public explanation.
+  definition: Dana knows selected captives were being conditioned to support Martin’s public explanation.
   used_by_storylets:
   - SL-3A-B
   used_by_transitions: []
 - id: behavioral_experiments_known
-  definition: Claire knows the facility conducted the authored neurological/behavioral experiments.
+  definition: Dana knows the facility conducted the authored neurological/behavioral experiments.
   used_by_storylets:
   - SL-3A-B
   - SL-3A-E
@@ -471,29 +471,29 @@ new_fact_ids:
   - SL-3B-A
   used_by_transitions: []
 - id: executive_office_reached
-  definition: Claire and Josephine have reached Diana’s office.
+  definition: Dana and Laura have reached Helen’s office.
   used_by_storylets:
   - SL-3B-E
   - SL-3B-B
   used_by_transitions: []
 - id: detention_locations_offer_known
-  definition: Diana has offered detention-site location information as leverage.
+  definition: Helen has offered detention-site location information as leverage.
   used_by_storylets:
   - SL-3B-B
   used_by_transitions: []
 - id: antagonist_abandoned_executive
-  definition: Preston has stripped Diana of local control and treated her as expendable.
+  definition: Martin has stripped Helen of local control and treated her as expendable.
   used_by_storylets:
   - SL-3B-C
   - SL-3B-D
   used_by_transitions: []
 - id: theorist_confession_available
-  definition: Daniel’s confession authenticating his JANUS role is available for the broadcast.
+  definition: Victor’s confession authenticating his JANUS role is available for the broadcast.
   used_by_storylets:
   - SL-3B-C
   used_by_transitions: []
 - id: truth_no_longer_containable
-  definition: Enough independently verifiable evidence is public that Preston cannot contain the conspiracy by controlling
+  definition: Enough independently verifiable evidence is public that Martin cannot contain the conspiracy by controlling
     one channel.
   used_by_storylets:
   - SL-3C-A
@@ -502,7 +502,7 @@ new_fact_ids:
   - SL-3C-E
   used_by_transitions: []
 - id: portable_archive_secured
-  definition: The portable archive has been recovered from Diana’s sole control.
+  definition: The portable archive has been recovered from Helen’s sole control.
   used_by_storylets:
   - SL-3C-B
   used_by_transitions: []
@@ -528,12 +528,12 @@ new_fact_ids:
   - SL-3C-H
   used_by_transitions: []
 - id: barrier_held
-  definition: Claire held the watertight barrier until the last captive passed.
+  definition: Dana held the watertight barrier until the last captive passed.
   used_by_storylets:
   - SL-3C-C
   used_by_transitions: []
 - id: captives_out_costly
-  definition: The captives passed through, but Claire had to give up the lower levels.
+  definition: The captives passed through, but Dana had to give up the lower levels.
   used_by_storylets:
   - SL-3C-C
   used_by_transitions: []
@@ -543,7 +543,7 @@ new_fact_ids:
   - SL-3C-C
   used_by_transitions: []
 - id: surge_forced_evacuation
-  definition: The surge carried the captives out without Claire directing the barrier.
+  definition: The surge carried the captives out without Dana directing the barrier.
   used_by_storylets:
   - SL-3C-H
   used_by_transitions: []
@@ -553,7 +553,7 @@ new_fact_ids:
   - SL-3C-H
   used_by_transitions: []
 - id: evacuation_window_missed
-  definition: The final evacuation window closed before Claire resolved the incident.
+  definition: The final evacuation window closed before Dana resolved the incident.
   used_by_storylets:
   - SL-3C-H
   used_by_transitions: []
@@ -594,54 +594,54 @@ new_fact_ids:
   - SL-3C-E
   used_by_transitions: []
 - id: antagonist_at_large
-  definition: Preston remains at large after the Los Angeles exposure.
+  definition: Martin remains at large after the Los Angeles exposure.
   used_by_storylets:
   - SL-3C-E
   used_by_transitions: []
 - id: friend_lead_actionable
-  definition: Claire has a concrete, credible lead from Josephine’s research that can be followed away from the
+  definition: Dana has a concrete, credible lead from Laura’s research that can be followed away from the
     house.
   used_by_storylets:
   - SL-1A-B
   used_by_transitions:
   - t_1a_1b
 - id: patrol_return_pressure
-  definition: Observable signs indicate the federal patrol is likely to return or intensify scrutiny at Claire and
-    Josephine’s home.
+  definition: Observable signs indicate the federal patrol is likely to return or intensify scrutiny at Dana and
+    Laura’s home.
   used_by_storylets:
   - SL-1A-C
   used_by_transitions: []
 - id: departure_held
-  definition: Claire tried to drive to the park before the street was clear and held back.
+  definition: Dana tried to drive to the park before the street was clear and held back.
   used_by_storylets:
   - SL-1A-K
   used_by_transitions: []
 - id: pursuit_closing_in
-  definition: The pursuit team is visibly closing in on Claire and Daniel in the park.
+  definition: The pursuit team is visibly closing in on Dana and Victor in the park.
   used_by_storylets: []
   used_by_transitions: []
 - id: identity_scrutiny_visible
-  definition: Facility staff are visibly scrutinizing Claire’s inspector identity.
+  definition: Facility staff are visibly scrutinizing Dana’s inspector identity.
   used_by_storylets: []
   used_by_transitions: []
 - id: facility_collapse_escalating
-  definition: Preston's emergency deluge is visibly spreading toward the escape route.
+  definition: Martin's emergency deluge is visibly spreading toward the escape route.
   used_by_storylets: []
   used_by_transitions: []
 - id: evidence_gap_processing_numbers
-  definition: Claire missed copying the full set of prisoner numbers from the processing line when time ran out.
+  definition: Dana missed copying the full set of prisoner numbers from the processing line when time ran out.
   used_by_storylets: []
   used_by_transitions: []
 - id: evidence_gap_development_record
-  definition: Claire missed copying the development record bearing Daniel's name when time ran out.
+  definition: Dana missed copying the development record bearing Victor's name when time ran out.
   used_by_storylets: []
   used_by_transitions: []
 - id: evidence_gap_marked_site_list
-  definition: Claire missed copying Diana's marked site list when time ran out.
+  definition: Dana missed copying Helen's marked site list when time ran out.
   used_by_storylets: []
   used_by_transitions: []
 - id: facility_infiltration_needed
-  definition: Claire and Daniel understand that direct rescue or observation is insufficient and that controlled
+  definition: Dana and Victor understand that direct rescue or observation is insufficient and that controlled
     deeper access to the facility is necessary.
   used_by_storylets:
   - SL-1C-A
@@ -650,79 +650,79 @@ new_fact_ids:
   used_by_transitions:
   - t_1c_2a
 - id: cover_suspected
-  definition: The doubtful inspection has put Claire and Daniel under closer watch for the archive audit.
+  definition: The doubtful inspection has put Dana and Victor under closer watch for the archive audit.
   used_by_storylets: [SL-2A-C, SL-2A-D]
   used_by_transitions: []
 - id: inspection_console_used
-  definition: Claire has used the limited inspection console during the real fault diagnosis.
+  definition: Dana has used the limited inspection console during the real fault diagnosis.
   used_by_storylets: [SL-2A-C, SL-2A-D]
   used_by_transitions: []
 - id: theorist_name_kept
-  definition: Claire kept Daniel's name in the JANUS build record.
+  definition: Dana kept Victor's name in the JANUS build record.
   used_by_storylets: [SL-2B-B, SL-2B-D]
   used_by_transitions: []
 - id: theorist_name_erased
-  definition: Claire allowed Daniel's name to be erased from the JANUS build record.
+  definition: Dana allowed Victor's name to be erased from the JANUS build record.
   used_by_storylets: [SL-2B-B]
   used_by_transitions: []
 - id: friend_reply_received
-  definition: Josephine answered Claire once through the medical terminal.
+  definition: Laura answered Dana once through the medical terminal.
   used_by_storylets: [SL-2B-C, SL-2B-D]
   used_by_transitions: []
 - id: committed_to_transmit
-  definition: Claire physically committed to sending the JANUS evidence through the uplink.
+  definition: Dana physically committed to sending the JANUS evidence through the uplink.
   used_by_storylets: [SL-2C-D]
   used_by_transitions: []
 - id: committed_to_rescue
-  definition: Claire physically committed to freeing captives from the transfer carts.
+  definition: Dana physically committed to freeing captives from the transfer carts.
   used_by_storylets: [SL-2C-D]
   used_by_transitions: []
 - id: detention_sectors_sealed
-  definition: The detention sectors sealed when Claire began transmitting the evidence.
+  definition: The detention sectors sealed when Dana began transmitting the evidence.
   used_by_storylets: [SL-2C-D]
   used_by_transitions: []
 - id: evidence_not_transmitted
-  definition: Claire rescued captives before sending the copied evidence.
+  definition: Dana rescued captives before sending the copied evidence.
   used_by_storylets: [SL-2C-D]
   used_by_transitions: []
 - id: inspection_window_missed
-  definition: The supervisor's inspection window closed before Claire resolved the incident.
+  definition: The supervisor's inspection window closed before Dana resolved the incident.
   used_by_storylets: [SL-2A-D]
   used_by_transitions: []
 - id: audit_window_missed
-  definition: The archive audit reached the stacks before Claire resolved the incident.
+  definition: The archive audit reached the stacks before Dana resolved the incident.
   used_by_storylets: [SL-2B-D]
   used_by_transitions: []
 - id: purge_window_missed
-  definition: The purge alarm forced the group out before Claire made a commitment.
+  definition: The purge alarm forced the group out before Dana made a commitment.
   used_by_storylets: [SL-2C-E]
   used_by_transitions: []
 - id: supervisor_escorting
-  definition: The shift supervisor is escorting Claire and Daniel into the inspection under watch.
+  definition: The shift supervisor is escorting Dana and Victor into the inspection under watch.
   used_by_storylets: []
   used_by_transitions: []
 - id: audit_reaches_stacks
-  definition: The live audit has reached Claire and Daniel in the archive stacks.
+  definition: The live audit has reached Dana and Victor in the archive stacks.
   used_by_storylets: [SL-2B-D]
   used_by_transitions: []
 - id: purge_alarm_active
-  definition: The purge alarm is active while Josephine's neutral route remains open.
+  definition: The purge alarm is active while Laura's neutral route remains open.
   used_by_storylets: [SL-2C-E]
   used_by_transitions: []
 - id: detention_uprising_started
-  definition: Josephine’s resistance has openly begun coordinated action and the protagonists are committed to moving
+  definition: Laura’s resistance has openly begun coordinated action and the protagonists are committed to moving
     toward the command/broadcast levels.
   used_by_storylets:
   - SL-3A-A
   - SL-3A-C
   used_by_transitions: []
 - id: park_pursuit_resolved
-  definition: Claire and Daniel have survived or otherwise resolved the park pursuit and can depart together.
+  definition: Dana and Victor have survived or otherwise resolved the park pursuit and can depart together.
   used_by_storylets:
   - SL-1B-C
   used_by_transitions: []
 - id: transport_route_departure_ready
-  definition: Claire and Daniel have the transport lead, have resolved the park pursuit, have identified Daniel's
+  definition: Dana and Victor have the transport lead, have resolved the park pursuit, have identified Victor's
     connection to it, and can proceed to the industrial destination.
   used_by_storylets:
   - SL-1B-A
@@ -731,7 +731,7 @@ new_fact_ids:
   used_by_transitions:
   - t_1b_1c
 - id: archive_crisis_understood
-  definition: Claire has secured JANUS evidence, learned the bait/Daniel revelations, and recognized Josephine’s
+  definition: Dana has secured JANUS evidence, learned the bait/Victor revelations, and recognized Laura’s
     active resistance, completing the archive crisis.
   used_by_storylets:
   - SL-2B-B
@@ -740,14 +740,14 @@ new_fact_ids:
   used_by_transitions:
   - t_2b_2c
 - id: override_codes_deadline_known
-  definition: Claire and Josephine understand that the senior official's emergency-gate authorization will expire when
-    Preston activates his new authority, whether or not the codes are secured.
+  definition: Dana and Laura understand that the senior official's emergency-gate authorization will expire when
+    Martin activates his new authority, whether or not the codes are secured.
   used_by_storylets:
   - SL-3A-C
   - SL-3A-D
   used_by_transitions: []
 - id: command_levels_assault_underway
-  definition: Josephine’s uprising is active and the protagonists are moving from the detention levels toward the command/broadcast
+  definition: Laura’s uprising is active and the protagonists are moving from the detention levels toward the command/broadcast
     levels.
   used_by_storylets:
   - SL-3A-A
@@ -758,35 +758,35 @@ new_fact_ids:
   - t_3a_3b
 - id: detention_locations_secured
   definition: The protagonists have secured exact detention-site location information for the national broadcast
-    without treating Diana’s claims as trusted merely because she offered them.
+    without treating Helen’s claims as trusted merely because she offered them.
   used_by_storylets:
   - SL-3B-B
   - SL-3B-C
   - SL-3B-D
   used_by_transitions: []
 - id: executive_captured
-  definition: Diana has been captured and no longer controls the portable archive or the local operation.
+  definition: Helen has been captured and no longer controls the portable archive or the local operation.
   used_by_storylets:
   - SL-3C-B
   used_by_transitions: []
 - id: friend_publishing_archive
-  definition: Josephine has begun distributing/publishing the Continuity Initiative archive after the exposure.
+  definition: Laura has begun distributing/publishing the Continuity Initiative archive after the exposure.
   used_by_storylets:
   - SL-3C-D
   - SL-3C-G
   used_by_transitions: []
 - id: player_joined_rescue_efforts
-  definition: Claire has committed to helping locate and open remaining detention facilities.
+  definition: Dana has committed to helping locate and open remaining detention facilities.
   used_by_storylets:
   - SL-3C-D
   - SL-3C-G
   used_by_transitions: []
 - id: home_search_window_narrowing
-  definition: The patrol's widening search makes continued investigation at Josephine's home increasingly dangerous.
+  definition: The patrol's widening search makes continued investigation at Laura's home increasingly dangerous.
   used_by_storylets: [SL-1A-B, SL-1A-C, SL-1A-D]
   used_by_transitions: []
 - id: park_lockdown_spreading
-  definition: Emergency teams are closing park paths and service exits around Claire and Daniel.
+  definition: Emergency teams are closing park paths and service exits around Dana and Victor.
   used_by_storylets: [SL-1B-B, SL-1B-C]
   used_by_transitions: []
 - id: terminal_sweep_closing
@@ -794,7 +794,7 @@ new_fact_ids:
   used_by_storylets: [SL-1C-D]
   used_by_transitions: []
 - id: inspector_cover_under_review
-  definition: A second credential review threatens Claire and Daniel's inspection cover.
+  definition: A second credential review threatens Dana and Victor's inspection cover.
   used_by_storylets: [SL-2A-C]
   used_by_transitions: []
 - id: archive_security_sweep
@@ -810,7 +810,7 @@ new_fact_ids:
   used_by_storylets: [SL-3A-B, SL-3A-C]
   used_by_transitions: []
 - id: relay_power_failing
-  definition: Preston's countermeasures are shortening the life of the opened relay.
+  definition: Martin's countermeasures are shortening the life of the opened relay.
   used_by_storylets: [SL-3B-C]
   used_by_transitions: []
 - id: escape_routes_collapsing
@@ -831,13 +831,13 @@ storylets:
       target_turn: 2
       latest_turn: 3
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: If Claire searches slowly or treats the disappearance as generic chaos, foreground contradictory
+  pressure_role: If Dana searches slowly or treats the disappearance as generic chaos, foreground contradictory
     physical evidence so curiosity naturally tightens into abduction suspicion.
   realization_options:
   - id: SL-1A-A-R1
     dramatic_intent: Connect forced entry, blood, missing work materials, or localized disorder into a credible
       forced-removal theory.
-    source_beats: [scene-1a1--josephine-is-gone]
+    source_beats: [scene-1a1--laura-is-gone]
     operations:
     - op: assert
       fact_id: friend_abduction_suspicion
@@ -870,11 +870,11 @@ storylets:
       target_turn: 4
       latest_turn: 11
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let the kitchen read as a person's last hour so Josephine's disappearance feels like a loss.
+  pressure_role: Let the kitchen read as a person's last hour so Laura's disappearance feels like a loss.
   realization_options:
   - id: SL-1A-G-R1
-    dramatic_intent: Claire reads the workstation as Josephine's last hour through the warm tea, glasses, and marked pages.
-    source_beats: [scene-1a1--josephine-is-gone]
+    dramatic_intent: Dana reads the workstation as Laura's last hour through the warm tea, glasses, and marked pages.
+    source_beats: [scene-1a1--laura-is-gone]
     operations:
     - op: assert
       fact_id: kitchen_last_hour_read
@@ -886,8 +886,8 @@ storylets:
     helps_transition_triggers: []
     protected_knowledge_boundaries: [janus_selection_system, theorist_history, janus_phase_two]
   - id: SL-1A-G-R2
-    dramatic_intent: Claire reads the kitchen walls as a life interrupted through the calendar and lake photograph.
-    source_beats: [scene-1a1--josephine-is-gone]
+    dramatic_intent: Dana reads the kitchen walls as a life interrupted through the calendar and lake photograph.
+    source_beats: [scene-1a1--laura-is-gone]
     operations:
     - op: assert
       fact_id: kitchen_last_hour_read
@@ -921,10 +921,10 @@ storylets:
       target_turn: 6
       latest_turn: 11
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire test Josephine's warning with her own skills.
+  pressure_role: Let Dana test Laura's warning with her own skills.
   realization_options:
   - id: SL-1A-H-R1
-    dramatic_intent: Claire times two passes of the emergency broadcast on the truck radio and confirms it is a loop.
+    dramatic_intent: Dana times two passes of the emergency broadcast on the truck radio and confirms it is a loop.
     source_beats: [scene-1a3--the-interrupted-message]
     operations:
     - op: assert
@@ -954,7 +954,7 @@ storylets:
   pressure_role: Give the player a human witness who is unsure and frightened, and plant the sense that something went door to door.
   realization_options:
   - id: SL-1A-I-R1
-    dramatic_intent: Frank Tillman recounts what he saw when Claire talks to Frank Tillman or asks the neighbor, without claiming certainty.
+    dramatic_intent: Ned Oakes recounts what he saw when Dana talks to Ned Oakes or asks the neighbor, without claiming certainty.
     source_beats: [scene-1a4--the-first-threat]
     operations:
     - op: assert
@@ -972,7 +972,7 @@ storylets:
   non_coercion_note: Offer as a consequence of free-text conversation; do not present it as a required action.
 - id: SL-1A-J
   scene_id: 1A
-  title: What Josephine's Phone Kept
+  title: What Laura's Phone Kept
   activation:
     scene_id: 1A
     conditions: []
@@ -981,11 +981,11 @@ storylets:
       target_turn: 5
       latest_turn: 11
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Josephine's phone preserve a private warning and Claire's unanswered attempts to reach her, while an officer's watching makes the discovery uneasy.
+  pressure_role: Let Laura's phone preserve a private warning and Dana's unanswered attempts to reach her, while an officer's watching makes the discovery uneasy.
   realization_options:
   - id: SL-1A-J-R1
-    dramatic_intent: Claire enters Josephine's passcode and reads the 4:07am text while the patrol is not in the house.
-    source_beats: [scene-1a2--josephines-last-investigation]
+    dramatic_intent: Dana enters Laura's passcode and reads the 4:07am text while the patrol is not in the house.
+    source_beats: [scene-1a2--lauras-last-investigation]
     operations:
     - op: assert
       fact_id: friend_text_read
@@ -994,8 +994,8 @@ storylets:
     helps_transition_triggers: []
     protected_knowledge_boundaries: [janus_selection_system, theorist_history, janus_phase_two]
   - id: SL-1A-J-R2
-    dramatic_intent: Claire enters Josephine's passcode and reads the 4:07am text while Officer Delgado watches from the kitchen.
-    source_beats: [scene-1a2--josephines-last-investigation]
+    dramatic_intent: Dana enters Laura's passcode and reads the 4:07am text while Officer Moreno watches from the kitchen.
+    source_beats: [scene-1a2--lauras-last-investigation]
     operations:
     - op: assert
       fact_id: friend_text_read
@@ -1007,8 +1007,8 @@ storylets:
     helps_transition_triggers: []
     protected_knowledge_boundaries: [janus_selection_system, theorist_history, janus_phase_two]
   - id: SL-1A-J-R3
-    dramatic_intent: Claire scrolls below the text and sees her own unanswered calls to Josephine.
-    source_beats: [scene-1a2--josephines-last-investigation]
+    dramatic_intent: Dana scrolls below the text and sees her own unanswered calls to Laura.
+    source_beats: [scene-1a2--lauras-last-investigation]
     operations:
     - op: assert
       fact_id: player_calls_read
@@ -1025,7 +1025,7 @@ storylets:
   non_coercion_note: Offer as a consequence of free-text investigation; do not present it as a choice or required command.
 - id: SL-1A-E
   scene_id: 1A
-  title: The CJD Mark
+  title: The DQW Mark
   activation:
     scene_id: 1A
     conditions:
@@ -1036,11 +1036,11 @@ storylets:
       target_turn: 3
       latest_turn: 12
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let the CJD mark reward a careful search of Josephine's workstation before the patrol closes in.
+  pressure_role: Let the DQW mark reward a careful search of Laura's workstation before the patrol closes in.
   realization_options:
   - id: SL-1A-E-R1
-    dramatic_intent: Claire searches beneath the CJD drawer, finds Josephine's hidden memory card, and keeps it with her.
-    source_beats: [scene-1a1--josephine-is-gone]
+    dramatic_intent: Dana searches beneath the DQW drawer, finds Laura's hidden memory card, and keeps it with her.
+    source_beats: [scene-1a1--laura-is-gone]
     operations:
     - op: assert
       fact_id: memory_card_recovered
@@ -1053,8 +1053,8 @@ storylets:
     - theorist_history
     - janus_phase_two
   - id: SL-1A-E-R2
-    dramatic_intent: Claire finds the hidden card while a patrol officer is in the house, and the officer challenges her.
-    source_beats: [scene-1a1--josephine-is-gone]
+    dramatic_intent: Dana finds the hidden card while a patrol officer is in the house, and the officer challenges her.
+    source_beats: [scene-1a1--laura-is-gone]
     operations:
     - op: assert
       fact_id: memory_card_recovered
@@ -1092,11 +1092,11 @@ storylets:
       target_turn: 3
       latest_turn: 12
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let opening the drawer or examining its carved initials point Claire back to the thin gap without recovering the memory card.
+  pressure_role: Let opening the drawer or examining its carved initials point Dana back to the thin gap without recovering the memory card.
   realization_options:
   - id: SL-1A-F-R1
-    dramatic_intent: Claire pulls or opens the drawer and notices the thin gap beneath its lower edge without finding the memory card.
-    source_beats: [scene-1a1--josephine-is-gone]
+    dramatic_intent: Dana pulls or opens the drawer and notices the thin gap beneath its lower edge without finding the memory card.
+    source_beats: [scene-1a1--laura-is-gone]
     operations:
     - op: assert
       fact_id: drawer_opened
@@ -1108,8 +1108,8 @@ storylets:
     - theorist_history
     - janus_phase_two
   - id: SL-1A-F-R2
-    dramatic_intent: Claire examines the carved initials and notices the thin gap beneath the drawer without finding the memory card.
-    source_beats: [scene-1a1--josephine-is-gone]
+    dramatic_intent: Dana examines the carved initials and notices the thin gap beneath the drawer without finding the memory card.
+    source_beats: [scene-1a1--laura-is-gone]
     operations:
     - op: assert
       fact_id: drawer_gap_rechecked
@@ -1121,8 +1121,8 @@ storylets:
     - theorist_history
     - janus_phase_two
   - id: SL-1A-F-R3
-    dramatic_intent: Claire closes the drawer after opening it and finds the thin gap beneath its lower edge.
-    source_beats: [scene-1a1--josephine-is-gone]
+    dramatic_intent: Dana closes the drawer after opening it and finds the thin gap beneath its lower edge.
+    source_beats: [scene-1a1--laura-is-gone]
     operations:
     - op: assert
       fact_id: drawer_gap_pointed_out
@@ -1142,7 +1142,7 @@ storylets:
   non_coercion_note: Offer as a consequence of free-text investigation. Do not present it as a choice or required command; equivalent drawer searches may validate the same operation.
 - id: SL-1A-B
   scene_id: 1A
-  title: Josephine Hid Something for Claire
+  title: Laura Hid Something for Dana
   activation:
     scene_id: 1A
     conditions:
@@ -1155,11 +1155,11 @@ storylets:
       target_turn: 5
       latest_turn: 6
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Once Claire has the card, let its files or recording reveal Josephine's lead without requiring one fixed command.
+  pressure_role: Once Dana has the card, let its files or recording reveal Laura's lead without requiring one fixed command.
   realization_options:
   - id: SL-1A-B-R1
-    dramatic_intent: Claire reads the recovered card's files and damaged recording. They point to a dead drop at a bench in the park.
-    source_beats: [scene-1a2--josephines-last-investigation, scene-1a3--the-interrupted-message]
+    dramatic_intent: Dana reads the recovered card's files and damaged recording. They point to a dead drop at a bench in the park.
+    source_beats: [scene-1a2--lauras-last-investigation, scene-1a3--the-interrupted-message]
     operations:
     - op: assert
       fact_id: continuity_initiative_known
@@ -1181,7 +1181,7 @@ storylets:
     - theorist_history
     - janus_phase_two
   - id: SL-1A-B-R2
-    dramatic_intent: Claire plays the recovered card's damaged warning before reading the remaining files.
+    dramatic_intent: Dana plays the recovered card's damaged warning before reading the remaining files.
     source_beats: [scene-1a3--the-interrupted-message]
     operations:
     - op: assert
@@ -1217,11 +1217,11 @@ storylets:
       target_turn: 8
       latest_turn: 9
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: If Claire stalls after finding evidence, official scrutiny raises urgency and makes staying costly
+  pressure_role: If Dana stalls after finding evidence, official scrutiny raises urgency and makes staying costly
     without dictating whether she hides, lies, argues, or leaves.
   realization_options:
   - id: SL-1A-C-R1
-    dramatic_intent: Observe that the patrol is specifically interested in Dr. Castillo’s research; this corroborates
+    dramatic_intent: Observe that the patrol is specifically interested in Dr. Benton’s research; this corroborates
       targeted removal without revealing who ordered it.
     operations:
     - op: assert
@@ -1274,10 +1274,10 @@ storylets:
       target_turn: 10
       latest_turn: 12
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: If Claire tries to leave for the park before the street is clear, the story holds her for a moment without ending the scene.
+  pressure_role: If Dana tries to leave for the park before the street is clear, the story holds her for a moment without ending the scene.
   realization_options:
   - id: SL-1A-K-R1
-    dramatic_intent: Claire tries to drive to the park before the street is clear and holds back.
+    dramatic_intent: Dana tries to drive to the park before the street is clear and holds back.
     operations:
     - op: assert
       fact_id: departure_held
@@ -1297,7 +1297,7 @@ storylets:
   non_coercion_note: Offer as a consequence of free-text play. Do not present this realization as a choice, command, or required action; equivalent player-authored approaches may validate the same operation.
 - id: SL-1A-D
   scene_id: 1A
-  title: The Rest of Josephine's Files
+  title: The Rest of Laura's Files
   activation:
     scene_id: 1A
     conditions:
@@ -1312,13 +1312,13 @@ storylets:
       target_turn: 8
       latest_turn: 9
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: When Claire reaches the damaged recording before the files, let her read the remaining files on the
-    memory card she is already carrying; the warning tells her Josephine hid something deliberately, so the files can
+  pressure_role: When Dana reaches the damaged recording before the files, let her read the remaining files on the
+    memory card she is already carrying; the warning tells her Laura hid something deliberately, so the files can
     reveal what it points to without repeating the recovery.
   realization_options:
   - id: SL-1A-D-R1
-    dramatic_intent: Claire reads the remaining files on the memory card she is already carrying and learns where
-      Josephine was pointing her.
+    dramatic_intent: Dana reads the remaining files on the memory card she is already carrying and learns where
+      Laura was pointing her.
     operations:
     - op: assert
       fact_id: continuity_initiative_known
@@ -1357,11 +1357,11 @@ storylets:
       target_turn: 2
       latest_turn: 12
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let a search beneath the park bench recover Josephine's clues before the park closes.
+  pressure_role: Let a search beneath the park bench recover Laura's clues before the park closes.
   realization_options:
   - id: SL-1B-D-R1
-    dramatic_intent: Claire searches beneath the park bench and keeps the transit token, handwritten number sequence and Josephine's photograph.
-    source_beats: [scene-1b1--josephines-dead-drop]
+    dramatic_intent: Dana searches beneath the park bench and keeps the transit token, handwritten number sequence and Laura's photograph.
+    source_beats: [scene-1b1--lauras-dead-drop]
     operations:
     - op: assert
       fact_id: bench_clues_recovered
@@ -1392,11 +1392,11 @@ storylets:
       target_turn: 2
       latest_turn: 3
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Turn lingering investigation into several converging leads—tests, a man in Josephine’s photo, and physical
+  pressure_role: Turn lingering investigation into several converging leads—tests, a man in Laura’s photo, and physical
     transport infrastructure—without making one clue the required interaction.
   realization_options:
   - id: SL-1B-A-R1
-    dramatic_intent: Correlate the transit token with Josephine’s handwritten sequence/dates so the encoded routing information
+    dramatic_intent: Correlate the transit token with Laura’s handwritten sequence/dates so the encoded routing information
       points to a specific freight/industrial destination used by the removal operation.
     operations:
     - op: assert
@@ -1443,11 +1443,11 @@ storylets:
       target_turn: 3
       latest_turn: 12
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let a plain look at the park bench point Claire toward the space beneath the bench without recovering the clues.
+  pressure_role: Let a plain look at the park bench point Dana toward the space beneath the bench without recovering the clues.
   realization_options:
   - id: SL-1B-E-R1
-    dramatic_intent: Claire looks the park bench over and notices the shadowed space beneath it without finding anything.
-    source_beats: [scene-1b1--josephines-dead-drop]
+    dramatic_intent: Dana looks the park bench over and notices the shadowed space beneath it without finding anything.
+    source_beats: [scene-1b1--lauras-dead-drop]
     operations:
     - op: assert
       fact_id: bench_underside_pointed_out
@@ -1467,7 +1467,7 @@ storylets:
   non_coercion_note: Offer as a consequence of free-text investigation. Do not present it as a choice or required command; equivalent careful looks at the bench may validate the same operation.
 - id: SL-1B-B
   scene_id: 1B
-  title: Is Daniel Hunter or Rescuer?
+  title: Is Victor Hunter or Rescuer?
   activation:
     scene_id: 1B
     conditions: []
@@ -1476,13 +1476,13 @@ storylets:
       target_turn: 6
       latest_turn: 7
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: When the player resists trusting Daniel, let behavior under pressure earn only provisional cooperation
+  pressure_role: When the player resists trusting Victor, let behavior under pressure earn only provisional cooperation
     while keeping his deeper history unresolved.
   realization_options:
   - id: SL-1B-B-R1
-    dramatic_intent: Daniel intervenes against the patrol, identifies himself as Josephine’s contact, and credibly
+    dramatic_intent: Victor intervenes against the patrol, identifies himself as Laura’s contact, and credibly
       connects her transit clue to a route used by the removal operation without revealing the facility itself.
-    source_beats: [scene-1b2--the-man-following-her, scene-1b3--daniels-warning]
+    source_beats: [scene-1b2--the-man-following-her, scene-1b3--victors-warning]
     operations:
     - op: assert
       fact_id: trust_theorist
@@ -1504,9 +1504,9 @@ storylets:
     - janus_selection_system
     - janus_phase_two
   - id: SL-1B-B-R2
-    dramatic_intent: Claire questions the man about Josephine; Daniel admits he knew her and that the
+    dramatic_intent: Dana questions the man about Laura; Victor admits he knew her and that the
       missing may still be alive, but withholds the protected JANUS role.
-    source_beats: [scene-1b2--the-man-following-her, scene-1b3--daniels-warning]
+    source_beats: [scene-1b2--the-man-following-her, scene-1b3--victors-warning]
     operations:
     - op: assert
       fact_id: theorist_identified
@@ -1530,7 +1530,7 @@ storylets:
     as choices, commands, or required actions; equivalent player-authored approaches may validate the same operations.
 - id: SL-1B-C
   scene_id: 1B
-  title: The Gate Code Gives Daniel Away
+  title: The Gate Code Gives Victor Away
   activation:
     scene_id: 1B
     conditions:
@@ -1543,11 +1543,11 @@ storylets:
       target_turn: 10
       latest_turn: 11
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: 'Convert pursuit into both forward motion and suspicion: Daniel can solve the immediate escape
+  pressure_role: 'Convert pursuit into both forward motion and suspicion: Victor can solve the immediate escape
     problem, but doing so exposes unexplained retained access.'
   realization_options:
   - id: SL-1B-C-R1
-    dramatic_intent: Daniel opens a secured service gate without looking at its keypad; the storm-drain grate lifts without a sound, its latch freshly oiled.
+    dramatic_intent: Victor opens a secured service gate without looking at its keypad; the storm-drain grate lifts without a sound, its latch freshly oiled.
     operations:
     - op: assert
       fact_id: theorist_retains_system_access
@@ -1566,7 +1566,7 @@ storylets:
     - janus_selection_system
     - janus_phase_two
   - id: SL-1B-C-R2
-    dramatic_intent: Claire notices Daniel’s practiced system access during the maintenance-route escape and carries
+    dramatic_intent: Dana notices Victor’s practiced system access during the maintenance-route escape and carries
       that unresolved suspicion forward while the transport route toward the freight terminal becomes clear.
     operations:
     - op: assert
@@ -1603,11 +1603,11 @@ storylets:
       target_turn: 3
       latest_turn: 12
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire read the abandoned park as a moment cut short.
+  pressure_role: Let Dana read the abandoned park as a moment cut short.
   realization_options:
   - id: SL-1B-F-R1
     dramatic_intent: 'The park is abandoned: a bicycle and a picnic were left behind.'
-    source_beats: [scene-1b1--josephines-dead-drop]
+    source_beats: [scene-1b1--lauras-dead-drop]
     operations:
     - op: assert
       fact_id: park_left_behind_read
@@ -1634,7 +1634,7 @@ storylets:
       target_turn: 4
       latest_turn: 8
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire notice that the stranger knows the looping emergency statement.
+  pressure_role: Let Dana notice that the stranger knows the looping emergency statement.
   realization_options:
   - id: SL-1B-G-R1
     dramatic_intent: The stranger mouths the loudspeaker's emergency statement along with it.
@@ -1665,11 +1665,11 @@ storylets:
       target_turn: 6
       latest_turn: 12
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire connect the picnic's emergency water to Daniel's warning.
+  pressure_role: Let Dana connect the picnic's emergency water to Victor's warning.
   realization_options:
   - id: SL-1B-H-R1
     dramatic_intent: 'The thermos carries a county emergency-water label.'
-    source_beats: [scene-1b3--daniels-warning]
+    source_beats: [scene-1b3--victors-warning]
     operations:
     - op: assert
       fact_id: emergency_water_label_read
@@ -1696,7 +1696,7 @@ storylets:
       target_turn: 2
       latest_turn: 3
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Use Claire’s Army infrastructure and operations background to reward free-form inspection and turn hesitation into accumulating
+  pressure_role: Use Dana’s Army infrastructure and operations background to reward free-form inspection and turn hesitation into accumulating
     physical proof of an active hidden installation.
   realization_options:
   - id: SL-1C-A-R1
@@ -1737,8 +1737,8 @@ storylets:
       latest_turn: 3
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
   pressure_role: >-
-    Show living captives when Claire studies the processing line.
-    Daniel offers a choice between copying their numbers and asking him about the transfer route.
+    Show living captives when Dana studies the processing line.
+    Victor offers a choice between copying their numbers and asking him about the transfer route.
   realization_options:
   - id: SL-1C-B-R1
     dramatic_intent: Confirm that the sedated prisoners are alive.
@@ -1754,7 +1754,7 @@ storylets:
     - theorist_history
     - janus_phase_two
   - id: SL-1C-B-R2
-    dramatic_intent: Confirm the sedated captives are alive and catch an obscured possible glimpse of Josephine without
+    dramatic_intent: Confirm the sedated captives are alive and catch an obscured possible glimpse of Laura without
       converting uncertainty into confirmed location.
     operations:
     - op: assert
@@ -1778,7 +1778,7 @@ storylets:
     abort_when:
     - scene_id_not: 1C
   non_coercion_note: >-
-    Daniel may offer these actions in dialogue. Claire chooses what to attempt.
+    Victor may offer these actions in dialogue. Dana chooses what to attempt.
     Equivalent player actions may earn the same result.
 - id: SL-1C-C
   scene_id: 1C
@@ -1815,7 +1815,7 @@ storylets:
     - theorist_history
     - janus_phase_two
   - id: SL-1C-C-R2
-    dramatic_intent: Ask Daniel about the transfer route or have him open the service entrance with the transit token.
+    dramatic_intent: Ask Victor about the transfer route or have him open the service entrance with the transit token.
     source_beats: [scene-1c2--proof-of-the-captives]
     operations:
     - op: assert
@@ -1845,7 +1845,7 @@ storylets:
     abort_when:
     - scene_id_not: 1C
   non_coercion_note: >-
-    Daniel may offer these actions in dialogue. Claire chooses what to attempt.
+    Victor may offer these actions in dialogue. Dana chooses what to attempt.
     Equivalent player actions may earn the same result.
 - id: SL-1C-D
   scene_id: 1C
@@ -1860,10 +1860,10 @@ storylets:
       target_turn: 6
       latest_turn: 10
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let a missed transfer window create one last dangerous chance to enter through Daniel's route.
+  pressure_role: Let a missed transfer window create one last dangerous chance to enter through Victor's route.
   realization_options:
   - id: SL-1C-D-R1
-    dramatic_intent: Daniel leads Claire through the service entrance while the sweep closes in.
+    dramatic_intent: Victor leads Dana through the service entrance while the sweep closes in.
     source_beats: [scene-1c2--proof-of-the-captives]
     operations:
     - op: assert
@@ -1895,7 +1895,7 @@ storylets:
     abort_when:
     - scene_id_not: 1C
   non_coercion_note: >-
-    Daniel may offer these actions in dialogue. Claire chooses what to attempt.
+    Victor may offer these actions in dialogue. Dana chooses what to attempt.
     Equivalent player actions may earn the same result.
 - id: SL-1C-E
   scene_id: 1C
@@ -1939,10 +1939,10 @@ storylets:
       target_turn: 2
       latest_turn: 4
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Show Daniel keeping watch while Claire studies the processing line.
+  pressure_role: Show Victor keeping watch while Dana studies the processing line.
   realization_options:
   - id: SL-1C-F-R1
-    dramatic_intent: Notice Daniel watching the door instead of the processing line.
+    dramatic_intent: Notice Victor watching the door instead of the processing line.
     source_beats: [scene-1c2--proof-of-the-captives]
     operations:
     - op: assert
@@ -1992,7 +1992,7 @@ storylets:
   pressure_role: Let the supervisor's challenge turn a direct manifold inspection into a diagnosis choice.
   realization_options:
   - id: SL-2A-B-R1
-    dramatic_intent: Claire finds the cooling-water pressure fault at the manifold.
+    dramatic_intent: Dana finds the cooling-water pressure fault at the manifold.
     source_beats: [scene-2a3--entering-the-facility, scene-2a4--the-first-complication]
     operations:
     - op: assert
@@ -2008,7 +2008,7 @@ storylets:
     abort_when:
     - scene_id_not: 2A
   non_coercion_note: >-
-    The supervisor may offer this inspection in dialogue. Claire chooses what to attempt.
+    The supervisor may offer this inspection in dialogue. Dana chooses what to attempt.
     Equivalent player-authored approaches may earn the same result.
 - id: SL-2A-C
   scene_id: 2A
@@ -2027,7 +2027,7 @@ storylets:
     pressure test rather than a fixed dialogue puzzle.
   realization_options:
   - id: SL-2A-C-R5
-    dramatic_intent: Claire gives a convincing diagnosis of the real cooling fault and earns clean restricted corridor access.
+    dramatic_intent: Dana gives a convincing diagnosis of the real cooling fault and earns clean restricted corridor access.
     source_beats: [scene-2a3--entering-the-facility, scene-2a4--the-first-complication]
     operations:
     - op: assert
@@ -2046,7 +2046,7 @@ storylets:
     helps_transition_triggers: [t_2a_2b]
     protected_knowledge_boundaries: [janus_selection_system, theorist_history, janus_phase_two]
   - id: SL-2A-C-R6
-    dramatic_intent: Claire gives a vague or overlong diagnosis and reaches the corridors under a follow-up watch.
+    dramatic_intent: Dana gives a vague or overlong diagnosis and reaches the corridors under a follow-up watch.
     source_beats: [scene-2a3--entering-the-facility, scene-2a4--the-first-complication]
     operations:
     - op: assert
@@ -2085,10 +2085,10 @@ storylets:
       target_turn: 2
       latest_turn: 4
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire notice Daniel's precise knowledge of the inspector badges.
+  pressure_role: Let Dana notice Victor's precise knowledge of the inspector badges.
   realization_options:
   - id: SL-2A-E-R1
-    dramatic_intent: Daniel knows exactly what the badge readers check.
+    dramatic_intent: Victor knows exactly what the badge readers check.
     source_beats: [scene-2a2--the-infiltration-plan]
     operations:
     - op: assert
@@ -2116,10 +2116,10 @@ storylets:
       target_turn: 2
       latest_turn: 4
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire read the alarm history on the supervisor's tablet.
+  pressure_role: Let Dana read the alarm history on the supervisor's tablet.
   realization_options:
   - id: SL-2A-F-R1
-    dramatic_intent: Claire reads the cooling alarm log on the supervisor's tablet.
+    dramatic_intent: Dana reads the cooling alarm log on the supervisor's tablet.
     source_beats: [scene-2a2--the-infiltration-plan]
     operations:
     - op: assert
@@ -2149,10 +2149,10 @@ storylets:
       target_turn: 2
       latest_turn: 4
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire trace the building consequence of the manifold fault.
+  pressure_role: Let Dana trace the building consequence of the manifold fault.
   realization_options:
   - id: SL-2A-G-R1
-    dramatic_intent: Claire traces the return line from the manifold.
+    dramatic_intent: Dana traces the return line from the manifold.
     source_beats: [scene-2a3--entering-the-facility]
     operations:
     - op: assert
@@ -2182,10 +2182,10 @@ storylets:
       target_turn: 2
       latest_turn: 4
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire observe the camera's attention without explaining it.
+  pressure_role: Let Dana observe the camera's attention without explaining it.
   realization_options:
   - id: SL-2A-H-R1
-    dramatic_intent: The security camera has turned toward Daniel.
+    dramatic_intent: The security camera has turned toward Victor.
     source_beats: [scene-2a4--the-first-complication]
     operations:
     - op: assert
@@ -2213,10 +2213,10 @@ storylets:
       target_turn: 6
       latest_turn: 10
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let the missed inspection window carry Claire and Daniel into the corridors under watch.
+  pressure_role: Let the missed inspection window carry Dana and Victor into the corridors under watch.
   realization_options:
   - id: SL-2A-D-R1
-    dramatic_intent: The supervisor escorts Claire and Daniel to the manifold, watches the test, and logs the inspection.
+    dramatic_intent: The supervisor escorts Dana and Victor to the manifold, watches the test, and logs the inspection.
     source_beats: [scene-2a3--entering-the-facility, scene-2a4--the-first-complication]
     operations:
     - op: assert
@@ -2261,11 +2261,11 @@ storylets:
       target_turn: 1
       latest_turn: 3
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire's own file expose the bait and Daniel's authorship before he offers the name choice.
+  pressure_role: Let Dana's own file expose the bait and Victor's authorship before he offers the name choice.
   realization_options:
   - id: SL-2B-A-R1
-    dramatic_intent: Claire pulls and reads her own file in the archive.
-    source_beats: [scene-2b1--the-selection-algorithm, scene-2b2--claire-was-bait]
+    dramatic_intent: Dana pulls and reads her own file in the archive.
+    source_beats: [scene-2b1--the-selection-algorithm, scene-2b2--dana-was-bait]
     operations:
     - op: assert
       fact_id: player_file_read
@@ -2280,11 +2280,11 @@ storylets:
     abort_when:
     - scene_id_not: 2B
   non_coercion_note: >-
-    Daniel may offer this file pull in dialogue. Claire chooses what to attempt.
+    Victor may offer this file pull in dialogue. Dana chooses what to attempt.
     Equivalent player-authored approaches may earn the same result.
 - id: SL-2B-B
   scene_id: 2B
-  title: Daniel’s Name Is in the Build Records
+  title: Victor’s Name Is in the Build Records
   activation:
     scene_id: 2B
     conditions:
@@ -2299,8 +2299,8 @@ storylets:
     without forcing forgiveness or hostility.
   realization_options:
   - id: SL-2B-B-R4
-    dramatic_intent: Claire keeps Daniel’s name while the single file pull reveals JANUS, her bait status, and his role.
-    source_beats: [scene-2b1--the-selection-algorithm, scene-2b2--claire-was-bait, scene-2b3--daniels-role]
+    dramatic_intent: Dana keeps Victor’s name while the single file pull reveals JANUS, her bait status, and his role.
+    source_beats: [scene-2b1--the-selection-algorithm, scene-2b2--dana-was-bait, scene-2b3--victors-role]
     operations:
     - op: assert
       fact_id: theorist_name_kept
@@ -2330,8 +2330,8 @@ storylets:
     helps_transition_triggers: [t_2b_2c]
     protected_knowledge_boundaries: [janus_phase_two]
   - id: SL-2B-B-R5
-    dramatic_intent: Claire lets Daniel erase his name while the archive preserves the JANUS evidence and the confrontation.
-    source_beats: [scene-2b1--the-selection-algorithm, scene-2b2--claire-was-bait, scene-2b3--daniels-role]
+    dramatic_intent: Dana lets Victor erase his name while the archive preserves the JANUS evidence and the confrontation.
+    source_beats: [scene-2b1--the-selection-algorithm, scene-2b2--dana-was-bait, scene-2b3--victors-role]
     operations:
     - op: assert
       fact_id: theorist_name_erased
@@ -2374,7 +2374,7 @@ storylets:
     as choices, commands, or required actions; equivalent player-authored approaches may validate the same operations.
 - id: SL-2B-C
   scene_id: 2B
-  title: Josephine Answers Once
+  title: Laura Answers Once
   activation:
     scene_id: 2B
     conditions:
@@ -2385,11 +2385,11 @@ storylets:
       target_turn: 6
       latest_turn: 7
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: After the whispered confrontation, let a medical-terminal reply show that Josephine is alive and active.
+  pressure_role: After the whispered confrontation, let a medical-terminal reply show that Laura is alive and active.
   realization_options:
   - id: SL-2B-C-R3
-    dramatic_intent: The medical terminal prints Josephine’s maintenance line. Claire replies once. Josephine answers that she is alive and active.
-    source_beats: [scene-2b4--josephines-hidden-resistance]
+    dramatic_intent: The medical terminal prints Laura’s maintenance line. Dana replies once. Laura answers that she is alive and active.
+    source_beats: [scene-2b4--lauras-hidden-resistance]
     operations:
     - op: assert
       fact_id: friend_resistance_known
@@ -2424,11 +2424,11 @@ storylets:
       target_turn: 6
       latest_turn: 10
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let the audit close the archive choice while the supervisor allows Claire and Daniel to leave.
+  pressure_role: Let the audit close the archive choice while the supervisor allows Dana and Victor to leave.
   realization_options:
   - id: SL-2B-D-R1
-    dramatic_intent: The audit reaches the stacks. Claire keeps Daniel’s name, copies the JANUS files, and receives Josephine’s one reply.
-    source_beats: [scene-2b1--the-selection-algorithm, scene-2b2--claire-was-bait, scene-2b3--daniels-role, scene-2b4--josephines-hidden-resistance]
+    dramatic_intent: The audit reaches the stacks. Dana keeps Victor’s name, copies the JANUS files, and receives Laura’s one reply.
+    source_beats: [scene-2b1--the-selection-algorithm, scene-2b2--dana-was-bait, scene-2b3--victors-role, scene-2b4--lauras-hidden-resistance]
     operations:
     - op: assert
       fact_id: theorist_name_kept
@@ -2489,11 +2489,11 @@ storylets:
       target_turn: 6
       latest_turn: 6
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire confirm the three checks Daniel knew at the gate.
+  pressure_role: Let Dana confirm the three checks Victor knew at the gate.
   realization_options:
   - id: SL-2B-E-R1
-    dramatic_intent: Claire reads the access section of the build record and confirms the badge checks.
-    source_beats: [scene-2b3--daniels-role]
+    dramatic_intent: Dana reads the access section of the build record and confirms the badge checks.
+    source_beats: [scene-2b3--victors-role]
     operations:
     - op: assert
       fact_id: badge_checks_read
@@ -2520,11 +2520,11 @@ storylets:
       target_turn: 6
       latest_turn: 6
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire see the held transfers and the repeated maintenance excuse.
+  pressure_role: Let Dana see the held transfers and the repeated maintenance excuse.
   realization_options:
   - id: SL-2B-F-R1
-    dramatic_intent: Claire reads the transfer queue on the archive terminals.
-    source_beats: [scene-2b2--claire-was-bait]
+    dramatic_intent: Dana reads the transfer queue on the archive terminals.
+    source_beats: [scene-2b2--dana-was-bait]
     operations:
     - op: assert
       fact_id: held_transfers_seen
@@ -2553,11 +2553,11 @@ storylets:
       target_turn: 6
       latest_turn: 7
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire match the maintenance line to the held transfers.
+  pressure_role: Let Dana match the maintenance line to the held transfers.
   realization_options:
   - id: SL-2B-G-R1
-    dramatic_intent: Claire compares the maintenance line with the held transfers.
-    source_beats: [scene-2b4--josephines-hidden-resistance]
+    dramatic_intent: Dana compares the maintenance line with the held transfers.
+    source_beats: [scene-2b4--lauras-hidden-resistance]
     operations:
     - op: assert
       fact_id: ticket_header_matched
@@ -2573,7 +2573,7 @@ storylets:
     - scene_id_not: 2B
 - id: SL-2C-C
   scene_id: 2C
-  title: Diana Hears Her Answer
+  title: Helen Hears Her Answer
   activation:
     scene_id: 2C
     conditions:
@@ -2584,11 +2584,11 @@ storylets:
       target_turn: 1
       latest_turn: 2
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Diana's offer become a live negotiation after Claire answers in her own way.
+  pressure_role: Let Helen's offer become a live negotiation after Dana answers in her own way.
   realization_options:
   - id: SL-2C-C-R1
-    dramatic_intent: Diana reveals the purge order and Daniel says yes after Claire answers her offer.
-    source_beats: [scene-2c1--dianas-offer, scene-2c2--the-purge-order]
+    dramatic_intent: Helen reveals the purge order and Victor says yes after Dana answers her offer.
+    source_beats: [scene-2c1--helens-offer, scene-2c2--the-purge-order]
     operations:
     - op: assert
       fact_id: executive_offer_heard
@@ -2606,7 +2606,7 @@ storylets:
     as choices, commands, or required actions; equivalent player-authored approaches may validate the same operations.
 - id: SL-2C-D
   scene_id: 2C
-  title: Josephine Changes the Choice
+  title: Laura Changes the Choice
   activation:
     scene_id: 2C
     conditions:
@@ -2617,11 +2617,11 @@ storylets:
       target_turn: 13
       latest_turn: 14
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Diana’s offer, the purge, the physical commitment, and Josephine’s route unfold as one live crisis.
+  pressure_role: Let Helen’s offer, the purge, the physical commitment, and Laura’s route unfold as one live crisis.
   realization_options:
   - id: SL-2C-D-R3
-    dramatic_intent: Claire commits to the uplink after Diana’s offer and Josephine’s route reveal. The detention sectors seal.
-    source_beats: [scene-2c1--dianas-offer, scene-2c2--the-purge-order, scene-2c3--evidence-or-rescue, scene-2c5--josephine-changes-the-choice]
+    dramatic_intent: Dana commits to the uplink after Helen’s offer and Laura’s route reveal. The detention sectors seal.
+    source_beats: [scene-2c1--helens-offer, scene-2c2--the-purge-order, scene-2c3--evidence-or-rescue, scene-2c5--laura-changes-the-choice]
     operations:
     - op: assert
       fact_id: executive_offer_active
@@ -2651,8 +2651,8 @@ storylets:
     helps_transition_triggers: [t_2c_3a]
     protected_knowledge_boundaries: [janus_phase_two]
   - id: SL-2C-D-R4
-    dramatic_intent: Claire commits to the transfer carts after Diana’s offer and Josephine’s route reveal. The evidence stays unsent.
-    source_beats: [scene-2c1--dianas-offer, scene-2c2--the-purge-order, scene-2c3--evidence-or-rescue, scene-2c5--josephine-changes-the-choice]
+    dramatic_intent: Dana commits to the transfer carts after Helen’s offer and Laura’s route reveal. The evidence stays unsent.
+    source_beats: [scene-2c1--helens-offer, scene-2c2--the-purge-order, scene-2c3--evidence-or-rescue, scene-2c5--laura-changes-the-choice]
     operations:
     - op: assert
       fact_id: executive_offer_active
@@ -2691,7 +2691,7 @@ storylets:
     as choices, commands, or required actions; equivalent player-authored approaches may validate the same operations.
 - id: SL-2C-E
   scene_id: 2C
-  title: Josephine’s Route Arrives
+  title: Laura’s Route Arrives
   activation:
     scene_id: 2C
     conditions:
@@ -2702,11 +2702,11 @@ storylets:
       target_turn: 6
       latest_turn: 10
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let the missed purge window force the group onto Josephine’s route without deciding Claire’s commitment.
+  pressure_role: Let the missed purge window force the group onto Laura’s route without deciding Dana’s commitment.
   realization_options:
   - id: SL-2C-E-R1
-    dramatic_intent: The purge alarm forces the group out of the corridor before Claire commits. Josephine’s route identifies Diana’s office and widens the options without crediting a commitment.
-    source_beats: [scene-2c1--dianas-offer, scene-2c2--the-purge-order, scene-2c5--josephine-changes-the-choice]
+    dramatic_intent: The purge alarm forces the group out of the corridor before Dana commits. Laura’s route identifies Helen’s office and widens the options without crediting a commitment.
+    source_beats: [scene-2c1--helens-offer, scene-2c2--the-purge-order, scene-2c5--laura-changes-the-choice]
     operations:
     - op: assert
       fact_id: executive_offer_active
@@ -2758,10 +2758,10 @@ storylets:
       target_turn: 6
       latest_turn: 6
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire notice when the corridor camera stops watching Daniel.
+  pressure_role: Let Dana notice when the corridor camera stops watching Victor.
   realization_options:
   - id: SL-2C-F-R1
-    dramatic_intent: Claire notices the corridor camera return to its sweep.
+    dramatic_intent: Dana notices the corridor camera return to its sweep.
     source_beats: [scene-2c2--the-purge-order]
     operations:
     - op: assert
@@ -2791,10 +2791,10 @@ storylets:
       target_turn: 6
       latest_turn: 6
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire connect the held transfer records to the carts in the chamber.
+  pressure_role: Let Dana connect the held transfer records to the carts in the chamber.
   realization_options:
   - id: SL-2C-G-R1
-    dramatic_intent: Claire reads the tags on the transfer carts.
+    dramatic_intent: Dana reads the tags on the transfer carts.
     source_beats: [scene-2c3--evidence-or-rescue]
     operations:
     - op: assert
@@ -2822,10 +2822,10 @@ storylets:
       target_turn: 6
       latest_turn: 6
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire read the uplink’s visible warning about its outbound channel.
+  pressure_role: Let Dana read the uplink’s visible warning about its outbound channel.
   realization_options:
   - id: SL-2C-H-R1
-    dramatic_intent: Claire checks the monitor light on the uplink.
+    dramatic_intent: Dana checks the monitor light on the uplink.
     source_beats: [scene-2c3--evidence-or-rescue]
     operations:
     - op: assert
@@ -2842,7 +2842,7 @@ storylets:
     - scene_id_not: 2C
 - id: SL-3A-A
   scene_id: 3A
-  title: Josephine Has Turned Sabotage Into an Uprising
+  title: Laura Has Turned Sabotage Into an Uprising
   activation:
     scene_id: 3A
     conditions: []
@@ -2851,11 +2851,11 @@ storylets:
       target_turn: 2
       latest_turn: 3
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: If Claire focuses narrowly on extracting Josephine, her visible leadership reframes the objective
+  pressure_role: If Dana focuses narrowly on extracting Laura, her visible leadership reframes the objective
     and, after one unhurried moment, turns the reunion into coordinated action.
   realization_options:
   - id: SL-3A-A-R1
-    dramatic_intent: Claire reaches Josephine and recognizes her as the uprising organizer.
+    dramatic_intent: Dana reaches Laura and recognizes her as the uprising organizer.
     operations:
     - op: assert
       fact_id: friend_reached
@@ -2868,7 +2868,7 @@ storylets:
     protected_knowledge_boundaries:
     - janus_phase_two
   - id: SL-3A-A-R2
-    dramatic_intent: Claire and Josephine share an unhurried moment, then Josephine reveals that her small sabotage
+    dramatic_intent: Dana and Laura share an unhurried moment, then Laura reveals that her small sabotage
       network has become coordinated resistance.
     operations:
     - op: assert
@@ -2906,8 +2906,8 @@ storylets:
     must include the conditioning program before a later encounter offers any escape authorization.
   realization_options:
   - id: SL-3A-B-R1
-    dramatic_intent: Corroborate Josephine’s account with experiment records, establish that selected released captives
-      were being conditioned for Preston’s narrative, and leave the framed official's separate revelation for later.
+    dramatic_intent: Corroborate Laura’s account with experiment records, establish that selected released captives
+      were being conditioned for Martin’s narrative, and leave the framed official's separate revelation for later.
     operations:
     - op: assert
       fact_id: behavioral_experiments_known
@@ -2960,8 +2960,8 @@ storylets:
     conditioning plan without replaying the medical discovery or changing movement.
   realization_options:
   - id: SL-3A-E-R1
-    dramatic_intent: Claire reads the detention medical records with Josephine and confirms that planned survivors were
-      conditioned to support Preston's story.
+    dramatic_intent: Dana reads the detention medical records with Laura and confirms that planned survivors were
+      conditioned to support Martin's story.
     source_beats: [scene-3a2--the-experiments]
     operations:
     - op: assert
@@ -2998,8 +2998,8 @@ storylets:
     the group a narrow escape resource with time to decide how to spend it.
   realization_options:
   - id: SL-3A-D-R1
-    dramatic_intent: Claire meets the official Preston framed, learns why he was hidden here, and receives the one-use
-      emergency surface-gate authorization before Preston's new authority voids it.
+    dramatic_intent: Dana meets the official Martin framed, learns why he was hidden here, and receives the one-use
+      emergency surface-gate authorization before Martin's new authority voids it.
     operations:
     - op: assert
       fact_id: military_override_codes_available
@@ -3056,11 +3056,11 @@ storylets:
       target_turn: 10
       latest_turn: 11
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: 'Convert the expiring authorization into forward motion: once the codes lose value with Preston’s
-    new authority, Josephine’s prepared disturbances become the only viable route upward.'
+  pressure_role: 'Convert the expiring authorization into forward motion: once the codes lose value with Martin’s
+    new authority, Laura’s prepared disturbances become the only viable route upward.'
   realization_options:
   - id: SL-3A-C-R1
-    dramatic_intent: Josephine hands Claire the stolen radio, and Claire gives the signal. The prisoners seize
+    dramatic_intent: Laura hands Dana the stolen radio, and Dana gives the signal. The prisoners seize
       checkpoints and open a fighting route toward the command and broadcast levels.
     operations:
     - op: assert
@@ -3072,7 +3072,7 @@ storylets:
     protected_knowledge_boundaries:
     - janus_phase_two
   - id: SL-3A-C-R2
-    dramatic_intent: Josephine hands Claire the stolen radio, and Claire gives the signal because the gate
+    dramatic_intent: Laura hands Dana the stolen radio, and Dana gives the signal because the gate
       authorization is about to expire.
     operations:
     - op: assert
@@ -3104,10 +3104,10 @@ storylets:
       target_turn: 8
       latest_turn: 9
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire read the wrist tags and learn what happened to the captives.
+  pressure_role: Let Dana read the wrist tags and learn what happened to the captives.
   realization_options:
   - id: SL-3A-F-R1
-    dramatic_intent: Claire reads the wrist tags.
+    dramatic_intent: Dana reads the wrist tags.
     source_beats: [scene-3a1--the-detention-block]
     operations:
     - op: assert
@@ -3135,10 +3135,10 @@ storylets:
       target_turn: 8
       latest_turn: 9
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire listen to the stolen radio and learn what the captives hear.
+  pressure_role: Let Dana listen to the stolen radio and learn what the captives hear.
   realization_options:
   - id: SL-3A-G-R1
-    dramatic_intent: Claire listens to the stolen radio.
+    dramatic_intent: Dana listens to the stolen radio.
     source_beats: [scene-3a1--the-detention-block]
     operations:
     - op: assert
@@ -3155,7 +3155,7 @@ storylets:
     - scene_id_not: 3A
 - id: SL-3A-H
   scene_id: 3A
-  title: Josephine's Proof
+  title: Laura's Proof
   activation:
     scene_id: 3A
     conditions:
@@ -3170,10 +3170,10 @@ storylets:
       target_turn: 8
       latest_turn: 9
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire ask Josephine about the lemon cake or the calendar.
+  pressure_role: Let Dana ask Laura about the lemon cake or the calendar.
   realization_options:
   - id: SL-3A-H-R1
-    dramatic_intent: Claire asks Josephine about the lemon cake or the calendar.
+    dramatic_intent: Dana asks Laura about the lemon cake or the calendar.
     source_beats: [scene-3a2--the-experiments]
     operations:
     - op: assert
@@ -3201,10 +3201,10 @@ storylets:
       target_turn: 8
       latest_turn: 9
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let Claire watch the checkpoint reader and Daniel's first pass.
+  pressure_role: Let Dana watch the checkpoint reader and Victor's first pass.
   realization_options:
   - id: SL-3A-I-R1
-    dramatic_intent: Claire watches the checkpoint reader.
+    dramatic_intent: Dana watches the checkpoint reader.
     source_beats: [scene-3a4--the-uprising-begins]
     operations:
     - op: assert
@@ -3230,7 +3230,7 @@ storylets:
       target_turn: 3
       latest_turn: 4
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: When predictive security blocks obvious routes, reward Claire for feeding it harmless but convincing
+  pressure_role: When predictive security blocks obvious routes, reward Dana for feeding it harmless but convincing
     utility alarms; failed attempts can worsen local pressure without prescribing a single puzzle answer.
   realization_options:
   - id: SL-3B-A-R1
@@ -3265,7 +3265,7 @@ storylets:
     as choices, commands, or required actions; equivalent player-authored approaches may validate the same operations.
 - id: SL-3B-E
   scene_id: 3B
-  title: Reach Diana’s Office
+  title: Reach Helen’s Office
   activation:
     scene_id: 3B
     conditions:
@@ -3276,10 +3276,10 @@ storylets:
       target_turn: 5
       latest_turn: 6
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: 'If the player stalls in the corridors, bring Claire and Josephine into Diana’s office while Daniel holds off security forces.'
+  pressure_role: 'If the player stalls in the corridors, bring Dana and Laura into Helen’s office while Victor holds off security forces.'
   realization_options:
   - id: SL-3B-E-R1
-    dramatic_intent: Claire and Josephine enter Diana’s office while Daniel holds off security forces.
+    dramatic_intent: Dana and Laura enter Helen’s office while Victor holds off security forces.
     operations:
     - op: assert
       fact_id: executive_office_reached
@@ -3298,7 +3298,7 @@ storylets:
     as choices, commands, or required actions; equivalent player-authored approaches may validate the same operations.
 - id: SL-3B-B
   scene_id: 3B
-  title: Diana Bargains With the Only Thing She Still Has
+  title: Helen Bargains With the Only Thing She Still Has
   activation:
     scene_id: 3B
     conditions:
@@ -3311,11 +3311,11 @@ storylets:
       target_turn: 7
       latest_turn: 8
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: 'If the player stalls in Diana’s office, force the confrontation and her bargain into the open before
-    Preston makes the facility emergency real.'
+  pressure_role: 'If the player stalls in Helen’s office, force the confrontation and her bargain into the open before
+    Martin makes the facility emergency real.'
   realization_options:
   - id: SL-3B-B-R1
-    dramatic_intent: Josephine confronts Diana with experiment approvals; Diana yields exact detention-site locations
+    dramatic_intent: Laura confronts Helen with experiment approvals; Helen yields exact detention-site locations
       as leverage, leaving the group to decide whether her information is usable.
     operations:
     - op: assert
@@ -3332,8 +3332,8 @@ storylets:
     protected_knowledge_boundaries:
     - janus_phase_two
   - id: SL-3B-B-R2
-    dramatic_intent: Diana tries to bargain before the confrontation is complete, offering the national detention-site
-      locations; Josephine secures them without treating Diana as trustworthy.
+    dramatic_intent: Helen tries to bargain before the confrontation is complete, offering the national detention-site
+      locations; Laura secures them without treating Helen as trustworthy.
     operations:
     - op: assert
       fact_id: detention_locations_offer_known
@@ -3355,7 +3355,7 @@ storylets:
     as choices, commands, or required actions; equivalent player-authored approaches may validate the same operations.
 - id: SL-3B-D
   scene_id: 3B
-  title: Preston Makes the Deluge Real
+  title: Martin Makes the Deluge Real
   activation:
     scene_id: 3B
     conditions:
@@ -3368,11 +3368,11 @@ storylets:
       target_turn: 9
       latest_turn: 10
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Give the group a beat to absorb Diana's exposure before Preston answers it by sacrificing the local
+  pressure_role: Give the group a beat to absorb Helen's exposure before Martin answers it by sacrificing the local
     facility and her with it.
   realization_options:
   - id: SL-3B-D-R1
-    dramatic_intent: Preston locks down Diana's office, abandons her, and turns the harmless water emergency into a
+    dramatic_intent: Martin locks down Helen's office, abandons her, and turns the harmless water emergency into a
       real deluge through the outer access level.
     operations:
     - op: assert
@@ -3386,8 +3386,8 @@ storylets:
     protected_knowledge_boundaries:
     - janus_phase_two
   - id: SL-3B-D-R2
-    dramatic_intent: A remote order proves Preston has chosen to flood the access level rather than lose control of the
-      evidence, leaving Diana trapped with the people she endangered.
+    dramatic_intent: A remote order proves Martin has chosen to flood the access level rather than lose control of the
+      evidence, leaving Helen trapped with the people she endangered.
     operations:
     - op: assert
       fact_id: antagonist_abandoned_executive
@@ -3410,7 +3410,7 @@ storylets:
     as choices, commands, or required actions; equivalent player-authored approaches may validate the same operations.
 - id: SL-3B-C
   scene_id: 3B
-  title: Daniel Holds the Relay Open
+  title: Victor Holds the Relay Open
   activation:
     scene_id: 3B
     conditions:
@@ -3425,11 +3425,11 @@ storylets:
       target_turn: 11
       latest_turn: 12
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: When the broadcast is otherwise ready, make the relay the concrete final bottleneck; Daniel’s
-    accountability and danger create climax pressure without scripting Claire’s response.
+  pressure_role: When the broadcast is otherwise ready, make the relay the concrete final bottleneck; Victor’s
+    accountability and danger create climax pressure without scripting Dana’s response.
   realization_options:
   - id: SL-3B-C-R1
-    dramatic_intent: Daniel disconnects the external relay from JANUS and holds it open; Josephine and Claire use
+    dramatic_intent: Victor disconnects the external relay from JANUS and holds it open; Laura and Dana use
       the opening to activate the national transmission.
     operations:
     - op: assert
@@ -3444,7 +3444,7 @@ storylets:
     protected_knowledge_boundaries:
     - janus_phase_two
   - id: SL-3B-C-R2
-    dramatic_intent: Daniel opens the relay and transmits his confession as authentication; Josephine and Claire
+    dramatic_intent: Victor opens the relay and transmits his confession as authentication; Laura and Dana
       immediately begin the broadcast while he keeps the path open.
     operations:
     - op: assert
@@ -3468,7 +3468,7 @@ storylets:
     as choices, commands, or required actions; equivalent player-authored approaches may validate the same operations.
 - id: SL-3C-A
   scene_id: 3C
-  title: Preston Tries to Reframe the Broadcast
+  title: Martin Tries to Reframe the Broadcast
   activation:
     scene_id: 3C
     conditions:
@@ -3479,8 +3479,8 @@ storylets:
       target_turn: 3
       latest_turn: 4
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: 'Once transmission begins, prevent the climax from becoming a passive upload: Preston contests
-    credibility, and accumulated verifiable evidence lets Josephine answer him.'
+  pressure_role: 'Once transmission begins, prevent the climax from becoming a passive upload: Martin contests
+    credibility, and accumulated verifiable evidence lets Laura answer him.'
   realization_options:
   - id: SL-3C-A-R1
     dramatic_intent: Use the already-running national transmission to publish verifiable evidence until the conspiracy
@@ -3497,7 +3497,7 @@ storylets:
     protected_knowledge_boundaries:
     - janus_phase_two
   - id: SL-3C-A-R2
-    dramatic_intent: Counter Preston’s terrorist claim with live or independently checkable facility evidence until
+    dramatic_intent: Counter Martin’s terrorist claim with live or independently checkable facility evidence until
       suppression by a single channel is no longer plausible.
     operations:
     - op: assert
@@ -3517,7 +3517,7 @@ storylets:
     as choices, commands, or required actions; equivalent player-authored approaches may validate the same operations.
 - id: SL-3C-B
   scene_id: 3C
-  title: Diana’s Archive Cannot Simply Be Destroyed
+  title: Helen’s Archive Cannot Simply Be Destroyed
   activation:
     scene_id: 3C
     conditions:
@@ -3528,7 +3528,7 @@ storylets:
       target_turn: 7
       latest_turn: 8
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Turn Diana’s attempted escape into an information-custody dilemma so disposal is not an easy
+  pressure_role: Turn Helen’s attempted escape into an information-custody dilemma so disposal is not an easy
     moral shortcut.
   realization_options:
   - id: SL-3C-B-R1
@@ -3552,7 +3552,7 @@ storylets:
     protected_knowledge_boundaries:
     - janus_phase_two
   - id: SL-3C-B-R2
-    dramatic_intent: Duplicate the archive to independent networks rather than leave sole custody with either Diana
+    dramatic_intent: Duplicate the archive to independent networks rather than leave sole custody with either Helen
       or the protagonists.
     operations:
     - op: assert
@@ -3596,7 +3596,7 @@ storylets:
       target_turn: 11
       latest_turn: 12
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: 'Keep falling action dangerous: Claire’s Army infrastructure and operations choices preserve routes while Josephine moves
+  pressure_role: 'Keep falling action dangerous: Dana’s Army infrastructure and operations choices preserve routes while Laura moves
     people, but no single maneuver guarantees every section survives.'
   realization_options:
   - id: SL-3C-C-R1
@@ -3657,10 +3657,10 @@ storylets:
       target_turn: 10
       latest_turn: 13
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: Let the surge carry the captives out after Claire misses the final intervention window.
+  pressure_role: Let the surge carry the captives out after Dana misses the final intervention window.
   realization_options:
   - id: SL-3C-H-R1
-    dramatic_intent: Let the surge push the captives through the gates without awarding Claire an outcome or a cost.
+    dramatic_intent: Let the surge push the captives through the gates without awarding Dana an outcome or a cost.
     source_beats: [scene-3c3--the-deluge]
     operations:
     - op: assert
@@ -3698,7 +3698,7 @@ storylets:
       target_turn: 11
       latest_turn: 12
       pressure_bias: normal_before_target; prefer_after_target; strongly_prefer_near_latest
-  pressure_role: 'Keep falling action dangerous: Claire’s Army infrastructure and operations choices preserve routes while Josephine moves
+  pressure_role: 'Keep falling action dangerous: Dana’s Army infrastructure and operations choices preserve routes while Laura moves
     people, but no single maneuver guarantees every section survives.'
   realization_options:
   - id: SL-3C-F-R1
@@ -3823,7 +3823,7 @@ storylets:
     helps_transition_triggers: []
     protected_knowledge_boundaries: []
   - id: SL-3C-E-R2
-    dramatic_intent: Reveal the Phase One label and the Phase Two plan through the partially recovered JANUS file. Show Preston watching the unrest from an unknown location, hoping frightened people will ask him to restore order.
+    dramatic_intent: Reveal the Phase One label and the Phase Two plan through the partially recovered JANUS file. Show Martin watching the unrest from an unknown location, hoping frightened people will ask him to restore order.
     operations:
     - op: assert
       fact_id: phase_one_label_known
@@ -3954,7 +3954,7 @@ canonical_bridge_events:
   realization_storylets:
   - SL-1A-B
   - SL-1A-D
-  fallback_realization: Validated free-text recovery of Josephine’s memory-card files may establish the concrete park/dead-drop
+  fallback_realization: Validated free-text recovery of Laura’s memory-card files may establish the concrete park/dead-drop
     lead; the warning alone is not sufficient.
 - id: bridge_1b_departure
   scene_id: 1B
@@ -3972,7 +3972,7 @@ canonical_bridge_events:
   - SL-1B-A
   - SL-1B-B
   - SL-1B-C
-  fallback_realization: A confirmed freight-terminal route and Daniel's identified connection to it, together with a
+  fallback_realization: A confirmed freight-terminal route and Victor's identified connection to it, together with a
     validated resolution of the park pursuit, establish departure without requiring a particular escape action.
 - id: bridge_1c_infiltration_needed
   scene_id: 1C
@@ -4052,7 +4052,7 @@ canonical_bridge_events:
   - SL-2B-A
   - SL-2B-C
   - SL-2B-D
-  fallback_realization: Free-text archive investigation and confrontation may establish the JANUS evidence, Daniel’s role and motive, and Josephine’s resistance without selecting a storylet.
+  fallback_realization: Free-text archive investigation and confrontation may establish the JANUS evidence, Victor’s role and motive, and Laura’s resistance without selecting a storylet.
 - id: bridge_2b_missed_window_recovery
   scene_id: 2B
   activation:
@@ -4095,7 +4095,7 @@ canonical_bridge_events:
     value: true
   realization_storylets:
   - SL-2B-D
-  fallback_realization: The audit reaches the stacks. Daniel leaves his name in the record, and Josephine answers once.
+  fallback_realization: The audit reaches the stacks. Victor leaves his name in the record, and Laura answers once.
 - id: bridge_2c_combined_plan
   scene_id: 2C
   activation:
@@ -4110,7 +4110,7 @@ canonical_bridge_events:
   realization_storylets:
   - SL-2C-D
   - SL-2C-E
-  fallback_realization: After the purge crisis is active, Josephine’s canonical coded message must eventually make the
+  fallback_realization: After the purge crisis is active, Laura’s canonical coded message must eventually make the
     combined rescue/broadcast mission known; the player may react freely.
 - id: bridge_2c_missed_window_recovery
   scene_id: 2C
@@ -4145,7 +4145,7 @@ canonical_bridge_events:
     value: true
   realization_storylets:
   - SL-2C-E
-  fallback_realization: The purge forces the group onto a neutral maintenance route toward Diana’s office.
+  fallback_realization: The purge forces the group onto a neutral maintenance route toward Helen’s office.
 - id: bridge_3a_command_assault
   scene_id: 3A
   activation:
@@ -4162,7 +4162,7 @@ canonical_bridge_events:
   - SL-3A-B
   - SL-3A-D
   - SL-3A-C
-  fallback_realization: Once Claire has reached Josephine, understands the experiment stakes, has secured the expiring
+  fallback_realization: Once Dana has reached Laura, understands the experiment stakes, has secured the expiring
     gate authorization, and the uprising has begun, the resistance commits to fighting upward toward the command/broadcast levels.
 - id: bridge_3b_broadcast
   scene_id: 3B
@@ -4184,8 +4184,8 @@ canonical_bridge_events:
   - SL-3B-B
   - SL-3B-D
   - SL-3B-C
-  fallback_realization: After the relay is open and any three of human security control, Diana’s location data,
-    Preston abandoning her, or Daniel’s confession are established, Josephine/Claire begin the transmission.
+  fallback_realization: After the relay is open and any three of human security control, Helen’s location data,
+    Martin abandoning her, or Victor’s confession are established, Laura/Dana begin the transmission.
 canonical_resolution_events:
 - id: resolution_exposure_holds
   scene_id: 3C
@@ -4200,9 +4200,9 @@ canonical_resolution_events:
     value: true
   realization_storylets:
   - SL-3C-A
-  fallback_text: Josephine's broadcast carries the evidence, detention locations, and Daniel's confession across the country. Preston can no longer contain the truth through one channel.
+  fallback_text: Laura's broadcast carries the evidence, detention locations, and Victor's confession across the country. Martin can no longer contain the truth through one channel.
   fallback_realization: The running broadcast publishes independently verifiable evidence and exact facility information
-    until Preston can no longer contain it.
+    until Martin can no longer contain it.
 - id: resolution_archive_and_executive
   scene_id: 3C
   activation:
@@ -4220,8 +4220,8 @@ canonical_resolution_events:
     value: true
   realization_storylets:
   - SL-3C-B
-  fallback_text: Claire stops Diana from escaping with the portable data case. Josephine sends copies to independent networks, and the prisoners capture Diana.
-  fallback_realization: Validated free-text confrontation preserves and distributes the archive while Diana is
+  fallback_text: Dana stops Helen from escaping with the portable data case. Laura sends copies to independent networks, and the prisoners capture Helen.
+  fallback_realization: Validated free-text confrontation preserves and distributes the archive while Helen is
     captured; destroying the archive is not the canonical resolution.
 - id: resolution_escape
   scene_id: 3C
@@ -4238,9 +4238,9 @@ canonical_resolution_events:
   realization_storylets:
   - SL-3C-C
   - SL-3C-F
-  delivery_text: "The captives have emerged into Los Angeles. News drones, civilians, and local responders begin arriving. Daniel’s voice comes through the emergency speakers. “Reports from other detention sites are reaching the broadcast chamber. Families of the missing are calling there for news.” Then his voice falls silent. Your barrier holds the way from the maintenance network to Diana's executive office open for now. The broadcast chamber remains reachable while the barrier holds."
-  fallback_text: Josephine leads the captives through the maintenance tunnel. Claire keeps the drainage pumps and one barrier working. Josephine uses the gate authorization, and the flooded Los Angeles facility is lost.
-  fallback_realization: Claire’s Army infrastructure and operations background and Josephine’s evacuation leadership get surviving captives to the surface
+  delivery_text: "The captives have emerged into Los Angeles. News drones, civilians, and local responders begin arriving. Victor’s voice comes through the emergency speakers. “Reports from other detention sites are reaching the broadcast chamber. Families of the missing are calling there for news.” Then his voice falls silent. Your barrier holds the way from the maintenance network to Helen's executive office open for now. The broadcast chamber remains reachable while the barrier holds."
+  fallback_text: Laura leads the captives through the maintenance tunnel. Dana keeps the drainage pumps and one barrier working. Laura uses the gate authorization, and the flooded Los Angeles facility is lost.
+  fallback_realization: Dana’s Army infrastructure and operations background and Laura’s evacuation leadership get surviving captives to the surface
     while the Los Angeles facility is lost.
 - id: resolution_network_consequences
   scene_id: 3C
@@ -4267,9 +4267,9 @@ canonical_resolution_events:
   realization_storylets:
   - SL-3C-D
   - SL-3C-G
-  fallback_text: Detention sites surrender or release prisoners as the national network breaks apart. Communities begin rescue efforts. Josephine publishes the archive, Claire joins the rescue work, and Preston escapes.
-  fallback_realization: Canonical resolution reports establish network fragmentation, community rescues, Josephine’s
-    publication effort, Claire’s rescue work, and Preston’s escape.
+  fallback_text: Detention sites surrender or release prisoners as the national network breaks apart. Communities begin rescue efforts. Laura publishes the archive, Dana joins the rescue work, and Martin escapes.
+  fallback_realization: Canonical resolution reports establish network fragmentation, community rescues, Laura’s
+    publication effort, Dana’s rescue work, and Martin’s escape.
 - id: resolution_phase_two
   scene_id: 3C
   activation:
@@ -4292,12 +4292,12 @@ audit_notes:
 - Bridge facts that summarize scene completion are produced only by gated canonical events, preventing one early
   optional storylet from skipping later core beats.
 - The damaged warning in 1A no longer counts as an actionable park lead by itself.
-- The 1B departure bridge now requires Daniel’s identity/warning and a resolved pursuit in addition to the transport
+- The 1B departure bridge now requires Victor’s identity/warning and a resolved pursuit in addition to the transport
   lead.
-- Scene 2B now preserves the JANUS, bait, Daniel, and Josephine-resistance reversals before transition.
+- Scene 2B now preserves the JANUS, bait, Victor, and Laura-resistance reversals before transition.
 - Scene 3A requires the reunion, experiment stakes, override-code deadline, and uprising before the assault moves
   upward; securing the codes themselves remains optional.
-- Scene 3B now preserves JANUS defeat, Diana/Preston fracture, exact detention locations, Daniel’s confession,
+- Scene 3B now preserves JANUS defeat, Helen/Martin fracture, exact detention locations, Victor’s confession,
   and the relay opening before the broadcast begins.
-- Canonical 3C resolution events guarantee Diana’s capture, Preston remaining at large, network fragmentation,
+- Canonical 3C resolution events guarantee Helen’s capture, Martin remaining at large, network fragmentation,
   and the Phase Two reveal even if the optional epilogue storylets are not selected.

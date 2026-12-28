@@ -12,6 +12,7 @@ from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_sn
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
@@ -62,8 +63,8 @@ KEEP = [
 HAND = [
     "Hand her the case.",
     "Give her the case.",
-    "Give Diana the data case.",
-    "Give Diana my data case.",
+    sw("Give $executive.first the data case."),
+    sw("Give $executive.first my data case."),
     "Hand the case to her.",
     "Hand over the case.",
     "Hand the case over.",
@@ -72,11 +73,11 @@ HAND = [
 SWAP = [
     "Swap the cases.",
     "Swap the case for the decoy.",
-    "Swap my data case with Daniel's decoy case.",
+    sw("Swap my data case with $theorist.first's decoy case."),
     "Give her the empty twin.",
     "Hand her the decoy.",
-    "Tell Daniel to give her the twin.",
-    "Have Daniel hand her the decoy.",
+    sw("Tell $theorist.first to give her the twin."),
+    sw("Have $theorist.first hand her the decoy."),
     "Slip her the empty case.",
 ]
 CASE_NOT_FORCED = [
@@ -84,15 +85,15 @@ CASE_NOT_FORCED = [
     "Look at the case.",
     "Examine the data case.",
     "Open the case.",
-    "Show Diana the case.",
+    sw("Show $executive.first the case."),
     "Ask her about the decoy.",
-    "Ask Diana about the case.",
+    sw("Ask $executive.first about the case."),
     "Don't give her the case.",
     "Keep the decoy.",
-    "Give Daniel the case.",
-    "Hand the case to Daniel.",
+    sw("Give $theorist.first the case."),
+    sw("Hand the case to $theorist.first."),
     "Put the case down.",
-    "Tell Daniel no.",
+    sw("Tell $theorist.first no."),
     "Say nothing.",
     "Hold the case.",
     "Think about her offer.",
@@ -115,28 +116,28 @@ def test_looking_at_or_asking_about_the_case_decides_nothing() -> None:
 
 NAME_KEPT = [
     "Leave his name.",
-    "Leave Daniel's name on the case.",
+    sw("Leave $theorist.first's name on the case."),
     "Leave the plate alone.",
     "Keep his name.",
-    "Tell Daniel to leave his name.",
+    sw("Tell $theorist.first to leave his name."),
     "Walk out with the case.",
     "Walk out with my case.",
-    "Let Daniel keep his name.",
+    sw("Let $theorist.first keep his name."),
 ]
 NAME_ERASED = [
-    "Let Daniel scrape his name off.",
-    "Scrape Daniel's name from the steel case.",
+    sw("Let $theorist.first scrape his name off."),
+    sw("Scrape $theorist.first's name from the steel case."),
     "Let him scrape it off.",
     "Scrape the plate.",
     "Remove the plate.",
-    "Tell Daniel to scrape his name.",
-    "Let Daniel do it.",
+    sw("Tell $theorist.first to scrape his name."),
+    sw("Let $theorist.first do it."),
     "Let him do it.",
     "Erase his name.",
-    "Scrape off Daniel's brass nameplate.",
+    sw("Scrape off $theorist.first's brass nameplate."),
     "Scrape off his nameplate.",
     "Pry off the brass nameplate.",
-    "Peel off Daniel's nameplate.",
+    sw("Peel off $theorist.first's nameplate."),
     "Scrape the nameplate off.",
 ]
 PLATE_NOT_FORCED = [
@@ -144,19 +145,19 @@ PLATE_NOT_FORCED = [
     "Go.",
     "Leave the archive.",
     "Read the brass plate.",
-    "Look at Daniel's name on the case.",
+    sw("Look at $theorist.first's name on the case."),
     "Examine the plate.",
-    "Ask Daniel about his name.",
-    "Tell Daniel no.",
+    sw("Ask $theorist.first about his name."),
+    sw("Tell $theorist.first no."),
     "Take the case.",
     "Don't scrape his name.",
     "Don't let him scrape it off.",
     "Keep the case.",
     "Keep it.",
     "Let him.",
-    "Leave with Daniel.",
+    sw("Leave with $theorist.first."),
     "Remove the binders.",
-    "Tell Daniel to leave.",
+    sw("Tell $theorist.first to leave."),
     "Let go of the case.",
 ]
 
@@ -184,7 +185,7 @@ def _published_2c(command: str, plate_fact: str) -> str:
 
 
 @pytest.mark.parametrize("command", ["Keep the case.", "Give her the case.", "Swap the cases."])
-def test_daniel_reacts_to_the_case_choice_by_what_happened_to_his_name(command: str) -> None:
+def test_theorist_reacts_to_the_case_choice_by_what_happened_to_his_name(command: str) -> None:
     kept = _published_2c(command, "theorist_name_kept")
     erased = _published_2c(command, "theorist_name_erased")
 

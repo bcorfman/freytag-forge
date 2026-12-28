@@ -117,7 +117,7 @@ def _resolver(scene_id: str) -> ItemFactsProvider:
     )
 
 
-def test_evidence_case_is_placed_under_claire_in_2c() -> None:
+def test_evidence_case_is_placed_under_player_in_2c() -> None:
     assert world_for(PACKAGE, _state("2C").facts).parent("evidence_case") == "player"
 
 

@@ -12,12 +12,13 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.state import RuntimeState, TurnRecord
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_draft_nudge import _due_state, _reply
 
 ROOT = Path(__file__).parents[1]
 STORY_ROOT = ROOT / "data/stories/continuity-initiative"
 IDLE_REPLY = {
-    "prose": "Claire waits and listens.",
+    "prose": sw("$player.first waits and listens."),
     "attempt": {"about": [], "relocates": []},
     "clarify": [],
     "additions": [],

@@ -8,13 +8,13 @@ import yaml
 
 from tests.story_source.helpers import copy_fixture, load_tree, require_story_source
 
-_MEMORY_NAMES = ["memory card", "card", "Josephine's card", "the card"]
+_MEMORY_NAMES = ["memory card", "card", "Laura's card", "the card"]
 _MEMORY_HIDDEN_NAMES = ["hidden card", "hidden memory card"]
 _BASE_LEAK_TERMS = [
     "memory card",
     "hidden memory card",
     "hidden card",
-    "Josephine's card",
+    "Laura's card",
     "the card",
     "taped beneath the drawer",
     "taped under the drawer",
@@ -48,7 +48,7 @@ def _write_lexicon(root: Path) -> None:
         "schema": 1,
         "entities": {
             "memory_card": {"names": _MEMORY_NAMES, "hidden_names": _MEMORY_HIDDEN_NAMES},
-            "friend_drawer": {"names": ["drawer", "CJD", "workstation", "drawer's"]},
+            "friend_drawer": {"names": ["drawer", "DQW", "workstation", "drawer's"]},
         },
         "concepts": {"dead_drop": {"names": ["dead drop", "exchange point"]}},
         "verb_classes": {"connect": {"words": ["plug", "insert", "connect"]}},
@@ -66,19 +66,53 @@ def _write_lock(root: Path) -> None:
         "claims": {
             "k_sl_1a_b_r0": {
                 "must_convey": [
-                    ["memory card", "card", "Josephine's card", "the card", "hidden card", "hidden memory card"],
+                    [
+                        "memory card",
+                        "card",
+                        "Laura's card",
+                        "the card",
+                        "hidden card",
+                        "hidden memory card",
+                    ],
                     ["taped"],
-                    ["beneath the CJD drawer", "under the CJD drawer", "beneath the drawer"],
-                    ["Josephine", "Josephine's", "Dr. Castillo", "Josephine Castillo", "Josie"],
+                    [
+                        "beneath the DQW drawer",
+                        "under the DQW drawer",
+                        "beneath the drawer",
+                    ],
+                    [
+                        "Laura",
+                        "Laura's",
+                        "Dr. Benton",
+                        "Laura Benton",
+                        "Lolly",
+                    ],
                 ],
                 "leak_terms": _BASE_LEAK_TERMS,
             },
             "k_sl_1a_b_r0w": {
                 "must_convey": [
-                    ["memory card", "card", "Josephine's card", "the card", "hidden card", "hidden memory card"],
+                    [
+                        "memory card",
+                        "card",
+                        "Laura's card",
+                        "the card",
+                        "hidden card",
+                        "hidden memory card",
+                    ],
                     ["taped"],
-                    ["beneath the CJD drawer", "under the CJD drawer", "beneath the drawer"],
-                    ["Josephine", "Josephine's", "Dr. Castillo", "Josephine Castillo", "Josie"],
+                    [
+                        "beneath the DQW drawer",
+                        "under the DQW drawer",
+                        "beneath the drawer",
+                    ],
+                    [
+                        "Laura",
+                        "Laura's",
+                        "Dr. Benton",
+                        "Laura Benton",
+                        "Lolly",
+                    ],
                 ],
                 "leak_terms": _BASE_LEAK_TERMS,
             },

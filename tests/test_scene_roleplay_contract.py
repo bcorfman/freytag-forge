@@ -28,7 +28,7 @@ POLICY_INPUTS = (
 )
 
 
-def _move_claire_to_truck(state: RuntimeState) -> None:
+def _move_player_to_truck(state: RuntimeState) -> None:
     world = world_for(PACKAGE, state.facts)
     assert world.move("player", "outside_house").ok
     assert world.move("player", "truck_driver_seat").ok
@@ -58,7 +58,7 @@ def test_every_policy_style_reaches_the_provider_as_normalized(player_input: str
     calls: list[str] = []
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
-    _move_claire_to_truck(state)
+    _move_player_to_truck(state)
     engine = RuntimeEngine(state, _selection_provider(state, calls))
 
     engine.turn(player_input)

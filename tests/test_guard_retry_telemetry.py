@@ -6,10 +6,11 @@ from bench.guard_retry_report import compute_report
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-LEAK = "Diana's secured office can broadcast the evidence."
-CLEAN = "Claire waits for Diana's next move."
+LEAK = sw("$executive.first's secured office can broadcast the evidence.")
+CLEAN = sw("$player.first waits for $executive.first's next move.")
 
 
 def _scene_2c_state() -> RuntimeState:

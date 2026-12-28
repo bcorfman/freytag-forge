@@ -101,12 +101,12 @@ JOURNEY_COMMANDS = {
     "k_sl_2b_a_r1": "Call the audit clerk on her radio.",
     "k_sl_2b_b_r5": "Let the theorist scrape his name off the plate.",
     "k_sl_2b_c_r3": "Write one word back on the note.",
-    "k_sl_2c_c_r1": "Tell Diana my answer to her offer.",
+    "k_sl_2c_c_r1": sw("Tell $executive.first my answer to her offer."),
     "k_sl_2c_d_r3": "Refuse the data case.",
     "k_sl_3b_a_r1": "Open the relief valves.",
     "k_sl_3b_e_r1": "Go to the office.",
     "k_sl_3b_b_r2": "Accept her terms.",
-    "k_sl_3b_c_r1": "Tell Daniel to go.",
+    "k_sl_3b_c_r1": sw("Tell $theorist.first to go."),
 }
 
 

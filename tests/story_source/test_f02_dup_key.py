@@ -14,8 +14,7 @@ def test_duplicate_key_is_the_only_raw_source_mutation(tmp_path: Path) -> None:
     scene = root / "scenes/1A.yaml"
     original = scene.read_text(encoding="utf-8")
     needle = (
-        "        intent: Claire searches beneath the CJD drawer, finds Josephine's hidden "
-        "memory card, and keeps it with her."
+        "        intent: Dana searches beneath the DQW drawer, finds Laura's hidden memory card, and keeps it with her."
     )
     duplicate = needle + "\n        intent: duplicate intent"
 
@@ -44,8 +43,7 @@ def test_duplicate_key_diagnostic(tmp_path: Path) -> None:
     scene = root / "scenes/1A.yaml"
     original = scene.read_text(encoding="utf-8")
     needle = (
-        "        intent: Claire searches beneath the CJD drawer, finds Josephine's hidden "
-        "memory card, and keeps it with her."
+        "        intent: Dana searches beneath the DQW drawer, finds Laura's hidden memory card, and keeps it with her."
     )
     scene.write_text(original.replace(needle, needle + "\n        intent: duplicate intent"), encoding="utf-8")
 

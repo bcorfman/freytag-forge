@@ -11,12 +11,13 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 STORY = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(STORY)
 IDLE = json.dumps(
     {
-        "prose": "Claire waits and listens.",
+        "prose": sw("$player.first waits and listens."),
         "attempt": {"about": [], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -60,7 +61,7 @@ def test_3c_authorization_used_before_the_water_is_handled_is_answered_in_the_st
     assert "Not yet" in _first_line("3C", command)
 
 
-def test_the_data_case_is_with_claire_when_3c_begins_even_if_a_3b_command_left_it_in_the_office() -> None:
+def test_the_data_case_is_with_player_when_3c_begins_even_if_a_3b_command_left_it_in_the_office() -> None:
     state = state_from_snapshot(PACKAGE, load_entry_snapshot(STORY, "3B"), STORY)
     world_for(PACKAGE, state.facts).place("evidence_case", "executive_office")
     assert world_for(PACKAGE, state.facts).parent("evidence_case") == "executive_office"

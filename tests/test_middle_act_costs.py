@@ -9,6 +9,7 @@ import pytest
 
 from storygame.fast_yaml import load as load_yaml
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 STORY = ROOT / "data" / "stories" / "continuity-initiative"
@@ -241,8 +242,8 @@ def test_3b_entry_shows_the_plate_cost() -> None:
     assert "plate" in str(entry.get("text", "")).casefold()
 
 
-def test_3b_entry_shows_the_knockout_badge_and_josephine() -> None:
-    """3B entry text makes the knocked-out technician's badge and Josephine visible."""
+def test_3b_entry_shows_the_knockout_badge_and_friend() -> None:
+    """3B entry text makes the knocked-out technician's badge and $friend.first visible."""
     entry = next(
         (
             entry
@@ -257,7 +258,7 @@ def test_3b_entry_shows_the_knockout_badge_and_josephine() -> None:
         return
     text = str(entry.get("text", "")).casefold()
     assert "badge" in text
-    assert "josephine" in text or "$friend" in text
+    assert sw("$friend.first.lower") in text or "$friend" in text
 
 
 CLASS_GUARD_CASES = tuple(

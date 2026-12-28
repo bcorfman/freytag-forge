@@ -5,12 +5,15 @@ from __future__ import annotations
 import re
 
 from storygame.runtime.draft_turn import run_draft_line
+from tests.story_words import sw
 from tests.test_1a_five_run_fixes import _model, _state
 
 HOLD = "does not pull away yet"
 HOLD_SENTENCES = re.compile(
-    r"Claire (?:does not pull away yet|keeps her hands on the wheel and does not pull away)\."
-    r".*?(?:what the \w+ does|what happens on the street|She waits)\."
+    sw(
+        r"$player.first (?:does not pull away yet|keeps her hands on the wheel and does not pull away)\."
+        r".*?(?:what the \w+ does|what happens on the street|She waits)\."
+    )
 )
 
 

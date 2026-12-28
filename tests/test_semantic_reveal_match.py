@@ -6,6 +6,7 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.facts import Fact, FactStore
 from storygame.runtime.jev_questions import reaches_reveals
 from storygame.runtime.knowledge import RevealCandidate
+from tests.story_words import sw
 
 
 def _candidate(candidate_id="reveal", *, delivery="It is revealed.", earn_when="search the drawer"):
@@ -67,14 +68,25 @@ def test_reaches_reveals_caps_and_deduplicates_names_and_excludes_protagonist():
     reaches_reveals(
         ask,
         "Examine the initials-marked drawer.",
-        [("r1", "search the CJD drawer", ["Claire", "CJD drawer", "CJD drawer", *[f"name-{i}" for i in range(12)]])],
+        [
+            (
+                "r1",
+                sw("search the $player.initials.upper drawer"),
+                [
+                    sw("$player.first"),
+                    sw("$player.initials.upper drawer"),
+                    sw("$player.initials.upper drawer"),
+                    *[f"name-{i}" for i in range(12)],
+                ],
+            )
+        ],
     )
 
     instructions = captured["question"]["instructions"]
-    assert "Claire" in instructions
-    assert instructions.count("CJD drawer") == 2
+    assert sw("$player.first") in instructions
+    assert instructions.count(sw("$player.initials.upper drawer")) == 2
     assert "name-10" not in instructions
-    assert "The story says: search the CJD drawer." in instructions
+    assert sw("The story says: search the $player.initials.upper drawer.") in instructions
 
 
 def test_reaches_reveals_accepts_alias_in_candidate_names():
@@ -84,7 +96,13 @@ def test_reaches_reveals_accepts_alias_in_candidate_names():
     assert reaches_reveals(
         ask,
         "Search my initials-marked drawer for hidden clues.",
-        [("r1", "search the CJD drawer", ["CJD drawer", "initials-marked drawer"])],
+        [
+            (
+                "r1",
+                sw("search the $player.initials.upper drawer"),
+                [sw("$player.initials.upper drawer"), "initials-marked drawer"],
+            )
+        ],
     ) == {"r1"}
 
 

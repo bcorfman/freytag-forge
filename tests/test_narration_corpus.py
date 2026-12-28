@@ -13,6 +13,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw_data
 
 # Runs the whole real story; re-enable with --run-in-flux once the story is locked.
 pytestmark = pytest.mark.story_in_flux
@@ -78,7 +79,7 @@ def verdict(entry: dict[str, str]) -> str:
 
 
 def load_corpus() -> list[dict[str, str]]:
-    return json.loads(CORPUS_PATH.read_text())
+    return sw_data(json.loads(CORPUS_PATH.read_text()))
 
 
 def load_verdicts() -> dict[str, str]:

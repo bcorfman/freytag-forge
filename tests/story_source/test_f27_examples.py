@@ -9,8 +9,8 @@ scene: 1A
 claims:
   k_sl_1a_b_r0:
     accept:
-      - search beneath the CJD drawer for Josephine's taped memory card
-      - search beneath the CJD drawer for Josephine's memory card
+      - search beneath the DQW drawer for Laura's taped memory card
+      - search beneath the DQW drawer for Laura's memory card
     reject:
       - search for the memory card
 shared: {}
@@ -40,8 +40,8 @@ def test_examples_are_separate_and_only_add_the_1a_examples_file(tmp_path: Path)
         "claims": {
             "k_sl_1a_b_r0": {
                 "accept": [
-                    "search beneath the CJD drawer for Josephine's taped memory card",
-                    "search beneath the CJD drawer for Josephine's memory card",
+                    "search beneath the DQW drawer for Laura's taped memory card",
+                    "search beneath the DQW drawer for Laura's memory card",
                 ],
                 "reject": ["search for the memory card"],
             }
@@ -68,6 +68,6 @@ def test_checker_names_the_failing_group_and_smallest_word(tmp_path: Path) -> No
     failure = failures[0]
     assert failure.claim_id == "k_sl_1a_b_r0"
     assert failure.kind == "accept"
-    assert failure.line == "search beneath the CJD drawer for Josephine's memory card"
+    assert failure.line == "search beneath the DQW drawer for Laura's memory card"
     assert failure.group == 1  # the `[taped]` group of must_convey
     assert failure.missing == "taped"

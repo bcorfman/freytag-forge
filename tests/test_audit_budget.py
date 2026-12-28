@@ -10,11 +10,12 @@ import yaml
 from storygame.audit_budget import deep_turn_budget, report
 from storygame.story_package.loader import load_story_package
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw
 
 REAL_PACKAGE = Path("data/stories/continuity-initiative")
 FIXTURE = Path("tests/fixtures/deep_turn_budget.json")
 # The pins are a regression tripwire, not the limit: a scene may grow to this size before the ratchet fails.
-# Daniel: no warning until 6400. The real hard cap (6500, checked below) is unchanged.
+# $theorist.first: no warning until 6400. The real hard cap (6500, checked below) is unchanged.
 RATCHET_TOLERANCE = 6400
 KNOWN_OVER_BUDGET = frozenset({"3A", "3B", "3C"})  # O8 in .plans/richer-3a-open-issues-plan.md.
 REAL_PACKAGE_MODEL = load_story_package(REAL_PACKAGE)
@@ -25,7 +26,10 @@ def _package(tmp_path: Path, *, alternate: bool = False, with_knowledge: bool = 
     root = compiled_story_copy(tmp_path)
     source = root / "source"
     patch_source(
-        source, "scenes/1A.yaml", "facts.deep_statement_known", {"purpose": "Claire knows the deep statement."}
+        source,
+        "scenes/1A.yaml",
+        "facts.deep_statement_known",
+        {"purpose": sw("$player.first knows the deep statement.")},
     )
     scene_path = source / "scenes" / "1A.yaml"
     match_path = source / "scenes" / "1A.match.yaml"
@@ -56,14 +60,14 @@ def _package(tmp_path: Path, *, alternate: bool = False, with_knowledge: bool = 
             source,
             "scenes/1A.yaml",
             "facts.deep_statement_alt_known",
-            {"purpose": "Claire knows the alternate statement."},
+            {"purpose": sw("$player.first knows the alternate statement.")},
         )
         scene = yaml.safe_load(scene_path.read_text(encoding="utf-8"))
         alternate_variant = deepcopy(scene["reveals"][0]["variants"]["r1"])
         alternate_variant["realization_id"] = "SL-1A-A-R2"
         alternate_variant["claim_id"] = "k_sl_1a_a_r1_alt"
         alternate_variant["intent"] = "Connect the evidence another way."
-        alternate_variant["says"] = "Claire recognizes the alternate deep statement."
+        alternate_variant["says"] = sw("$player.first recognizes the alternate deep statement.")
         alternate_variant["commits"] = {"deep_statement_alt_known": True}
         scene["reveals"][0]["variants"]["alt"] = alternate_variant
         scene_path.write_text(yaml.safe_dump(scene, sort_keys=False, width=10_000), encoding="utf-8")

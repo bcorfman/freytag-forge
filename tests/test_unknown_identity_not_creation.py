@@ -39,7 +39,7 @@ def _apply(monkeypatch, key, *, identified=False):
     return provider, facts, issues
 
 
-def test_unnamed_man_updates_daniel_without_creating(monkeypatch):
+def test_unnamed_man_updates_theorist_without_creating(monkeypatch):
     provider, _facts, issues = _apply(monkeypatch, "man")
 
     world = provider._world()
@@ -48,7 +48,7 @@ def test_unnamed_man_updates_daniel_without_creating(monkeypatch):
     assert any(sw("mapped to existing '$theorist.full'; not created") in issue for issue in issues)
 
 
-def test_named_daniel_allows_new_man(monkeypatch):
+def test_named_theorist_allows_new_man(monkeypatch):
     provider, _facts, _issues = _apply(monkeypatch, "man", identified=True)
 
     world = provider._world()

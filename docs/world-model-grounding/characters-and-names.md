@@ -4,16 +4,16 @@ Part of [the world-model grounding guide](../world-model-grounding.md).
 
 ### Characters (NPCs)
 
-- A person needed later may declare a state, such as Daniel's `conscious`/`unconscious`, and name the unusable one with `unavailable:`. If the narrator knocks him out, the game stops and asks the player to go on or go back.
+- A person needed later may declare a state, such as $theorist.first's `conscious`/`unconscious`, and name the unusable one with `unavailable:`. If the narrator knocks him out, the game stops and asks the player to go on or go back.
 
-Scene 1B's Daniel is the working example:
+Scene 1B's $theorist.first is the working example:
 
 ```yaml
 character_placements:
-  daniel: {parent: los_angeles_park, text: across the park from Claire}
+  theorist: {parent: los_angeles_park, text: across the park from $player.first}
 ```
 
-- **`participant_ids` is not presence.** Josephine is a participant in scenes
+- **`participant_ids` is not presence.** $friend.first is a participant in scenes
   where she is missing or held captive. Give every NPC who is physically in the
   scene a `character_placements` entry. Its `parent` is the area, or a thing
   inside it, and its optional `text` says where the character is from the
@@ -32,7 +32,7 @@ character_placements:
 
 ### Names
 
-- **The tracked name is what models see.** Characters are shown by their first alias ("Claire"). Things are shown by `name`. A new alias is a new
+- **The tracked name is what models see.** Characters are shown by their first alias ("$player.first"). Things are shown by `name`. A new alias is a new
   way to be matched, so add one only for a word the story really uses.
 - **Aliases are scanned for safety and leaks.** Never add an alias such as
   "stranger" that would match text in scenes where the character is not

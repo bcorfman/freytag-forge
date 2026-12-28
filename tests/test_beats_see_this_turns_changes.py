@@ -17,12 +17,13 @@ from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.yamlio import load_document
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 SCENES = Path("data/stories/continuity-initiative/source/scenes")
 REVIEW_OK = {"answers_command": "yes", "changes_match": "yes", "discovery_met": "yes", "conflicts": []}
-IDLE = reply("Claire looks around.", attempt={"about": [], "relocates": []})
+IDLE = reply(sw("$player.first looks around."), attempt={"about": [], "relocates": []})
 
 
 def _has(state, predicate: str) -> bool:
@@ -40,7 +41,7 @@ def test_the_scrape_turn_does_not_say_he_is_still_waiting() -> None:
     )
     for _ in range(2):
         engine._activate_pacing()
-    scrape = reply("Claire lets him scrape it off.", attempt={"about": [], "relocates": []}, discovery="o2")
+    scrape = reply(sw("$player.first lets him scrape it off."), attempt={"about": [], "relocates": []}, discovery="o2")
     result = run_draft_line(
         state,
         "Let him scrape it off.",
@@ -57,7 +58,9 @@ def test_the_turn_that_earns_corridor_access_does_not_say_the_supervisor_lost_pa
     state, engine = scene_engine(PACKAGE, "2A", true_facts=("manifold_fault_found",), turn_index=4)
     for _ in range(2):
         engine._activate_pacing()
-    diagnosis = reply("Claire names the failing return line.", attempt={"about": [], "relocates": []}, discovery="o1")
+    diagnosis = reply(
+        sw("$player.first names the failing return line."), attempt={"about": [], "relocates": []}, discovery="o1"
+    )
     result = run_draft_line(
         state,
         "Diagnose the failing return line.",

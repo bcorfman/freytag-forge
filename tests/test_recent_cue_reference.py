@@ -19,7 +19,7 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
-from tests.story_words import sw_frozen
+from tests.story_words import sw, sw_frozen
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 CARD_REVEAL = "k_sl_1a_b_r0"
@@ -138,11 +138,15 @@ def _engine(
                 reference = _reference_for_names(payload["user"], ("drawer",), words=sw_frozen("$friend.first's phone"))
             elif reference_mode == "hostile":
                 reference = _reference_for_names(payload["user"], ("drawer",), words="truck")
-            elif "gap" in command.casefold() or "initials" in command.casefold() or "cjd" in command.casefold():
+            elif (
+                "gap" in command.casefold()
+                or "initials" in command.casefold()
+                or sw("$player.initials.lower") in command.casefold()
+            ):
                 words = (
                     "gap"
                     if "gap" in command.casefold()
-                    else ("initials" if "initials" in command.casefold() else "CJD")
+                    else ("initials" if "initials" in command.casefold() else sw("$player.initials.upper"))
                 )
                 reference = _reference_for_names(payload["user"], ("drawer",), words=words)
             elif "text again" in command.casefold():
@@ -205,7 +209,7 @@ def test_gap_without_prior_cue_earns_nothing(monkeypatch: pytest.MonkeyPatch, se
 
 
 @pytest.mark.parametrize("semantic", ("0", "1"))
-@pytest.mark.parametrize("command", ("Search the initials beneath.", "Search beneath CJD."))
+@pytest.mark.parametrize("command", ("Search the initials beneath.", sw("Search beneath $player.initials.upper.")))
 def test_staged_cue_referent_follow_up_earns_memory_card(
     monkeypatch: pytest.MonkeyPatch, semantic: str, command: str
 ) -> None:
@@ -230,9 +234,9 @@ def test_recent_cue_owner_is_rendered_in_the_narrator_player_line(monkeypatch: p
     engine = _engine(monkeypatch, state, captured, with_capture=True)
 
     engine.turn("Go in the house.")
-    engine.turn("Search beneath CJD.")
+    engine.turn(sw("Search beneath $player.initials.upper."))
 
-    assert captured[-1]["user"].endswith("- Search beneath CJD. (meaning the drawer)")
+    assert captured[-1]["user"].endswith(sw("- Search beneath $player.initials.upper. (meaning the drawer)"))
 
 
 @pytest.mark.parametrize("with_capture", (False, True))
@@ -457,7 +461,7 @@ def test_reference_budget_is_one_match_per_capture_turn_and_one_plain_reference_
         ("Feel along the gap.", "drawer"),
         ("Check the gap.", "drawer"),
         ("Search the initials beneath.", "initials"),
-        ("Search beneath CJD.", "initials"),
+        (sw("Search beneath $player.initials.upper."), "initials"),
         ("Read the text again.", "phone"),
     ),
 )
@@ -483,7 +487,7 @@ def test_unusable_recent_reference_stays_plain_and_earns_no_reference_only_revea
 
     result = engine.turn(command)
 
-    if command == "Search beneath CJD.":
+    if command == sw("Search beneath $player.initials.upper."):
         # The command's own words meet the written action evidence.
         assert CARD_REVEAL in result.selected_knowledge_ids
         assert _has_fact(state, "key_evidence_recovered")

@@ -15,11 +15,12 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 READY_3C = ("truth_no_longer_containable", "executive_captured", "pumps_call_given_3c")
-DENIAL = "Claire looks for the controls, but they are not immediately visible in the dim tunnel."
+DENIAL = sw("$player.first looks for the controls, but they are not immediately visible in the dim tunnel.")
 MAP = {
     "ref": "new1",
     "name": "maintenance corridors map",
@@ -67,9 +68,9 @@ def test_a_plain_denial_still_gives_only_the_authored_scene() -> None:
 
 def test_a_valid_change_the_model_makes_still_lands_with_its_narration() -> None:
     """The model may enrich: a real change keeps the model's own narration of it."""
-    take = {"op": "place", "thing": "new1", "to": "Claire", "by": "Claire"}
+    take = {"op": "place", "thing": "new1", "to": sw("$player.first"), "by": sw("$player.first")}
     enriching = reply(
-        "Claire tears the faded map off the wall on her way to the pumps.",
+        sw("$player.first tears the faded map off the wall on her way to the pumps."),
         attempt={"about": [], "relocates": []},
         additions=[MAP],
         changes=[take],
@@ -95,7 +96,7 @@ CASES = [
         ("theorist_identified", "missing_may_be_alive", "bench_clues_recovered"),
         6,
         "SL-1B-C",
-        "Ask Daniel for the gate code.",
+        sw("Ask $theorist.first for the gate code."),
         "how fast his fingers know it",
     ),
     (

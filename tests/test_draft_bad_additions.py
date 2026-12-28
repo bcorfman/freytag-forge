@@ -9,6 +9,7 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 
@@ -17,7 +18,7 @@ def _state() -> RuntimeState:
     return RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
 
 
-def _reply(*, prose="Claire looks around the kitchen.", additions=None, changes=None):
+def _reply(*, prose=sw("$player.first looks around the kitchen."), additions=None, changes=None):  # noqa: B008
     return {
         "prose": prose,
         "attempt": {"about": ["kitchen"], "relocates": []},
@@ -58,7 +59,7 @@ def test_extra_person_keys_are_ignored():
 
 def test_a_bad_addition_is_dropped_and_the_turn_is_published():
     state = _state()
-    prose = "Claire looks around the kitchen, but the coffee maker is not there."
+    prose = sw("$player.first looks around the kitchen, but the coffee maker is not there.")
     model = FakeModel(
         [
             {
@@ -83,10 +84,10 @@ def test_a_bad_addition_is_dropped_and_the_turn_is_published():
 
 def test_a_player_named_thing_is_still_not_created():
     state = _state()
-    prose = "Claire checks for her laptop, but it is not in the kitchen."
+    prose = sw("$player.first checks for her laptop, but it is not in the kitchen.")
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(prose=prose, additions=[_addition("laptop")])}])
 
-    result = run_draft_line(state, "Search Josephine's files on my laptop.", model, repair_used=True)
+    result = run_draft_line(state, sw("Search $friend.first's files on my laptop."), model, repair_used=True)
 
     assert "laptop" in result.published
     assert prose not in result.published
@@ -103,7 +104,9 @@ def test_a_non_addition_refusal_still_fails_the_piece():
                 "piece": 1,
                 "reply": _reply(
                     additions=[_addition("coffee maker", description="")],
-                    changes=[{"op": "place", "thing": "missing thing", "to": "Claire", "by": "Claire"}],
+                    changes=[
+                        {"op": "place", "thing": "missing thing", "to": sw("$player.first"), "by": sw("$player.first")}
+                    ],
                 ),
             }
         ]
