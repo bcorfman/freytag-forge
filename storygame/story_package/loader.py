@@ -1926,16 +1926,16 @@ def _load_cached_story_package(
     resolved_root = root.resolve()
     try:
         if not resolved_root.is_dir():
-            return uncached(root, cast)
+            return uncached(root) if cast is None else uncached(root, cast)
         fingerprint = _story_package_fingerprint(resolved_root)
     except OSError:
-        return uncached(root, cast)
+        return uncached(root) if cast is None else uncached(root, cast)
     cast_key = json.dumps(cast, sort_keys=True, separators=(",", ":")) if cast is not None else ""
     key = (resolved_root, f"{namespace}:{fingerprint}:{cast_key}")
     cached = _STORY_PACKAGE_CACHE.get(key)
     if cached is not None:
         return cached
-    package = uncached(root, cast)
+    package = uncached(root) if cast is None else uncached(root, cast)
     # The cache is safe because packages are frozen.
     if len(_STORY_PACKAGE_CACHE) >= 32:
         oldest_key = next(iter(_STORY_PACKAGE_CACHE))
@@ -1953,6 +1953,4 @@ def load_story_package(root: Path, cast: Mapping[str, Mapping[str, str]] | None 
 def load_legacy_story_package(root: Path) -> StoryPackage:
     """Load only the legacy files in one package directory."""
 
-    return _load_cached_story_package(
-        root, lambda path, _cast: _load_legacy_story_package_uncached(path), namespace="legacy"
-    )
+    return _load_cached_story_package(root, _load_legacy_story_package_uncached, namespace="legacy")

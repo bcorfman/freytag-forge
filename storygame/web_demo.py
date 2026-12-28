@@ -217,7 +217,9 @@ def create_demo_app(
         raise RuntimeError(str(error)) from error
     roots = tuple(Path(root).resolve() for root in (package_roots or (_default_package_root(),)))
     try:
-        loaded_packages = [(root, load_story_package(root, cast=cast)) for root in roots]
+        loaded_packages = [
+            (root, load_story_package(root) if cast is None else load_story_package(root, cast=cast)) for root in roots
+        ]
         packages = {package.story_id: package for _root, package in loaded_packages}
         package_roots_by_id = {package.story_id: root for root, package in loaded_packages}
     except StoryPackageError as error:
