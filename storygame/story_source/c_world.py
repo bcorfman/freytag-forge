@@ -38,6 +38,7 @@ def _records_without_bio(section: object, fact_ids: set[str]) -> list[tuple[str,
     for _, record in records:
         record.pop("bio", None)
         record.pop("nickname", None)
+        record.pop("initials", None)
         if record.get("named_by") not in fact_ids:
             record.pop("named_by", None)
             record.pop("unnamed_label", None)

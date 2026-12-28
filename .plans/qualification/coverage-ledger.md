@@ -326,7 +326,7 @@ Realization counts: 1A: 25, 1B: 15, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 - `runners_draw_fire_3b`: not exercised
 - `office_auto_3b`: not exercised
 - `swap_site_list_lost_3b`: not exercised
-- `preston_speaks_3b`: not exercised
+- `antagonist_speaks_3b`: not exercised
 - `theorist_goes_3b`: not exercised
 
 ### ENTRY-STATE CLASSES

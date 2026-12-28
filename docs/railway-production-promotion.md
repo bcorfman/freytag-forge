@@ -30,6 +30,34 @@ The workflow files are the authority:
 5. Configure `VITE_STAGING_API_BASE_URL` and `VITE_PRODUCTION_API_BASE_URL`.
    The Pages workflow rejects a bundle containing the other channel's origin.
 
+## Production cast (`STORY_CAST`)
+
+Set `STORY_CAST` on the production service to show different character names.
+Leave it unset on staging. Unset or empty means the names in the story source.
+An invalid value stops the app from starting; no partial cast is applied. The
+value is JSON with all seven ids (replace every `…`):
+
+```json
+{"player": {"name": "… …", "initials": "…"},
+ "friend": {"name": "Dr. … …", "nickname": "…"},
+ "theorist": {"name": "… …"},
+ "antagonist": {"name": "… …"},
+ "executive": {"name": "… …"},
+ "officer": {"name": "Officer …"},
+ "neighbor": {"name": "… …"}}
+```
+
+Names use plain letters only (no hyphens, apostrophes, accents or inner
+spaces). Each keeps the default's word count and titles, first names and the
+nickname all differ, initials are exactly 3 capitals matching the player's new
+name, and no new name may already be a word in the story. Any character may also
+set `narrator_bio`. Keep each character's gender: pronouns are written into the
+text. Games already in progress keep old names in their past turns. To undo,
+unset the variable and redeploy.
+
+To try a cast locally: `STORY_CAST="$(cat cast.json)" uv run uvicorn storygame.web_demo:app`,
+with `cast.json` kept outside the repository.
+
 ## What staging verifies
 
 A merge to `main` runs the static checks and test shards, then deploys the SHA.

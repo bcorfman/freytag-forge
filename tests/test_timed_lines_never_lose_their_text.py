@@ -115,14 +115,14 @@ def test_a_bare_pacing_call_outside_a_turn_still_fires_a_due_line_with_text() ->
 def test_a_waiting_line_is_shown_before_later_scheduled_lines() -> None:
     """office_auto_3b (at_turn 2) waits for after the reply; Preston's call, scheduled later, must not take its turn."""
     state, _engine = scene_engine(PACKAGE, "3B", true_facts=("human_security_control",), turn_index=2)
-    watched = ("office_auto_3b", "preston_speaks_3b", "theorist_goes_3b")
+    watched = ("office_auto_3b", "antagonist_speaks_3b", "theorist_goes_3b")
     order = []
     for _ in range(4):
         before = set(state.fired_event_ids)
         _idle_turn(state)
         order += [event_id for event_id in watched if event_id in state.fired_event_ids - before]
     assert order[0] == "office_auto_3b", order
-    assert order.index("office_auto_3b") < order.index("preston_speaks_3b"), order
+    assert order.index("office_auto_3b") < order.index("antagonist_speaks_3b"), order
 
 
 def test_an_idle_3c_still_reaches_the_ending_by_its_deadline() -> None:

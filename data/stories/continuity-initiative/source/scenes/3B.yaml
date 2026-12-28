@@ -304,7 +304,7 @@ beats:
     detention_locations_offer_known: true
     detention_locations_secured: true
     evidence_gap_marked_site_list: true
-- id: preston_speaks_3b
+- id: antagonist_speaks_3b
   at_turn: 3
   when:
     executive_office_reached: true
@@ -321,7 +321,7 @@ beats:
   - when:
       false_flood_set: true
       detention_locations_secured: false
-    text: The executive screen lights, and nobody answers it. $antagonist.first speaks anyway. "Saboteurs opened the water mains," he says. "That is what the country will hear by morning." He locks down the executive office and opens the false flood $player started until it is real. $executive stops pretending to bargain. $lines.diana_hands_list_3b $lines.relay_call_3b
+    text: The executive screen lights, and nobody answers it. $antagonist.first speaks anyway. "Saboteurs opened the water mains," he says. "That is what the country will hear by morning." He locks down the executive office and opens the false flood $player started until it is real. $executive stops pretending to bargain. $lines.executive_hands_list_3b $lines.relay_call_3b
     verbatim: true
   - when:
       false_flood_set: true
@@ -330,7 +330,7 @@ beats:
   - when:
       loop_voice_named: true
       detention_locations_secured: false
-    text: "The executive screen lights, and nobody answers it. Before $antagonist.first's face settles on the executive screen, $player knows the voice: the calm voice of the emergency statement, live this time. He locks down the executive office and floods the outer access level. $executive stops pretending to bargain. $lines.diana_hands_list_3b $lines.relay_call_3b"
+    text: "The executive screen lights, and nobody answers it. Before $antagonist.first's face settles on the executive screen, $player knows the voice: the calm voice of the emergency statement, live this time. He locks down the executive office and floods the outer access level. $executive stops pretending to bargain. $lines.executive_hands_list_3b $lines.relay_call_3b"
     verbatim: true
   - when:
       loop_voice_named: true
@@ -338,7 +338,7 @@ beats:
     verbatim: true
   - when:
       detention_locations_secured: false
-    text: The executive screen lights, and nobody answers it. $antagonist.first speaks anyway. He locks down the executive office and floods the outer access level. $executive stops pretending to bargain. $lines.diana_hands_list_3b $lines.relay_call_3b
+    text: The executive screen lights, and nobody answers it. $antagonist.first speaks anyway. He locks down the executive office and floods the outer access level. $executive stops pretending to bargain. $lines.executive_hands_list_3b $lines.relay_call_3b
     verbatim: true
   - text: The executive screen lights, and nobody answers it. $antagonist.first speaks anyway. He locks down the executive office and floods the outer access level. $executive stops pretending to bargain. $lines.relay_call_3b
     verbatim: true
@@ -974,7 +974,7 @@ lines:
   human_security_takes_control_in_3b: $secret_system has been overloaded enough that human security has taken direct control.
   group_reaches_executive_office_in_3b: $player and $friend have reached $executive’s office.
   antagonist_turns_emergency_real_in_3b: $antagonist.first locks down $executive's office, abandons her, and floods the outer access level.
-  diana_hands_list_3b: $executive shoves the marked site list at $friend. "Take it. He means to drown it with me."
+  executive_hands_list_3b: $executive shoves the marked site list at $friend. "Take it. He means to drown it with me."
   relay_call_3b: Over $player's radio $theorist is breathing hard. "Nothing goes out while he holds the relay, and the relay chamber is right beside me. They will call it fake, unless the man who built it says it isn't." A pause. "$player.first. Tell me to go."
   relay_goes_3b: 'He opens the relay chamber door and throws the external relay loose, and over the radio his own voice goes out first, to everyone: "My name is $theorist.first. I built $secret_system. I told myself it was for finding people."'
   relay_name_kept_3b: "\"$player wouldn't let me scrape it off the case. She was right not to let me hide.\""

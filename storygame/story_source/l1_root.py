@@ -61,7 +61,7 @@ _ENTITY_KEYS = {
 }
 _PLACE_KEYS = _ENTITY_KEYS | {"parent", "owner", "description", "closes_when", "reached_through", "closed_text"}
 _CHARACTER_KEYS = _ENTITY_KEYS | {"bio", "axes", "unavailable", "blocks_passage", "blocks_passage_when"}
-_CHARACTER_KEYS = _CHARACTER_KEYS | {"nickname", "kept_promise_line"}
+_CHARACTER_KEYS = _CHARACTER_KEYS | {"nickname", "initials", "kept_promise_line"}
 _GROUP_KEYS = _ENTITY_KEYS | {"blocks_passage", "blocks_passage_when"}
 _ITEM_KEYS = _ENTITY_KEYS | {
     "noun",

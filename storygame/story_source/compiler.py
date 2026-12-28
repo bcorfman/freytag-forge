@@ -35,12 +35,12 @@ from .reader import SourceTree, read_source_tree
 COMPILER_VERSION = "1"
 
 
-def compile_source_tree(root: Path) -> StoryPackage:
+def compile_source_tree(root: Path, cast: Mapping[str, Mapping[str, str]] | None = None) -> StoryPackage:
     """Compile a validated source tree into a checked StoryPackage."""
 
     from . import check_read_tree
 
-    tree, reader_diagnostics = read_source_tree(root)
+    tree, reader_diagnostics = read_source_tree(root, cast=cast)
     diagnostics = check_read_tree(tree, reader_diagnostics)
     if diagnostics:
         raise SourceError(diagnostics)

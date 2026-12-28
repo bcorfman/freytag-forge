@@ -38,6 +38,7 @@ from storygame.runtime.validation import REJECTED_TURN_MESSAGE, ProposalValidati
 from storygame.runtime.world_model import display_name, world_for
 from storygame.story_package.default_root import default_package_root as _default_package_root
 from storygame.story_package.loader import StoryPackageError, load_story_package
+from storygame.story_source.cast import StoryCastError, parse_story_cast
 
 logger = logging.getLogger(__name__)
 OBSERVATION_ENFORCE_ENV = "FREYTAG_OBSERVATION_ENFORCE"
@@ -45,6 +46,7 @@ OBSERVATION_SCENE_STATE_ENV = "FREYTAG_OBSERVATION_SCENE_STATE"
 OPENING_CHECK_ENV = "FREYTAG_OPENING_CHECK"
 OPENING_RETRY_FACT_ENV = "FREYTAG_OPENING_RETRY_FACT"
 OPENING_THINGS_FACT_ENV = "FREYTAG_OPENING_THINGS_FACT"
+STORY_CAST_ENV = "STORY_CAST"
 
 
 class _Request(BaseModel):
@@ -209,9 +211,15 @@ def create_demo_app(
 ) -> FastAPI:
     """Build the single hosted surface without introducing gameplay policy."""
     resolved_channel = channel or getenv("FREYTAG_DEPLOYMENT_CHANNEL", "unknown").strip() or "unknown"
+    try:
+        cast = parse_story_cast(getenv(STORY_CAST_ENV, ""))
+    except StoryCastError as error:
+        raise RuntimeError(str(error)) from error
     roots = tuple(Path(root).resolve() for root in (package_roots or (_default_package_root(),)))
     try:
-        loaded_packages = [(root, load_story_package(root)) for root in roots]
+        loaded_packages = [
+            (root, load_story_package(root) if cast is None else load_story_package(root, cast=cast)) for root in roots
+        ]
         packages = {package.story_id: package for _root, package in loaded_packages}
         package_roots_by_id = {package.story_id: root for root, package in loaded_packages}
     except StoryPackageError as error:
@@ -343,7 +351,7 @@ def create_demo_app(
         try:
             if body.start_scene is None:
                 state = RuntimeState.bootstrap(package)
-            elif body.start_state == "canonical":
+            elif body.start_state == "canonical" and cast is None:
                 snapshot = load_entry_snapshot(package_roots_by_id[package.story_id], body.start_scene)
                 state = state_from_snapshot(package, snapshot, package_roots_by_id[package.story_id])
             elif body.start_state == "bare":
