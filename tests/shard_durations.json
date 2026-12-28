@@ -599,6 +599,8 @@
     "tests/test_batch4_phrasings.py": 0.16,
     "tests/test_story_initials.py": 0.07,
     "tests/test_story_cast.py": 6.53,
-    "tests/test_story_cast_playthrough.py": 14.99
+    "tests/test_story_cast_playthrough.py": 14.99,
+    "tests/test_story_cast_draft.py": 17.09,
+    "tests/test_story_cast_loader.py": 0.0
   }
 }

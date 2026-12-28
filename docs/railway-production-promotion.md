@@ -46,8 +46,9 @@ value is JSON with all six ids (replace every `…`):
  "officer": {"name": "Officer …"}}
 ```
 
-Each name keeps the default's word count and titles, first names and the
-nickname all differ, initials are 2 or 3 capitals matching the player's new
+Names use plain letters only (no hyphens, apostrophes, accents or inner
+spaces). Each keeps the default's word count and titles, first names and the
+nickname all differ, initials are exactly 3 capitals matching the player's new
 name, and no new name may already be a word in the story. Any character may also
 set `narrator_bio`. Keep each character's gender: pronouns are written into the
 text. Games already in progress keep old names in their past turns. To undo,

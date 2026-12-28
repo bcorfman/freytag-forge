@@ -1926,10 +1926,10 @@ def _load_cached_story_package(
     resolved_root = root.resolve()
     try:
         if not resolved_root.is_dir():
-            return uncached(root)
+            return uncached(root, cast)
         fingerprint = _story_package_fingerprint(resolved_root)
     except OSError:
-        return uncached(root)
+        return uncached(root, cast)
     cast_key = json.dumps(cast, sort_keys=True, separators=(",", ":")) if cast is not None else ""
     key = (resolved_root, f"{namespace}:{fingerprint}:{cast_key}")
     cached = _STORY_PACKAGE_CACHE.get(key)

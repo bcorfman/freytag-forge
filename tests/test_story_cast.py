@@ -65,8 +65,10 @@ def test_cast_cache_is_scoped_to_cast() -> None:
         ({**CAST, "executive": {"name": "Victor Ashby"}}, "first names"),
         ({**CAST, "friend": {"name": "Dr. Laura Benton", "nickname": "Dana"}}, "nickname"),
         ({**CAST, "player": {"name": "Dana Whitfield", "initials": "dQW"}}, "initials"),
+        ({**CAST, "player": {"name": "Dana Whitfield", "initials": "DW"}}, "exactly 3"),
         ({**CAST, "player": {"name": "Dana Whitfield", "initials": "XQW"}}, "start"),
         ({**CAST, "player": {"name": "Army Whitfield", "initials": "AQW"}}, "source text"),
+        ({**CAST, "player": {"name": "Tara Emerson", "initials": "THE"}}, "already occurs"),
     ],
 )
 def test_each_cast_validation_rule_rejects_bad_values(bad: object, message: str) -> None:

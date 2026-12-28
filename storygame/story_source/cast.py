@@ -61,8 +61,8 @@ def apply_story_cast(
         raise StoryCastError("STORY_CAST nickname must differ from every character first name")
 
     initials = parsed["player"]["initials"]
-    if re.fullmatch(r"[A-Z]{2,3}", initials) is None:
-        raise StoryCastError("STORY_CAST player initials must be 2 or 3 capital letters")
+    if re.fullmatch(r"[A-Z]{3}", initials) is None:
+        raise StoryCastError("STORY_CAST player initials must be exactly 3 capital letters")
     player_first, player_last = _name_parts(parsed["player"]["name"])
     if not initials.startswith(player_first[0]) or not initials.endswith(player_last[0]):
         raise StoryCastError(
@@ -79,6 +79,9 @@ def apply_story_cast(
     old_nickname = str(characters["friend"].get("nickname", ""))
     if nickname.casefold() != old_nickname.casefold():
         changed_words.add(nickname)
+    old_initials = str(characters["player"].get("initials", ""))
+    if initials.casefold() != old_initials.casefold():
+        changed_words.add(initials)
     for word in changed_words:
         if _whole_word_present(source_text, word):
             raise StoryCastError(f"STORY_CAST changed word {word!r} already occurs in story source text")
