@@ -30,10 +30,10 @@ The workflow files are the authority:
 5. Configure `VITE_STAGING_API_BASE_URL` and `VITE_PRODUCTION_API_BASE_URL`.
    The Pages workflow rejects a bundle containing the other channel's origin.
 
-## Production cast (`STORY_CAST`)
+## Deployment cast (`STORY_CAST`)
 
-Set `STORY_CAST` on the production service to show different character names.
-Leave it unset on staging. Unset or empty means the names in the story source.
+The story source holds default character names. Set `STORY_CAST` on a Railway
+service to show different ones; staging sets it. Unset or empty means the names in the story source.
 An invalid value stops the app from starting; no partial cast is applied. The
 value is JSON with all seven ids (replace every `…`):
 
