@@ -11,6 +11,7 @@ from bench.core import advance_state_to_scene
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.state import RuntimeState, TurnDelivery
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 COMMAND = "Assess the cost of transmitting our evidence right now to the people still held here."
@@ -39,7 +40,7 @@ def _state_at_2c() -> RuntimeState:
     return state
 
 
-def _provider(state: RuntimeState, monkeypatch: pytest.MonkeyPatch, text: str = "Daniel weighs the cost."):
+def _provider(state: RuntimeState, monkeypatch: pytest.MonkeyPatch, text: str = sw("$theorist.first weighs the cost.")):
     def open_request(_request: object, **_kwargs: object) -> _Response:
         return _Response(
             {"narration": json.dumps({"segments": [{"kind": "narration", "text": text}], "selected_knowledge_ids": []})}

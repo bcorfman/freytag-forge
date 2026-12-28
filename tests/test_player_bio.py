@@ -34,7 +34,7 @@ def _prompt(package, scene_id: str) -> tuple[str, str]:
     return prompt["system"], provider._section_user_prompt(prompt["context"])
 
 
-def test_claire_bio_names_no_goal() -> None:
+def test_player_bio_names_no_goal() -> None:
     """A goal changes by scene; the scene's own pressure line carries it."""
 
     bio = next(npc.narrator_bio for npc in PACKAGE.world.npcs if npc.id == "player")
@@ -42,6 +42,6 @@ def test_claire_bio_names_no_goal() -> None:
 
 
 @pytest.mark.parametrize("scene_id", ("2A", "2B", "2C"))
-def test_distinct_scene_pressure_stays_in_the_prompt_for_claire(scene_id: str) -> None:
+def test_distinct_scene_pressure_stays_in_the_prompt_for_player(scene_id: str) -> None:
     _, user = _prompt(PACKAGE, scene_id)
     assert sw("What presses on $player.first now: ") in user

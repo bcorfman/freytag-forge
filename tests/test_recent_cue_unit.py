@@ -13,6 +13,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 CARD_REVEAL = "k_sl_1a_b_r0"
@@ -45,7 +46,7 @@ def _normal_response(_request: object, **_kwargs: object) -> _Response:
         {
             "narration": json.dumps(
                 {
-                    "segments": [{"kind": "narration", "text": "Claire looks at the gap."}],
+                    "segments": [{"kind": "narration", "text": sw("$player.first looks at the gap.")}],
                     "selected_knowledge_ids": [],
                 }
             )
@@ -56,9 +57,17 @@ def _normal_response(_request: object, **_kwargs: object) -> _Response:
 def _reference_ask(payload: dict[str, object]) -> dict[str, object]:
     user = str(payload["user"])
     command = user.split("COMMAND:\n- ", 1)[1].split("\n", 1)[0]
-    if "gap" not in command.casefold() and "initials" not in command.casefold() and "cjd" not in command.casefold():
+    if (
+        "gap" not in command.casefold()
+        and "initials" not in command.casefold()
+        and sw("$player.initials.lower") not in command.casefold()
+    ):
         return {"reference": {"status": "none"}}
-    words = "gap" if "gap" in command.casefold() else ("initials" if "initials" in command.casefold() else "CJD")
+    words = (
+        "gap"
+        if "gap" in command.casefold()
+        else ("initials" if "initials" in command.casefold() else sw("$player.initials.upper"))
+    )
     target = next(line.split(":", 1)[0].strip("- ") for line in user.splitlines() if line.startswith("- T"))
     line = next(line.split()[1] for line in user.splitlines() if line.startswith("- E"))
     return {"reference": {"status": "resolved", "words": words, "target": target, "line": line}}
@@ -86,7 +95,7 @@ def _cue_state(monkeypatch: pytest.MonkeyPatch) -> tuple[RuntimeState, RuntimeEn
 
 
 @pytest.mark.parametrize("semantic", ("0", "1"))
-@pytest.mark.parametrize("command", ("Search the initials beneath.", "Search beneath CJD."))
+@pytest.mark.parametrize("command", ("Search the initials beneath.", sw("Search beneath $player.initials.upper.")))
 def test_staged_cue_referent_is_used_by_engine(monkeypatch: pytest.MonkeyPatch, semantic: str, command: str) -> None:
     monkeypatch.setenv("FREYTAG_SEMANTIC_REVEAL", semantic)
     state = _state()

@@ -14,6 +14,7 @@ from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -44,7 +45,7 @@ def test_taking_the_case_still_shows_the_file_and_who_signed_the_order(claim_id:
 )
 def test_a_matched_heist_command_is_delivered_by_the_live_draft_path(command: str, tipped_text: str) -> None:
     state, _engine = scene_engine(PACKAGE, "2B")
-    model_reply = reply("Claire makes her move.", attempt={"about": [], "relocates": []})
+    model_reply = reply(sw("$player.first makes her move."), attempt={"about": [], "relocates": []})
     result = run_draft_line(
         state, command, FakeModel([{"kind": "draft", "piece": 1, "reply": model_reply}] * 3), earlier=[], line_index=1
     )

@@ -7,6 +7,7 @@ import pytest
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.yamlio import load_document
 from tests.scene_harness import authored_handoff, scene_engine
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 STORY = ROOT / "data" / "stories" / "continuity-initiative"
@@ -46,8 +47,8 @@ def test_the_bridge_does_not_repeat_the_first_line_of_3c() -> None:
 @pytest.mark.parametrize(
     "command",
     [
-        "Open Diana's door.",
-        "Go through Diana's door.",
+        sw("Open $executive.first's door."),
+        sw("Go through $executive.first's door."),
         "Swipe my badge at the office door.",
     ],
 )

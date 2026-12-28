@@ -11,6 +11,7 @@ from storygame.runtime.reference_resolution import resolve_references
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -29,7 +30,7 @@ def test_the_phone_is_the_one_in_the_room_not_the_one_in_her_pocket(command: str
     assert ("phone", "friend_phone") in result.resolutions
 
 
-@pytest.mark.parametrize("command", ["Use my phone.", "Call Josephine on my phone."])
+@pytest.mark.parametrize("command", ["Use my phone.", sw("Call $friend.first on my phone.")])
 def test_my_phone_is_the_one_she_owns(command: str) -> None:
     result = resolve_references(_state("1A"), command)
 
@@ -37,7 +38,7 @@ def test_my_phone_is_the_one_she_owns(command: str) -> None:
     assert ("phone", "player_phone") in result.resolutions
 
 
-def test_the_phone_stays_josephines_even_while_claire_holds_it() -> None:
+def test_the_phone_stays_josephines_even_while_player_holds_it() -> None:
     state = _state("1A")
     assert world_for(PACKAGE, state.facts).move("friend_phone", "player").ok
 

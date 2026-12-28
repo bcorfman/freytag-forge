@@ -14,7 +14,7 @@ from storygame.story_source.yamlio import dumps_document, load_document
 from tests.test_1a_arrival_glance import _engine
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-CJD_HINT = next(item.cue_text for item in PACKAGE.deliveries if item.fact_id == "federal_program_known")
+player_initials_HINT = next(item.cue_text for item in PACKAGE.deliveries if item.fact_id == "federal_program_known")
 LATE_NUDGE = next(item.nudge_text for item in PACKAGE.deliveries if item.fact_id == "federal_program_known")
 
 
@@ -26,7 +26,7 @@ def test_a_cue_with_no_skip_setting_still_comes_control(monkeypatch) -> None:
     _, engine = _engine(monkeypatch)
     turns = [engine.turn(command) for command in ("Inspect the back door.", "Check the floor.", "Inspect the chair.")]
 
-    assert sum(CJD_HINT in _texts(turn) for turn in turns) == 1
+    assert sum(player_initials_HINT in _texts(turn) for turn in turns) == 1
 
 
 def test_the_first_hint_is_skipped_once_the_initials_are_found(monkeypatch) -> None:
@@ -37,7 +37,7 @@ def test_the_first_hint_is_skipped_once_the_initials_are_found(monkeypatch) -> N
     assert any(
         fact.predicate == "drawer_initials_found" and str(fact.value).lower() == "true" for fact in state.facts.asserted
     )
-    assert all(CJD_HINT not in _texts(turn) for turn in turns)
+    assert all(player_initials_HINT not in _texts(turn) for turn in turns)
 
 
 def test_a_skipped_hint_still_lets_the_late_nudge_come(monkeypatch) -> None:

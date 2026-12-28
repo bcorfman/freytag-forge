@@ -28,5 +28,5 @@ def test_the_cue_stays_quiet_without_the_bench_token() -> None:
     assert CUE not in _text(("case_decided",), 5)
 
 
-def test_daniel_still_forces_the_door_at_turn_eight_without_the_token() -> None:
+def test_theorist_still_forces_the_door_at_turn_eight_without_the_token() -> None:
     assert FORCED in _text(("case_decided",), 7, ("door_cue_decided_2c",))

@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from storygame.story_source.variables import resolve_text
+from tests.story_words import sw
 
 
 def test_player_initials_variables() -> None:
@@ -26,6 +27,6 @@ def test_story_source_uses_catalog_initials() -> None:
         if not path.is_file():
             continue
         for line in path.read_text(encoding="utf-8").splitlines():
-            if any(term in line for term in ("CJD", "C.J.D", "C J D")):
+            if any(term in line for term in (sw("$player.initials.upper"), "C.J.D", "C J D")):
                 assert path == allowed
-                assert line.strip() == "initials: CJD"
+                assert line.strip() == sw("initials: $player.initials.upper")

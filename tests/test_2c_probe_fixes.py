@@ -52,23 +52,35 @@ def test_what_the_case_and_cart_things_show_lives_in_their_placement_text() -> N
 def test_the_case_change_is_reflected_in_the_scene_details() -> None:
     live = sw_frozen_data([list(beat.details) for beat in _scene(PACKAGE).beats.values()])
     assert live == [
-        ["command corridor", "Diana in person", "guards at both ends", "offer to Daniel", "Josephine's release"],
         [
-            "Diana's tablet",
+            "command corridor",
+            sw("$executive.first in person"),
+            "guards at both ends",
+            sw("offer to $theorist.first"),
+            sw("$friend.first's release"),
+        ],
+        [
+            sw("$executive.first's tablet"),
             "purge order",
             "corrupted JANUS records",
             "her own people",
-            "Preston's broadcast",
-            "Daniel's yes",
+            sw("$antagonist.first's broadcast"),
+            sw("$theorist.first's yes"),
         ],
-        ["the carts", "cart latches", "data case", "the empty twin", "Diana's price"],
-        ["sealed detention sectors", "freed captives", "Daniel's guilt", "Diana's offer", "distrust"],
+        ["the carts", "cart latches", "data case", "the empty twin", sw("$executive.first's price")],
+        [
+            "sealed detention sectors",
+            "freed captives",
+            sw("$theorist.first's guilt"),
+            sw("$executive.first's offer"),
+            "distrust",
+        ],
         [
             "coded message",
             "maintenance network",
             "holding block route",
             "emergency broadcast system",
-            "Diana’s secured office",
+            sw("$executive.first’s secured office"),
             "combined mission",
         ],
     ]

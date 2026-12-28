@@ -10,7 +10,7 @@ FRAMED_BY_VILLAIN = re.compile(r"official \$antagonist\.first\b")
 
 
 def test_no_authored_text_reads_as_the_senior_official_being_the_villain() -> None:
-    """'the senior official $antagonist.first framed' made the narrator treat Preston as the framed man."""
+    """'the senior official $antagonist.first framed' made the narrator treat $antagonist.first as the framed man."""
     offenders = [
         f"{path.relative_to(SOURCE)}:{number}"
         for path in sorted(SOURCE.rglob("*.yaml"))

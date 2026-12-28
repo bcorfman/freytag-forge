@@ -14,6 +14,7 @@ from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.yamlio import load_document
 from tests.scene_harness import authored_handoff
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 STORY = ROOT / "data" / "stories" / "continuity-initiative"
@@ -64,7 +65,7 @@ def test_sending_the_evidence_through_the_national_controls_earns_the_first_cred
 
     provider.selected = ("k_sl_3c_b_r1",)
     try:
-        engine.turn("Take the portable data case from Diana.")
+        engine.turn(sw("Take the portable data case from $executive.first."))
     except ProposalValidationError as exc:
         raise AssertionError(f"the SL-3C-B handoff was rejected: {exc}") from exc
 
@@ -76,7 +77,7 @@ def test_the_two_credit_commands_do_not_both_match_one_input() -> None:
     engine.turn(STALL_COMMAND)
 
     r1 = authored_handoff(engine, state, "Send the evidence through the national broadcast controls.")
-    r2 = authored_handoff(engine, state, "Tell the country that Preston is lying.")
+    r2 = authored_handoff(engine, state, sw("Tell the country that $antagonist.first is lying."))
 
     assert r1 is not None and r1.candidate.id == "k_sl_3c_a_r1"
     assert r2 is not None and r2.candidate.id == "k_sl_3c_a_r2"

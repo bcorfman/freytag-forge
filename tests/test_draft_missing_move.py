@@ -11,6 +11,7 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 
@@ -38,20 +39,20 @@ def _reply(prose, *, relocates=(), changes=()):
 
 
 def _place_reply(thing, to):
-    return {"op": "place", "thing": thing, "to": to, "by": "Claire"}
+    return {"op": "place", "thing": thing, "to": to, "by": sw("$player.first")}
 
 
 def _assert_auto_boarded(published, prose):
-    assert published.startswith(f"{prose} Claire gets into the driver's seat of her truck.")
+    assert published.startswith(sw(f"{prose} $player.first gets into the driver's seat of her truck."))
 
 
 def test_a_listed_but_missing_move_is_repaired():
     state = _state()
-    first = _reply("Claire walks outside to her truck.", relocates=("Claire",))
+    first = _reply(sw("$player.first walks outside to her truck."), relocates=(sw("$player.first"),))
     repaired = _reply(
-        "Claire walks outside to her truck.",
-        relocates=("Claire",),
-        changes=(_place_reply("Claire", "outside the house"),),
+        sw("$player.first walks outside to her truck."),
+        relocates=(sw("$player.first"),),
+        changes=(_place_reply(sw("$player.first"), "outside the house"),),
     )
 
     fake = FakeModel(
@@ -65,15 +66,20 @@ def test_a_listed_but_missing_move_is_repaired():
     assert result.records[0].repair.attempted
     assert world_for(state.package, state.facts).parent(state.package.world.protagonist_id) == "truck_driver_seat"
     assert fake.log[1]["payload"]["repair"]["problems"][0]["problem"] == (
-        "Claire is listed as moving but no change moves Claire. If the player asked to go there, add the place "
-        "change; if not, keep the reply as it is."
+        sw(
+            "$player.first is listed as moving but no change moves $player.first. If the player asked to go there, add the place "
+            "change; if not, keep the reply as it is."
+        )
     )
 
 
 def test_an_unrepaired_missing_move_still_publishes():
     state = _state()
-    first = _reply("Claire heads for the truck, but the draft does not record the move.", relocates=("Claire",))
-    repaired = _reply("Claire stays in the kitchen despite the prose.", relocates=("Claire",))
+    first = _reply(
+        sw("$player.first heads for the truck, but the draft does not record the move."),
+        relocates=(sw("$player.first"),),
+    )
+    repaired = _reply(sw("$player.first stays in the kitchen despite the prose."), relocates=(sw("$player.first"),))
     fake = FakeModel(
         [
             {"kind": "draft", "piece": 1, "reply": first},
@@ -93,7 +99,7 @@ def test_an_unrepaired_missing_move_still_publishes():
 
 def test_an_unusable_repair_of_a_missing_move_publishes_the_first_draft():
     state = _state()
-    first = _reply("Claire heads outside, but the move is not recorded.", relocates=("Claire",))
+    first = _reply(sw("$player.first heads outside, but the move is not recorded."), relocates=(sw("$player.first"),))
     fake = FakeModel(
         [
             {"kind": "draft", "piece": 1, "reply": first},
@@ -110,7 +116,7 @@ def test_an_unusable_repair_of_a_missing_move_publishes_the_first_draft():
 
 def test_a_failed_repair_call_publishes_the_first_draft():
     state = _state()
-    first = _reply("Claire heads outside, but the move is not recorded.", relocates=("Claire",))
+    first = _reply(sw("$player.first heads outside, but the move is not recorded."), relocates=(sw("$player.first"),))
     fake = FakeModel(
         [
             {"kind": "draft", "piece": 1, "reply": first},
@@ -128,10 +134,10 @@ def test_a_failed_repair_call_publishes_the_first_draft():
 def test_an_ordinary_repair_still_replaces_a_rejected_first_draft():
     state = _state()
     first = _reply(
-        "Claire examines the kitchen.",
-        changes=({"op": "damage", "thing": "Claire", "value": "not allowed", "by": "Claire"},),
+        sw("$player.first examines the kitchen."),
+        changes=({"op": "damage", "thing": sw("$player.first"), "value": "not allowed", "by": sw("$player.first")},),
     )
-    repaired = _reply("Claire examines the kitchen safely.")
+    repaired = _reply(sw("$player.first examines the kitchen safely."))
     fake = FakeModel(
         [
             {"kind": "draft", "piece": 1, "reply": first},
@@ -148,8 +154,8 @@ def test_an_ordinary_repair_still_replaces_a_rejected_first_draft():
 def test_an_ordinary_failed_repair_keeps_the_infrastructure_record():
     state = _state()
     first = _reply(
-        "Claire examines the kitchen.",
-        changes=({"op": "damage", "thing": "Claire", "value": "not allowed", "by": "Claire"},),
+        sw("$player.first examines the kitchen."),
+        changes=({"op": "damage", "thing": sw("$player.first"), "value": "not allowed", "by": sw("$player.first")},),
     )
     fake = FakeModel(
         [
@@ -167,12 +173,14 @@ def test_an_ordinary_failed_repair_keeps_the_infrastructure_record():
 def test_an_ordinary_rejected_repair_keeps_the_repair_record():
     state = _state()
     first = _reply(
-        "Claire examines the kitchen.",
-        changes=({"op": "damage", "thing": "Claire", "value": "not allowed", "by": "Claire"},),
+        sw("$player.first examines the kitchen."),
+        changes=({"op": "damage", "thing": sw("$player.first"), "value": "not allowed", "by": sw("$player.first")},),
     )
     repaired = _reply(
-        "Claire examines the kitchen.",
-        changes=({"op": "damage", "thing": "Claire", "value": "also not allowed", "by": "Claire"},),
+        sw("$player.first examines the kitchen."),
+        changes=(
+            {"op": "damage", "thing": sw("$player.first"), "value": "also not allowed", "by": sw("$player.first")},
+        ),
     )
     fake = FakeModel(
         [
@@ -189,13 +197,15 @@ def test_an_ordinary_rejected_repair_keeps_the_repair_record():
 
 def test_a_rejected_repair_of_a_missing_move_publishes_the_first_draft():
     state = _state()
-    first = _reply("Claire heads outside, but the move is not recorded.", relocates=("Claire",))
+    first = _reply(sw("$player.first heads outside, but the move is not recorded."), relocates=(sw("$player.first"),))
     repaired = _reply(
-        "Claire heads outside and promises to return.",
-        relocates=("Claire",),
-        changes=(_place_reply("Claire", "outside the house"),),
+        sw("$player.first heads outside and promises to return."),
+        relocates=(sw("$player.first"),),
+        changes=(_place_reply(sw("$player.first"), "outside the house"),),
     )
-    repaired["commitments"] = [{"kind": "promise", "by": "Claire", "about": ["returning"], "text": "I will return."}]
+    repaired["commitments"] = [
+        {"kind": "promise", "by": sw("$player.first"), "about": ["returning"], "text": "I will return."}
+    ]
     fake = FakeModel(
         [
             {"kind": "draft", "piece": 1, "reply": first},
@@ -218,7 +228,7 @@ def test_a_rejected_repair_of_a_missing_move_publishes_the_first_draft():
 
 def test_relocating_only_a_thing_needs_no_repair():
     state = _state()
-    reply = _reply("Claire shifts her watch in her hand.", relocates=("Claire's watch",))
+    reply = _reply(sw("$player.first shifts her watch in her hand."), relocates=(sw("$player.first's watch"),))
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply}])
 
     result = run_draft_line(state, "Move my watch.", fake)
@@ -231,14 +241,14 @@ def test_relocating_only_a_thing_needs_no_repair():
 def test_the_laptop_can_be_fetched_from_the_truck():
     state = _state()
     first = _reply(
-        "Claire walks outside to her truck.",
-        relocates=("Claire",),
-        changes=(_place_reply("Claire", "outside the house"),),
+        sw("$player.first walks outside to her truck."),
+        relocates=(sw("$player.first"),),
+        changes=(_place_reply(sw("$player.first"), "outside the house"),),
     )
     fetch = _reply(
-        "Claire takes her laptop from the truck.",
-        relocates=("Claire's laptop",),
-        changes=(_place_reply("Claire's laptop", "Claire"),),
+        sw("$player.first takes her laptop from the truck."),
+        relocates=(sw("$player.first's laptop"),),
+        changes=(_place_reply(sw("$player.first's laptop"), sw("$player.first")),),
     )
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": first}])
     run_draft_line(state, "Walk to the truck.", model)
@@ -251,8 +261,8 @@ def test_the_laptop_can_be_fetched_from_the_truck():
 
 def test_missing_move_requires_sequence_changes():
     state = _state()
-    reply = _reply("Claire heads outside.", relocates=("Claire",))
-    reply["changes"] = {"op": "place", "thing": "Claire"}
+    reply = _reply(sw("$player.first heads outside."), relocates=(sw("$player.first"),))
+    reply["changes"] = {"op": "place", "thing": sw("$player.first")}
 
     assert missing_player_move_names(reply, state) == ()
 
@@ -265,28 +275,28 @@ def test_missing_move_returns_no_names_for_an_unparsed_reply():
 
 def test_missing_move_requires_sequence_relocates():
     state = _state()
-    reply = _reply("Claire heads outside.", relocates=("Claire",))
-    reply["attempt"]["relocates"] = {"Claire": True}
+    reply = _reply(sw("$player.first heads outside."), relocates=(sw("$player.first"),))
+    reply["attempt"]["relocates"] = {sw("$player.first"): True}
 
     assert missing_player_move_names(reply, state) == ()
 
 
 def test_missing_move_ignores_non_mapping_and_non_place_changes():
     state = _state()
-    reply = _reply("Claire heads outside.", relocates=("Claire",))
-    reply["changes"] = [None, {"op": "state", "thing": "Claire"}]
+    reply = _reply(sw("$player.first heads outside."), relocates=(sw("$player.first"),))
+    reply["changes"] = [None, {"op": "state", "thing": sw("$player.first")}]
 
-    assert missing_player_move_names(reply, state) == (("Claire", 0),)
+    assert missing_player_move_names(reply, state) == ((sw("$player.first"), 0),)
 
 
 def test_missing_move_requires_bound_change_and_relocate_names(monkeypatch):
     state = _state()
     protagonist_id = state.package.world.protagonist_id
-    reply = _reply("Claire heads outside.", relocates=(None, "Claire"))
+    reply = _reply(sw("$player.first heads outside."), relocates=(None, sw("$player.first")))
     reply["changes"] = [{"op": "place", "thing": "not available"}]
     bindings = {
         "not available": NameBinding("unavailable", entity_id=protagonist_id),
-        "Claire": NameBinding("unavailable", entity_id=protagonist_id),
+        sw("$player.first"): NameBinding("unavailable", entity_id=protagonist_id),
     }
 
     monkeypatch.setattr(
@@ -299,7 +309,7 @@ def test_missing_move_requires_bound_change_and_relocate_names(monkeypatch):
 
 def test_call_limit_publishes_missing_move_prose_without_fallback():
     state = _state()
-    reply = _reply("Claire heads outside.", relocates=("Claire",))
+    reply = _reply(sw("$player.first heads outside."), relocates=(sw("$player.first"),))
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply}])
 
     result = run_draft_line(state, "Walk to the truck.", fake, calls_used=3)
@@ -310,7 +320,7 @@ def test_call_limit_publishes_missing_move_prose_without_fallback():
 
 def test_a_compound_line_does_not_repair_a_missing_move_twice():
     state = _state()
-    reply = _reply("Claire heads outside.", relocates=("Claire",))
+    reply = _reply(sw("$player.first heads outside."), relocates=(sw("$player.first"),))
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply}])
 
     result = run_draft_line(state, "Walk to the truck.", fake, repair_used=True)
@@ -323,8 +333,8 @@ def test_a_compound_line_does_not_repair_a_missing_move_twice():
 def test_call_limit_uses_fallback_for_an_ordinary_reply():
     state = _state()
     reply = _reply(
-        "Claire examines the kitchen.",
-        changes=({"op": "damage", "thing": "Claire", "value": "not allowed", "by": "Claire"},),
+        sw("$player.first examines the kitchen."),
+        changes=({"op": "damage", "thing": sw("$player.first"), "value": "not allowed", "by": sw("$player.first")},),
     )
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply}])
 

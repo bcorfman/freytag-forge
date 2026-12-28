@@ -13,6 +13,7 @@ from storygame.runtime.world_model import world_for
 from storygame.story_package import load_story_package
 from storygame.story_source.compiler import SourceError
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy
+from tests.story_words import sw
 
 PACKAGE = Path("data/stories/continuity-initiative")
 
@@ -43,11 +44,11 @@ def _drive(
     provider.selected = [selection] if selection else []
     command = command or {
         "k_sl_1b_d_r1": "Look under the park bench.",
-        "k_sl_1b_b_r2": "Ask the man about Josephine.",
+        "k_sl_1b_b_r2": sw("Ask the man about $friend.first."),
         "k_sl_1b_c_r1": "Open the service gate.",
         "k_sl_2b_a_r1": "Call the audit clerk away on her radio.",
-        "k_sl_2b_b_r4": "Tell Daniel to leave his name on the brass plate.",
-        "k_sl_2b_b_r5": "Let Daniel scrape his name off the brass plate.",
+        "k_sl_2b_b_r4": sw("Tell $theorist.first to leave his name on the brass plate."),
+        "k_sl_2b_b_r5": sw("Let $theorist.first scrape his name off the brass plate."),
     }.get(selection, "Act on the strongest available lead.")
     engine.turn(command)
 

@@ -16,16 +16,17 @@ from storygame.story_package.models import PacingEvent
 from storygame.story_source.diagnostics import SourceError
 from storygame.story_source.lookup import story_text
 from tests.story_source.helpers import DELETE, compiled_story_copy, patch_source
+from tests.story_words import sw
 
 PACKAGE_DIR = Path(__file__).parents[1] / "data/stories/continuity-initiative"
 COMMANDS = (
     "Turn on the phone.",
     "Unlock the phone.",
     "Type in the password.",
-    "Type the password into Josephine's phone.",
+    sw("Type the password into $friend.first's phone."),
     "Turn off the phone.",
     "Greet the officer.",
-    "Ask the officer where Dr. Castillo is.",
+    sw("Ask the officer where Dr. $friend.last is."),
     "Wait and observe.",
     "Wait and observe.",
     "Wait and observe.",

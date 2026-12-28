@@ -11,9 +11,12 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-WARNING = "The needle on the pressure gauge drops another notch. The shift supervisor watches it, then Claire."
+WARNING = sw(
+    "The needle on the pressure gauge drops another notch. The shift supervisor watches it, then $player.first."
+)
 
 
 class _Response:
@@ -39,7 +42,7 @@ def _state() -> RuntimeState:
     return state
 
 
-def _payload(text: str = "Claire studies the gate.", selected: tuple[str, ...] = ()) -> dict[str, str]:
+def _payload(text: str = sw("$player.first studies the gate."), selected: tuple[str, ...] = ()) -> dict[str, str]:
     return {
         "narration": json.dumps(
             {

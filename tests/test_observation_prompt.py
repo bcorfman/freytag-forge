@@ -39,7 +39,7 @@ def _capture(
     command: str,
     request: ObservationRequest | None,
     *,
-    move_laptop_to_claire: bool = False,
+    move_laptop_to_player: bool = False,
 ) -> tuple[str, object, object]:
     state = boarding_probe._state_at(PACKAGE, "outside_house")
     with boarding_probe._stub_jev(), boarding_probe._stub_item_facts():
@@ -47,7 +47,7 @@ def _capture(
         provider.observe_automatically = False
         provider.observation_request = request
         world = world_for(PACKAGE, state.facts)
-        if move_laptop_to_claire:
+        if move_laptop_to_player:
             assert world.move("player_laptop", "player").ok
 
         captured: dict[str, str] = {}
@@ -106,7 +106,7 @@ def test_observation_request_uses_current_holder_not_stale_place() -> None:
     user, _provider, _world = _capture(
         "Enter the truck.",
         ObservationRequest("Enter the truck.", "enter", "player_truck"),
-        move_laptop_to_claire=True,
+        move_laptop_to_player=True,
     )
 
     assert sw("- $player.first's laptop. Held by:") in user

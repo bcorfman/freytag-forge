@@ -16,6 +16,7 @@ from storygame.story_package.gap_rules import (
 )
 from storygame.story_package.loader import load_story_package
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 MODULE = Path("storygame/story_package/gap_rules.py")
@@ -396,7 +397,16 @@ def test_output_and_inputs_are_deterministic_and_read_only() -> None:
 
 def test_module_has_no_story_specific_words() -> None:
     source = MODULE.read_text(encoding="utf-8")
-    for word in ("memory_card", "key_evidence", "patrol", "laptop", "k_sl_", "t_1a", "continuity", "claire"):
+    for word in (
+        "memory_card",
+        "key_evidence",
+        "patrol",
+        "laptop",
+        "k_sl_",
+        "t_1a",
+        "continuity",
+        sw("$player.first.lower"),
+    ):
         assert word not in source
 
 

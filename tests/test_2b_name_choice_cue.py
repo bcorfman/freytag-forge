@@ -12,6 +12,7 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import authored_handoff, scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 STORY = Path("data/stories/continuity-initiative")
@@ -54,7 +55,7 @@ def test_the_cart_text_reads_right_whether_or_not_the_cart_already_fell() -> Non
 
 def test_the_cart_heist_delivers_the_choice_live() -> None:
     state, _engine = scene_engine(PACKAGE, "2B")
-    model_reply = reply("Claire makes her move.", attempt={"about": [], "relocates": []})
+    model_reply = reply(sw("$player.first makes her move."), attempt={"about": [], "relocates": []})
     result = run_draft_line(
         state,
         "Shove the binder cart.",
@@ -71,11 +72,11 @@ def test_the_cart_heist_delivers_the_choice_live() -> None:
     [
         ("Leave his name.", "k_sl_2b_b_r4"),
         ("Leave your name on the plate.", "k_sl_2b_b_r4"),
-        ("Tell Daniel to keep his name.", "k_sl_2b_b_r4"),
+        (sw("Tell $theorist.first to keep his name."), "k_sl_2b_b_r4"),
         ("Walk out with the case.", "k_sl_2b_b_r4"),
         ("Let him scrape it off.", "k_sl_2b_b_r5"),
         ("Scrape it off.", "k_sl_2b_b_r5"),
-        ("Let Daniel scrape his name off the plate.", "k_sl_2b_b_r5"),
+        (sw("Let $theorist.first scrape his name off the plate."), "k_sl_2b_b_r5"),
     ],
 )
 def test_the_choice_replies_route_to_the_right_outcome(command: str, claim_id: str) -> None:

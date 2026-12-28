@@ -6,6 +6,7 @@ import pytest
 import yaml
 
 from tests.story_source.helpers import copy_fixture, load_tree, require_story_source
+from tests.story_words import sw
 
 
 def test_duplicate_key_is_the_only_raw_source_mutation(tmp_path: Path) -> None:
@@ -13,8 +14,8 @@ def test_duplicate_key_is_the_only_raw_source_mutation(tmp_path: Path) -> None:
     baseline = load_tree(root)
     scene = root / "scenes/1A.yaml"
     original = scene.read_text(encoding="utf-8")
-    needle = (
-        "        intent: Claire searches beneath the CJD drawer, finds Josephine's hidden "
+    needle = sw(
+        "        intent: $player.first searches beneath the $player.initials.upper drawer, finds $friend.first's hidden "
         "memory card, and keeps it with her."
     )
     duplicate = needle + "\n        intent: duplicate intent"
@@ -43,8 +44,8 @@ def test_duplicate_key_diagnostic(tmp_path: Path) -> None:
     root = copy_fixture("mini_ok", tmp_path)
     scene = root / "scenes/1A.yaml"
     original = scene.read_text(encoding="utf-8")
-    needle = (
-        "        intent: Claire searches beneath the CJD drawer, finds Josephine's hidden "
+    needle = sw(
+        "        intent: $player.first searches beneath the $player.initials.upper drawer, finds $friend.first's hidden "
         "memory card, and keeps it with her."
     )
     scene.write_text(original.replace(needle, needle + "\n        intent: duplicate intent"), encoding="utf-8")

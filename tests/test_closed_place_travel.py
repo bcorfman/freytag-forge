@@ -14,6 +14,7 @@ from storygame.runtime.world_model import (
     world_for,
 )
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
 
@@ -79,7 +80,7 @@ def test_moving_to_a_closed_place_is_refused_with_its_closed_text():
     state = _state(package)
     result = apply_changes(
         state,
-        (Change("place", "Claire", "Claire", "outside", False, None),),
+        (Change("place", sw("$player.first"), sw("$player.first"), "outside", False, None),),
     )
 
     assert result.refusals[0]["code"] == "place_closed"
@@ -88,9 +89,11 @@ def test_moving_to_a_closed_place_is_refused_with_its_closed_text():
         previous_reply="{}",
         refusals=result.refusals,
         state=state,
-        first_reply={"changes": [{"op": "place", "thing": "Claire", "to": "outside", "by": "Claire"}]},
+        first_reply={
+            "changes": [{"op": "place", "thing": sw("$player.first"), "to": "outside", "by": sw("$player.first")}]
+        },
     )
-    assert "The patrol marked it. Show Claire deciding against it." in payload["instructions"]
+    assert sw("The patrol marked it. Show $player.first deciding against it.") in payload["instructions"]
 
 
 def test_a_closed_place_without_text_uses_the_generic_unreachable_line():
@@ -98,17 +101,19 @@ def test_a_closed_place_without_text_uses_the_generic_unreachable_line():
     state = _state(package)
     result = apply_changes(
         state,
-        (Change("place", "Claire", "Claire", "outside", False, None),),
+        (Change("place", sw("$player.first"), sw("$player.first"), "outside", False, None),),
     )
     payload = repair_payload(
         {"instructions": [], "command": "Go outside."},
         previous_reply="{}",
         refusals=result.refusals,
         state=state,
-        first_reply={"changes": [{"op": "place", "thing": "Claire", "to": "outside", "by": "Claire"}]},
+        first_reply={
+            "changes": [{"op": "place", "thing": sw("$player.first"), "to": "outside", "by": sw("$player.first")}]
+        },
     )
 
-    assert "Claire cannot get to outside from here now. Show the attempt." in payload["instructions"]
+    assert sw("$player.first cannot get to outside from here now. Show the attempt.") in payload["instructions"]
 
 
 def test_a_closed_place_refusal_carries_the_same_step_as_an_unreachable_one():
@@ -119,11 +124,11 @@ def test_a_closed_place_refusal_carries_the_same_step_as_an_unreachable_one():
 
     closed = apply_changes(
         state,
-        (Change("place", "Claire", "Claire", "outside", False, None),),
+        (Change("place", sw("$player.first"), sw("$player.first"), "outside", False, None),),
     )
     unreachable = apply_changes(
         state,
-        (Change("place", "Claire", "Claire", "far cellar", False, None),),
+        (Change("place", sw("$player.first"), sw("$player.first"), "far cellar", False, None),),
     )
 
     assert closed.refusals[0]["code"] == "place_closed"

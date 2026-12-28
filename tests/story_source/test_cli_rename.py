@@ -6,6 +6,7 @@ from pathlib import Path
 
 from storygame.story_cli import main
 from storygame.story_source.reader import read_source_tree
+from tests.story_words import sw
 
 SOURCE = Path(__file__).resolve().parents[2] / "data" / "stories" / "continuity-initiative" / "source"
 
@@ -63,7 +64,7 @@ def test_rename_refuses_fact_outcome_collision(tmp_path: Path, monkeypatch, caps
     monkeypatch.chdir(root)
     before = {path: path.read_bytes() for path in root.rglob("*.yaml")}
 
-    assert main(["rename", "fact:theorist_name_erased", "daniel_name_renamed"]) == 1
+    assert main(["rename", "fact:theorist_name_erased", sw("theorist_name_renamed")]) == 1
     assert "outcome" in capsys.readouterr().err
     assert {path: path.read_bytes() for path in root.rglob("*.yaml")} == before
 
@@ -82,7 +83,7 @@ def test_rename_many_rewrites_exact_ids_without_retiring_or_changing_phrases(tmp
     assert "player_truck" not in after
     resolved, diagnostics = read_source_tree(root)
     assert not diagnostics
-    assert "Claire" in resolved.files["scenes/1A.yaml"]["entry"]
+    assert sw("$player.first") in resolved.files["scenes/1A.yaml"]["entry"]
     assert "rebuilt 1C beat" in root.joinpath("story.yaml").read_text()
     assert before != after
     assert main(["fmt", "--check"]) == 0

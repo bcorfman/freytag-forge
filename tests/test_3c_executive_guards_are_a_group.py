@@ -1,7 +1,7 @@
-"""Diana's guards are a real group in 3C, so naming them never gets "finds no guards here".
+"""$executive.first's guards are a real group in 3C, so naming them never gets "finds no guards here".
 
-Replay 16 (3C turn 3): "Confront Diana and her guards." was answered "Claire finds no guards here." although the
-scene text itself says Diana arrives with two guards.
+Replay 16 (3C turn 3): "Confront $executive.first and her guards." was answered "$player.first finds no guards here." although the
+scene text itself says $executive.first arrives with two guards.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 IDLE = reply("Nothing happens.", attempt={"about": [], "relocates": []})
 
 
-def _with_diana_at_the_case(turn: int):
+def _with_executive_at_the_case(turn: int):
     state, engine = scene_engine(PACKAGE, "3C", true_facts=("truth_no_longer_containable",), turn_index=turn)
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": IDLE}] * 6)
     world = world_for(state.package, state.facts)
@@ -36,18 +36,18 @@ def _with_diana_at_the_case(turn: int):
 
 
 @pytest.mark.parametrize("name", ["guards", "guard", "her guards"])
-def test_the_guards_resolve_once_diana_reaches_the_case(name: str) -> None:
-    state = _with_diana_at_the_case(2)
+def test_the_guards_resolve_once_executive_reaches_the_case(name: str) -> None:
+    state = _with_executive_at_the_case(2)
     binding = bind_name(state, name)
     assert binding.status == "bound"
     assert binding.entity_id == "corridor_guards"
 
 
-def test_the_guards_stand_with_diana() -> None:
+def test_the_guards_stand_with_executive() -> None:
     state, _engine = scene_engine(PACKAGE, "3C", true_facts=(), turn_index=0)
     world = world_for(state.package, state.facts)
     assert world.parent("corridor_guards") == world.parent("executive")
-    state = _with_diana_at_the_case(2)
+    state = _with_executive_at_the_case(2)
     world = world_for(state.package, state.facts)
     assert world.parent("corridor_guards") == world.parent("executive") == "broadcast_chamber"
 

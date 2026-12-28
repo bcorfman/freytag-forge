@@ -15,6 +15,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 GENERIC = "Act on the strongest available lead."
@@ -33,7 +34,9 @@ def _state_1b(*true_facts: str) -> RuntimeState:
 
 
 def _engine(state: RuntimeState) -> RuntimeEngine:
-    engine = RuntimeEngine(state, lambda _command: {"segments": [{"kind": "narration", "text": "Claire looks."}]})
+    engine = RuntimeEngine(
+        state, lambda _command: {"segments": [{"kind": "narration", "text": sw("$player.first looks.")}]}
+    )
     engine._activate_pacing()
     return engine
 

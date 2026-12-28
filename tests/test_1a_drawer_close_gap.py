@@ -50,10 +50,10 @@ COMMANDS = (
     "Turn on the phone.",
     "Unlock the phone.",
     "Type in the password.",
-    "Type the password into Josephine's phone.",
+    sw("Type the password into $friend.first's phone."),
     "Turn off the phone.",
     "Greet the officer.",
-    "Ask the officer where Dr. Castillo is.",
+    sw("Ask the officer where Dr. $friend.last is."),
 )
 
 
@@ -100,7 +100,9 @@ def test_the_opened_drawer_reveal_shows_everything_neatly_arranged() -> None:
 def test_the_opened_drawer_reveal_ends_with_the_initials_beside_the_handle() -> None:
     assert OPEN_TEXT.endswith(
         sw(
-            "Beside the handle, three letters are scratched small enough to miss: CJD. The cuts are pale and new. They are $player's initials, and $player did not make them."  # noqa: E501
+            sw(
+                "Beside the handle, three letters are scratched small enough to miss: $player.initials.upper. The cuts are pale and new. They are $player's initials, and $player did not make them."
+            )  # noqa: E501
         )
     )
     assert "drawer_initials_found" in _true_fact_ids("k_sl_1a_f_r1")
@@ -195,7 +197,7 @@ def test_opening_after_reading_the_initials_does_not_repeat_them() -> None:
     assert resolve_delivery_text(item, true_fact_ids(RuntimeState.bootstrap(PACKAGE).facts)) == OPEN_TEXT
     short_text = resolve_delivery_text(item, {"drawer_initials_found"})
     assert isinstance(short_text, str)
-    assert "CJD" not in short_text
+    assert sw("$player.initials.upper") not in short_text
     assert "initials" not in short_text
     assert "scratched" not in short_text
     assert "Nothing in it has been touched." in short_text
@@ -211,7 +213,7 @@ def test_reading_the_initials_first_then_opening_delivers_the_short_text() -> No
     handoff = _handoff(state, "Open the drawer.")
     assert handoff is not None
     assert handoff.candidate.id == "k_sl_1a_f_r1"
-    assert "CJD" not in handoff.delivery_text
+    assert sw("$player.initials.upper") not in handoff.delivery_text
 
     state = _gap_state()
     _set_fact(state, "drawer_initials_found", False)
@@ -219,7 +221,7 @@ def test_reading_the_initials_first_then_opening_delivers_the_short_text() -> No
     handoff = _handoff(state, "Open the drawer.")
     assert handoff is not None
     assert handoff.candidate.id == "k_sl_1a_f_r1"
-    assert "CJD" in handoff.delivery_text
+    assert sw("$player.initials.upper") in handoff.delivery_text
 
 
 @pytest.mark.parametrize("command", ("Close the drawer.", "Shut the drawer.", "Push the drawer closed."))
@@ -295,7 +297,7 @@ def test_drawer_opened_is_declared_everywhere_and_the_storylet_has_three_realiza
     ]
 
 
-def test_delgado_rams_the_drawer_event_is_declared() -> None:
+def test_officer_rams_the_drawer_event_is_declared() -> None:
     event = next(event for event in PACKAGE.pacing.events if event.id == RAM_EVENT)
     assert event.scene_id == "1A"
     assert event.trailing is True
@@ -351,7 +353,7 @@ def _texts(proposal: object) -> tuple[str, ...]:
     return tuple(segment.text for segment in proposal.segments)
 
 
-def test_delgado_rams_the_drawer_when_nobody_found_the_gap(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_officer_rams_the_drawer_when_nobody_found_the_gap(monkeypatch: pytest.MonkeyPatch) -> None:
     state, observations, proposals = _run_scene_1a(monkeypatch, turns=8)
     assert RAM_EVENT in state.fired_event_ids
     assert Fact(predicate=GAP_FACT, subject="story", value="true") in state.facts.asserted
@@ -360,14 +362,14 @@ def test_delgado_rams_the_drawer_when_nobody_found_the_gap(monkeypatch: pytest.M
     assert observations[-1] == "kitchen"
 
 
-def test_delgado_does_not_ram_the_drawer_after_the_gap_is_found_control(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_officer_does_not_ram_the_drawer_after_the_gap_is_found_control(monkeypatch: pytest.MonkeyPatch) -> None:
     state, _observations, proposals = _run_scene_1a(monkeypatch, turns=8, gap_found=True)
     assert RAM_EVENT not in state.fired_event_ids
     assert all(RAM_TEXT not in _texts(proposal) for proposal in proposals)
 
 
 @pytest.mark.parametrize("turns", (5, 6, 7))
-def test_delgado_does_not_ram_the_drawer_before_turn_8_control(monkeypatch: pytest.MonkeyPatch, turns: int) -> None:
+def test_officer_does_not_ram_the_drawer_before_turn_8_control(monkeypatch: pytest.MonkeyPatch, turns: int) -> None:
     state, _observations, _proposals = _run_scene_1a(monkeypatch, turns=turns)
     assert RAM_EVENT not in state.fired_event_ids
 

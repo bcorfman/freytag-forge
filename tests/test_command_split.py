@@ -8,6 +8,7 @@ from storygame.runtime.command_split import split_command
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -21,42 +22,42 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
             ["Go out to the truck.", "Bring my laptop inside."],
         ),
         (
-            "Pick up Josephine's phone and put it in my pocket.",
-            ["Pick up Josephine's phone.", "Put it in my pocket."],
+            sw("Pick up $friend.first's phone and put it in my pocket."),
+            [sw("Pick up $friend.first's phone."), "Put it in my pocket."],
         ),
         (
-            "Put Josephine's phone in my pocket and walk out to the truck.",
-            ["Put Josephine's phone in my pocket.", "Walk out to the truck."],
+            sw("Put $friend.first's phone in my pocket and walk out to the truck."),
+            [sw("Put $friend.first's phone in my pocket."), "Walk out to the truck."],
         ),
         (
-            "Open Josephine's drawer and take the memory card.",
-            ["Open Josephine's drawer.", "Take the memory card."],
+            sw("Open $friend.first's drawer and take the memory card."),
+            [sw("Open $friend.first's drawer."), "Take the memory card."],
         ),
         (
-            "Hand Josephine's phone to the man and walk back to the bench.",
-            ["Hand Josephine's phone to the man.", "Walk back to the bench."],
+            sw("Hand $friend.first's phone to the man and walk back to the bench."),
+            [sw("Hand $friend.first's phone to the man."), "Walk back to the bench."],
         ),
         (
-            "Show Claire's badge to the guard and open the gate.",
-            ["Show Claire's badge to the guard.", "Open the gate."],
+            sw("Show $player.first's badge to the guard and open the gate."),
+            [sw("Show $player.first's badge to the guard."), "Open the gate."],
         ),
         (
-            "Put Josephine’s phone in my pocket and walk out to the truck.",
-            ["Put Josephine’s phone in my pocket.", "Walk out to the truck."],
+            sw("Put $friend.first’s phone in my pocket and walk out to the truck."),
+            [sw("Put $friend.first’s phone in my pocket."), "Walk out to the truck."],
         ),
         (
-            "Take Josephine's phone out and throw it hard against the kitchen wall.",
-            ["Take Josephine's phone out.", "Throw it hard against the kitchen wall."],
+            sw("Take $friend.first's phone out and throw it hard against the kitchen wall."),
+            [sw("Take $friend.first's phone out."), "Throw it hard against the kitchen wall."],
         ),
         (
-            "Leave the house and drive to the park with Josephine's phone.",
-            ["Leave the house.", "Drive to the park with Josephine's phone."],
+            sw("Leave the house and drive to the park with $friend.first's phone."),
+            ["Leave the house.", sw("Drive to the park with $friend.first's phone.")],
         ),
         (
-            "Walk over to the man watching me and hand him Josephine's phone.",
-            ["Walk over to the man watching me.", "Hand him Josephine's phone."],
+            sw("Walk over to the man watching me and hand him $friend.first's phone."),
+            ["Walk over to the man watching me.", sw("Hand him $friend.first's phone.")],
         ),
-        ("Unplug Josephine's phone and hold it.", ["Unplug Josephine's phone.", "Hold it."]),
+        (sw("Unplug $friend.first's phone and hold it."), [sw("Unplug $friend.first's phone."), "Hold it."]),
         (
             "Open the drawer, take the card, then close the drawer.",
             ["Open the drawer.", "Take the card.", "Close the drawer."],
@@ -71,18 +72,27 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
         ),
         ("Look at the phone and the laptop.", ["Look at the phone and the laptop."]),
         ("Search the kitchen and the living room.", ["Search the kitchen and the living room."]),
-        ("Check who has Josephine's phone now.", ["Check who has Josephine's phone now."]),
+        (sw("Check who has $friend.first's phone now."), [sw("Check who has $friend.first's phone now.")]),
         (
-            "Look around the bench for anything Josephine left.",
-            ["Look around the bench for anything Josephine left."],
+            sw("Look around the bench for anything $friend.first left."),
+            [sw("Look around the bench for anything $friend.first left.")],
         ),
-        ("Ask Daniel where he and Josephine met.", ["Ask Daniel where he and Josephine met."]),
-        ("Look at Claire's laptop and Josephine's phone.", ["Look at Claire's laptop and Josephine's phone."]),
-        ("Watch Josephine's car drive away.", ["Watch Josephine's car drive away."]),
-        ("Ask Josephine's neighbor where she went.", ["Ask Josephine's neighbor where she went."]),
-        ("Tell Daniel to wait and watch the gate.", ["Tell Daniel to wait and watch the gate."]),
-        ('Say "run and hide" to Daniel.', ['Say "run and hide" to Daniel.']),
-        ("Look carefully at Josephine's phone.", ["Look carefully at Josephine's phone."]),
+        (
+            sw("Ask $theorist.first where he and $friend.first met."),
+            [sw("Ask $theorist.first where he and $friend.first met.")],
+        ),
+        (
+            sw("Look at $player.first's laptop and $friend.first's phone."),
+            [sw("Look at $player.first's laptop and $friend.first's phone.")],
+        ),
+        (sw("Watch $friend.first's car drive away."), [sw("Watch $friend.first's car drive away.")]),
+        (sw("Ask $friend.first's neighbor where she went."), [sw("Ask $friend.first's neighbor where she went.")]),
+        (
+            sw("Tell $theorist.first to wait and watch the gate."),
+            [sw("Tell $theorist.first to wait and watch the gate.")],
+        ),
+        (sw('Say "run and hide" to $theorist.first.'), [sw('Say "run and hide" to $theorist.first.')]),
+        (sw("Look carefully at $friend.first's phone."), [sw("Look carefully at $friend.first's phone.")]),
         (
             "Go out to the truck. Bring my laptop inside.",
             ["Go out to the truck. Bring my laptop inside."],

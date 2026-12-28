@@ -113,7 +113,7 @@ def test_scene_3a_applies_detention_group_and_codes_placements() -> None:
     assert not world.is_hidden("override_codes")
 
 
-def test_scene_3b_places_group_in_security_corridors_and_moves_daniel_to_relay() -> None:
+def test_scene_3b_places_group_in_security_corridors_and_moves_theorist_to_relay() -> None:
     package = load_story_package(PACKAGE)
     state = RuntimeState.bootstrap(package)
     state.current_scene_id = "3B"
@@ -201,7 +201,7 @@ def test_scene_3c_places_pump_controls_and_declares_surface_location() -> None:
     assert facility_escape.parent == "regional_facility"
 
 
-def test_scene_3b_office_entry_moves_claire_and_josephine_in_and_leaves_daniel() -> None:
+def test_scene_3b_office_entry_moves_player_and_friend_in_and_leaves_theorist() -> None:
     package = load_story_package(PACKAGE)
     state = RuntimeState.bootstrap(package)
     state.current_scene_id = "3B"
@@ -217,7 +217,7 @@ def test_scene_3b_office_entry_moves_claire_and_josephine_in_and_leaves_daniel()
     assert world.parent("executive") == "executive_office"
 
 
-def test_scene_2a_arrival_moves_claire_and_daniel_to_the_perimeter() -> None:
+def test_scene_2a_arrival_moves_player_and_theorist_to_the_perimeter() -> None:
     package = load_story_package(PACKAGE)
     state = RuntimeState.bootstrap(package)
     state.current_scene_id = "2A"
@@ -790,7 +790,9 @@ def test_loader_rejects_invalid_knowledge_catalog(tmp_path: Path, mutate: object
 
 _AUTHORED_DELIVERY = (
     sw(
-        "$friend.first finds the $key_evidence.noun from under the drawer carved with her initials, CJD, and plays the damaged "  # noqa: E501
+        sw(
+            "$friend.first finds the $key_evidence.noun from under the drawer carved with her initials, $player.initials.upper, and plays the damaged "
+        )  # noqa: E501
     )
     + "recording. The warning concerns emergency broadcasts."
 )
@@ -901,7 +903,7 @@ def test_1a_deadline_fallback_sends_the_card_to_the_laptop() -> None:
     delivery = next(item for item in load_story_package(PACKAGE).deliveries if item.fact_id == "federal_program_known")
 
     assert delivery.scene_id == "1A"
-    assert "CJD" not in delivery.fallback_text
+    assert sw("$player.initials.upper") not in delivery.fallback_text
     assert "memory card" in delivery.fallback_text.casefold()
     assert "truck" in delivery.fallback_text.casefold()
     assert "laptop" in delivery.fallback_text.casefold()

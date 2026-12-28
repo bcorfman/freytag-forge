@@ -32,6 +32,7 @@ from storygame.story_package.models import (
     Transition,
 )
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 FACT = "player_marked_by_patrol"
@@ -145,7 +146,7 @@ def test_new_report_files_contain_no_story_words() -> None:
         "t_1a",
         "pursuit_1b",
         "continuity",
-        "claire",
+        sw("$player.first.lower"),
     )
     for path in paths:
         contents = path.read_text(encoding="utf-8").casefold()

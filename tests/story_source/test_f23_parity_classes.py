@@ -7,6 +7,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from tests.story_source.helpers import copy_fixture, load_tree, patch_source, require_story_source
+from tests.story_words import sw
 
 
 @dataclass(frozen=True)
@@ -74,7 +75,7 @@ def test_fixture_changes_only_the_parity_seed(tmp_path: Path) -> None:
     root = copy_fixture("mini_ok", tmp_path)
     baseline = load_tree(root)
     expected = deepcopy(baseline)
-    changed_title = "The CJD Mark (legacy parity seed)"
+    changed_title = sw("The $player.initials.upper Mark (legacy parity seed)")
 
     patch_source(root, "scenes/1A.yaml", "reveals[find_card].title", changed_title)
     expected["scenes/1A.yaml"]["reveals"][0]["title"] = changed_title

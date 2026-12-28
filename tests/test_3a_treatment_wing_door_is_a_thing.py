@@ -1,7 +1,7 @@
 """The treatment-wing door that 3A narration mentions is a real thing the player can address.
 
-Replay 14 (3A): the narration put Josephine's runner "at the treatment-wing door" for five turns, then "Knock on the
-treatment-wing door." was answered "Claire looks for the treatment-wing door and comes up empty."
+Replay 14 (3A): the narration put $friend.first's runner "at the treatment-wing door" for five turns, then "Knock on the
+treatment-wing door." was answered "$player.first looks for the treatment-wing door and comes up empty."
 """
 
 from __future__ import annotations

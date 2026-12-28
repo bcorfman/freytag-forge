@@ -26,6 +26,7 @@ from storygame.runtime.reference_binding import (
 )
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -49,7 +50,7 @@ def _normal_response(_request: object, **_kwargs: object) -> _Response:
         {
             "narration": json.dumps(
                 {
-                    "segments": [{"kind": "narration", "text": "Claire looks at the gap."}],
+                    "segments": [{"kind": "narration", "text": sw("$player.first looks at the gap.")}],
                     "selected_knowledge_ids": [],
                 }
             )

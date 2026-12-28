@@ -51,7 +51,7 @@ def test_set_claim_text_and_refuse_frozen_id(tmp_path: Path, monkeypatch, capsys
     monkeypatch.chdir(root)
 
     value = sw("$player.first finds $friend.first's $key_evidence.noun taped beneath the drawer. ") + sw(
-        "The $key_evidence.noun is taped beneath the CJD drawer, $friend.first."
+        sw("The $key_evidence.noun is taped beneath the $player.initials.upper drawer, $friend.first.")
     )
     assert main(["set", "claim:k_sl_1a_b_r0.text", repr(value)]) == 0
     assert main(["set", "claim:k_sl_1a_b_r0.claim_id", "other"]) == 1

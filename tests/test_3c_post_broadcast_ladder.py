@@ -13,6 +13,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.yamlio import load_document
 from tests.scene_harness import authored_handoff, scene_engine
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 STORY = ROOT / "data" / "stories" / "continuity-initiative"
@@ -59,7 +60,7 @@ def test_a_player_who_stalls_is_answered_for_on_turn_two() -> None:
     assert "exposure_answered_by_friend_3c" in facts[1]
 
 
-def test_an_idle_run_still_gets_diana_at_the_case_then_the_prisoners_then_the_pump_call() -> None:
+def test_an_idle_run_still_gets_executive_at_the_case_then_the_prisoners_then_the_pump_call() -> None:
     _, narration, facts = _idle_run()
     assert "executive_at_case_3c" in facts[2]
     assert "her hand closes on the handle" in narration[2].casefold()
@@ -73,12 +74,12 @@ def test_the_neutral_ending_says_who_answered_and_what_happened_to_the_case() ->
     state, narration, _ = _idle_run(("executive_expects_decoy",))
     assert state.story_complete
     ending = narration[-1].casefold()
-    assert "not claire, who answered" in ending
+    assert sw("not $player.first.lower, who answered") in ending
     assert "copies are with independent networks" in ending
     assert "empty twin" in ending
 
 
-def test_after_the_broadcast_diana_reaches_the_case_and_asks_for_it() -> None:
+def test_after_the_broadcast_executive_reaches_the_case_and_asks_for_it() -> None:
     state, engine, provider = _start()
     provider.selected = ("k_sl_3c_a_r1",)
     engine.turn("Send the evidence through the national broadcast controls.")
@@ -88,14 +89,14 @@ def test_after_the_broadcast_diana_reaches_the_case_and_asks_for_it() -> None:
     assert "her hand closes on the handle" in first
 
 
-def test_confronting_diana_closes_the_case_and_the_pump_call_names_both_choices() -> None:
+def test_confronting_executive_closes_the_case_and_the_pump_call_names_both_choices() -> None:
     state, engine, provider = _start()
     provider.selected = ("k_sl_3c_a_r1",)
     engine.turn("Send the evidence through the national broadcast controls.")
     provider.selected = ()
     engine.turn(STALL_COMMAND)
     provider.selected = ("k_sl_3c_b_r1",)
-    joined = join_narration(engine.turn("Confront Diana.").segments).casefold()
+    joined = join_narration(engine.turn(sw("Confront $executive.first.")).segments).casefold()
     assert _fact(state, "executive_captured")
     assert "pumps_call_given_3c" in {fact.predicate for fact in state.facts.asserted}
     assert "power the pumps and hold the barrier" in joined
@@ -119,11 +120,11 @@ def test_giving_up_the_lower_levels_still_earns_the_costly_evacuation() -> None:
 @pytest.mark.parametrize(
     ("command", "expected"),
     [
-        ("Confront Diana's guards.", "k_sl_3c_b_r1"),
+        (sw("Confront $executive.first's guards."), "k_sl_3c_b_r1"),
         ("Copy the archive to independent networks.", "k_sl_3c_b_r2"),
     ],
 )
-def test_the_two_diana_answers_stay_disjoint(command: str, expected: str) -> None:
+def test_the_two_executive_answers_stay_disjoint(command: str, expected: str) -> None:
     state, engine, _ = _start(("truth_no_longer_containable",))
     state.fired_event_ids.add("SL-3C-A")
     handoff = authored_handoff(engine, state, command)

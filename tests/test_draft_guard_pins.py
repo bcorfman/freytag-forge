@@ -100,7 +100,7 @@ def test_drops_move_character_onto_a_plain_thing():
     assert result.records[0].outcome == "committed"
     assert result.records[0].refusals == []
     assert [item.model_dump() for item in result.records[0].dropped_moves] == [
-        {"person": "Claire", "target": "brass plate", "reason": "cannot_hold_person"}
+        {"person": sw("$player.first"), "target": "brass plate", "reason": "cannot_hold_person"}
     ]
     assert world_for(state.package, state.facts).parent("player") == "secret_system_archive"
 

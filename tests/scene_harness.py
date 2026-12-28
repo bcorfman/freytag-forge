@@ -6,6 +6,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements
+from tests.story_words import sw
 
 
 def scene_engine(
@@ -24,7 +25,9 @@ def scene_engine(
     apply_scene_placements(package, state.facts, scene_id)
     for fact_id in true_facts:
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
-    engine = RuntimeEngine(state, lambda _command: {"segments": [{"kind": "narration", "text": "Claire looks."}]})
+    engine = RuntimeEngine(
+        state, lambda _command: {"segments": [{"kind": "narration", "text": sw("$player.first looks.")}]}
+    )
     return state, engine
 
 

@@ -14,6 +14,7 @@ from storygame.runtime.reveal_eligibility import ALREADY_ESTABLISHED, PLAYER_AUD
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 CARD_REVEAL = "k_sl_1a_b_r0"
@@ -56,7 +57,7 @@ def test_b_r1_establishes_research_files_and_closes_d_r1() -> None:
     assert world.move("player_laptop", "truck_passenger_seat").ok
     assert world.move("player", "truck_driver_seat").ok
     engine.provider = _provider(CARD_FILES_REVEAL)
-    engine.turn("Insert Josephine's memory card into my laptop.")
+    engine.turn(sw("Insert $friend.first's memory card into my laptop."))
 
     for fact_id in (
         "friend_warning_known",
@@ -68,8 +69,8 @@ def test_b_r1_establishes_research_files_and_closes_d_r1() -> None:
 
     d_r1 = PACKAGE.knowledge_indexes.by_id[RESEARCH_FILES_REVEAL]
     commands = (
-        "Open Josephine's saved files and examine the information about the Continuity Initiative.",
-        "Read Josephine's remaining files.",
+        sw("Open $friend.first's saved files and examine the information about the Continuity Initiative."),
+        sw("Read $friend.first's remaining files."),
     )
     for command in commands:
         assert _matches_all(d_r1.action_evidence, command), f"d_r1 words should match: {command}"
@@ -100,7 +101,7 @@ def test_b_r2_leaves_d_r1_as_the_research_files_fallback() -> None:
     eligibility = explain_reveal(engine.state, PLAYER_AUDIENCE, d_r1)
     assert eligibility.eligible, "d_r1 should be eligible after only the recording"
     assert eligibility.reason == "eligible"
-    handoff = _handoff(engine.state, "Read Josephine's remaining files.")
+    handoff = _handoff(engine.state, sw("Read $friend.first's remaining files."))
     assert handoff is not None, "the remaining-files command should resolve to d_r1"
     assert handoff.candidate.id == RESEARCH_FILES_REVEAL
 
@@ -108,7 +109,7 @@ def test_b_r2_leaves_d_r1_as_the_research_files_fallback() -> None:
 def test_word_match_alone_cannot_break_b_r1_d_r1_tie() -> None:
     b_r1 = PACKAGE.knowledge_indexes.by_id[CARD_FILES_REVEAL]
     d_r1 = PACKAGE.knowledge_indexes.by_id[RESEARCH_FILES_REVEAL]
-    command = "Open the files on Josephine's memory card."
+    command = sw("Open the files on $friend.first's memory card.")
     assert _matches_all(b_r1.action_evidence, command), "b_r1 action words should match"
     assert _matches_all(d_r1.action_evidence, command), "d_r1 action words should match"
 

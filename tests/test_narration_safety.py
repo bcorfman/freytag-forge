@@ -394,7 +394,9 @@ def test_wrong_speaker_dialogue_cannot_use_a_private_projection() -> None:
     assert world_for(package, state.facts).move("player_laptop", "player").ok
     state.active_event_ids.add("SL-1A-B")
     text = sw(
-        "$friend.first's $key_evidence.noun was under the CJD drawer and plays the damaged recording about emergency broadcasts."  # noqa: E501
+        sw(
+            "$friend.first's $key_evidence.noun was under the $player.initials.upper drawer and plays the damaged recording about emergency broadcasts."
+        )  # noqa: E501
     )
     payload = {
         "segments": [

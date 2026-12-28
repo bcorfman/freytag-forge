@@ -10,10 +10,11 @@ from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-IGNORED = reply("Claire looks around.", attempt={"about": [], "relocates": []})
+IGNORED = reply(sw("$player.first looks around."), attempt={"about": [], "relocates": []})
 
 
 def _run(command: str):

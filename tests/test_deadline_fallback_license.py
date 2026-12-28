@@ -16,6 +16,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import FactDelivery
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -38,7 +39,7 @@ def test_card_is_still_unavailable_before_a_staged_handoff() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     engine = RuntimeEngine(
         state,
-        lambda _input: {"segments": [{"kind": "narration", "text": "Claire picks up the card."}]},
+        lambda _input: {"segments": [{"kind": "narration", "text": sw("$player.first picks up the card.")}]},
     )
 
     with pytest.raises(ProposalValidationError) as caught:
@@ -54,7 +55,7 @@ def test_staged_fallback_text_licenses_only_terms_it_contains() -> None:
         scene_id="1A",
         source_kind="observation",
         must_convey=(("the card",), ("Continuity Initiative",)),
-        fallback_text="The card arrives in Claire's hands.",
+        fallback_text=sw("The card arrives in $player.first's hands."),
     )
     package = PACKAGE.model_copy(update={"deliveries": (*PACKAGE.deliveries, delivery)})
     state = RuntimeState.bootstrap(package)
@@ -64,7 +65,7 @@ def test_staged_fallback_text_licenses_only_terms_it_contains() -> None:
         segments=(
             NarrationSegment(
                 kind="narration",
-                text="The card arrives in Claire's hands. The emergency broadcasts continue.",
+                text=sw("The card arrives in $player.first's hands. The emergency broadcasts continue."),
             ),
         )
     )

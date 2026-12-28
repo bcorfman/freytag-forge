@@ -1,4 +1,4 @@
-"""The chiming executive screen in 3B is a real lever over Diana before the bargain, and Preston's voice after it."""
+"""The chiming executive screen in 3B is a real lever over $executive.first before the bargain, and $antagonist.first's voice after it."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import authored_handoff, scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 STORY = Path("data/stories/continuity-initiative")
@@ -44,7 +45,7 @@ def test_the_chime_cue_names_prestons_channel_and_dianas_fear() -> None:
     assert all("channel marked $antagonist.first" in item["text"] for item in says)
 
 
-def test_screen_lever_commits_the_bargain_without_preston() -> None:
+def test_screen_lever_commits_the_bargain_without_antagonist() -> None:
     variant = _variant("SL-3B-B", "r3")
     assert variant["commits"] == {
         "detention_locations_offer_known": True,
@@ -61,7 +62,7 @@ def test_screen_lever_commits_the_bargain_without_preston() -> None:
     [
         "Answer the executive screen.",
         "Activate the executive screen.",
-        "Select Preston's channel.",
+        sw("Select $antagonist.first's channel."),
         "Look at the executive screen.",
     ],
 )
@@ -76,12 +77,12 @@ def test_screen_commands_before_the_bargain_route_to_the_lever(command: str) -> 
     "command",
     [
         "Activate the executive screen.",
-        "Select Preston's channel.",
-        "Inspect Preston's feed.",
+        sw("Select $antagonist.first's channel."),
+        sw("Inspect $antagonist.first's feed."),
         "Switch on the executive screen.",
     ],
 )
-def test_screen_commands_after_the_bargain_route_to_preston(command: str) -> None:
+def test_screen_commands_after_the_bargain_route_to_antagonist(command: str) -> None:
     state, engine = scene_engine(PACKAGE, "3B", true_facts=AFTER_FALLBACK, turn_index=1)
     handoff = authored_handoff(engine, state, command)
     assert handoff is not None
@@ -90,7 +91,7 @@ def test_screen_commands_after_the_bargain_route_to_preston(command: str) -> Non
 
 def test_the_lever_is_delivered_by_the_live_draft_path() -> None:
     state, _engine = scene_engine(PACKAGE, "3B", true_facts=OFFICE, turn_index=1)
-    model_reply = reply("Claire turns to the screen.", attempt={"about": [], "relocates": []})
+    model_reply = reply(sw("$player.first turns to the screen."), attempt={"about": [], "relocates": []})
     result = run_draft_line(
         state,
         "Answer the executive screen.",
@@ -104,9 +105,9 @@ def test_the_lever_is_delivered_by_the_live_draft_path() -> None:
     assert not _fact(state, "antagonist_abandoned_executive")
 
 
-def test_answering_after_the_lever_brings_preston_on() -> None:
+def test_answering_after_the_lever_brings_antagonist_on() -> None:
     state, _engine = scene_engine(PACKAGE, "3B", true_facts=AFTER_FALLBACK, turn_index=1)
-    model_reply = reply("Claire answers the screen.", attempt={"about": [], "relocates": []})
+    model_reply = reply(sw("$player.first answers the screen."), attempt={"about": [], "relocates": []})
     result = run_draft_line(
         state,
         "Activate the executive screen.",

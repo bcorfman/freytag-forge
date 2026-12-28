@@ -8,9 +8,10 @@ import pytest
 
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.world_model import world_for
+from tests.story_words import sw
 from tests.test_1a_five_run_fixes import PACKAGE, REVIEW, _model, _state
 
-PROSE = "Claire slides the drawer out a bit and her fingers feel a small piece of paper stuck behind it."
+PROSE = sw("$player.first slides the drawer out a bit and her fingers feel a small piece of paper stuck behind it.")
 
 
 def _model_claiming_the_find(request):
@@ -31,7 +32,9 @@ def _model_claiming_the_find(request):
                     "fields": [],
                 }
             ],
-            "changes": [{"op": "place", "thing": "small piece of paper", "to": "Claire", "by": "Claire"}],
+            "changes": [
+                {"op": "place", "thing": "small piece of paper", "to": sw("$player.first"), "by": sw("$player.first")}
+            ],
             "commitments": [],
             "discovery": "o1",
         }
@@ -44,7 +47,7 @@ def _kitchen_with_the_card_find_open():
     return state
 
 
-@pytest.mark.parametrize("command", ["Pull open Josephine's drawer.", "Open the drawer.", "Feel in the gap."])
+@pytest.mark.parametrize("command", [sw("Pull open $friend.first's drawer."), "Open the drawer.", "Feel in the gap."])
 def test_a_claimed_find_publishes_the_card_text_and_no_invented_paper(command: str) -> None:
     state = _kitchen_with_the_card_find_open()
 
@@ -60,4 +63,4 @@ def test_a_turn_with_no_authored_find_still_publishes_the_model_prose() -> None:
 
     text = run_draft_line(state, "Wait.", _model, earlier=[]).published
 
-    assert text.startswith("Claire waits.")
+    assert text.startswith(sw("$player.first waits."))

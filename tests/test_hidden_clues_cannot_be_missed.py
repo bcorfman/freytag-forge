@@ -22,10 +22,13 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-IGNORED = reply("Claire glances around, finds nothing, and moves on.", attempt={"about": [], "relocates": []})
+IGNORED = reply(
+    sw("$player.first glances around, finds nothing, and moves on."), attempt={"about": [], "relocates": []}
+)
 
 DRAWER_PHRASES = [
     "Check under the drawer.",
@@ -35,12 +38,12 @@ DRAWER_PHRASES = [
     "Reach under the drawer.",
     "Reach under the desk drawer.",
     "Run my hand along the underside of the drawer.",
-    "Slide my hand under the CJD drawer.",
+    sw("Slide my hand under the $player.initials.upper drawer."),
     "Feel underneath the workstation drawer.",
     "Look at the underside of the drawer.",
     "Reach beneath the workstation drawer.",
     "Search beneath the workstation drawer.",
-    "Feel beneath the CJD workstation drawer.",
+    sw("Feel beneath the $player.initials.upper workstation drawer."),
     "Look underneath the workstation drawer.",
     "Run my hand under the workstation drawer.",
     "Run my fingers beneath the drawer.",
@@ -82,7 +85,9 @@ def _invented_object_reply():
     return reply(
         "Her fingers brush against something small and metallic.",
         attempt={"about": ["drawer"], "relocates": []},
-        changes=[{"op": "place", "thing": "small metallic object", "to": "Claire", "by": "Claire"}],
+        changes=[
+            {"op": "place", "thing": "small metallic object", "to": sw("$player.first"), "by": sw("$player.first")}
+        ],
         discovery="o1",
     )
 
@@ -109,8 +114,8 @@ def test_a_valid_change_in_the_same_reply_is_kept_when_only_the_invention_is_dro
         "Her fingers brush against something small and metallic.",
         attempt={"about": ["drawer"], "relocates": []},
         changes=[
-            {"op": "place", "thing": "small metallic object", "to": "Claire", "by": "Claire"},
-            {"op": "place", "thing": "mug of tea", "to": "Claire", "by": "Claire"},
+            {"op": "place", "thing": "small metallic object", "to": sw("$player.first"), "by": sw("$player.first")},
+            {"op": "place", "thing": "mug of tea", "to": sw("$player.first"), "by": sw("$player.first")},
         ],
         discovery="o1",
     )
@@ -144,7 +149,13 @@ def test_hidden_clue_claims_are_forced(claim_id: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "command", ["Open the drawer.", "Inspect the drawer.", "Look at the CJD workstation.", "Pull out the drawer."]
+    "command",
+    [
+        "Open the drawer.",
+        "Inspect the drawer.",
+        sw("Look at the $player.initials.upper workstation."),
+        "Pull out the drawer.",
+    ],
 )
 def test_a_command_that_is_not_the_underside_does_not_find_the_card(command: str) -> None:
     state, _result = _forced(command, "1A", (), 2)
@@ -162,7 +173,8 @@ def test_the_drawer_phrases_select_the_card_claim_directly() -> None:
 
 
 @pytest.mark.parametrize(
-    "command", ["Ask him about Josephine.", "Ask the man about my friend.", "Talk to the man about Josephine."]
+    "command",
+    [sw("Ask him about $friend.first."), "Ask the man about my friend.", sw("Talk to the man about $friend.first.")],
 )
 def test_asking_the_stranger_about_the_friend_is_delivered_even_if_the_model_ignores_it(command: str) -> None:
     state, result = _forced(command, "1B", ("bench_clues_recovered",), 3)
@@ -171,7 +183,9 @@ def test_asking_the_stranger_about_the_friend_is_delivered_even_if_the_model_ign
     assert _has(state, "missing_may_be_alive")
 
 
-@pytest.mark.parametrize("command", ["Follow him.", "Follow Daniel.", "Go through the gate.", "Open the gate."])
+@pytest.mark.parametrize(
+    "command", ["Follow him.", sw("Follow $theorist.first."), "Go through the gate.", "Open the gate."]
+)
 def test_following_the_stranger_out_is_delivered_even_if_the_model_ignores_it(command: str) -> None:
     facts = ("bench_clues_recovered", "theorist_identified", "missing_may_be_alive", "transport_route_identified")
     state, result = _forced(command, "1B", facts, 4)

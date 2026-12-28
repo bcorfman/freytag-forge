@@ -8,6 +8,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = load_story_package(ROOT / "data" / "stories" / "continuity-initiative")
@@ -34,7 +35,7 @@ def _engine(item_facts: dict[str, dict[str, str]]) -> tuple[RuntimeEngine, World
 
 
 def test_refused_move_appends_deterministic_final_clause() -> None:
-    engine, _capture, _state = _engine({"drawer": {"place": "Claire's truck"}})
+    engine, _capture, _state = _engine({"drawer": {"place": sw("$player.first's truck")}})
 
     result = engine.turn("Move the drawer to the truck.")
 
@@ -44,7 +45,7 @@ def test_refused_move_appends_deterministic_final_clause() -> None:
 
 
 def test_accepted_move_adds_no_refusal_clause() -> None:
-    engine, _capture, _state = _engine({"Claire's laptop": {"place": "workstation"}})
+    engine, _capture, _state = _engine({sw("$player.first's laptop"): {"place": "workstation"}})
 
     result = engine.turn("Move the laptop to the workstation.")
 
@@ -53,7 +54,7 @@ def test_accepted_move_adds_no_refusal_clause() -> None:
 
 
 def test_left_unplaced_result_adds_no_refusal_clause() -> None:
-    engine, capture, _state = _engine({"Claire's laptop": {"place": "a sealed box"}})
+    engine, capture, _state = _engine({sw("$player.first's laptop"): {"place": "a sealed box"}})
 
     result = engine.turn("Put the laptop in a sealed box.")
 
@@ -65,8 +66,8 @@ def test_left_unplaced_result_adds_no_refusal_clause() -> None:
 def test_multiple_refused_moves_use_have() -> None:
     engine, _capture, _state = _engine(
         {
-            "drawer": {"place": "Claire's truck"},
-            "back door": {"place": "Claire's truck"},
+            "drawer": {"place": sw("$player.first's truck")},
+            "back door": {"place": sw("$player.first's truck")},
         }
     )
 
@@ -76,12 +77,12 @@ def test_multiple_refused_moves_use_have() -> None:
 
 
 def test_refusal_clause_survives_save_load_before_follow_up() -> None:
-    first, _capture, state = _engine({"Claire's laptop": {"place": "workstation"}})
+    first, _capture, state = _engine({sw("$player.first's laptop"): {"place": "workstation"}})
     first.turn("Move the laptop to the workstation.")
 
     restored = RuntimeState.bootstrap(PACKAGE)
     restored.restore_snapshot(state.snapshot())
-    second, _capture, _state = _engine({"drawer": {"place": "Claire's truck"}})
+    second, _capture, _state = _engine({"drawer": {"place": sw("$player.first's truck")}})
     second.state = restored
     second.validator = first.validator
     second.reveal_resolver = first.reveal_resolver
@@ -93,7 +94,7 @@ def test_refusal_clause_survives_save_load_before_follow_up() -> None:
 
 
 def test_refusal_clause_is_composed_when_a_saved_turn_resumes(monkeypatch: pytest.MonkeyPatch) -> None:
-    engine, _capture, _state = _engine({"drawer": {"place": "Claire's truck"}})
+    engine, _capture, _state = _engine({"drawer": {"place": sw("$player.first's truck")}})
     monkeypatch.setattr(engine.validator, "validate", lambda *_args: ("theorist",))
 
     blocked = engine.turn("Move the drawer to the truck.")

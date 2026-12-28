@@ -27,7 +27,7 @@ def _turn(text: str, selected: list[str] | None = None) -> dict[str, object]:
     return {"segments": [segment], "selected_knowledge_ids": selected or []}
 
 
-def _move_claire_to_truck(state: RuntimeState) -> None:
+def _move_player_to_truck(state: RuntimeState) -> None:
     world = world_for(PACKAGE, state.facts)
     assert world.move("player", "outside_house").ok
     assert world.move("player", "truck_driver_seat").ok
@@ -105,7 +105,7 @@ def test_complete_path_secures_card_with_files_and_park_lead() -> None:
     with pytest.raises(ProposalValidationError, match="selected knowledge is not eligible"):
         engine.turn(sw("Read the files on $friend.first's recovered $key_evidence.noun."))
 
-    _move_claire_to_truck(state)
+    _move_player_to_truck(state)
     engine.turn(sw("Read the files on $friend.first's recovered $key_evidence.noun."))
 
     assert Fact(predicate="key_evidence_recovered", subject="story", value="true") in state.facts.asserted
@@ -157,7 +157,7 @@ def test_a_reveal_the_narration_never_delivers_cannot_commit_or_move_the_scene()
     state = RuntimeState.bootstrap(PACKAGE)
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
-    _move_claire_to_truck(state)
+    _move_player_to_truck(state)
     engine = RuntimeEngine(
         state,
         lambda _: {
@@ -185,7 +185,7 @@ def test_a_fully_conveyed_reveal_commits_and_opens_the_scene_exit() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
-    _move_claire_to_truck(state)
+    _move_player_to_truck(state)
     engine = RuntimeEngine(
         state,
         lambda _: (
@@ -223,7 +223,7 @@ def test_an_ungrounded_fully_conveyed_reveal_derives_its_grounding_and_commits()
     state = RuntimeState.bootstrap(PACKAGE)
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
-    _move_claire_to_truck(state)
+    _move_player_to_truck(state)
     engine = RuntimeEngine(
         state,
         lambda _: {
@@ -248,7 +248,7 @@ def test_an_ungrounded_partially_told_reveal_is_still_rejected() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
-    _move_claire_to_truck(state)
+    _move_player_to_truck(state)
     engine = RuntimeEngine(
         state,
         lambda _: {

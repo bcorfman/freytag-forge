@@ -11,6 +11,7 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider, NarrationProvid
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -127,18 +128,20 @@ def test_recorded_greeting_reply_is_repaired_by_the_real_item_facts_provider(mon
         "segments": [
             {
                 "kind": "narration",
-                "text": '"Officer Delgado, what are you doing here?"',
+                "text": sw('"$officer.full, what are you doing here?"'),
                 "},{": "kind",
                 "narration": (
-                    "Officer Delgado looks at the splintered back door frame and thrown deadbolt, then back at Claire."
+                    sw(
+                        "$officer.full looks at the splintered back door frame and thrown deadbolt, then back at $player.first."
+                    )
                 ),
             }
         ],
         "selected_knowledge_ids": [],
         "item_facts": {
-            "Claire": {"place": "Josephine's kitchen"},
-            "Josephine's kitchen": {"place": "Josephine's kitchen"},
-            "Officer Delgado": {"place": "Josephine's workstation"},
+            sw("$player.first"): {"place": sw("$friend.first's kitchen")},
+            sw("$friend.first's kitchen"): {"place": sw("$friend.first's kitchen")},
+            sw("$officer.full"): {"place": sw("$friend.first's workstation")},
         },
     }
     calls = _send(monkeypatch, [reply])
@@ -148,11 +151,11 @@ def test_recorded_greeting_reply_is_repaired_by_the_real_item_facts_provider(mon
 
     assert len(calls) == 1
     assert [segment["text"] for segment in result["segments"]] == [
-        '"Officer Delgado, what are you doing here?"',
-        "Officer Delgado looks at the splintered back door frame and thrown deadbolt, then back at Claire.",
+        sw('"$officer.full, what are you doing here?"'),
+        sw("$officer.full looks at the splintered back door frame and thrown deadbolt, then back at $player.first."),
     ]
     assert provider.pending_item_facts() is not None
-    assert "Officer Delgado" in provider.pending_item_facts()
+    assert sw("$officer.full") in provider.pending_item_facts()
 
 
 def test_valid_neighbours_are_kept_and_fused_object_is_split(monkeypatch):

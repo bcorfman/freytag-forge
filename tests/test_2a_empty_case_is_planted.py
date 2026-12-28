@@ -1,4 +1,4 @@
-"""Daniel's empty case is shown in 2A, so the 2C swap is not a surprise.
+"""$theorist.first's empty case is shown in 2A, so the 2C swap is not a surprise.
 
 Full-run review: in 2C the "matching case on his shoulder strap" appeared from nowhere. 2A now says he carries an empty
 steel case he swears is the right model, and the case is a real placed thing there.

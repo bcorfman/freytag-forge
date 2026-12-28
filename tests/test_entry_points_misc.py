@@ -12,6 +12,7 @@ from storygame.runtime import sync_derived
 from storygame.story_package import authoring_view
 from storygame.story_source import c_world, identity, lookup
 from storygame.story_source.reader import read_source_tree
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 SOURCE_ROOT = ROOT / "data/stories/continuity-initiative/source"
@@ -114,23 +115,25 @@ def test_story_cli_lock_reports_and_exits(monkeypatch, capsys, as_json, report, 
     [
         (lookup._source_beat, "patrol_leaves_1a", "patrol_leaves_1a"),
         (lookup._source_exit_scene, "t_1a_1b", "1A"),
-        (lookup._source_outline, "1A.1", "Josephine Is Gone"),
+        (lookup._source_outline, "1A.1", sw("$friend.first Is Gone")),
         (
             lookup._source_ending,
             "story",
-            "The emergency speakers crackle, and the calm voice of the emergency statement comes through, the one "
-            "that signs off as the acting coordinator of the federal emergency response, breath in the same place "
-            "and all. \u201cResidents are reminded that the broadcast chamber is closed. Do not return to the "
-            "broadcast chamber.\u201d Then Daniel, hoarse, coughing on the fumes from the scorched relay housing: "
-            "\u201cThat's not Preston... that's me. He breathes on schedule... I'm breathing whenever I can get it... "
-            "I'm not kidding about the chamber, Claire. Everyone does what that dumb voice says... so I made it say "
-            "something decent once. Josephine... hold on to her. Go up... Find out what home means now... and tell me "
-            "about it someday.\u201d Then his voice falls silent. "
-            "Dawn finds Josephine alive and Claire reunited with her. The captives are out. Daniel was last seen "
-            "holding the relay, and no one knows what happened to him. Preston is still out there. Their old lives "
-            "are gone.",
+            sw(
+                "The emergency speakers crackle, and the calm voice of the emergency statement comes through, the one "
+                "that signs off as the acting coordinator of the federal emergency response, breath in the same place "
+                "and all. \u201cResidents are reminded that the broadcast chamber is closed. Do not return to the "
+                "broadcast chamber.\u201d Then $theorist.first, hoarse, coughing on the fumes from the scorched relay housing: "
+                "\u201cThat's not $antagonist.first... that's me. He breathes on schedule... I'm breathing whenever I can get it... "
+                "I'm not kidding about the chamber, $player.first. Everyone does what that dumb voice says... so I made it say "
+                "something decent once. $friend.first... hold on to her. Go up... Find out what home means now... and tell me "
+                "about it someday.\u201d Then his voice falls silent. "
+                "Dawn finds $friend.first alive and $player.first reunited with her. The captives are out. $theorist.first was last seen "
+                "holding the relay, and no one knows what happened to him. $antagonist.first is still out there. Their old lives "
+                "are gone."
+            ),
         ),
-        (lookup._source_entity, "friend_home", "Josephine's house"),
+        (lookup._source_entity, "friend_home", sw("$friend.first's house")),
         (lookup._source_outcome, "i_1c_freight_transfer/reach_her", "reach_her"),
     ],
 )

@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
+from tests.story_words import sw
 
 ROOT = Path(__file__).parent / "fixtures" / "draft_turn"
 
@@ -144,8 +145,8 @@ def test_echoed_request_key_nested_in_addition_is_rejected():
 
 def test_grouped_changes_parse_like_list_changes():
     changes = [
-        {"op": "place", "thing": "glasses", "to": "Claire", "by": "Claire"},
-        {"op": "state", "thing": "drawer", "value": "open", "by": "Claire"},
+        {"op": "place", "thing": "glasses", "to": sw("$player.first"), "by": sw("$player.first")},
+        {"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},
     ]
     grouped = {"place": [{key: value for key, value in changes[0].items() if key != "op"}], "state": [changes[1]]}
     assert (
@@ -178,7 +179,7 @@ def test_grouped_changes_reject_bad_shapes(changes):
 
 
 def test_grouped_changes_still_have_the_change_limit():
-    item = {"thing": "glasses", "to": "Claire", "by": "Claire"}
+    item = {"thing": "glasses", "to": sw("$player.first"), "by": sw("$player.first")}
     refusal(parse_draft_reply, {**draft_base(), "changes": {"place": [item] * 7}}, "too_many", "changes")
 
 

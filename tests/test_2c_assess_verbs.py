@@ -4,6 +4,7 @@ from pathlib import Path
 
 from storygame.runtime.candidate_matcher import _matches_all
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
 
@@ -26,10 +27,10 @@ def _matches(knowledge: dict[str, dict], command: str) -> set[str]:
 def test_2c_assess_and_evaluate_verbs_match_unique_reveals() -> None:
     knowledge = _knowledge()
     cases = {
-        "Answer Diana.": {"k_sl_2c_c_r1"},
-        "Refuse Diana's price and keep the case.": {"k_sl_2c_d_r3"},
-        "Hand Diana the data case.": {"k_sl_2c_d_r4"},
-        "Let Daniel swap the empty twin for the real case.": {"k_sl_2c_d_r5"},
+        sw("Answer $executive.first."): {"k_sl_2c_c_r1"},
+        sw("Refuse $executive.first's price and keep the case."): {"k_sl_2c_d_r3"},
+        sw("Hand $executive.first the data case."): {"k_sl_2c_d_r4"},
+        sw("Let $theorist.first swap the empty twin for the real case."): {"k_sl_2c_d_r5"},
         "Read the private message and discuss the offer.": set(),
         "Assess the weather.": set(),
         "Weigh my laptop.": set(),

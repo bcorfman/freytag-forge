@@ -2,6 +2,7 @@ import pytest
 
 import scripts.generate_spine_expected_reveals as spine
 from tests.story_source.helpers import compiled_story_copy
+from tests.story_words import sw
 
 # Runs the whole real story; re-enable with --run-in-flux once the story is locked.
 pytestmark = pytest.mark.story_in_flux
@@ -23,7 +24,7 @@ def _simulate_current_ending(monkeypatch, root):
             "Write one word back on the note.",
         ]
         prompts["2C"] = [
-            "Tell Diana my answer to her offer.",
+            sw("Tell $executive.first my answer to her offer."),
             "Refuse the data case.",
         ]
         return prompts

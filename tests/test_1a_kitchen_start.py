@@ -32,7 +32,7 @@ def _opening_state():
     return state, world_for(PACKAGE, state.facts)
 
 
-def test_1a_bootstrap_places_claire_in_the_kitchen_and_keeps_truck_cargo() -> None:
+def test_1a_bootstrap_places_player_in_the_kitchen_and_keeps_truck_cargo() -> None:
     _, world = _opening_state()
 
     assert world.parent("player") == "kitchen"
@@ -57,7 +57,11 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
     assert len(captured) == 2
     situation = sw("$friend.first's house is quiet. She and her tablet and work bag are missing.")
     removed_ambient_sentences = (
-        sw("A drawer on $friend.first's workstation has $player.first's initials, CJD, newly carved into it."),
+        sw(
+            sw(
+                "A drawer on $friend.first's workstation has $player.first's initials, $player.initials.upper, newly carved into it."
+            )
+        ),
         sw("$player.first did not carve them."),
     )
     for payload in captured:
@@ -91,7 +95,7 @@ def test_1a_entry_text_ends_with_kitchen_entry() -> None:
     assert entry_text.endswith(sw("called for $friend.nickname."))
 
 
-def test_1a_boarding_from_the_kitchen_seats_claire_and_leaves_truck_outside() -> None:
+def test_1a_boarding_from_the_kitchen_seats_player_and_leaves_truck_outside() -> None:
     _, world = _opening_state()
 
     result = board_vehicle(world, PACKAGE, sw("Get in $player.first's truck."), lambda *_args: True)

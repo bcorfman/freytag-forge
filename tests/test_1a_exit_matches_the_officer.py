@@ -1,6 +1,6 @@
 """The 1A exit tells the truth about the officer who is still blocking the door.
 
-Full-run review (1A commands 10 to 14): Officer Delgado demanded the card and stood between Claire and the door, yet the
+Full-run review (1A commands 10 to 14): $officer.full demanded the card and stood between $player.first and the door, yet the
 card-reading cue said she "gets to the truck before the patrol comes back" and the patrol-returns cue announced a
 patrol turning onto the street while he was still inside.
 """

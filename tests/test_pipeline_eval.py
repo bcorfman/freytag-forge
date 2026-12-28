@@ -15,6 +15,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -467,7 +468,7 @@ def test_pipeline_arm_refusal_classifier_and_narrator_requests_share_turn_accoun
 
     def narrator(command: str) -> dict[str, object]:
         narrator_calls.append(command)
-        return {"segments": [{"kind": "narration", "text": "Claire searches the kitchen."}], "usage": 3}
+        return {"segments": [{"kind": "narration", "text": sw("$player.first searches the kitchen.")}], "usage": 3}
 
     observation = PipelineArm(narrator, refusal_ask=ask).play(case, RuntimeState.bootstrap(PACKAGE))[0]
 
@@ -487,7 +488,7 @@ def test_pipeline_arm_real_refusal_save_load_keeps_followup_working(monkeypatch:
 
     def narrator(command: str) -> dict[str, object]:
         narrator_calls.append(command)
-        return {"segments": [{"kind": "narration", "text": "Claire searches the kitchen."}]}
+        return {"segments": [{"kind": "narration", "text": sw("$player.first searches the kitchen.")}]}
 
     observations = PipelineArm(narrator, refusal_ask=ask).play(case, RuntimeState.bootstrap(PACKAGE))
 

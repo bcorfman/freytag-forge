@@ -1,4 +1,4 @@
-"""Fixes from the final full playthrough: 3C pump call and barrier, Claire's answer on air, 2A side gate."""
+"""Fixes from the final full playthrough: 3C pump call and barrier, $player.first's answer on air, 2A side gate."""
 
 from __future__ import annotations
 
@@ -11,10 +11,11 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-IGNORED = reply("Claire glances around and moves on.", attempt={"about": [], "relocates": []})
+IGNORED = reply(sw("$player.first glances around and moves on."), attempt={"about": [], "relocates": []})
 CALL = "Water's in the maintenance tunnel."
 PUMPS = "Power the maintenance pumps."
 STORY = Path("data/stories/continuity-initiative")
@@ -61,10 +62,12 @@ def test_the_pumps_cannot_be_worked_from_the_broadcast_chamber(command: str) -> 
 
 def test_answering_him_on_air_after_the_evidence_is_claires_own_answer() -> None:
     facts = ("national_facility_locations_broadcast", "truth_no_longer_containable")
-    _state, result = _play("Answer Preston on the air.", facts, fired=("SL-3C-A",), narrated=("k_sl_3c_a_r1",))
+    _state, result = _play(
+        sw("Answer $antagonist.first on the air."), facts, fired=("SL-3C-A",), narrated=("k_sl_3c_a_r1",)
+    )
 
     assert "holds up her own photograph" in result.published
-    assert "Josephine" not in result.published.split("photograph")[0]
+    assert sw("$friend.first") not in result.published.split("photograph")[0]
 
 
 @pytest.mark.parametrize("claim", ["k_sl_2a_i_r1", "k_sl_2a_i_r2", "k_sl_2a_i_r3", "k_sl_2a_i_r4"])
@@ -105,7 +108,7 @@ def test_letting_him_scrape_off_his_nameplate_reaches_the_scrape_outcome() -> No
     item = PACKAGE.knowledge_indexes.by_id["k_sl_2b_b_r5"]
     candidate = ActionEvidenceCandidate(id=item.id, required_groups=item.action_evidence)
 
-    assert uniquely_matched_candidate("Let Daniel scrape off his nameplate.", (candidate,)) is candidate
+    assert uniquely_matched_candidate(sw("Let $theorist.first scrape off his nameplate."), (candidate,)) is candidate
 
 
 def test_the_bench_find_is_authored_only() -> None:

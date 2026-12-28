@@ -10,6 +10,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 ITEM_ID = "emergency_surface_gates"
@@ -43,7 +44,7 @@ def test_surface_gates_are_declared_and_placed_only_in_scenes_3a_through_3c() ->
 @pytest.mark.parametrize(
     "text",
     [
-        "Claire looks at the emergency surface gates.",
+        sw("$player.first looks at the emergency surface gates."),
         "The surface gates are shut.",
     ],
 )
@@ -53,6 +54,6 @@ def test_surface_gates_can_be_narrated_in_scenes_3a_and_3b(scene_id: str, text: 
 
 def test_surface_gates_are_rejected_in_scene_1a() -> None:
     with pytest.raises(ProposalValidationError) as caught:
-        _narrate("1A", "Claire looks at the emergency surface gates.")
+        _narrate("1A", sw("$player.first looks at the emergency surface gates."))
 
     assert caught.value.code == "narration_known_term_leak"

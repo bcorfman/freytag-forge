@@ -15,6 +15,7 @@ from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import FactDelivery, RouteOperation
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -171,7 +172,7 @@ def test_recovery_and_custody_survive_a_snapshot_round_trip() -> None:
     assert world.move("player_laptop", "truck_passenger_seat").ok
     assert world.move("player", "truck_driver_seat").ok
     engine = RuntimeEngine(restored, _reveal_provider("k_sl_1a_b_r1"))
-    engine.turn("Read Josephine's memory card.")
+    engine.turn(sw("Read $friend.first's memory card."))
 
     assert "key_evidence_recovered" in _true_facts(restored)
     assert "federal_program_known" in _true_facts(restored)
@@ -202,7 +203,7 @@ def test_rejected_acquisition_leaves_facts_custody_and_cue_state_untouched() -> 
     engine = RuntimeEngine(state, _reveal_provider("k_sl_1a_b_r1"))
 
     with pytest.raises(ProposalValidationError):
-        engine.turn("Read Josephine's memory card.")
+        engine.turn(sw("Read $friend.first's memory card."))
 
     assert engine.last_attempt.outcome == "rejected"
     assert _canonical_snapshot(state) == before
@@ -294,7 +295,13 @@ def test_live_provider_commits_the_card_for_a_command_that_reaches_it(monkeypatc
 
 @pytest.mark.parametrize(
     "command",
-    ["Look out the window.", "Open the CJD drawer.", "Inspect the drawer.", "Take the note.", "Inspect the back door."],
+    [
+        "Look out the window.",
+        sw("Open the $player.initials.upper drawer."),
+        "Inspect the drawer.",
+        "Take the note.",
+        "Inspect the back door.",
+    ],
 )
 def test_live_provider_does_not_commit_the_card_for_a_command_that_misses_it(monkeypatch, command: str) -> None:
     _card_grabbing_worker(monkeypatch)

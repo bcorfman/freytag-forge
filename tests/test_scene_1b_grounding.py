@@ -40,7 +40,7 @@ def test_scene_1b_places_the_drop_and_truck() -> None:
     assert "los_angeles_park" in world.chain("player_laptop")
 
 
-def test_identified_daniel_accompanies_claire_into_the_truck() -> None:
+def test_identified_theorist_accompanies_player_into_the_truck() -> None:
     state = _scene_1b_state()
     world = world_for(PACKAGE, state.facts)
 
@@ -52,7 +52,7 @@ def test_identified_daniel_accompanies_claire_into_the_truck() -> None:
     assert world.parent("theorist") == "truck_passenger_seat"
 
 
-def test_unidentified_daniel_stays_in_the_park() -> None:
+def test_unidentified_theorist_stays_in_the_park() -> None:
     state = _scene_1b_state()
     world = world_for(PACKAGE, state.facts)
 
@@ -61,7 +61,7 @@ def test_unidentified_daniel_stays_in_the_park() -> None:
     assert world.parent("theorist") == "los_angeles_park"
 
 
-def test_identified_daniel_is_alongside_claire_at_the_park_bench() -> None:
+def test_identified_theorist_is_alongside_player_at_the_park_bench() -> None:
     state = _scene_1b_state()
     world = world_for(PACKAGE, state.facts)
     state.facts.assert_fact(Fact(predicate="theorist_identified", subject="story", value="true"))

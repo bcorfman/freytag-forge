@@ -11,6 +11,7 @@ from storygame.runtime.state import RuntimeSnapshot, RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(PACKAGE_ROOT)
@@ -34,7 +35,7 @@ def _assert_fact(state: RuntimeState, fact_id: str) -> None:
     state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
 
 
-def _provider(knowledge_id: str | None = None, text: str = "Claire inspects the terminal."):
+def _provider(knowledge_id: str | None = None, text: str = sw("$player.first inspects the terminal.")):
     def provide(_player_input: str) -> dict[str, object]:
         segment: dict[str, object] = {"kind": "narration", "text": text}
         payload: dict[str, object] = {"segments": [segment]}
@@ -92,9 +93,9 @@ def test_real_package_loads_with_house_connections_and_service_level_command_fal
 def test_free_observation_establishes_only_observation_facts() -> None:
     state = _state()
     _assert_fact(state, "facility_proof")
-    engine = RuntimeEngine(state, _provider("k_sl_1c_b_r2", "Claire searches the ramp for Josephine."))
+    engine = RuntimeEngine(state, _provider("k_sl_1c_b_r2", sw("$player.first searches the ramp for $friend.first.")))
 
-    engine.turn("Search the ramp for Josephine.")
+    engine.turn(sw("Search the ramp for $friend.first."))
 
     assert {"captives_confirmed_alive", "friend_possible_sighting"} <= _facts(state)
     assert not {"possible_friend_reached", "service_level_access_known", "facility_infiltration_needed"} & _facts(state)
@@ -113,7 +114,7 @@ def test_reach_her_outcome_moves_watch_and_enters_2a() -> None:
         state,
         _provider(
             "k_sl_1c_c_reach_her",
-            "Claire reaches the hooded woman on the ramp and presses her watch into the woman's hand.",
+            sw("$player.first reaches the hooded woman on the ramp and presses her watch into the woman's hand."),
         ),
     ).turn("Give the hooded woman my watch.")
 
@@ -133,7 +134,7 @@ def test_secure_route_outcome_asserts_route_gap_trust_and_enters_2a() -> None:
                 story_text("claim:k_sl_1c_c_secure_route.text", package=PACKAGE),
             )[0],
         ),
-    ).turn("Ask Daniel about the transfer route.")
+    ).turn(sw("Ask $theorist.first about the transfer route."))
 
     assert {"service_level_access_known", "possible_friend_unreached", "trust_theorist"} <= _facts(state)
     assert state.current_scene_id == "2A"
@@ -145,7 +146,7 @@ def test_outcomes_are_exclusive() -> None:
         state,
         _provider(
             "k_sl_1c_c_reach_her",
-            "Claire reaches the hooded woman on the ramp and presses her watch into the woman's hand.",
+            sw("$player.first reaches the hooded woman on the ramp and presses her watch into the woman's hand."),
         ),
     ).turn("Give the hooded woman my watch.")
     before = state.snapshot()
@@ -160,7 +161,7 @@ def test_outcomes_are_exclusive() -> None:
                     story_text("claim:k_sl_1c_c_secure_route.text", package=PACKAGE),
                 )[0],
             ),
-        ).turn("Ask Daniel about the transfer route.")
+        ).turn(sw("Ask $theorist.first about the transfer route."))
     assert state.snapshot() == before
 
 
@@ -181,13 +182,13 @@ def test_recovery_requires_missed_window_and_completes_scene() -> None:
     state = _outcome_state()
     recovery = _provider("k_sl_1c_d_r1", story_text("claim:k_sl_1c_d_r1.says", package=PACKAGE))
     with pytest.raises(Exception, match="not eligible"):
-        RuntimeEngine(state, recovery).turn("Follow Daniel through the service entrance.")
+        RuntimeEngine(state, recovery).turn(sw("Follow $theorist.first through the service entrance."))
 
     state = _state()
     engine = RuntimeEngine(state, _provider())
     for _ in range(6):
         engine.turn("Inspect the terminal for signs of activity.")
-    RuntimeEngine(state, recovery).turn("Follow Daniel through the service entrance.")
+    RuntimeEngine(state, recovery).turn(sw("Follow $theorist.first through the service entrance."))
 
     assert {
         "service_level_access_known",
@@ -209,7 +210,7 @@ def test_save_restore_after_outcome_keeps_facts() -> None:
                 story_text("claim:k_sl_1c_c_secure_route.text", package=PACKAGE),
             )[0],
         ),
-    ).turn("Ask Daniel about the transfer route.")
+    ).turn(sw("Ask $theorist.first about the transfer route."))
     saved = RuntimeSnapshot.model_validate_json(state.snapshot().model_dump_json())
     restored = _state()
     restored.restore_snapshot(saved)

@@ -117,7 +117,7 @@ def test_a_take_that_does_not_land_shows_no_line(monkeypatch: pytest.MonkeyPatch
 
 def test_an_item_outside_a_container_or_with_its_own_take_text_is_unchanged() -> None:
     drawer = Item("drawer", "drawer", fixed=True, contents_take_text=DRAWER_LINE, kind="container")
-    own_text = Item("own", "widget", take_text="Claire picked up the widget.")
+    own_text = Item("own", "widget", take_text=sw("$player.first picked up the widget."))
     outside = Item("outside", "token")
     world = make_world([drawer, own_text, outside], {"drawer": "park_bench", "own": "drawer", "outside": "park"})
 

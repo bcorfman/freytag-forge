@@ -11,11 +11,12 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.world_model import apply_world_effects
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 REPLY = json.dumps(
     {
-        "prose": "Claire studies the room.",
+        "prose": sw("$player.first studies the room."),
         "attempt": {"about": [], "relocates": [], "makes": []},
         "clarify": [],
         "additions": [],
@@ -53,18 +54,18 @@ def _kitchen(*facts: str):
     ],
 )
 def test_a_command_about_the_officer_outside_is_answered_without_the_model(command: str) -> None:
-    """The officer is at the front door, Claire is in the kitchen: the engine says where he is, no model call."""
+    """The officer is at the front door, $player.first is in the kitchen: the engine says where he is, no model call."""
     model = _Model()
     result = run_draft_line(_kitchen("patrol_on_scene"), command, model)
     assert model.requests == []
     assert "by the front door" in result.published
     assert "outside" in result.published
-    assert "Claire would have to go there to do that." in result.published
+    assert sw("$player.first would have to go there to do that.") in result.published
     assert "not here" not in result.published
     assert result.records[-1].committed_facts == []
 
 
-def test_the_located_answer_does_not_move_claire_or_the_officer() -> None:
+def test_the_located_answer_does_not_move_player_or_the_officer() -> None:
     """Asking about the officer changes nothing in the world."""
     state = _kitchen("patrol_on_scene")
     run_draft_line(state, "Question the officers.", _Model())
@@ -81,7 +82,7 @@ def test_a_command_about_the_officer_in_the_kitchen_goes_to_the_model() -> None:
     run_draft_line(_kitchen("patrol_on_scene", "patrol_in_house"), "Question the officers.", model)
     assert len(model.requests) >= 1
     people = [person["name"] for person in model.requests[0].payload["scene"]["people"]]
-    assert any("Delgado" in name or "officer" in name.lower() for name in people), people
+    assert any(sw("$officer.last") in name or "officer" in name.lower() for name in people), people
 
 
 @pytest.mark.parametrize(
@@ -89,7 +90,7 @@ def test_a_command_about_the_officer_in_the_kitchen_goes_to_the_model() -> None:
     ["Go outside to the officer.", "Walk out to the officers.", "Head to the front door and find the officer."],
 )
 def test_a_travel_command_toward_the_officer_is_not_answered_for_the_model(command: str) -> None:
-    """A command that moves Claire is still the model's to narrate."""
+    """A command that moves $player.first is still the model's to narrate."""
     model = _Model()
     run_draft_line(_kitchen("patrol_on_scene"), command, model)
     assert len(model.requests) >= 1
@@ -103,9 +104,9 @@ def test_a_command_that_also_names_something_in_the_room_goes_to_the_model() -> 
 
 
 def test_a_person_a_scene_claim_covers_still_reaches_the_model() -> None:
-    """Frank at the gate has an authored opportunity, so asking about him is never short-circuited."""
+    """$neighbor.first at the gate has an authored opportunity, so asking about him is never short-circuited."""
     model = _Model()
-    run_draft_line(_kitchen(), "Talk to Frank Tillman.", model)
+    run_draft_line(_kitchen(), sw("Talk to $neighbor.full."), model)
     assert len(model.requests) >= 1
 
 
@@ -141,13 +142,13 @@ def test_words_that_say_where_the_person_is_do_not_defeat_the_located_answer(com
 @pytest.mark.parametrize(
     "command",
     [
-        "Ask Daniel over the radio what he sees.",
-        "Radio Daniel and ask what he sees.",
+        sw("Ask $theorist.first over the radio what he sees."),
+        sw("Radio $theorist.first and ask what he sees."),
         "Tell the captives over the speakers to run.",
     ],
 )
 def test_a_command_through_a_radio_or_speaker_reaches_the_model(command: str) -> None:
-    """In the broadcast chamber Daniel and the captives are elsewhere, but a radio or speaker reaches them."""
+    """In the broadcast chamber $theorist.first and the captives are elsewhere, but a radio or speaker reaches them."""
     state, _engine = scene_engine(PACKAGE, "3C", turn_index=3)
     model = _Model()
     run_draft_line(state, command, model)

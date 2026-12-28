@@ -29,6 +29,7 @@ from storygame.runtime.validation import (
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import FactPredicate
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -58,11 +59,13 @@ def test_narration_join_respects_a_paragraph_break_the_previous_segment_wrote() 
 
 
 def test_provider_envelope_is_normalized_but_invalid_json_fails_closed() -> None:
-    proposal = parse_turn_proposal({"response": '{"segments":[{"kind":"narration","text":"Claire looks around."}]}'})
+    proposal = parse_turn_proposal(
+        {"response": sw('{"segments":[{"kind":"narration","text":"$player.first looks around."}]}')}
+    )
 
-    assert proposal.narration == "Claire looks around."
-    structured = parse_turn_proposal({"segments": [{"kind": "action", "text": "Claire checks the door."}]})
-    assert structured.narration == "Claire checks the door."
+    assert proposal.narration == sw("$player.first looks around.")
+    structured = parse_turn_proposal({"segments": [{"kind": "action", "text": sw("$player.first checks the door.")}]})
+    assert structured.narration == sw("$player.first checks the door.")
     reveal = parse_turn_proposal(
         {
             "segments": [{"kind": "narration", "text": "A damaged recording crackles to life."}],
@@ -194,7 +197,7 @@ def test_successful_proposal_commits_events_and_transition() -> None:
     fact = Fact(predicate="noticed", subject="friend_phone")
     state.apply_proposal(
         ResolvedTurnProposal(
-            segments=(NarrationSegment(kind="narration", text="Claire pockets the phone."),),
+            segments=(NarrationSegment(kind="narration", text=sw("$player.first pockets the phone.")),),
             operations=(FactOperation(operation="assert", fact=fact),),
             events=(
                 {

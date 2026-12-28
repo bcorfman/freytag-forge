@@ -28,6 +28,7 @@ from storygame.story_package.models import (
     StoryPackage,
     WorldSource,
 )
+from tests.story_words import sw
 
 
 def _synthetic_package() -> StoryPackage:
@@ -77,7 +78,10 @@ def _synthetic_package() -> StoryPackage:
         story_id="synthetic",
         protagonist_id="hero",
         locations=(Location(id="room_a", name="Room A"), Location(id="room_b", name="Room B")),
-        npcs=(Npc(id="hero", name="Ari"), Npc(id="friend", name="Josephine", axes=[{"awake": [], "unconscious": []}])),
+        npcs=(
+            Npc(id="hero", name="Ari"),
+            Npc(id="friend", name=sw("$friend.first"), axes=[{"awake": [], "unconscious": []}]),
+        ),
         items=(
             Item(id="lamp", name="lamp"),
             Item(id="stone_statue", name="stone statue"),
@@ -112,7 +116,7 @@ def _synthetic_package() -> StoryPackage:
         protagonist_id="hero",
         characters=(
             Character(id="hero", name="Ari", bio="A traveler."),
-            Character(id="friend", name="Josephine", bio="A medic."),
+            Character(id="friend", name=sw("$friend.first"), bio="A medic."),
         ),
         scenes=(scene,),
         world=world,
@@ -200,15 +204,15 @@ def test_narration_things_lists_present_npc_with_ordinary_state(monkeypatch):
 
     things = provider._things_block(narration=True)
 
-    assert "- Josephine. Place: Room A. State: awake. It can be: unconscious." in things
+    assert sw("- $friend.first. Place: Room A. State: awake. It can be: unconscious.") in things
     assert 'If it changes, give "state"' not in things
     assert "THINGS:" in things
 
 
 def test_command_named_npc_uses_command_state_form_once(monkeypatch):
-    provider = _provider(monkeypatch, referred="friend", command="Ask Josephine about the cake.")
+    provider = _provider(monkeypatch, referred="friend", command=sw("Ask $friend.first about the cake."))
 
     things = provider._things_block(narration=True)
 
-    assert things.count("- Josephine.") == 1
+    assert things.count(sw("- $friend.first.")) == 1
     assert 'If it changes, give "state": "unconscious".' in things

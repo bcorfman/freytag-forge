@@ -12,6 +12,7 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -21,7 +22,7 @@ def _state() -> RuntimeState:
 
 
 def _change(thing: str, to: str) -> Change:
-    return Change("place", thing, "Claire", to, None, None)
+    return Change("place", thing, sw("$player.first"), to, None, None)
 
 
 def _reply(prose: str, *, about=(), relocates=(), changes=(), discovery=None) -> dict:
@@ -43,7 +44,7 @@ def test_putting_the_card_in_the_laptop_still_reveals_the_files():
     assert world.move("key_evidence", "player").ok
     assert world.move("player_laptop", "player").ok
 
-    result = apply_changes(state, (_change("memory card", "Claire's laptop"),))
+    result = apply_changes(state, (_change("memory card", sw("$player.first's laptop")),))
 
     assert result.refusals == ()
     assert result.dropped_changes[0]["reason"] == "destination_cannot_hold"
@@ -57,7 +58,7 @@ def test_a_dropped_insert_leaves_the_card_where_it_was():
     assert world.move("key_evidence", "player").ok
     assert world.move("player_laptop", "player").ok
 
-    result = apply_changes(state, (_change("memory card", "Claire's laptop"),))
+    result = apply_changes(state, (_change("memory card", sw("$player.first's laptop")),))
 
     assert result.records == ()
     assert result.refusals == ()
@@ -102,7 +103,7 @@ def test_a_non_holder_that_is_not_ordinary_still_refuses_the_insert(monkeypatch)
     assert world.move("player_laptop", "player").ok
 
     monkeypatch.setattr("storygame.runtime.draft_changes._ordinary_non_holder", lambda _world, _entity: False)
-    result = apply_changes(state, (_change("memory card", "Claire's laptop"),))
+    result = apply_changes(state, (_change("memory card", sw("$player.first's laptop")),))
 
     assert result.dropped_changes == ()
     assert result.refusals == ({"step": 7, "code": "move_refused", "fields": ["changes.0"]},)
@@ -130,7 +131,7 @@ def test_a_different_move_refusal_is_not_dropped(monkeypatch):
         "storygame.runtime.draft_changes.world_for",
         lambda package, facts: FailingWorld(original_world_for(package, facts)),
     )
-    result = apply_changes(state, (_change("memory card", "Claire's laptop"),))
+    result = apply_changes(state, (_change("memory card", sw("$player.first's laptop")),))
 
     assert result.dropped_changes == ()
     assert result.refusals == ({"step": 7, "code": "move_refused", "fields": ["changes.0"]},)
@@ -141,7 +142,7 @@ def test_an_out_of_reach_place_change_is_still_refused():
     world = world_for(state.package, state.facts)
     assert world.move("player_laptop", "player").ok
 
-    result = apply_changes(state, (_change("Claire's laptop", "outside the house"),))
+    result = apply_changes(state, (_change(sw("$player.first's laptop"), "outside the house"),))
 
     assert result.dropped_changes == ()
     assert result.refusals == ({"step": 7, "code": "out_of_reach", "fields": ["changes.0"]},)
@@ -152,14 +153,14 @@ def test_going_to_a_named_place_without_a_move_is_repaired():
     world = world_for(state.package, state.facts)
     assert world.move("player", "outside_house").ok
     first = _reply(
-        "Claire heads back towards the house, intending to go to the kitchen.",
+        sw("$player.first heads back towards the house, intending to go to the kitchen."),
         about=("kitchen",),
     )
     repaired = _reply(
-        "Claire heads back towards the house and goes to the kitchen.",
+        sw("$player.first heads back towards the house and goes to the kitchen."),
         about=("kitchen",),
-        relocates=("Claire",),
-        changes=({"op": "place", "thing": "Claire", "to": "kitchen", "by": "Claire"},),
+        relocates=(sw("$player.first"),),
+        changes=({"op": "place", "thing": sw("$player.first"), "to": "kitchen", "by": sw("$player.first")},),
     )
 
     fake = FakeModel(
@@ -176,12 +177,15 @@ def test_going_to_a_named_place_without_a_move_is_repaired():
 
     assert result.records[0].repair.attempted
     assert world_for(state.package, state.facts).parent("player") == "kitchen"
-    assert "If your story text has Claire go there" in fake.log[1]["payload"]["repair"]["problems"][0]["problem"]
+    assert (
+        sw("If your story text has $player.first go there")
+        in fake.log[1]["payload"]["repair"]["problems"][0]["problem"]
+    )
 
 
 def test_looking_about_the_current_place_needs_no_repair():
     state = _state()
-    reply = _reply("Claire looks around the kitchen.", about=("kitchen",))
+    reply = _reply(sw("$player.first looks around the kitchen."), about=("kitchen",))
 
     result = run_draft_line(
         state,
@@ -196,16 +200,16 @@ def test_about_a_possessive_place_name_is_repaired():
     state = _state()
     world = world_for(state.package, state.facts)
     assert world.move("player", "outside_house").ok
-    reply = _reply("Claire looks toward Claire's kitchen.", about=("Claire's kitchen",))
+    reply = _reply(sw("$player.first looks toward $player.first's kitchen."), about=(sw("$player.first's kitchen"),))
 
-    assert missing_player_move_names(reply, state) == (("Claire's kitchen", 0),)
+    assert missing_player_move_names(reply, state) == ((sw("$player.first's kitchen"), 0),)
 
 
 def test_about_a_bound_place_name_is_repaired():
     state = _state()
     world = world_for(state.package, state.facts)
     assert world.move("player", "outside_house").ok
-    reply = _reply("Claire looks toward the kitchen.", about=("kitchen",))
+    reply = _reply(sw("$player.first looks toward the kitchen."), about=("kitchen",))
 
     assert missing_player_move_names(reply, state) == (("kitchen", 0),)
 
@@ -213,10 +217,10 @@ def test_about_a_bound_place_name_is_repaired():
 def test_about_a_place_needs_no_repair_after_the_player_moved():
     state = _state()
     reply = _reply(
-        "Claire goes back outside.",
+        sw("$player.first goes back outside."),
         about=("outside the house",),
-        relocates=("Claire",),
-        changes=({"op": "place", "thing": "Claire", "to": "outside the house", "by": "Claire"},),
+        relocates=(sw("$player.first"),),
+        changes=({"op": "place", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")},),
     )
 
     assert missing_player_move_names(reply, state) == ()
@@ -226,7 +230,7 @@ def test_an_unbound_place_binding_does_not_trigger_repair(monkeypatch):
     state = _state()
     world = world_for(state.package, state.facts)
     assert world.move("player", "outside_house").ok
-    reply = _reply("Claire looks toward the kitchen.", about=("not a bound name",))
+    reply = _reply(sw("$player.first looks toward the kitchen."), about=("not a bound name",))
     monkeypatch.setattr(
         "storygame.runtime.draft_repair._bind_place_name",
         lambda _state, _name: NameBinding("unavailable", entity_id="kitchen"),

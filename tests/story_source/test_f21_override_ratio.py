@@ -5,8 +5,9 @@ from pathlib import Path
 import yaml
 
 from tests.story_source.helpers import copy_fixture, load_tree, require_story_source
+from tests.story_words import sw
 
-_FIVE_NAMES = ["memory card", "card", "Josephine's card", "the card", "recovered card"]
+_FIVE_NAMES = ["memory card", "card", sw("$friend.first's card"), "the card", "recovered card"]
 _SEVEN_ALIASES = _FIVE_NAMES + ["extra alias one", "extra alias two"]
 
 

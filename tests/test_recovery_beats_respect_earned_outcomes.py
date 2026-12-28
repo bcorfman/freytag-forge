@@ -1,7 +1,7 @@
 """A backup (recovery) line never fires on the turn the player earns the same outcome, in any scene.
 
 Run 3 of the whole game: on 3A turn 13 the player gave the signal and the recovery beat also fired, so the text said
-both "Claire gives the signal" and "Josephine keys the signal herself", and the two-sealed-blocks cost hit a player who
+both "$player.first gives the signal" and "$friend.first keys the signal herself", and the two-sealed-blocks cost hit a player who
 had done the right thing. The audit below lists every timed beat that sets a fact an earnable find also commits and
 checks that each one either rules the find out in its `when` or waits for after the reply.
 """
@@ -32,7 +32,7 @@ ALLOWED = {
     ("3B", "office_auto_3b"),
     # It writes no text and fires only on the swapped-case path, where the bargain is closed to the player on purpose.
     ("3B", "swap_site_list_lost_3b"),
-    # Preston's call is the escalation, not a recovery: its say variants hand over the site list only while
+    # $antagonist.first's call is the escalation, not a recovery: its say variants hand over the site list only while
     # `detention_locations_secured` is false, so an earned bargain is never narrated a second time.
     ("3B", "antagonist_speaks_3b"),
 }

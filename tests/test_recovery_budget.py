@@ -15,10 +15,11 @@ from storygame.runtime.item_facts import _MATCH_SYSTEM, ItemFactsProvider
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-LEAK = "Diana's secured office can broadcast the evidence."
-CLEAN = "Claire waits for Diana's next move."
+LEAK = sw("$executive.first's secured office can broadcast the evidence.")
+CLEAN = sw("$player.first waits for $executive.first's next move.")
 COMMAND = "Assess the cost of transmitting our evidence."
 TYPED_TERM = "holding block"
 TYPED_LEAK = "The holding block can broadcast the evidence."
@@ -174,7 +175,7 @@ def test_budget_itemfacts_guard_retry_reaches_clean_reply_and_sanitized_prompt(
     assert state.turn_index == 1
     assert state.last_turn_delivery.guard_retry_used is True
     assert "Your last reply named something the player has not met yet." in prompts[2]
-    assert "Diana's secured office" not in "\n".join(prompts)
+    assert sw("$executive.first's secured office") not in "\n".join(prompts)
 
 
 def test_budget_item_facts_guard_cap_survives_match_and_restores_state(
@@ -291,7 +292,7 @@ def test_budget_guard_retry_feedback_is_sanitized(monkeypatch: pytest.MonkeyPatc
 
     assert len(prompts) == 2
     assert "Your last reply named something the player has not met yet." in prompts[1]
-    assert "Diana's secured office" not in "\n".join(prompts)
+    assert sw("$executive.first's secured office") not in "\n".join(prompts)
     assert "narration mentions an unavailable entity" not in "\n".join(prompts)
 
 

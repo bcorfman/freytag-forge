@@ -67,7 +67,7 @@ def test_a_more_specific_match_wins_and_equal_matches_still_tie():
     assert uniquely_matched_authored_handoff("Listen to the vents.", (more_specific,)) is None
 
 
-def test_the_josephine_command_reaches_the_josephine_glimpse():
+def test_the_friend_command_reaches_the_friend_glimpse():
     entries = _entries()
     required = {
         entry_id: {(requirement.fact_id, requirement.equals) for requirement in entries[entry_id].requires}

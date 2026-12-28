@@ -6,9 +6,10 @@ import pytest
 import yaml
 
 from tests.story_source.helpers import copy_fixture, load_tree, require_story_source
+from tests.story_words import sw
 
 _BASE_ALIASES = ["memory card recovered"]
-_LOCK_ALIASES = ["memory card", "card", "Josephine's card", "the card", "hidden card", "hidden memory card"]
+_LOCK_ALIASES = ["memory card", "card", sw("$friend.first's card"), "the card", "hidden card", "hidden memory card"]
 
 
 def _replace_claim_aliases(root: Path, value: object) -> None:
@@ -31,7 +32,7 @@ def _write_lexicon(root: Path) -> None:
         "schema": 1,
         "entities": {
             "memory_card": {
-                "names": ["memory card", "card", "Josephine's card", "the card", "new card name"],
+                "names": ["memory card", "card", sw("$friend.first's card"), "the card", "new card name"],
                 "hidden_names": ["hidden card", "hidden memory card"],
             }
         },

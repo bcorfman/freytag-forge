@@ -1,7 +1,7 @@
 """A find the judge refuses cannot move the things that find owns.
 
 Run 3, 2C command 3: the swap command. The reply claimed the swap find, the judge refused it, and the reply's own
-place changes still handed the real data case to Daniel. The next turn's authored delivery then contradicted where
+place changes still handed the real data case to $theorist.first. The next turn's authored delivery then contradicted where
 the cases were.
 """
 
@@ -14,26 +14,29 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-COMMAND = "Swap my data case with Daniel\u2019s decoy case."
+COMMAND = sw("Swap my data case with $theorist.first\u2019s decoy case.")
 SWAP_FIND = "o:k_sl_2c_d_r5"
 FACTS = ("theorist_identified", "executive_offer_heard", "case_options_seen_2c")
 RUN_REPLY = {
     "prose": (
-        "Claire quickly swaps the Steel data case with Daniel's empty twin, trying not to draw attention to the "
-        "exchange. Diana's eyes, still fixed on the data case, narrow slightly as she senses the swap."
+        sw(
+            "$player.first quickly swaps the Steel data case with $theorist.first's empty twin, trying not to draw attention to the "
+            "exchange. $executive.first's eyes, still fixed on the data case, narrow slightly as she senses the swap."
+        )
     ),
     "attempt": {
-        "about": ["Steel data case", "empty twin", "Daniel", "Diana"],
+        "about": ["Steel data case", "empty twin", sw("$theorist.first"), sw("$executive.first")],
         "relocates": ["Steel data case", "empty twin"],
         "makes": [],
     },
     "clarify": [],
     "additions": [],
     "changes": [
-        {"op": "place", "thing": "Steel data case", "to": "Daniel", "by": "Claire"},
-        {"op": "place", "thing": "empty twin", "to": "Claire", "by": "Claire"},
+        {"op": "place", "thing": "Steel data case", "to": sw("$theorist.first"), "by": sw("$player.first")},
+        {"op": "place", "thing": "empty twin", "to": sw("$player.first"), "by": sw("$player.first")},
     ],
     "commitments": [],
     "discovery": SWAP_FIND,
@@ -41,7 +44,9 @@ RUN_REPLY = {
 REPAIRED = dict(
     RUN_REPLY,
     prose=(
-        "Claire glances at Daniel's twin case, then back at Diana, and keeps the real one tight against her ribs."
+        sw(
+            "$player.first glances at $theorist.first's twin case, then back at $executive.first, and keeps the real one tight against her ribs."
+        )
     ),
     attempt={"about": ["Steel data case", "empty twin"], "relocates": [], "makes": []},
     changes=[],

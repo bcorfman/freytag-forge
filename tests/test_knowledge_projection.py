@@ -55,22 +55,22 @@ def test_josephines_route_terms_no_longer_collide_with_ordinary_phone_talk() -> 
 
     assert (
         not {
-            "josephine's message",
+            sw("$friend.first.lower's message"),
             "her message",
-            "message from josephine",
-            "josephine's note",
+            sw("message from $friend.first.lower"),
+            sw("$friend.first.lower's note"),
         }
         & term_to_knowledge.keys()
     )
-    assert set(term_to_knowledge.get("josephine's encrypted message", ())) == set()
+    assert set(term_to_knowledge.get(sw("$friend.first.lower's encrypted message"), ())) == set()
     assert set(term_to_knowledge.get("her encrypted message", ())) == set()
-    assert set(term_to_knowledge.get("encrypted message from josephine", ())) == set()
-    assert set(term_to_knowledge.get("josephine's encrypted note", ())) == set()
+    assert set(term_to_knowledge.get(sw("encrypted message from $friend.first.lower"), ())) == set()
+    assert set(term_to_knowledge.get(sw("$friend.first.lower's encrypted note"), ())) == set()
     assert set(term_to_knowledge.get("coded message", ())) == set()
 
     leak_term_to_knowledge = PACKAGE.knowledge_indexes.leak_term_to_knowledge
-    assert set(leak_term_to_knowledge.get("josephine's encrypted message", ())) == set()
-    assert set(leak_term_to_knowledge.get("encrypted message from josephine", ())) == set()
+    assert set(leak_term_to_knowledge.get(sw("$friend.first.lower's encrypted message"), ())) == set()
+    assert set(leak_term_to_knowledge.get(sw("encrypted message from $friend.first.lower"), ())) == set()
     assert set(leak_term_to_knowledge.get("coded message", ())) == set()
     assert set(leak_term_to_knowledge.get("rescue efforts", ())) == set()
     assert set(leak_term_to_knowledge.get("security officer", ())) == set()
@@ -262,7 +262,7 @@ def test_moving_2a_knowledge_does_not_hide_the_2b_frame() -> None:
 
 
 @pytest.mark.nightly
-def test_naming_only_daniel_does_not_recall_earlier_scene_knowledge() -> None:
+def test_naming_only_theorist_does_not_recall_earlier_scene_knowledge() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     advance_state_to_scene(PACKAGE, state, "2C")
 

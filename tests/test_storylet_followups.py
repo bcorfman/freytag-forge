@@ -34,6 +34,7 @@ from storygame.story_package.models import (
     StoryPackage,
     WorldSource,
 )
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -57,7 +58,7 @@ def _normal_response(_request: object, **_kwargs: object) -> _Response:
         {
             "narration": json.dumps(
                 {
-                    "segments": [{"kind": "narration", "text": "Claire looks."}],
+                    "segments": [{"kind": "narration", "text": sw("$player.first looks.")}],
                     "selected_knowledge_ids": [],
                 }
             )
@@ -275,7 +276,7 @@ def test_phone_follow_up_works_through_real_turns(monkeypatch) -> None:
     engine = _real_engine(monkeypatch, state)
 
     engine.turn("Unlock the phone.")
-    engine.turn("Read Josephine's text.")
+    engine.turn(sw("Read $friend.first's text."))
     result = engine.turn("Check the call log.")
 
     assert result.selected_knowledge_ids == ("k_sl_1a_j_r3",)

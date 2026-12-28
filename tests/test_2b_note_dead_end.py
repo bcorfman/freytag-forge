@@ -1,6 +1,6 @@
 """After the name choice in 2B the runner's note cannot become a dead end.
 
-Staging replay 6: the player chose the name, the model said Claire had no note, the note's window closed at
+Staging replay 6: the player chose the name, the model said $player.first had no note, the note's window closed at
 turn 7, and nothing else in the scene could earn the friend's reply the exit needs. Seventeen turns, no exit.
 """
 
@@ -15,6 +15,7 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -58,13 +59,13 @@ def test_the_note_recovery_does_not_fire_before_the_name_is_chosen() -> None:
 @pytest.mark.parametrize(
     "command",
     [
-        "Write Josie on the folded note.",
+        sw("Write $friend.nickname on the folded note."),
         "Write one word on the note.",
         "Answer the runner.",
-        "Write Josie on the note.",
+        sw("Write $friend.nickname on the note."),
         # Full-run replay: the player wrote her first name and was told there was no note.
-        "Write Josephine on the folded note.",
-        "Write Josephine on the note.",
+        sw("Write $friend.first on the folded note."),
+        sw("Write $friend.first on the note."),
         "Write a word on the note.",
         "Write on the folded note.",
         "Write her name on the folded note.",
@@ -72,7 +73,9 @@ def test_the_note_recovery_does_not_fire_before_the_name_is_chosen() -> None:
 )
 def test_writing_back_on_the_note_is_delivered_even_if_the_model_denies_the_note(command: str) -> None:
     state, _engine = scene_engine(PACKAGE, "2B", true_facts=(*CHOSEN, "theorist_name_erased"), turn_index=4)
-    denial = reply("Claire looks around, but she has no note to write on.", attempt={"about": [], "relocates": []})
+    denial = reply(
+        sw("$player.first looks around, but she has no note to write on."), attempt={"about": [], "relocates": []}
+    )
     result = run_draft_line(
         state, command, FakeModel([{"kind": "draft", "piece": 1, "reply": denial}] * 3), earlier=[], line_index=1
     )

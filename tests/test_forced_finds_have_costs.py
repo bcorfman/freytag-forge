@@ -1,6 +1,6 @@
 """Waiting costs something, and active play earns a better moment, across the forced finds.
 
-One thread: when Claire waits, someone else makes the move, and later scenes read it.
+One thread: when $player.first waits, someone else makes the move, and later scenes read it.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.yamlio import load_document
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 from tests.test_draft_turn import reply
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -64,7 +65,7 @@ def test_an_idle_player_is_marked_at_the_takeover() -> None:
     text = " ".join([_wait(state), _wait(state)])
     assert _has(state, "stranger_took_over_1b")
     assert _has(state, "player_marked_by_patrol")
-    assert "a flashlight finds Claire's face" in text
+    assert sw("a flashlight finds $player.first's face") in text
 
 
 def test_the_idle_player_carries_both_costs_into_1c() -> None:

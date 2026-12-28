@@ -10,6 +10,7 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 STORY_ROOT = ROOT / "data/stories/continuity-initiative"
@@ -27,7 +28,7 @@ CASE_SWAPPED_2C = (
     "case_decided",
 )
 CASES = [(scene_id, None) for scene_id in SCENE_IDS] + [("2B", NAME_KEPT_2B), ("2C", CASE_SWAPPED_2C)]
-IDLE_PROSE = "Claire waits and listens."
+IDLE_PROSE = sw("$player.first waits and listens.")
 
 EXPECTED_BEATS = {
     "1A": (
@@ -35,27 +36,35 @@ EXPECTED_BEATS = {
         "something small and white lies on the floor beneath it.",
     ),
     "1B": (
-        "The man across the path keeps glancing at the bench, not at Claire.",
-        "the man mouths two words at Claire across the path: under it.",
+        sw("The man across the path keeps glancing at the bench, not at $player.first."),
+        sw("the man mouths two words at $player.first across the path: under it."),
         "You walked right past it",
     ),
     "2A": (
-        "The shift supervisor's patience ends. He escorts Claire and Daniel in to watch the inspection.",
-        "The shift supervisor stays close. He tells Claire to prove what is wrong with the cooling water.",
+        sw(
+            "The shift supervisor's patience ends. He escorts $player.first and $theorist.first in to watch the inspection."
+        ),
+        sw("The shift supervisor stays close. He tells $player.first to prove what is wrong with the cooling water."),
     ),
     "2B": (
         "The audit sweep reaches the archive stacks. Footsteps are coming down the aisle.",
-        "The shift supervisor is close to the archive stacks. Every word between Claire and Daniel "
-        "has to stay a whisper.",
+        sw(
+            "The shift supervisor is close to the archive stacks. Every word between $player.first and $theorist.first "
+            "has to stay a whisper."
+        ),
     ),
     "2C": (
-        'The purge alarm sounds along the command corridor, and the guards fall back to the doors. "I chose," '
-        "Diana says. At the far end the guard at the first cart hauls the latch back, and the carts lurch through "
-        "the far doors.",
-        "The purge alarm keeps sounding. A maintenance worker presses a folded ticket into Claire's palm without "
-        "looking at her. It is in Josephine's hand: the way down the stairs behind the notched door. Daniel is "
-        "already at that door. He forces the seam and leans, and the lock cracks open. Somewhere above them a siren "
-        "starts.",
+        sw(
+            'The purge alarm sounds along the command corridor, and the guards fall back to the doors. "I chose," '
+            "$executive.first says. At the far end the guard at the first cart hauls the latch back, and the carts lurch through "
+            "the far doors."
+        ),
+        sw(
+            "The purge alarm keeps sounding. A maintenance worker presses a folded ticket into $player.first's palm without "
+            "looking at her. It is in $friend.first's hand: the way down the stairs behind the notched door. $theorist.first is "
+            "already at that door. He forces the seam and leans, and the lock cracks open. Somewhere above them a siren "
+            "starts."
+        ),
     ),
 }
 

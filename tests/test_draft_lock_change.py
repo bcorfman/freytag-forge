@@ -9,9 +9,10 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.story_source.helpers import compiled_story_copy, patch_source
+from tests.story_words import sw
 from tests.test_draft_additions import reply
 
-PLAYER = "Claire"
+PLAYER = sw("$player.first")
 
 
 def _state(tmp_path) -> RuntimeState:

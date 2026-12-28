@@ -24,7 +24,7 @@ WITHHELD = [
     "lukewarm",
     "Saturday",
     "birthday",
-    "CJD",
+    sw("$player.initials.upper"),
     "initials",
     "carved",
     "gap",
@@ -94,10 +94,10 @@ def test_the_glance_names_the_room_and_withholds_every_meaning() -> None:
     assert all(word in glance for word in ("workstation", "chair", "tablet", "manuscript pages", "lightly steaming"))
     assert not any(word in glance.casefold() for word in WITHHELD)
     lowered = entry.casefold()
-    assert all(word not in lowered for word in ("phone", "cjd"))
+    assert all(word not in lowered for word in ("phone", sw("$player.initials.lower")))
 
 
-def test_the_opening_shows_claire_holding_herself_together() -> None:
+def test_the_opening_shows_player_holding_herself_together() -> None:
     entry = PACKAGE.scenes[0].metadata.entry_text
     assert "making herself walk into the kitchen" in entry
     assert "The front door was unlocked" in entry
@@ -114,7 +114,7 @@ def test_the_glance_says_the_room_is_odd_before_anything_is_staged() -> None:
     assert not any(word in lowered for word in ("stage", "staged", "inside job", "from inside"))
 
 
-def test_claire_steadies_event_is_declared() -> None:
+def test_player_steadies_event_is_declared() -> None:
     event = next(event for event in PACKAGE.pacing.events if event.id == "player_steadies_1a")
     assert event.scene_id == "1A"
     assert event.trailing is True
@@ -132,11 +132,16 @@ def test_claire_steadies_event_is_declared() -> None:
     assert f"{sw('$player')}'s eyes go to the back door. {DEDUCTION}" == STEADY
 
 
-def test_claire_steadies_at_turn_four_when_nothing_earned_it(monkeypatch) -> None:
+def test_player_steadies_at_turn_four_when_nothing_earned_it(monkeypatch) -> None:
     state, engine = _engine(monkeypatch)
     turns = [
         engine.turn(command)
-        for command in ("Call for Josephine.", "Look around the kitchen.", "Check the floor.", "Look at the chair.")
+        for command in (
+            sw("Call for $friend.first."),
+            "Look around the kitchen.",
+            "Check the floor.",
+            "Look at the chair.",
+        )
     ]
     assert all(STEADY not in _texts(turn) for turn in turns[:3])
     assert _texts(turns[3])[-1] == STEADY
@@ -147,7 +152,12 @@ def test_examining_the_door_early_earns_the_deduction_and_the_beat_stays_silent_
     state, engine = _engine(monkeypatch)
     turns = [
         engine.turn(command)
-        for command in ("Inspect the back door.", "Call for Josephine.", "Check the floor.", "Look at the chair.")
+        for command in (
+            "Inspect the back door.",
+            sw("Call for $friend.first."),
+            "Check the floor.",
+            "Look at the chair.",
+        )
     ]
     assert _texts(turns[0]).count(DEDUCTION) == 1
     assert all(DEDUCTION not in _texts(turn) and STEADY not in _texts(turn) for turn in turns[1:])
@@ -174,7 +184,7 @@ def test_the_drawer_hint_points_to_the_workstation_without_giving_the_initials(m
     _, engine = _engine(monkeypatch)
     texts = _texts(engine.turn("Inspect the room."))
     assert cue not in texts
-    assert "CJD" not in " ".join(texts)
+    assert sw("$player.initials.upper") not in " ".join(texts)
 
 
 def test_setting_facts_gain_the_house_line() -> None:

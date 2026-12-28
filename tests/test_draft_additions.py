@@ -103,7 +103,7 @@ def _denial_addition(name="coffee maker", ref="new1", parent=PLAYER):
 def test_denied_addition_is_returned():
     item = _denial_addition()
     assert denied_addition_refs(
-        "Claire attempts to make coffee, but there's no coffee maker in sight.", (item,), (), ()
+        sw("$player.first attempts to make coffee, but there's no coffee maker in sight."), (item,), (), ()
     ) == {"new1"}
 
 
@@ -183,22 +183,22 @@ def test_only_the_denied_addition_is_returned():
     ) == {"new1"}
 
 
-M3_03_SAMPLE_1 = (
-    '{"prose":"Claire hangs her coat on the back door, the splintered frame a stark reminder of the forced entry. '
+M3_03_SAMPLE_1 = sw(
+    '{"prose":"$player.first hangs her coat on the back door, the splintered frame a stark reminder of the forced entry. '
     "The door creaks slightly under the weight of her coat, but it holds. She takes a deep breath, trying to calm her "
-    'racing thoughts and focus on finding evidence of Josephine\'s disappearance.","attempt":{"about":["coat","back '
-    'door"],"relocates":["coat"]},"clarify":[],"additions":[{"ref":"new1","name":"Claire\'s '
+    'racing thoughts and focus on finding evidence of $friend.first\'s disappearance.","attempt":{"about":["coat","back '
+    'door"],"relocates":["coat"]},"clarify":[],"additions":[{"ref":"new1","name":"$player.first\'s '
     'coat","kind":"thing","parent":"back door","description":"a worn leather coat"}],"changes":[{"op":"place",'
-    '"thing":"Claire\'s coat","to":"back door","by":"Claire"}],"commitments":[],"discovery":null}'
+    '"thing":"$player.first\'s coat","to":"back door","by":"$player.first"}],"commitments":[],"discovery":null}'
 )
-M3_05_SAMPLE_2 = (
-    '{"prose":"Claire heads out of the kitchen, into the front hall of Josephine\'s house, still calling for Josie, '
+M3_05_SAMPLE_2 = sw(
+    '{"prose":"$player.first heads out of the kitchen, into the front hall of $friend.first\'s house, still calling for $friend.nickname, '
     "but there is no answer. The front hall is empty and quiet, a stark contrast to the chaotic kitchen she just "
     'left.",'
-    '"attempt":{"about":["front hall"],"relocates":["Claire"]},"clarify":[],"additions":[{"ref":"new1",'
-    '"name":"front hall","kind":"area","parent":"Josephine\'s house","description":"A quiet and empty hallway"}],'
-    '"changes":[{"op":"place","thing":"Claire","to":"front hall","by":"Claire"}],"commitments":[],'
-    '"discovery":null,"PLACES":["Josephine\'s kitchen","front hall","outside the house","Josephine\'s house"]}'
+    '"attempt":{"about":["front hall"],"relocates":["$player.first"]},"clarify":[],"additions":[{"ref":"new1",'
+    '"name":"front hall","kind":"area","parent":"$friend.first\'s house","description":"A quiet and empty hallway"}],'
+    '"changes":[{"op":"place","thing":"$player.first","to":"front hall","by":"$player.first"}],"commitments":[],'
+    '"discovery":null,"PLACES":["$friend.first\'s kitchen","front hall","outside the house","$friend.first\'s house"]}'
 )
 
 
@@ -224,7 +224,7 @@ def test_a_possessive_name_for_notes_the_player_named_is_refused():
                 {
                     "kind": "draft",
                     "piece": 1,
-                    "reply": reply(additions=[addition(name="Josephine's notes", parent="wall calendar")]),
+                    "reply": reply(additions=[addition(name=sw("$friend.first's notes"), parent="wall calendar")]),
                 }
             ]
         ),
@@ -239,17 +239,25 @@ def test_an_unrelated_possessive_name_is_still_allowed():
         state,
         "Make a cup of coffee in the kitchen.",
         FakeModel(
-            [{"kind": "draft", "piece": 1, "reply": reply(additions=[addition(name="Claire's coffee filter")])}]
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": reply(additions=[addition(name=sw("$player.first's coffee filter"))]),
+                }
+            ]
         ),
     )
     assert result.records[0].stop is None
     assert result.records[0].additions[0].id
-    assert world_for(state.package, state.facts).name(result.records[0].additions[0].id) == "Claire's coffee filter"
+    assert world_for(state.package, state.facts).name(result.records[0].additions[0].id) == sw(
+        "$player.first's coffee filter"
+    )
 
 
 def test_a_possessive_in_the_middle_of_a_name_is_not_stripped():
-    assert not _name_words_in_command("coat of Claire's", ("hang", "a", "coat", "on", "the", "back", "door"))
-    assert not _name_words_in_command("coat of Claire's notes", ("notes",))
+    assert not _name_words_in_command(sw("coat of $player.first's"), ("hang", "a", "coat", "on", "the", "back", "door"))
+    assert not _name_words_in_command(sw("coat of $player.first's notes"), ("notes",))
     assert _name_words_in_command("my coat", ("hang", "a", "coat"))
     assert _name_words_in_command("", ())
 
@@ -290,7 +298,7 @@ def test_a_merged_addition_records_what_it_was_merged_into():
     thing_result = apply_additions(state_for(), (thing,))
     assert thing_result.merged_into["new1"] == "friend_tea_mug"
     person = parse_draft_reply(
-        json.dumps(reply(additions=[person_addition(name="Claire", kind="character")]))
+        json.dumps(reply(additions=[person_addition(name=sw("$player.first"), kind="character")]))
     ).additions[0]
     assert apply_additions(state_for(), (person,)).merged_into["new1"] == "player"
     group_state = state_for()

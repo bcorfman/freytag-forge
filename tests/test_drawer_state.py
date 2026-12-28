@@ -12,6 +12,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 GAP_FACT = "drawer_gap_pointed_out"
@@ -27,7 +28,7 @@ def _drawer_row(payload: dict) -> dict:
 
 def _draft_reply() -> dict:
     return {
-        "prose": "Claire inspects the drawer.",
+        "prose": sw("$player.first inspects the drawer."),
         "attempt": {"about": ["drawer"], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -85,7 +86,9 @@ def test_memory_card_stays_hidden_under_drawer_and_close_turn_sets_gap(monkeypat
             return None
 
         def read(self) -> bytes:
-            return json.dumps({"segments": [{"kind": "narration", "text": "Claire slides the drawer shut."}]}).encode()
+            return json.dumps(
+                {"segments": [{"kind": "narration", "text": sw("$player.first slides the drawer shut.")}]}
+            ).encode()
 
     monkeypatch.setattr(cloudflare, "urlopen", lambda *_args, **_kwargs: Response())
     engine = RuntimeEngine(

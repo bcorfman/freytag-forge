@@ -13,6 +13,7 @@ import yaml
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.story_source.helpers import compiled_story_copy, patch_source
+from tests.story_words import sw
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "ringer" / "environment_narration" / "hidden_bench_1b2_capture.py"
@@ -39,21 +40,21 @@ def test_tampered_1b2_details_are_reported_as_exposure(tmp_path: Path) -> None:
         tampered / "source",
         "scenes/1B.yaml",
         f"outline[{beat_index}].details",
-        [*current_details, "hidden clue Josephine photograph"],
+        [*current_details, sw("hidden clue $friend.first photograph")],
     )
     package = load_story_package(tampered)
-    assert "hidden clue Josephine photograph" in package.scenes[1].prose
+    assert sw("hidden clue $friend.first photograph") in package.scenes[1].prose
 
     document = _module().capture_package(tampered)
     capture = next(
         item
         for item in document["captures"]
-        if item["state"] == "unrecovered" and "josephine photograph" in item["hits"]
+        if item["state"] == "unrecovered" and sw("$friend.first.lower photograph") in item["hits"]
     )
 
     assert any(
-        hit["section"] == "user" and "hidden clue josephine photograph" in hit["line"].casefold()
-        for hit in capture["hits"]["josephine photograph"]
+        hit["section"] == "user" and sw("hidden clue $friend.first.lower photograph") in hit["line"].casefold()
+        for hit in capture["hits"][sw("$friend.first.lower photograph")]
     )
 
 

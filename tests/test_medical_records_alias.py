@@ -8,17 +8,18 @@ from storygame.runtime.knowledge import _input_referenced_entity_ids
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 SCENES = tuple(f"{phase}{letter}" for phase in range(1, 4) for letter in "ABC")
 RECORDS_ID = "detention_medical_records"
 SENTENCES = (
-    "Claire reads the medical records on the terminal.",
-    "Claire reviews the survivor records.",
-    "Claire studies the warning on the medical terminal and the medical records it lists.",
-    "Claire opens the detention medical records.",
-    "Claire checks the medical level.",
-    "Claire reads the experiment records.",
+    sw("$player.first reads the medical records on the terminal."),
+    sw("$player.first reviews the survivor records."),
+    sw("$player.first studies the warning on the medical terminal and the medical records it lists."),
+    sw("$player.first opens the detention medical records."),
+    sw("$player.first checks the medical level."),
+    sw("$player.first reads the experiment records."),
 )
 BASE = {
     "1A": (

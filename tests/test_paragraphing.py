@@ -6,13 +6,14 @@ from types import SimpleNamespace
 from storygame.runtime import draft_web
 from storygame.runtime.paragraphing import split_long_narration
 from storygame.runtime.state import RuntimeState
+from tests.story_words import sw
 from tests.test_draft_web import PACKAGE
 
-PASSAGE = (
-    "Claire moves to get down behind the pallets, trying to stay out of sight. Daniel follows her, "
+PASSAGE = sw(
+    "$player.first moves to get down behind the pallets, trying to stay out of sight. $theorist.first follows her, "
     "his eyes scanning the area. They crouch down together, the shrink-wrapped water pallets towering "
     "above them. The steel service entrance is now closer, set in the dock wall behind the pallets. An "
-    "engine growls beyond the loading docks, and Daniel pulls Claire down behind the water pallets. A "
+    "engine growls beyond the loading docks, and $theorist.first pulls $player.first down behind the water pallets. A "
     "transfer van backs up to the top of the dock ramp. Guards walk captives out of it and down toward "
     "the service level: long grey sleeves, grey blankets, hoods up, groggy but alive. Each blanket has a "
     "number stenciled a hand high across the upper back, under the fold of the raised hood. At the top "
@@ -22,7 +23,7 @@ PASSAGE = (
     "Right behind her walks a hooded woman, head down, her own number hidden the same way. Off to the "
     "side, the steel service entrance sits dark and unwatched; every guard is on the ramp, and one sweeps "
     'his flashlight along the pallets each time the line stalls. "No faces. No names. No clipboard," '
-    'Daniel breathes. "Either those guards are psychic, or every one of those people was picked out long '
+    '$theorist.first breathes. "Either those guards are psychic, or every one of those people was picked out long '
     "before tonight. I've met guards. They're not psychic.\""
 )
 
@@ -151,9 +152,9 @@ def test_owner_passage_has_bounded_paragraphs_and_last_dialogue_run():
 
 
 def test_web_turn_payload_splits_only_the_published_text(monkeypatch):
-    text = (
-        "The room is quiet while the rain falls against the windows. Daniel checks the latch and listens "
-        "for footsteps beyond the door. Claire keeps her hands still and watches the dark corridor. "
+    text = sw(
+        "The room is quiet while the rain falls against the windows. $theorist.first checks the latch and listens "
+        "for footsteps beyond the door. $player.first keeps her hands still and watches the dark corridor. "
         "A distant engine starts, and the floor trembles beneath them. The radio clicks twice before going "
         "silent. No one speaks, but the waiting becomes harder with every passing minute. The clock keeps "
         "counting above them, marking each second until someone finally decides what to do."

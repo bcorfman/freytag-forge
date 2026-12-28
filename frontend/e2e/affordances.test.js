@@ -17,11 +17,11 @@ const scene = {
   location: { name: "The Workshop" },
   gates: [
     { transition_id: "go", fact_id: "found", affordances: [
-      { entity_id: "drawer", name: "CJD drawer", aliases: ["evidence drawer"], kind: "item", visible_at_entry: true },
+      { entity_id: "drawer", name: "DQW drawer", aliases: ["evidence drawer"], kind: "item", visible_at_entry: true },
       { entity_id: "bench", name: "Workbench", aliases: ["work bench"], kind: "item", visible_at_entry: true },
     ] },
     { transition_id: "go", fact_id: "other", affordances: [
-      { entity_id: "drawer", name: "CJD drawer", aliases: ["evidence drawer"], kind: "item", visible_at_entry: true },
+      { entity_id: "drawer", name: "DQW drawer", aliases: ["evidence drawer"], kind: "item", visible_at_entry: true },
       { entity_id: "card", name: storyText("$key_evidence.noun"), aliases: [], kind: "item", revealed_by: "drawer", visible_at_entry: false },
     ] },
   ],
@@ -45,7 +45,7 @@ test("measureScene records opening, turn, late, and missing matches", () => {
   const measured = measureScene({
     sceneEntry: scene,
     shownLog: [
-      { turn: 0, text: "The workbench waits beside the CJD drawer." },
+      { turn: 0, text: "The workbench waits beside the DQW drawer." },
       { turn: 1, text: "You search the room." },
       { turn: 3, text: storyText("The $key_evidence.noun is under the bench.") },
     ],

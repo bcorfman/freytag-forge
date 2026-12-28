@@ -149,7 +149,7 @@ def test_3a_opening_does_not_earn_arrival_but_freeing_captives_does() -> None:
     assert all(state.facts.matching(fact_id, "story") for fact_id in ARRIVED)
 
 
-def test_3a_josephine_cue_is_not_reoffered_after_save_load_and_revisit() -> None:
+def test_3a_friend_cue_is_not_reoffered_after_save_load_and_revisit() -> None:
     state, engine = _engine()
     engine.provider = _authored_provider("k_sl_3a_a_r1")
     engine.turn("Free the captives.")
@@ -176,7 +176,7 @@ def test_3a_wording_and_runtime_contracts_are_unchanged_except_for_the_requested
     assert _scene().objective == "Give the signal that starts the uprising"
 
 
-def test_3a_josephine_handoff_delivery_is_unchanged() -> None:
+def test_3a_friend_handoff_delivery_is_unchanged() -> None:
     delivery = next(item for item in PACKAGE.deliveries if item.fact_id == "friend_reached")
     assert delivery.cue_text == sw("$friend.first speaks into a $secret_channel.noun beside the captives.")
     assert delivery.fallback_text == (

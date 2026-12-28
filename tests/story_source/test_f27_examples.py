@@ -3,18 +3,19 @@ from __future__ import annotations
 from pathlib import Path
 
 from tests.story_source.helpers import copy_fixture, load_tree, require_story_source
+from tests.story_words import sw
 
-_EXAMPLES = """schema: 1
+_EXAMPLES = sw("""schema: 1
 scene: 1A
 claims:
   k_sl_1a_b_r0:
     accept:
-      - search beneath the CJD drawer for Josephine's taped memory card
-      - search beneath the CJD drawer for Josephine's memory card
+      - search beneath the $player.initials.upper drawer for $friend.first's taped memory card
+      - search beneath the $player.initials.upper drawer for $friend.first's memory card
     reject:
       - search for the memory card
 shared: {}
-"""
+""")
 
 
 def _write_examples(tmp_path: Path) -> Path:
@@ -40,8 +41,8 @@ def test_examples_are_separate_and_only_add_the_1a_examples_file(tmp_path: Path)
         "claims": {
             "k_sl_1a_b_r0": {
                 "accept": [
-                    "search beneath the CJD drawer for Josephine's taped memory card",
-                    "search beneath the CJD drawer for Josephine's memory card",
+                    sw("search beneath the $player.initials.upper drawer for $friend.first's taped memory card"),
+                    sw("search beneath the $player.initials.upper drawer for $friend.first's memory card"),
                 ],
                 "reject": ["search for the memory card"],
             }
@@ -68,6 +69,6 @@ def test_checker_names_the_failing_group_and_smallest_word(tmp_path: Path) -> No
     failure = failures[0]
     assert failure.claim_id == "k_sl_1a_b_r0"
     assert failure.kind == "accept"
-    assert failure.line == "search beneath the CJD drawer for Josephine's memory card"
+    assert failure.line == sw("search beneath the $player.initials.upper drawer for $friend.first's memory card")
     assert failure.group == 1  # the `[taped]` group of must_convey
     assert failure.missing == "taped"

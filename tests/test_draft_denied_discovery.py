@@ -7,6 +7,7 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_draft_review import _draft, _review
 
 ROOT = Path(__file__).parents[1]
@@ -116,9 +117,11 @@ def test_no_condition_asks_for_what_the_reply_cannot_show():
     conditions = {item.id: item.earn_when for item in package.knowledge.knowledge if item.earn_when}
 
     assert conditions["k_sl_2b_b_r4"] == (
-        "tells Daniel to leave his name on the brass plate, or walks off with the case before he can scrape it"
+        sw(
+            "tells $theorist.first to leave his name on the brass plate, or walks off with the case before he can scrape it"
+        )
     )
-    assert conditions["k_sl_2b_b_r5"] == "lets Daniel scrape his name off the brass plate"
-    assert (
-        conditions["k_sl_3b_d_r1"] == "answers, switches on, or listens to Preston's channel, or hears his remote voice"
+    assert conditions["k_sl_2b_b_r5"] == sw("lets $theorist.first scrape his name off the brass plate")
+    assert conditions["k_sl_3b_d_r1"] == sw(
+        "answers, switches on, or listens to $antagonist.first's channel, or hears his remote voice"
     )

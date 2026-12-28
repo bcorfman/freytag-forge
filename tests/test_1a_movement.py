@@ -47,7 +47,7 @@ def test_outside_to_house_is_engine_owned(command: str) -> None:
     assert world_for(PACKAGE, state.facts).parent("player") == "friend_home"
 
 
-def test_traversal_from_truck_seat_moves_claire_to_house() -> None:
+def test_traversal_from_truck_seat_moves_player_to_house() -> None:
     state = _state_at("truck_driver_seat")
     world = world_for(PACKAGE, state.facts)
     assert world.parent("player") == "truck_driver_seat"
@@ -95,7 +95,7 @@ def test_front_hall_names_the_house() -> None:
     assert world.resolve("front hall") == "friend_home"
 
 
-def test_scene_entry_bootstraps_claire_in_the_house_and_connections_load() -> None:
+def test_scene_entry_bootstraps_player_in_the_house_and_connections_load() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
 
     assert PACKAGE.connections is not None

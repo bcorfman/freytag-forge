@@ -36,7 +36,7 @@ def test_passenger_seat_resolves_in_1a():
     assert world.parent("player_laptop") == "truck_passenger_seat"
 
 
-def test_overturned_chair_is_righted_then_claire_sits():
+def test_overturned_chair_is_righted_then_player_sits():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
 
@@ -56,7 +56,7 @@ def test_overturned_chair_is_righted_then_claire_sits():
     assert world.parent("player") == "workstation_chair"
 
 
-def test_upright_chair_only_seats_claire():
+def test_upright_chair_only_seats_player():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
     world.set_axis("workstation_chair", "upright")
@@ -104,7 +104,7 @@ def test_laptop_on_a_seat_for_another_furniture_is_picked_up():
     assert world.holder("player_laptop") == "player"
 
 
-def test_seated_claire_gets_no_steps():
+def test_seated_player_gets_no_steps():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
     assert world.move("player_laptop", "friend_workstation").ok
@@ -160,7 +160,7 @@ def test_already_seated_holding_thing_needs_no_pickup():
     assert world.parent("player") == "workstation_chair"
 
 
-def test_claire_in_an_enterable_thing_gets_no_steps():
+def test_player_in_an_enterable_thing_gets_no_steps():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
     assert world.move("player", "workstation_chair").ok
@@ -301,7 +301,7 @@ def test_loader_rejects_a_seat_without_its_lines(tmp_path):
         load_compiled_copy(root)
 
 
-def test_seated_claire_stands_before_leaving():
+def test_seated_player_stands_before_leaving():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
     assert world.move("player", "workstation_chair").ok
@@ -327,15 +327,15 @@ def test_seated_claire_stands_before_leaving():
                 "drawer",
                 "mug of tea",
                 "workstation",
-                "Claire's phone",
-                "Claire's watch",
+                sw("$player.first's phone"),
+                sw("$player.first's watch"),
                 "wooden chair",
             ),
         )
     ]
 
 
-def test_seated_claire_stays_on_a_no():
+def test_seated_player_stays_on_a_no():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
     assert world.move("player", "workstation_chair").ok
@@ -348,7 +348,7 @@ def test_seated_claire_stays_on_a_no():
     assert world.parent("player") == "workstation_chair"
 
 
-def test_standing_claire_is_not_asked_to_stand():
+def test_standing_player_is_not_asked_to_stand():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
     asked = []

@@ -1,4 +1,4 @@
-"""3C "Last One Out": answer Preston, get everyone out, and Josephine and Claire split the work."""
+"""3C "Last One Out": answer $antagonist.first, get everyone out, and $friend.first and $player.first split the work."""
 
 from __future__ import annotations
 
@@ -15,13 +15,14 @@ from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.yamlio import load_document
 from tests.scene_harness import authored_handoff
+from tests.story_words import sw
 
 STORY = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(STORY)
 SCENE = load_document(STORY / "source" / "scenes" / "3C.yaml")
 IDLE = json.dumps(
     {
-        "prose": "Claire waits and listens.",
+        "prose": sw("$player.first waits and listens."),
         "attempt": {"about": [], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -56,7 +57,7 @@ def _say(state, command: str) -> str:
     return run_draft_line(state, command, _model).published or ""
 
 
-def test_the_entry_carries_preston_on_the_air_and_josephines_prompt() -> None:
+def test_the_entry_carries_antagonist_on_the_air_and_josephines_prompt() -> None:
     entry = SCENE["entry"]
 
     assert "terrorists" in entry
@@ -74,12 +75,12 @@ def test_every_natural_way_of_putting_the_case_on_the_air_is_answered_by_the_sto
     assert claim is not None and claim.candidate.id in {"k_sl_3c_a_r1", "k_sl_3c_a_r2"}
 
 
-def test_the_best_path_is_four_turns_and_josephine_opens_the_gates() -> None:
+def test_the_best_path_is_four_turns_and_friend_opens_the_gates() -> None:
     state = _start()
     text = [
         _say(state, "Transmit my data case."),
-        _say(state, "Take the case back from Diana."),
-        _say(state, "Give Josephine the gate authorization."),
+        _say(state, sw("Take the case back from $executive.first.")),
+        _say(state, sw("Give $friend.first the gate authorization.")),
         _say(state, "Hold the barrier."),
     ]
 
@@ -87,25 +88,25 @@ def test_the_best_path_is_four_turns_and_josephine_opens_the_gates() -> None:
     assert _has(state, "at_barrier_3c")
     assert "maintenance" in text[1] and "knee-deep" in text[1]
     assert _has(state, "gate_authorization_with_friend") and _has(state, "evacuation_complete")
-    assert "The barrier is Claire's." in text[2]
+    assert sw("The barrier is $player.first's.") in text[2]
     assert "the gates are mine" not in text[3]
     assert "counts the captives" in text[3]
 
 
-def test_taking_the_case_moves_claire_and_josephine_down_to_the_tunnel() -> None:
+def test_taking_the_case_moves_player_and_friend_down_to_the_tunnel() -> None:
     state = _start()
     _say(state, "Transmit my data case.")
-    _say(state, "Take the case back from Diana.")
+    _say(state, sw("Take the case back from $executive.first."))
     world = world_for(PACKAGE, state.facts)
 
     assert world.parent("player") == "maintenance_network"
     assert world.parent("friend") == "maintenance_network"
 
 
-def test_holding_the_barrier_without_the_handoff_has_josephine_take_the_paper() -> None:
+def test_holding_the_barrier_without_the_handoff_has_friend_take_the_paper() -> None:
     state = _start()
     _say(state, "Transmit my data case.")
-    _say(state, "Take the case back from Diana.")
+    _say(state, sw("Take the case back from $executive.first."))
     text = _say(state, "Hold the barrier.")
 
     assert "the gates are mine" in text
@@ -120,7 +121,7 @@ def test_an_idle_player_still_leaves_by_turn_seven() -> None:
     assert _has(state, "evacuation_complete")
 
 
-def test_the_ending_credits_josephine_counting_them_out() -> None:
+def test_the_ending_credits_friend_counting_them_out() -> None:
     additions = {add["text"] for add in SCENE["ending"]["additions"]}
 
     assert any("counted every one of them through out loud" in text for text in additions)

@@ -8,6 +8,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -45,7 +46,7 @@ def test_scene_2a_rejects_narration_about_unearned_corridor_access() -> None:
                 "segments": [
                     {
                         "kind": "narration",
-                        "text": "Claire follows the infrastructure corridors to the inspection console.",
+                        "text": sw("$player.first follows the infrastructure corridors to the inspection console."),
                     }
                 ],
                 "selected_knowledge_ids": [],

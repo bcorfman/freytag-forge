@@ -11,12 +11,13 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 STORY = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(STORY)
 IDLE = json.dumps(
     {
-        "prose": "Claire waits and listens.",
+        "prose": sw("$player.first waits and listens."),
         "attempt": {"about": [], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -41,20 +42,20 @@ def _line(command: str, facts: tuple[str, ...] = ()) -> str:
 @pytest.mark.parametrize(
     "command",
     [
-        "Offer my data case to Diana in exchange for Josephine.",
-        "Give my data case to Diana for Josephine.",
-        "Hand my data case to Diana in return for Josephine.",
-        "Trade my data case to Diana for Josephine.",
+        sw("Offer my data case to $executive.first in exchange for $friend.first."),
+        sw("Give my data case to $executive.first for $friend.first."),
+        sw("Hand my data case to $executive.first in return for $friend.first."),
+        sw("Trade my data case to $executive.first for $friend.first."),
     ],
 )
-def test_offering_the_case_for_josephine_is_answered_by_the_hand_over(command: str) -> None:
-    assert "puts the data case into Diana's hands" in _line(command)
+def test_offering_the_case_for_friend_is_answered_by_the_hand_over(command: str) -> None:
+    assert sw("puts the data case into $executive.first's hands") in _line(command)
 
 
 @pytest.mark.parametrize(
     "command",
     [
-        "Use Josephine's route ticket at the notched door.",
+        sw("Use $friend.first's route ticket at the notched door."),
         "Use my route ticket at the notched door.",
         "Insert my route ticket into the notched door.",
     ],

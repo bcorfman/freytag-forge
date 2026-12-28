@@ -97,7 +97,7 @@ def _updated_baseline_order(text: str) -> str:
         "- spare batteries. Place: drawer.\n"
         "- stapler. Place: drawer.\n"
     )
-    drawer = "- drawer. Place: in Josephine's workstation."
+    drawer = sw("- drawer. Place: in $friend.first's workstation.")
     drawer_state = f"{drawer} State: closed. It can be: open. State: flush. It can be: gapped."
     text = text.replace(drawer_state + "\n" + old_items, drawer_items + drawer_state + "\n")
     text = text.replace(drawer + "\n" + old_items, drawer_items + drawer + "\n")

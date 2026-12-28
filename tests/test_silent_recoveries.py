@@ -35,7 +35,7 @@ def _start(scene_id: str, facts: tuple[str, ...] = ()) -> tuple[RuntimeState, Ru
 
 
 def test_2b_missed_window_recovery_is_narrated() -> None:
-    """The missed archive window tells the player they may leave with the retained case and a route to Josephine."""
+    """The missed archive window tells the player they may leave with the retained case and a route to $friend.first."""
     state, engine, provider = _start("2B", ("audit_window_missed", "audit_reaches_stacks"))
     assert _fact(state, "audit_window_missed")
     assert _fact(state, "audit_reaches_stacks")

@@ -160,7 +160,8 @@ def test_travel_walking_back_is_not_progress():
     )
     assert first.records[0].progress_kind == "change"
     second = _travel_result(
-        state, {"op": "place", "thing": sw("$player.first"), "to": "castillo home", "by": sw("$player.first")}
+        state,
+        {"op": "place", "thing": sw("$player.first"), "to": sw("$friend.last.lower home"), "by": sw("$player.first")},
     )
 
     assert second.records[0].progress is False

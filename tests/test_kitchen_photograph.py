@@ -10,6 +10,7 @@ from storygame.runtime.reference_resolution import resolve_references
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
@@ -34,7 +35,7 @@ def test_no_possessive_owner_was_added_to_quiet_the_audit():
         assert "'s " not in items[item_id].name and items[item_id].owner is None
     assert items["lake_photograph"].owner is None and items["truck_radio"].owner is None
     statements = [entry.statement for entry in PACKAGE.knowledge.knowledge if "truck radio" in entry.statement]
-    assert statements and all("Claire's truck radio" not in statement for statement in statements)
+    assert statements and all(sw("$player.first's truck radio") not in statement for statement in statements)
 
 
 def test_the_audit_finds_no_ambiguous_owned_thing():

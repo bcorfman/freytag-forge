@@ -56,7 +56,7 @@ WITHHELD_REALIZATIONS = (
     ("k_sl_2b_b_r4",),
     ("k_sl_3b_b_r1", "k_sl_3b_b_r2"),
 )
-# In 2B the development-record gap is the cost of the earned "erase Daniel's name" outcome, and the neutral
+# In 2B the development-record gap is the cost of the earned "erase $theorist.first's name" outcome, and the neutral
 # recovery carries no cost. A journey with the 2B gap withholds the keep-the-name outcome so the thorough policy
 # takes the erase outcome; a journey without it withholds the erase outcome so the policy keeps the name.
 WITHHELD_WHEN_GAP_NOT_SELECTED = (("k_sl_2b_b_r5",), ())

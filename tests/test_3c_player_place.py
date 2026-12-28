@@ -6,6 +6,7 @@ import pytest
 import three_c_probe as probe
 
 from bench.core import load_variation, package_and_state
+from tests.story_words import sw
 
 ROOT = Path(__file__).resolve().parents[1]
 PLACES = ("maintenance_network", "facility_escape")
@@ -16,7 +17,7 @@ def _package_and_state():
     return package_and_state(variation, "3C")
 
 
-def test_non_postc_claire_place_is_rejected_before_execution(tmp_path: Path) -> None:
+def test_non_postc_player_place_is_rejected_before_execution(tmp_path: Path) -> None:
     with pytest.raises(SystemExit, match="only valid with --start postc"):
         probe.main(
             [
@@ -26,7 +27,7 @@ def test_non_postc_claire_place_is_rejected_before_execution(tmp_path: Path) -> 
                 str(tmp_path),
                 "--start",
                 "entry",
-                "--claire-place",
+                sw("--$player.first.lower-place"),
                 "facility_escape",
                 "--dry-run",
             ]

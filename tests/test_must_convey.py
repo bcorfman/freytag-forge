@@ -9,13 +9,14 @@ import pytest
 from storygame.runtime.contracts import NarrationSegment
 from storygame.runtime.validation import derive_grounding, derive_statement_grounding, unconveyed_terms
 from storygame.story_package import load_story_package
+from tests.story_words import sw
 
 PACKAGE = Path("data/stories/continuity-initiative")
 
 REVEAL_GROUPS = (
     ("memory card", "card"),
     ("damaged recording", "recording"),
-    ("Josephine's",),
+    (sw("$friend.first's"),),
     ("dead drop",),
     ("park bench", "bench in the park"),
 )
@@ -26,7 +27,9 @@ def test_derive_grounding_returns_the_smallest_segment_set_that_tells_the_reveal
         NarrationSegment(kind="narration", text="A drawer sticks."),
         NarrationSegment(
             kind="narration",
-            text="Claire finds Josephine's memory card and damaged recording at a dead drop by the park bench.",
+            text=sw(
+                "$player.first finds $friend.first's memory card and damaged recording at a dead drop by the park bench."
+            ),
         ),
         NarrationSegment(kind="narration", text="The room goes quiet."),
     )
@@ -39,7 +42,7 @@ def test_derive_grounding_returns_the_smallest_segment_set_that_tells_the_reveal
     [
         pytest.param("The drawer sticks.", id="derive_grounding_returns_nothing_when_prose_tells_none_of_the_reveal"),
         pytest.param(
-            "Claire finds Josephine's memory card.",
+            sw("$player.first finds $friend.first's memory card."),
             id="derive_grounding_returns_nothing_when_prose_tells_only_part_of_the_reveal",
         ),
     ],
@@ -52,7 +55,9 @@ def test_derive_grounding_returns_nothing_when_reveal_is_not_fully_told(text: st
 
 def test_derive_grounding_can_span_segments_in_narration_order() -> None:
     segments = (
-        NarrationSegment(kind="narration", text="Claire finds Josephine's memory card and damaged recording."),
+        NarrationSegment(
+            kind="narration", text=sw("$player.first finds $friend.first's memory card and damaged recording.")
+        ),
         NarrationSegment(kind="narration", text="It points to a dead drop at the park bench."),
     )
 
@@ -68,10 +73,12 @@ def test_derive_grounding_never_derives_an_empty_requirement() -> None:
 def test_derive_statement_grounding_picks_the_segment_that_delivers_the_statement() -> None:
     segments = (
         NarrationSegment(kind="narration", text="The corridor waits in silence."),
-        NarrationSegment(kind="narration", text="Josephine broadcasts the captives and records to the networks."),
+        NarrationSegment(
+            kind="narration", text=sw("$friend.first broadcasts the captives and records to the networks.")
+        ),
     )
 
-    assert derive_statement_grounding("Josephine broadcasts captives and records to networks.", segments) == (
+    assert derive_statement_grounding(sw("$friend.first broadcasts captives and records to networks."), segments) == (
         segments[1],
     )
 
@@ -79,13 +86,13 @@ def test_derive_statement_grounding_picks_the_segment_that_delivers_the_statemen
 def test_derive_statement_grounding_rejects_unrelated_narration() -> None:
     segments = (NarrationSegment(kind="narration", text="She waits in the corridor and listens to the vents."),)
 
-    assert derive_statement_grounding("Josephine broadcasts captives to networks.", segments) == ()
+    assert derive_statement_grounding(sw("$friend.first broadcasts captives to networks."), segments) == ()
 
 
 def test_unconveyed_terms_normalizes_case_curly_punctuation_dashes_and_spacing() -> None:
-    groups = (("Memory—card", "unused card"), ("Josephine's note", "other note"))
+    groups = (("Memory—card", "unused card"), (sw("$friend.first's note"), "other note"))
 
-    assert unconveyed_terms(groups, "  the MEMORY-card\nwas from Josephine’s   note. ") == ()
+    assert unconveyed_terms(groups, sw("  the MEMORY-card\nwas from $friend.first’s   note. ")) == ()
 
 
 def test_unconveyed_terms_returns_the_first_phrase_for_each_missed_group() -> None:

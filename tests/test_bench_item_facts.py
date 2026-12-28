@@ -173,14 +173,14 @@ def test_item_facts_view_and_things_block_do_not_write_facts():
     assert provider.state.facts.asserted == before
 
 
-def test_things_block_hides_axis_for_claire_but_shows_laptop_state():
+def test_things_block_hides_axis_for_player_but_shows_laptop_state():
     provider = _seeded_provider(state_axes={sw("$player.first's laptop"): {"closed": ["shut"], "open": []}})
     provider._selected_names = [sw("$player.first"), sw("$player.first's laptop")]
     block = provider._things_block()
-    claire_line = next(line for line in block.splitlines() if line.startswith(sw("- $player.first.")))
+    player_line = next(line for line in block.splitlines() if line.startswith(sw("- $player.first.")))
     laptop_line = next(line for line in block.splitlines() if line.startswith(sw("- $player.first's laptop.")))
 
-    assert "State:" not in claire_line
+    assert "State:" not in player_line
     assert "State: closed. It can be: open." in laptop_line
 
 
@@ -222,7 +222,7 @@ def test_match_things_keep_axis_line_for_referred_thing():
     assert "State: closed. It can be: open." in laptop_line
 
 
-def test_item_facts_view_uses_josephine_for_a_thing_she_holds():
+def test_item_facts_view_uses_friend_for_a_thing_she_holds():
     provider = _seeded_provider()
     world = provider._world()
     assert world.reveal("key_evidence").ok
@@ -586,7 +586,7 @@ def test_owner_possessive_name_resolves(monkeypatch):
     assert provider.item_facts_match_calls == 0
 
 
-def test_reply_moving_a_seated_claire_is_kept():
+def test_reply_moving_a_seated_player_is_kept():
     provider = _seeded_provider()
     world = world_for(PACKAGE, provider.state.facts)
     assert world.move("player", "outside_house").ok
@@ -799,11 +799,11 @@ def test_person_kind_place_mapping_asks_same_person_question(monkeypatch):
     )
 
     world = provider._world()
-    daniel = world.resolve(sw("$theorist.first"))
+    brandoｎ = world.resolve(sw("$theorist.first"))
     assert questions == [sw('Are "man" and "$theorist.full" the same person?')]
-    assert world.parent(world.resolve(sw("$friend.first's phone"))) == daniel
-    assert world.resolve("man") in (None, daniel)
-    assert world.area(world.resolve(sw("$player.first"))) == world.area(daniel)
+    assert world.parent(world.resolve(sw("$friend.first's phone"))) == brandoｎ
+    assert world.resolve("man") in (None, brandoｎ)
+    assert world.area(world.resolve(sw("$player.first"))) == world.area(brandoｎ)
 
 
 def test_place_kind_mapping_to_character_keeps_on_question(monkeypatch):
@@ -875,9 +875,9 @@ def test_match_answer_with_unnamed_label_maps_to_character(monkeypatch):
     )
 
     world = provider._world()
-    daniel = world.resolve(sw("$theorist.first"))
+    brandoｎ = world.resolve(sw("$theorist.first"))
     assert len(questions) == 1
-    assert world.parent(world.resolve(sw("$friend.first's phone"))) == daniel
+    assert world.parent(world.resolve(sw("$friend.first's phone"))) == brandoｎ
 
 
 def test_character_at_character_lands_in_its_area(monkeypatch):
@@ -998,10 +998,10 @@ def test_held_by_flag_shows_held_by_in_things():
 
     block = provider._things_block()
     phone = next(line for line in block.splitlines() if line.startswith(sw("- $friend.first's phone.")))
-    claire = next(line for line in block.splitlines() if line.startswith(sw("- $player.first.")))
+    kristｉn = next(line for line in block.splitlines() if line.startswith(sw("- $player.first.")))
     assert sw("Held by: $player.first.") in phone
     assert sw("Place: $player.first.") not in phone
-    assert "Place:" in claire
+    assert "Place:" in kristｉn
 
 
 @pytest.mark.parametrize(
@@ -1185,7 +1185,7 @@ def test_prepare_turn_gives_visible_contents_under_referred_park_bench(monkeypat
     names = provider._thing_names()
     assert all(
         name not in names
-        for name in (sw("handwritten $coded_clue.noun"), "Josephine's photograph", sw("$route_clue.noun.cap"))
+        for name in (sw("handwritten $coded_clue.noun"), sw("$friend.first's photograph"), sw("$route_clue.noun.cap"))
     )
     assert sw("handwritten $coded_clue.noun") not in provider._things_block()
 
@@ -1207,7 +1207,7 @@ def test_prepare_turn_without_referred_park_bench_omits_its_contents(monkeypatch
 
     names = provider._thing_names()
     assert sw("handwritten $coded_clue.noun") not in names
-    assert "Josephine's photograph" not in names
+    assert sw("$friend.first's photograph") not in names
 
 
 def test_match_payload_only_lists_things_in_play_for_each_scene():
@@ -2017,12 +2017,16 @@ def test_axis_flip_keeps_non_axis_condition():
 
 def test_axis_echo_only_keeps_existing_non_axis_condition():
     provider = _provider()
-    _apply(provider, "drawer", condition=["shut", "CJD initials carved in"])
+    _apply(provider, "drawer", condition=["shut", sw("$player.initials.upper initials carved in")])
     provider.state_axes = {"drawer": {"closed": ["shut"], "open": []}}
 
     provider.apply_item_facts({"drawer": {"condition": ["shut"], "place": "open"}})
 
-    assert provider.item_facts["drawer"]["condition"] == ["flush", "open", "CJD initials carved in"]
+    assert provider.item_facts["drawer"]["condition"] == [
+        "flush",
+        "open",
+        sw("$player.initials.upper initials carved in"),
+    ]
 
 
 def test_state_axis_alias_is_canonical_and_evicts_opposite():
@@ -2038,13 +2042,13 @@ def test_state_axis_alias_is_canonical_and_evicts_opposite():
 def test_axis_place_has_its_own_slot_when_conditions_are_full():
     provider = _provider()
     provider.state_axes = {"the lantern": {"lit": [], "dark": ["unlit"]}}
-    _apply(provider, "the lantern", condition=["carved with CJD", "dusty"])
+    _apply(provider, "the lantern", condition=[sw("carved with $player.initials.upper"), "dusty"])
 
     provider.apply_item_facts({"the lantern": {"place": "unlit"}})
 
     assert provider.item_facts["the lantern"] == {
         "place": "on the table",
-        "condition": ["dark", "carved with CJD", "dusty"],
+        "condition": ["dark", sw("carved with $player.initials.upper"), "dusty"],
     }
     assert provider.item_facts_axis_fixes == 1
 
@@ -2064,22 +2068,22 @@ def test_non_axis_condition_reply_preserves_axis_and_non_axis_place_does_not_fix
 def test_empty_condition_reply_keeps_axis_and_other_conditions():
     provider = _provider()
     provider.state_axes = {"the lantern": {"shut": ["closed"], "open": []}}
-    _apply(provider, "the lantern", condition=["shut", "carved with CJD"])
+    _apply(provider, "the lantern", condition=["shut", sw("carved with $player.initials.upper")])
 
     provider.apply_item_facts({"the lantern": {"condition": []}})
     assert provider.item_facts["the lantern"] == {
         "place": "on the table",
-        "condition": ["shut", "carved with CJD"],
+        "condition": ["shut", sw("carved with $player.initials.upper")],
     }
 
     provider.apply_item_facts({"the lantern": {"condition": ["open"]}})
     provider.apply_item_facts({"the lantern": {"condition": []}})
-    assert provider.item_facts["the lantern"]["condition"] == ["open", "carved with CJD"]
+    assert provider.item_facts["the lantern"]["condition"] == ["open", sw("carved with $player.initials.upper")]
 
     provider.apply_item_facts({"the lantern": {"condition": []}})
     assert provider.item_facts["the lantern"] == {
         "place": "on the table",
-        "condition": ["open", "carved with CJD"],
+        "condition": ["open", sw("carved with $player.initials.upper")],
     }
 
 
@@ -2502,7 +2506,7 @@ def test_workstation_brings_its_chair_into_things():
     assert "State: upright. It can be: overturned." in block or "State: overturned. It can be: upright." in block
 
 
-def test_claire_at_the_workstation_is_not_seated():
+def test_player_at_the_workstation_is_not_seated():
     provider = _seeded_provider()
     facts, issues = provider.apply_item_facts(
         {sw("$player.first"): {"place": "workstation"}}, player_input="Go to the workstation."
@@ -2541,7 +2545,7 @@ def test_package_seed_accepts_the_prefix_case_insensitively():
     assert issues == []
 
 
-def test_world_effect_moves_3c_case_to_claire():
+def test_world_effect_moves_3c_case_to_player():
     state = RuntimeState(package=PACKAGE, current_scene_id="3C", phase="resolution")
     state._assert_scene_entry_fact("3C")
     apply_scene_placements(PACKAGE, state.facts, "3C")
@@ -3156,7 +3160,7 @@ def test_new_place_kind_person_creates_carrier_for_card(monkeypatch):
         {"refers": [], "same_as": {"courier": "new"}, "kind": {"courier": "person"}},
     )
     world = provider._world()
-    claire_place = world.parent(provider.state.package.world.protagonist_id)
+    player_place = world.parent(provider.state.package.world.protagonist_id)
 
     provider.apply_item_facts(
         {sw("$friend.first's $key_evidence.noun"): {"place": "courier"}},
@@ -3166,7 +3170,7 @@ def test_new_place_kind_person_creates_carrier_for_card(monkeypatch):
     courier = world.resolve("courier")
     card = world.resolve(sw("$friend.first's $key_evidence.noun"))
     assert courier is not None and world.is_a(courier, "character")
-    assert world.parent(courier) == claire_place
+    assert world.parent(courier) == player_place
     assert card is not None and world.parent(card) == courier
     assert world.relation(card) == "carried_by"
     assert provider.last_item_facts_unplaced() == []
@@ -3232,9 +3236,9 @@ def test_new_place_echo_place_creates_area_and_places_mover(monkeypatch):
     )
     world = provider._world()
     checkpoint = world.resolve("checkpoint")
-    claire = provider.state.package.world.protagonist_id
+    kristｉn = provider.state.package.world.protagonist_id
     assert checkpoint is not None and world.kind(checkpoint) == "area"
-    assert world.parent(claire) == checkpoint
+    assert world.parent(kristｉn) == checkpoint
     assert world.parent(checkpoint) == old_area
     assert provider.last_item_facts_unplaced() == []
 

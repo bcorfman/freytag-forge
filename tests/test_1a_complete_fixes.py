@@ -6,6 +6,7 @@ import json
 
 import pytest
 
+from tests.story_words import sw
 from tests.test_1a_five_run_fixes import IDLE_FACTS, PACKAGE, REVIEW, _parent, _play, _state
 
 
@@ -14,9 +15,9 @@ def test_the_outside_card_text_reads_right_even_if_the_prose_already_started_ins
 
     text = _play(state, "Wait.")
 
-    assert "Something clatters inside Josephine's house." in text
+    assert sw("Something clatters inside $friend.first's house.") in text
     assert "goes back in" not in text
-    assert "By the time Claire reaches the workstation" in text
+    assert sw("By the time $player.first reaches the workstation") in text
 
 
 def _model_moving_to(name: str):
@@ -25,11 +26,11 @@ def _model_moving_to(name: str):
             return REVIEW
         return json.dumps(
             {
-                "prose": "Claire heads out the back door.",
+                "prose": sw("$player.first heads out the back door."),
                 "attempt": {"about": [], "relocates": []},
                 "clarify": [],
                 "additions": [],
-                "changes": [{"op": "place", "thing": "Claire", "to": name, "by": "Claire"}],
+                "changes": [{"op": "place", "thing": sw("$player.first"), "to": name, "by": sw("$player.first")}],
                 "commitments": [],
                 "discovery": None,
             }
@@ -68,7 +69,7 @@ def test_the_demand_departure_is_an_urgent_call_not_a_description_of_her(place: 
     assert "the patrol pulls away from the curb" in text or "the patrol pulls away" in text
 
 
-def test_the_officer_checks_claire_against_his_list_when_he_walks_in() -> None:
+def test_the_officer_checks_player_against_his_list_when_he_walks_in() -> None:
     state = _state(6, "kitchen", patrol_on_scene=True)
 
     text = _play(state, "Wait.")
@@ -82,7 +83,7 @@ def test_the_officer_walking_in_elsewhere_is_unchanged() -> None:
 
     text = _play(state, "Wait.")
 
-    assert "An officer opens Josephine's front door" in text
+    assert sw("An officer opens $friend.first's front door") in text
     assert "printed list" not in text
 
 
@@ -107,4 +108,6 @@ def test_the_exit_bridge_reads_right_whether_or_not_she_already_started_the_truc
     scene = next(item for item in PACKAGE.scenes if item.metadata.scene_id == "1A")
     bridge = scene.metadata.bridge_text["t_1a_1b"]
 
-    assert bridge == "Claire heads for the park by the back streets, avoiding checkpoints and emergency patrols."
+    assert bridge == sw(
+        "$player.first heads for the park by the back streets, avoiding checkpoints and emergency patrols."
+    )

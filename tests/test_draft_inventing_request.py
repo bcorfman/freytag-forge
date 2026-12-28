@@ -13,6 +13,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 STORY = ROOT / "data" / "stories" / "continuity-initiative"
@@ -246,7 +247,7 @@ def test_reply_format_says_clarify_is_always_present_and_names_the_exact_change_
         "has_opportunities": False,
         "has_people_room": False,
         "has_places_room": False,
-        "protagonist": "Claire",
+        "protagonist": sw("$player.first"),
     }
     with_state = _reply_format(has_state=True, **common)
     without_state = _reply_format(has_state=False, **common)

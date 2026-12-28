@@ -258,7 +258,7 @@ def test_synonym_expansion_does_not_break_uniqueness() -> None:
     [
         "Examine the underside of my initials-marked drawer.",
         "Feel under the drawer.",
-        "Flip over the CJD drawer.",
+        sw("Flip over the $player.initials.upper drawer."),
         "Inspect beneath the workstation drawer.",
     ],
 )
@@ -276,8 +276,8 @@ def test_scene_1a_card_reveal_accepts_natural_synonyms(player_input: str) -> Non
 @pytest.mark.parametrize(
     ("player_input",),
     [
-        ("Refuse Diana's price and keep the data case.",),
-        ("Keep the data case and refuse Diana's price.",),
+        (sw("Refuse $executive.first's price and keep the data case."),),
+        (sw("Keep the data case and refuse $executive.first's price."),),
     ],
 )
 def test_scene_2c_refuse_matches_natural_player_actions(player_input: str) -> None:
@@ -290,8 +290,8 @@ def test_scene_2c_refuse_matches_natural_player_actions(player_input: str) -> No
 @pytest.mark.parametrize(
     ("player_input",),
     [
-        ("Hand the data case to Diana.",),
-        ("Give Diana the case.",),
+        (sw("Hand the data case to $executive.first."),),
+        (sw("Give $executive.first the case."),),
     ],
 )
 def test_scene_2c_hand_over_matches_natural_player_actions(player_input: str) -> None:
@@ -308,7 +308,9 @@ def test_scene_2c_entry_text_hands_off_the_data_case() -> None:
 
 
 def test_scene_2c_d_r3_matches_refusing_the_case_price() -> None:
-    handoff = uniquely_matched_authored_handoff("Refuse Diana's price and keep the data case.", SCENE_2C_CANDIDATES)
+    handoff = uniquely_matched_authored_handoff(
+        sw("Refuse $executive.first's price and keep the data case."), SCENE_2C_CANDIDATES
+    )
 
     assert handoff is not None
     assert handoff.candidate.id == "k_sl_2c_d_r3"
@@ -331,7 +333,7 @@ def test_scene_2c_unrelated_actions_match_neither_evidence_candidate(player_inpu
     }
 
 
-def test_scene_2c_asking_daniel_to_inspect_the_corridor_stays_tied() -> None:
+def test_scene_2c_asking_theorist_to_inspect_the_corridor_stays_tied() -> None:
     handoff = uniquely_matched_authored_handoff(
         sw("Ask $theorist.first to inspect the command corridor."), SCENE_2C_CANDIDATES
     )

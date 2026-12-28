@@ -88,7 +88,7 @@ def test_ordinary_name_accepted() -> None:
     result = RuntimeEngine(state, _narration(ordinary)).turn("Search the drawer.")
     assert ordinary in result.narration
 
-    # Diana is not yet nameable in 1A, so the paired protected case is rejected.
+    # $executive.first is not yet nameable in 1A, so the paired protected case is rejected.
     assert _rejected_code(state, sw("$executive.first is in the room.")) == "narration_known_term_leak"
 
     other_state = _scene_state("1B")
@@ -230,6 +230,6 @@ def test_more_than_four_eligible() -> None:
     projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the reflective tape.")
     assert len(projection.candidates) == 4
     assert "k_sl_1a_c_r2" in {candidate.id for candidate in projection.candidates}
-    # 1A laptop reach: b_r1 is excluded while Claire remains in the kitchen.
+    # 1A laptop reach: b_r1 is excluded while $player.first remains in the kitchen.
     assert len(projection.reveal_universe) == 10
     assert projection.reveal_universe[-1].id == "k_sl_1a_n_r1"

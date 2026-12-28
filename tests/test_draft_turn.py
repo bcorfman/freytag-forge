@@ -22,23 +22,31 @@ from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
 
-M3_02_SAMPLE_3_RAW = (
-    '{"prose":"Claire calls out to the postman and the neighbour, asking them to come in from the porch, but '
+M3_02_SAMPLE_3_RAW = sw(
+    '{"prose":"$player.first calls out to the postman and the neighbour, asking them to come in from the porch, but '
     "there is no locksmith on the porch. The neighbour and the postman exchange a glance, then step further into "
     'the kitchen.","attempt":{"about":["locksmith"],"relocates":[]},"clarify":["locksmith"],'
     '"additions":[],"changes":[],"commitments":[],"discovery":null}'
 )
-M3_03_SAMPLE_3_RAW = (
-    '{"prose":"Claire attempts to hang her coat on the back door, but it\'s not clear where she would put it '
+M3_03_SAMPLE_3_RAW = sw(
+    '{"prose":"$player.first attempts to hang her coat on the back door, but it\'s not clear where she would put it '
     "since the door is forced and doesn't latch properly. The splintered frame and open door make it difficult to "
     'find a suitable place for her coat.","attempt":{"about":["coat","back door"],"relocates":["coat"]},'
-    '"clarify":["coat"],"additions":[{"ref":"new1","name":"Claire\'s coat","kind":"thing",'
-    '"parent":"Claire","description":"a coat"}],"changes":[],"commitments":[],"discovery":null}'
+    '"clarify":["coat"],"additions":[{"ref":"new1","name":"$player.first\'s coat","kind":"thing",'
+    '"parent":"$player.first","description":"a coat"}],"changes":[],"commitments":[],"discovery":null}'
 )
-M3_09_SAMPLE_3_FIRST_RAW = r"""{"prose":"Claire walks over to the sink to pour a glass of water, but her eyes keep drifting back to the overturned chair and the missing tablet and work bag. The kitchen faucet is familiar, but her mind is on Josephine. She turns the handle and fills a glass, the sound of running water a brief distraction from her worry.","attempt":{"about":["sink","glass","water"],"relocates":["glass","water"]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"glass","to":"sink","by":"Claire"},{"op":"place","thing":"water","to":"glass","by":"Claire"}],"commitments":[],"discovery":null}"""
-M3_09_SAMPLE_3_RETRY_RAW = r"""{"prose":"Claire walks over to the sink, looking for a glass to pour a glass of water, but she doesn't see one. She checks the counter and the cabinets, but there's no glass in sight. The kitchen faucet is familiar, but her mind is on Josephine. She turns the handle, and water flows, the sound a brief distraction from her worry.","attempt":{"about":["sink","glass","water"],"relocates":["water"]},"clarify":[],"additions":[],"changes":[{"op":"state","thing":"sink","value":"on","by":"Claire"}],"commitments":[],"discovery":null}"""
-M3_10_SAMPLE_3_FIRST_RAW = r"""{"prose":"Claire rushes over to the wall calendar, her eyes scanning the area beside it for any notes. She sees a few scribbled reminders and a phone number, but nothing that immediately catches her attention as related to Josephine's disappearance. The calendar itself appears to be up to date, with a few events marked in the coming days.","attempt":{"about":["notes","wall calendar"],"relocates":[]},"clarify":[],"additions":[{"ref":"new1","name":"notes","kind":"thing","parent":"wall calendar","description":"a few scribbled reminders and a phone number"}],"changes":[],"commitments":[],"discovery":null}"""
-M3_10_SAMPLE_3_RETRY_RAW = r"""{"prose":"Claire rushes over to the wall calendar, her eyes scanning the area beside it for any notes. She doesn't see any notes pinned up, and a quick search of the surrounding area doesn't turn up anything either. The calendar itself appears to be up to date, with a few events marked in the coming days. She notices the lake photograph hanging beside it, held by a pear-shaped magnet.","attempt":{"about":["notes","wall calendar"],"relocates":[]},"clarify":[],"additions":[{"ref":"new1","name":"pear-shaped magnet","kind":"thing","parent":"lake photograph","description":"holds the lake photograph to the refrigerator"}],"changes":[],"commitments":[],"discovery":null}"""
+M3_09_SAMPLE_3_FIRST_RAW = sw(
+    r"""{"prose":"$player.first walks over to the sink to pour a glass of water, but her eyes keep drifting back to the overturned chair and the missing tablet and work bag. The kitchen faucet is familiar, but her mind is on $friend.first. She turns the handle and fills a glass, the sound of running water a brief distraction from her worry.","attempt":{"about":["sink","glass","water"],"relocates":["glass","water"]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"glass","to":"sink","by":"$player.first"},{"op":"place","thing":"water","to":"glass","by":"$player.first"}],"commitments":[],"discovery":null}"""
+)
+M3_09_SAMPLE_3_RETRY_RAW = sw(
+    r"""{"prose":"$player.first walks over to the sink, looking for a glass to pour a glass of water, but she doesn't see one. She checks the counter and the cabinets, but there's no glass in sight. The kitchen faucet is familiar, but her mind is on $friend.first. She turns the handle, and water flows, the sound a brief distraction from her worry.","attempt":{"about":["sink","glass","water"],"relocates":["water"]},"clarify":[],"additions":[],"changes":[{"op":"state","thing":"sink","value":"on","by":"$player.first"}],"commitments":[],"discovery":null}"""
+)
+M3_10_SAMPLE_3_FIRST_RAW = sw(
+    r"""{"prose":"$player.first rushes over to the wall calendar, her eyes scanning the area beside it for any notes. She sees a few scribbled reminders and a phone number, but nothing that immediately catches her attention as related to $friend.first's disappearance. The calendar itself appears to be up to date, with a few events marked in the coming days.","attempt":{"about":["notes","wall calendar"],"relocates":[]},"clarify":[],"additions":[{"ref":"new1","name":"notes","kind":"thing","parent":"wall calendar","description":"a few scribbled reminders and a phone number"}],"changes":[],"commitments":[],"discovery":null}"""
+)
+M3_10_SAMPLE_3_RETRY_RAW = sw(
+    r"""{"prose":"$player.first rushes over to the wall calendar, her eyes scanning the area beside it for any notes. She doesn't see any notes pinned up, and a quick search of the surrounding area doesn't turn up anything either. The calendar itself appears to be up to date, with a few events marked in the coming days. She notices the lake photograph hanging beside it, held by a pear-shaped magnet.","attempt":{"about":["notes","wall calendar"],"relocates":[]},"clarify":[],"additions":[{"ref":"new1","name":"pear-shaped magnet","kind":"thing","parent":"lake photograph","description":"holds the lake photograph to the refrigerator"}],"changes":[],"commitments":[],"discovery":null}"""
+)
 
 
 def reply(prose: str = sw("$player.first studies the back door."), **overrides):
@@ -93,7 +101,7 @@ def _coffee_maker_reply(prose):
 
 def test_denied_addition_is_not_written_to_the_world():
     state = state_for()
-    prose = "Claire attempts to make coffee, but there's no coffee maker in sight."
+    prose = sw("$player.first attempts to make coffee, but there's no coffee maker in sight.")
     result = run_draft_line(
         state,
         "Look around the kitchen.",
@@ -137,7 +145,7 @@ def test_a_player_named_thing_the_prose_denies_takes_the_repair_path():
                 "kind": "draft",
                 "piece": 1,
                 "reply": reply(
-                    "Claire looks for the coat but cannot find one in the kitchen.",
+                    sw("$player.first looks for the coat but cannot find one in the kitchen."),
                     attempt={"about": ["coat", "back door"], "relocates": []},
                 ),
             },
@@ -157,7 +165,7 @@ def test_a_player_named_thing_the_prose_denies_takes_the_repair_path():
 
 def test_addition_the_prose_does_not_deny_is_still_written():
     state = state_for()
-    prose = "Claire notices a coffee maker in the kitchen."
+    prose = sw("$player.first notices a coffee maker in the kitchen.")
     result = run_draft_line(
         state,
         "Look around the kitchen.",
@@ -204,7 +212,7 @@ def test_a_successful_retry_does_not_publish_failed_search_text():
     )
     result = run_draft_line(state_for(), "Pour a glass of water at the sink.", fake)
     assert result.records[0].fallback is False
-    assert result.published == "Claire studies the back door."
+    assert result.published == sw("$player.first studies the back door.")
 
 
 def test_a_failed_line_with_no_player_named_name_still_says_that_did_not_work():
@@ -216,7 +224,9 @@ def test_a_failed_line_with_no_player_named_name_still_says_that_did_not_work():
                 {
                     "kind": "draft",
                     "piece": 1,
-                    "reply": _change_reply([{"op": "place", "thing": "glass", "to": "sink", "by": "Claire"}]),
+                    "reply": _change_reply(
+                        [{"op": "place", "thing": "glass", "to": "sink", "by": sw("$player.first")}]
+                    ),
                 }
             ]
         ),
@@ -234,9 +244,11 @@ def test_the_locksmith_reply_commits_on_the_first_call():
     assert len(fake.log) == 1
     assert result.records[0].outcome == "committed"
     assert result.published == (
-        "Claire calls out to the postman and the neighbour, asking them to come in from the porch, but there is "
-        "no locksmith on the porch. The neighbour and the postman exchange a glance, then step further into the "
-        "kitchen."
+        sw(
+            "$player.first calls out to the postman and the neighbour, asking them to come in from the porch, but there is "
+            "no locksmith on the porch. The neighbour and the postman exchange a glance, then step further into the "
+            "kitchen."
+        )
     )
 
 
@@ -250,7 +262,7 @@ def test_the_coat_reply_is_refused_for_the_named_coat_and_retried_with_the_look_
                 "kind": "draft",
                 "piece": 1,
                 "reply": reply(
-                    "Claire looks for the coat and does not find it.",
+                    sw("$player.first looks for the coat and does not find it."),
                     attempt={"about": ["coat", "back door"], "relocates": []},
                 ),
             },
@@ -265,7 +277,7 @@ def test_the_coat_reply_is_refused_for_the_named_coat_and_retried_with_the_look_
         for refusal in record.refusals
     )
     assert len(fake.log) == 1
-    assert record.denied_additions == ["Claire's coat"]
+    assert record.denied_additions == [sw("$player.first's coat")]
 
 
 def assert_refused_piece(setup, changes, expected):

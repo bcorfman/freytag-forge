@@ -156,7 +156,7 @@ def test_staged_cue_with_unavailable_reveal_is_dropped() -> None:
     assert state.staged_cue_fact_id == baseline[1]
 
 
-def test_real_1b_does_not_stage_storm_drain_cue_before_daniel_is_identified() -> None:
+def test_real_1b_does_not_stage_storm_drain_cue_before_theorist_is_identified() -> None:
     state = _state_1b()
     state.facts.retract_fact(Fact(predicate="park_pursuit_resolved", subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": []})

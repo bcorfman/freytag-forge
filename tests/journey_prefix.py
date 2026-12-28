@@ -21,6 +21,7 @@ from storygame.runtime.state import RuntimeSnapshot, RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 PLAYED = _legacy_package(PACKAGE)
@@ -33,7 +34,7 @@ ACTION_COMMANDS = {
     "k_sl_2a_g_r1": "Trace the return line.",
     "k_sl_2a_h_r1": "Look at the camera.",
     "k_sl_1c_h_r1": "Compare the number on the blanket with my sequence.",
-    "k_sl_1a_j_r3": "Check the call log on Josephine's phone.",
+    "k_sl_1a_j_r3": sw("Check the call log on $friend.first's phone."),
 }
 
 

@@ -8,6 +8,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 PLACED_LINE = "Keep each object where the scene puts it."
@@ -73,7 +74,7 @@ def test_placed_line_is_not_sent_when_narrowed_request_excludes_placed_things():
 
 def test_placed_line_survives_repair_request_when_repair_flag_is_set():
     instructions = draft_request.instruction_lines(
-        "Josephine",
+        sw("$friend.first"),
         {"placed": True, "repair": True},
     )
     repaired = repair_payload(

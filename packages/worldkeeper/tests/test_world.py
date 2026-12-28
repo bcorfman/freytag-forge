@@ -2,8 +2,8 @@ from worldkeeper import MemoryBackend, SchemaError, World, WorldSchema, everyday
 
 
 def test_everyday_name_pure_function():
-    assert everyday_name("Dr. Josephine Castillo", ["Josephine"]) == "Josephine"
-    assert everyday_name("Dr. Josephine Castillo", ["josephine"]) == "Dr. Josephine Castillo"
+    assert everyday_name("Dr. Laura Benton", ["Laura"]) == "Laura"
+    assert everyday_name("Dr. Laura Benton", ["laura"]) == "Dr. Laura Benton"
 
 
 def make():

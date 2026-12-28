@@ -11,6 +11,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 ARRIVAL_TEXT = story_text("beat:patrol_arrives_1a.say[0].text", package=PACKAGE)
@@ -75,7 +76,7 @@ def test_scene_1a_clock_delivers_trailing_patrol_timeline(monkeypatch) -> None:
     deliveries: dict[int, tuple[str, ...]] = {}
     complications: dict[int, str | None] = {}
     for turn in range(1, 14):
-        proposal = engine.turn("Call for Josephine.")
+        proposal = engine.turn(sw("Call for $friend.first."))
         deliveries[turn] = tuple(segment.text for segment in proposal.segments)
         complications[turn] = state.last_turn_delivery.complication_text
 

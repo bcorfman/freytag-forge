@@ -6,7 +6,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import authored_handoff, scene_engine
-from tests.story_words import sw_frozen
+from tests.story_words import sw, sw_frozen
 
 ROOT = Path("data/stories/continuity-initiative")
 
@@ -109,7 +109,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
             ),
             ["corridor_camera"],
             ("player", "theorist", "corridor_camera"),
-            ("camera", "daniel", "sweep"),
+            ("camera", sw("$theorist.first.lower"), "sweep"),
         ),
         "k_sl_2c_g_r1": (
             "SL-2C-G",
@@ -137,7 +137,9 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         assert entry.must_convey
         assert len(entry.statement) == {"k_sl_2c_f_r1": 64, "k_sl_2c_g_r1": 93}[entry_id]
         assert not any(word in entry.delivery_text.casefold() for word in forbidden)
-        phrases = tuple(sw_frozen("$theorist.first") if phrase == "daniel" else phrase for phrase in phrases)
+        phrases = tuple(
+            sw_frozen("$theorist.first") if phrase == sw("$theorist.first.lower") else phrase for phrase in phrases
+        )
         assert all(phrase.casefold() in entry.delivery_text.casefold() for phrase in phrases)
         assert {(operation.fact_id, operation.value) for operation in entry.establishes} == {(fact_id, True)}
         realization = routes[storylet_id].realizations[0]
@@ -170,9 +172,9 @@ def test_the_camera_lets_go_before_and_after_a_case_choice_but_not_after_the_pur
 
 def test_the_case_choice_is_available_without_dianas_offer_scene_and_has_three_routes():
     commands = {
-        "k_sl_2c_d_r3": "Refuse Diana's price and keep the case.",
-        "k_sl_2c_d_r4": "Hand Diana the data case.",
-        "k_sl_2c_d_r5": "Let Daniel swap the empty twin for the real case.",
+        "k_sl_2c_d_r3": sw("Refuse $executive.first's price and keep the case."),
+        "k_sl_2c_d_r4": sw("Hand $executive.first the data case."),
+        "k_sl_2c_d_r5": sw("Let $theorist.first swap the empty twin for the real case."),
     }
     for expected_id, command in commands.items():
         state, engine = _engine()

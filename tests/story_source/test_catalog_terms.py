@@ -11,6 +11,7 @@ from storygame.story_source.compiler import compile_source_tree
 from storygame.story_source.diagnostics import SourceError
 from storygame.story_source.variables import resolve_text
 from storygame.story_source.yamlio import dumps_document, load_document
+from tests.story_words import sw
 
 SOURCE = Path(__file__).resolve().parents[2] / "data" / "stories" / "continuity-initiative" / "source"
 NUMBER_CARRIER_TERMS = {
@@ -199,7 +200,7 @@ def test_guarded_term_inside_a_term_part_is_still_refused(tmp_path: Path) -> Non
 def test_names_check_flags_a_literal_name_inside_a_term_part(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root = copy_source(tmp_path)
     catalog = load_document(root / "catalog.yaml")
-    catalog["terms"] = {"friend_label": {"one": "Josephine"}}
+    catalog["terms"] = {"friend_label": {"one": sw("$friend.first")}}
     (root / "catalog.yaml").write_text(dumps_document(catalog), encoding="utf-8")
     monkeypatch.chdir(root)
     assert main(["names", "--check"]) != 0

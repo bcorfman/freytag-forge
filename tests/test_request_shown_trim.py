@@ -19,10 +19,11 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 IDLE = {
-    "prose": "Claire waits and listens.",
+    "prose": sw("$player.first waits and listens."),
     "attempt": {"about": [], "relocates": [], "makes": []},
     "clarify": [],
     "additions": [],

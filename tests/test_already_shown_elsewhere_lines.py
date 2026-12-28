@@ -1,6 +1,6 @@
 """A beat line printed from outside its place (the `elsewhere` text) must reach the narrator's already-shown list.
 
-Live 1A: Claire heard the patrol leave from her truck, the next request carried nothing about it, and the narrator
+Live 1A: $player.first heard the patrol leave from her truck, the next request carried nothing about it, and the narrator
 wrote that the patrol car was still parked at the house.
 """
 
@@ -16,6 +16,7 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 REVIEW = json.dumps({"discovery_met": "yes", "answers_command": "yes", "changes_match": "yes", "conflicts": []})
@@ -40,7 +41,7 @@ def _model(requests: list):
             return REVIEW
         return json.dumps(
             {
-                "prose": "Claire waits.",
+                "prose": sw("$player.first waits."),
                 "attempt": {"about": [], "relocates": []},
                 "clarify": [],
                 "additions": [],

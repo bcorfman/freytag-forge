@@ -1,7 +1,7 @@
-"""Staging replay 7: the cart tipped twice, and Diana's technician line read as a stray aside.
+"""Staging replay 7: the cart tipped twice, and $executive.first's technician line read as a stray aside.
 
-The player shoves the cart and the model narrates it going over; the authored beat then had Daniel tip it
-again. And Diana's closing line about the county technician never said why she raised it.
+The player shoves the cart and the model narrates it going over; the authored beat then had $theorist.first tip it
+again. And $executive.first's closing line about the county technician never said why she raised it.
 """
 
 from __future__ import annotations

@@ -1,9 +1,9 @@
 """A find sets only its own facts, and the 2C swap leaves the real case with the player.
 
 Run 3: earning the 1A back-door find also set the 2B fact `sweep_let_them_walk` (a delivery fact with no claim was
-attached to the first player-visible claim in the whole story), so Diana said "The sweep let you walk" to a player who
+attached to the first player-visible claim in the whole story), so $executive.first said "The sweep let you walk" to a player who
 slipped out under cover of the cart, and the back-door text repeated. In 2C the swap moved only the decoy, so the real
-case stayed with Daniel through 3A.
+case stayed with $theorist.first through 3A.
 """
 
 from __future__ import annotations

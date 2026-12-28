@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from worldkeeper import MemoryBackend, World, WorldSchema
 
 from storygame.runtime.taking import take_before_put
+from tests.story_words import sw
 
 
 @dataclass
@@ -25,7 +26,7 @@ class NPC:
 
 def package(items):
     class WorldPackage:
-        npcs = [NPC("player", "Claire")]
+        npcs = [NPC("player", sw("$player.first"))]
         protagonist_id = "player"
 
     WorldPackage.items = items
@@ -41,7 +42,7 @@ def make_world(items, parents=None, areas=None, fixed=(), vehicles=()):
     helper_ids = {parent_id for parent_id in parents.values() if parent_id not in item_ids | area_ids | {"player"}}
     helper_names = {"park_bench": "park bench", "other_area": "other area"}
     entities = [{"id": area_refs[area_id], "name": area_id, "kind": "area"} for area_id in sorted(area_ids)]
-    entities.append({"id": "player", "name": "Claire", "kind": "character"})
+    entities.append({"id": "player", "name": sw("$player.first"), "kind": "character"})
     entities.extend(
         {"id": helper_id, "name": helper_names.get(helper_id, helper_id), "kind": "supporter"}
         for helper_id in sorted(helper_ids)
@@ -72,12 +73,16 @@ def make_world(items, parents=None, areas=None, fixed=(), vehicles=()):
 
 
 def test_takes_named_photograph_and_formats_command():
-    item = Item("photo", "Josephine's photograph")
+    item = Item("photo", sw("$friend.first's photograph"))
     world = make_world([item])
-    result = take_before_put(world, package([item]), "Put Josephine's photograph in my pocket.", lambda *_: True)
-    assert result.steps == ("Claire picked up Josephine's photograph from the park bench.",)
+    result = take_before_put(
+        world, package([item]), sw("Put $friend.first's photograph in my pocket."), lambda *_: True
+    )
+    assert result.steps == (sw("$player.first picked up $friend.first's photograph from the park bench."),)
     assert result.command == (
-        "Claire picked up Josephine's photograph from the park bench. Put Josephine's photograph in my pocket."
+        sw(
+            "$player.first picked up $friend.first's photograph from the park bench. Put $friend.first's photograph in my pocket."
+        )
     )
     assert world.holder("photo") == "player"
 
@@ -114,7 +119,7 @@ def make_drawer_world_for_taking():
         {
             "entities": [
                 {"id": "kitchen", "name": "kitchen", "kind": "area"},
-                {"id": "player", "name": "Claire", "kind": "character"},
+                {"id": "player", "name": sw("$player.first"), "kind": "character"},
                 {
                     "id": "drawer",
                     "name": "drawer",
@@ -169,7 +174,7 @@ def test_take_does_not_ask_about_a_thing_in_a_closed_drawer():
 
 
 def test_take_before_put_never_takes_a_vehicle():
-    truck = Item("truck", "Claire's truck")
+    truck = Item("truck", sw("$player.first's truck"))
     token = Item("token", "Transit token")
     world = make_world([truck, token], vehicles=("truck",))
     asked_names = []
@@ -183,13 +188,13 @@ def test_take_before_put_never_takes_a_vehicle():
 
     assert world.parent("truck") == "park_bench"
     assert all("truck" not in step.lower() for step in result.steps)
-    assert "Claire's truck" not in asked_names
+    assert sw("$player.first's truck") not in asked_names
 
 
 def test_no_answer_and_article_area_and_authored_text():
     token = Item("token", "Transit token")
     sequence = Item("sequence", "handwritten number sequence", aliases=("number sequence",))
-    laptop = Item("laptop", "Claire's laptop", take_text="Claire picked up her laptop.")
+    laptop = Item("laptop", sw("$player.first's laptop"), take_text=sw("$player.first picked up her laptop."))
     world = make_world([token, sequence, laptop], {"token": "park_bench", "sequence": "park", "laptop": "park_bench"})
     result = take_before_put(
         world,
@@ -198,7 +203,10 @@ def test_no_answer_and_article_area_and_authored_text():
         lambda _command, name: None if name == "Transit token" else True,
     )
     assert result.issues == ("taking question unanswered for 'Transit token'",)
-    assert result.steps == ("Claire picked up her laptop.", "Claire picked up the handwritten number sequence.")
+    assert result.steps == (
+        sw("$player.first picked up her laptop."),
+        sw("$player.first picked up the handwritten number sequence."),
+    )
 
 
 def test_pickup_kind_records_pickup_without_moving_or_step():

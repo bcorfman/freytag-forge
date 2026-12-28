@@ -10,6 +10,7 @@ from storygame.runtime.draft_repair import REPAIR_LINES, TRAVEL_LINES, repair_pa
 from storygame.runtime.draft_request import ALWAYS_LINES, CONDITIONAL_LINES, TRIGGERS
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine_text import protagonist_name
+from tests.story_words import sw
 from tests.test_draft_discovery import _reply as discovery_reply
 from tests.test_draft_discovery import _state_with_offer
 from tests.test_draft_turn import payload, reply, state_for
@@ -19,9 +20,15 @@ def _damage_reply(value):
     return json.dumps(reply(changes=[{"op": "damage", "thing": "t", "by": "b", "value": value}]))
 
 
-M4_10_S3_RAW = r"""{"prose":"Claire walks over to the shelf and straightens the lake photograph, which is slightly askew. The pear-shaped magnet still holds it firmly in place. The photo shows a happy memory of her and Josephine at a lake, but Claire's mind is preoccupied with the present situation. She glances around the kitchen, taking in the disarray and searching for any signs of what might have happened to Josephine.","attempt":{"about":["lake photograph","Claire"],"relocates":[]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"lake photograph","to":"shelf","by":"Claire"}],"commitments":[],"discovery":null}"""
-M4_16_S1_RAW = r"""{"prose":"Claire picks up the mug of tea from Josephine's workstation and walks over to the sink to rinse it, but her eyes keep drifting back to the overturned chair and the scattered manuscript pages. She turns on the faucet, and the sound of running water fills the kitchen. As she rinses the mug, she can't shake off the feeling that something is off. The kitchen is usually tidy, but now it looks like Josephine left in a hurry.","attempt":{"about":["mug of tea","sink"],"relocates":["mug of tea"]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"mug of tea","to":"sink","by":"Claire"}],"commitments":[],"discovery":null}"""
-M4_12_S1_RAW = r"""{"prose":"Claire wipes the screen of Josephine's phone, which she holds, with her thumb. The screen flickers to life, showing the lock screen and a few notifications, but nothing that immediately explains what happened to Josephine.","attempt":{"about":["Josephine's phone"],"relocates":[]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"Josephine's phone screen","to":"on","by":"Claire"}],"commitments":[],"discovery":"o7"}"""
+M4_10_S3_RAW = sw(
+    r"""{"prose":"$player.first walks over to the shelf and straightens the lake photograph, which is slightly askew. The pear-shaped magnet still holds it firmly in place. The photo shows a happy memory of her and $friend.first at a lake, but $player.first's mind is preoccupied with the present situation. She glances around the kitchen, taking in the disarray and searching for any signs of what might have happened to $friend.first.","attempt":{"about":["lake photograph","$player.first"],"relocates":[]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"lake photograph","to":"shelf","by":"$player.first"}],"commitments":[],"discovery":null}"""
+)
+M4_16_S1_RAW = sw(
+    r"""{"prose":"$player.first picks up the mug of tea from $friend.first's workstation and walks over to the sink to rinse it, but her eyes keep drifting back to the overturned chair and the scattered manuscript pages. She turns on the faucet, and the sound of running water fills the kitchen. As she rinses the mug, she can't shake off the feeling that something is off. The kitchen is usually tidy, but now it looks like $friend.first left in a hurry.","attempt":{"about":["mug of tea","sink"],"relocates":["mug of tea"]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"mug of tea","to":"sink","by":"$player.first"}],"commitments":[],"discovery":null}"""
+)
+M4_12_S1_RAW = sw(
+    r"""{"prose":"$player.first wipes the screen of $friend.first's phone, which she holds, with her thumb. The screen flickers to life, showing the lock screen and a few notifications, but nothing that immediately explains what happened to $friend.first.","attempt":{"about":["$friend.first's phone"],"relocates":[]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"$friend.first's phone screen","to":"on","by":"$player.first"}],"commitments":[],"discovery":"o7"}"""
+)
 
 
 def _retry_payload(command, raw):
@@ -48,7 +55,11 @@ def test_a_person_sent_to_an_unknown_place_is_dropped_without_repair():
             {
                 "kind": "draft",
                 "piece": 1,
-                "reply": reply(changes=[{"op": "place", "thing": "Claire", "to": "hidden cove", "by": "Claire"}]),
+                "reply": reply(
+                    changes=[
+                        {"op": "place", "thing": sw("$player.first"), "to": "hidden cove", "by": sw("$player.first")}
+                    ]
+                ),
             },
             {"kind": "draft", "piece": 1, "reply": reply()},
         ]
@@ -57,13 +68,15 @@ def test_a_person_sent_to_an_unknown_place_is_dropped_without_repair():
     assert len(fake.log) == 1
     assert result.records[0].outcome == "committed"
     assert [item.model_dump() for item in result.records[0].dropped_moves] == [
-        {"person": "Claire", "target": "hidden cove", "reason": "no_such_place"}
+        {"person": sw("$player.first"), "target": "hidden cove", "reason": "no_such_place"}
     ]
 
 
 def test_travel_notice_requires_each_name_change_guard(monkeypatch):
     state = state_for()
-    first_reply = {"changes": [{"op": "place", "thing": "Claire", "to": "hidden cove", "by": "Claire"}]}
+    first_reply = {
+        "changes": [{"op": "place", "thing": sw("$player.first"), "to": "hidden cove", "by": sw("$player.first")}]
+    }
     refusal = {"code": "name_not_available", "fields": ["changes.0.to"]}
     assert any("notices about" in line for line in travel_repair_lines(state, first_reply, [refusal], offered_ids=()))
     for bad_reply, bad_refusal in (
@@ -91,18 +104,21 @@ def test_travel_notice_requires_each_name_change_guard(monkeypatch):
 
 def test_a_missing_name_loses_its_leading_possessive():
     payload = _retry_payload(
-        "Hang my coat on the back door.", M4_10_S3_RAW.replace("lake photograph", "Claire's coat")
+        "Hang my coat on the back door.", M4_10_S3_RAW.replace("lake photograph", sw("$player.first's coat"))
     )
     assert payload["repair"]["problems"] == [
-        {"field": "changes.0.thing", "problem": "There is no coat here. Show Claire look for it and not find it."}
+        {
+            "field": "changes.0.thing",
+            "problem": sw("There is no coat here. Show $player.first look for it and not find it."),
+        }
     ]
 
 
 def test_a_piece_of_a_known_thing_is_not_called_missing():
     state = state_for()
-    assert _without_possessive("Josephine's phone screen", state) is None
+    assert _without_possessive(sw("$friend.first's phone screen"), state) is None
     payload = repair_payload(
-        {"instructions": [], "command": "Wipe Josephine's phone screen."},
+        {"instructions": [], "command": sw("Wipe $friend.first's phone screen.")},
         previous_reply="{}",
         refusals=[{"step": 7, "code": "name_not_available", "fields": ["changes.0.thing"]}],
         state=state,
@@ -127,14 +143,14 @@ def test_a_single_unknown_word_is_still_called_missing():
 
 def test_possessive_stripping_is_shared(monkeypatch):
     assert _without_possessive("") == ""
-    assert _without_possessive("Claire's coat") == "coat"
+    assert _without_possessive(sw("$player.first's coat")) == "coat"
     assert _without_possessive("my coat") == "coat"
     assert _without_possessive("the nurse's badge") == "badge"
     assert _without_possessive("the coat") == "coat"
     assert _without_possessive("my", state_for()) == ""
     assert _without_possessive("coat") == "coat"
     assert _without_possessive("front hall") == "front hall"
-    assert _name_words_in_command("Claire's coat", ("hang", "my", "coat", "on", "the", "hook"))
+    assert _name_words_in_command(sw("$player.first's coat"), ("hang", "my", "coat", "on", "the", "hook"))
 
     def ambiguous_prefix(state, name):
         return SimpleNamespace(status="ambiguous" if name == "known fragment" else "unavailable")
@@ -266,7 +282,7 @@ def test_repair_name_routing_keeps_malformed_fields_on_the_fallback_path():
     assert (
         problem(
             "changes.0.by",
-            {"changes": [{"thing": "glass", "by": "Claire"}]},
+            {"changes": [{"thing": "glass", "by": sw("$player.first")}]},
             code="undeclared_state",
         )
         == "Use only a value listed in can_be for that thing."
@@ -289,7 +305,7 @@ def test_repair_name_routing_keeps_malformed_fields_on_the_fallback_path():
     assert (
         problem(
             "changes.0.by",
-            {"changes": [{"thing": "glass", "by": "Claire's observation"}]},
+            {"changes": [{"thing": "glass", "by": sw("$player.first's observation")}]},
             with_state=False,
         )
         == fallback
@@ -298,8 +314,8 @@ def test_repair_name_routing_keeps_malformed_fields_on_the_fallback_path():
         problem(
             "additions.0.by",
             {
-                "additions": [{"name": "glass", "by": "Claire's observation"}],
-                "changes": [{"by": "Claire's observation"}],
+                "additions": [{"name": "glass", "by": sw("$player.first's observation")}],
+                "changes": [{"by": sw("$player.first's observation")}],
             },
         )
         == fallback
@@ -307,14 +323,14 @@ def test_repair_name_routing_keeps_malformed_fields_on_the_fallback_path():
     assert (
         problem(
             "changes.1.by",
-            {"changes": [{"thing": "glass", "by": "Claire's observation"}]},
+            {"changes": [{"thing": "glass", "by": sw("$player.first's observation")}]},
         )
         == fallback
     )
     assert (
         problem(
             "changes.x.by",
-            {"changes": [{"thing": "glass", "by": "Claire's observation"}]},
+            {"changes": [{"thing": "glass", "by": sw("$player.first's observation")}]},
         )
         == fallback
     )
@@ -473,22 +489,24 @@ def test_every_repair_line_has_a_trigger():
 def test_an_undeclared_state_retry_names_the_thing_and_value():
     state = state_for()
     first_reply = json.loads(
-        r"""{"prose":"Claire's hands shake as she tries to open Josephine's phone, but she knows the passcode and """
-        r"""types it in. The screen lights up, and she sees the text Josephine sent her, the one she missed in the """
-        r"""flurry of emergency """
-        r"""alerts. It reads: 'They're watching. I have to go.'","attempt":{"about":["Josephine's phone","Claire"],"""
-        r""""relocates":[]},"clarify":[],"additions":[],"changes":[{"op":"state","thing":"Josephine's phone","""
-        r""""value":"on","by":"Claire"}],"commitments":[],"discovery":"o7"}"""
+        sw(
+            r"""{"prose":"$player.first's hands shake as she tries to open $friend.first's phone, but she knows the passcode and """
+            r"""types it in. The screen lights up, and she sees the text $friend.first sent her, the one she missed in the """
+            r"""flurry of emergency """
+            r"""alerts. It reads: 'They're watching. I have to go.'","attempt":{"about":["$friend.first's phone","$player.first"],"""
+            r""""relocates":[]},"clarify":[],"additions":[],"changes":[{"op":"state","thing":"$friend.first's phone","""
+            r""""value":"on","by":"$player.first"}],"commitments":[],"discovery":"o7"}"""
+        )
     )
     result = repair_payload(
-        {"instructions": [], "command": "Open Josephine's phone."},
+        {"instructions": [], "command": sw("Open $friend.first's phone.")},
         previous_reply="{}",
         refusals=[{"step": 7, "code": "undeclared_state", "fields": ["changes.0"]}],
         state=state,
         first_reply=first_reply,
     )
     assert result["repair"]["problems"] == [
-        {"field": "changes.0", "problem": "Josephine's phone cannot be on. Remove that change."}
+        {"field": "changes.0", "problem": sw("$friend.first's phone cannot be on. Remove that change.")}
     ]
 
 
@@ -507,14 +525,16 @@ def test_an_unreadable_undeclared_state_change_keeps_the_old_retry_text():
 def test_a_state_change_by_a_non_person_gets_a_plain_retry_line():
     state = state_for()
     first_reply = json.loads(
-        r"""{"prose":"Claire watches the shift supervisor for a reaction, trying to gauge their response to the """
-        r"""situation. The supervisor seems focused on their work, but Claire notices a slight twitch in their eye, """
-        r"""suggesting they might be hiding something. Daniel stands nearby, observing the scene with """
-        r"""interest.","attempt":{"""
-        r""""about":["shift supervisor","Claire"],"relocates":[]},"clarify":[],"additions":[{"ref":"new1","""
-        r""""name":"nervous glance","kind":"thing","parent":"shift supervisor","description":"a brief, nervous """
-        r"""glance"}],"changes":[{"op":"state","thing":"shift supervisor","value":"nervous","by":"""
-        r""""Claire's observation"}],"commitments":[],"discovery":null}"""
+        sw(
+            r"""{"prose":"$player.first watches the shift supervisor for a reaction, trying to gauge their response to the """
+            r"""situation. The supervisor seems focused on their work, but $player.first notices a slight twitch in their eye, """
+            r"""suggesting they might be hiding something. $theorist.first stands nearby, observing the scene with """
+            r"""interest.","attempt":{"""
+            r""""about":["shift supervisor","$player.first"],"relocates":[]},"clarify":[],"additions":[{"ref":"new1","""
+            r""""name":"nervous glance","kind":"thing","parent":"shift supervisor","description":"a brief, nervous """
+            r"""glance"}],"changes":[{"op":"state","thing":"shift supervisor","value":"nervous","by":"""
+            r""""$player.first's observation"}],"commitments":[],"discovery":null}"""
+        )
     )
     result = repair_payload(
         {"instructions": [], "command": "Watch the supervisor for a reaction."},
@@ -526,18 +546,20 @@ def test_a_state_change_by_a_non_person_gets_a_plain_retry_line():
     assert result["repair"]["problems"] == [
         {
             "field": "changes.0.by",
-            "problem": ("Claire's observation is not a person here. If no person makes this change, remove it."),
+            "problem": (
+                sw("$player.first's observation is not a person here. If no person makes this change, remove it.")
+            ),
         }
     ]
 
 
 def test_a_bound_by_name_keeps_the_old_retry_text():
     result = repair_payload(
-        {"instructions": [], "command": "Watch Claire."},
+        {"instructions": [], "command": sw("Watch $player.first.")},
         previous_reply="{}",
         refusals=[{"step": 7, "code": "name_not_available", "fields": ["changes.0.by"]}],
         state=state_for(),
-        first_reply={"changes": [{"by": "Claire"}]},
+        first_reply={"changes": [{"by": sw("$player.first")}]},
     )
     assert result["repair"]["problems"] == [{"field": "changes.0.by", "problem": "That name is not available."}]
 
@@ -545,16 +567,18 @@ def test_a_bound_by_name_keeps_the_old_retry_text():
 def test_a_missing_thing_in_a_change_gets_the_look_for_it_line():
     state = state_for()
     first_reply = json.loads(
-        r"""{"prose":"Claire rushes to the sink to pour a glass of water, but her eyes keep darting back to the """
-        r"""disarray """
-        r"""around Josephine's workstation. The overturned chair and missing tablet and work bag only add to her """
-        r"""growing unease. She fills a glass with water, but her hands are shaking, and she's not even sure why """
-        r"""she's doing this - she doesn't feel thirsty, just frantic. The sound of sirens outside seems to be """
-        r"""getting louder, and she wonders what's going on in the neighborhood. As she stands there, she calls out """
-        r"""for Josie """
-        r"""silence.","attempt":{"about":["sink","glass","water"],"relocates":["glass"]},"clarify":[],"""
-        r""""additions":[],"changes":[{"op":"place","thing":"glass","to":"sink","by":"Claire"},{"op":"state","""
-        r""""thing":"glass","value":"full","by":"Claire"}],"commitments":[],"discovery":null}"""
+        sw(
+            r"""{"prose":"$player.first rushes to the sink to pour a glass of water, but her eyes keep darting back to the """
+            r"""disarray """
+            r"""around $friend.first's workstation. The overturned chair and missing tablet and work bag only add to her """
+            r"""growing unease. She fills a glass with water, but her hands are shaking, and she's not even sure why """
+            r"""she's doing this - she doesn't feel thirsty, just frantic. The sound of sirens outside seems to be """
+            r"""getting louder, and she wonders what's going on in the neighborhood. As she stands there, she calls out """
+            r"""for $friend.nickname """
+            r"""silence.","attempt":{"about":["sink","glass","water"],"relocates":["glass"]},"clarify":[],"""
+            r""""additions":[],"changes":[{"op":"place","thing":"glass","to":"sink","by":"$player.first"},{"op":"state","""
+            r""""thing":"glass","value":"full","by":"$player.first"}],"commitments":[],"discovery":null}"""
+        )
     )
     result = repair_payload(
         {"instructions": [], "command": "Pour a glass of water at the sink."},
@@ -564,18 +588,21 @@ def test_a_missing_thing_in_a_change_gets_the_look_for_it_line():
         first_reply=first_reply,
     )
     assert result["repair"]["problems"] == [
-        {"field": "changes.0.thing", "problem": "There is no glass here. Show Claire look for it and not find it."}
+        {
+            "field": "changes.0.thing",
+            "problem": sw("There is no glass here. Show $player.first look for it and not find it."),
+        }
     ]
 
 
 def test_a_line_refused_twice_on_a_missing_thing_ends_with_the_failed_search_text():
-    raw_reply = (
-        r"""{"prose":"Claire rushes to the sink to pour a glass of water, but her eyes keep drifting back to the """
+    raw_reply = sw(
+        r"""{"prose":"$player.first rushes to the sink to pour a glass of water, but her eyes keep drifting back to the """
         r"""signs of disarray in the kitchen. The forced back door, the overturned chair, and the missing tablet and """
         r"""work bag all scream that something is terribly wrong. She fills a glass with water, but her mind is """
         r"""elsewhere, consumed """
-        r"""worry for Josephine.","attempt":{"about":["sink","glass","water"],"relocates":["glass"]},"clarify":[],"""
-        r""""additions":[],"changes":[{"op":"place","thing":"glass","to":"Claire","by":"Claire"}],"commitments":[],"""
+        r"""worry for $friend.first.","attempt":{"about":["sink","glass","water"],"relocates":["glass"]},"clarify":[],"""
+        r""""additions":[],"changes":[{"op":"place","thing":"glass","to":"$player.first","by":"$player.first"}],"commitments":[],"""
         r""""discovery":null}"""
     )
     result = run_draft_line(
@@ -590,15 +617,17 @@ def test_a_line_refused_twice_on_a_missing_thing_ends_with_the_failed_search_tex
 def test_a_name_that_already_names_something_is_not_called_missing():
     state = state_for()
     first_reply = json.loads(
-        r"""{"prose":"Claire heads out of the kitchen, into the front hall of Josephine's house, still calling for """
-        r"""Josie, but there is no answer. The front hall is empty and quiet, a stark contrast to the chaotic """
-        r"""kitchen """
-        r"""she just left.","""
-        r""""attempt":{"about":["front hall"],"relocates":["Claire"]},"clarify":[],"additions":[{"ref":"new1","""
-        r""""name":"front hall","kind":"area","parent":"Josephine's house","description":"A quiet and """
-        r"""empty hallway"}],"""
-        r""""changes":[{"op":"place","thing":"Claire","to":"front hall","by":"Claire"}],"commitments":[],"""
-        r""""discovery":null,"PLACES":["Josephine's kitchen","front hall","outside the house","Josephine's house"]}"""
+        sw(
+            r"""{"prose":"$player.first heads out of the kitchen, into the front hall of $friend.first's house, still calling for """
+            r"""$friend.nickname, but there is no answer. The front hall is empty and quiet, a stark contrast to the chaotic """
+            r"""kitchen """
+            r"""she just left.","""
+            r""""attempt":{"about":["front hall"],"relocates":["$player.first"]},"clarify":[],"additions":[{"ref":"new1","""
+            r""""name":"front hall","kind":"area","parent":"$friend.first's house","description":"A quiet and """
+            r"""empty hallway"}],"""
+            r""""changes":[{"op":"place","thing":"$player.first","to":"front hall","by":"$player.first"}],"commitments":[],"""
+            r""""discovery":null,"PLACES":["$friend.first's kitchen","front hall","outside the house","$friend.first's house"]}"""
+        )
     )
     result = repair_payload(
         {"instructions": [], "command": "Go to the front hall."},
@@ -613,14 +642,14 @@ def test_a_name_that_already_names_something_is_not_called_missing():
 def test_first_requests_are_unchanged_by_the_retry_changes():
     first_payload = {
         "instructions": ["original instruction"],
-        "command": "Open Josephine's phone.",
+        "command": sw("Open $friend.first's phone."),
     }
     result = repair_payload(
         first_payload,
         previous_reply="{}",
         refusals=[{"step": 7, "code": "undeclared_state", "fields": ["changes.0"]}],
         state=state_for(),
-        first_reply={"changes": [{"thing": "Josephine's phone", "value": "on"}]},
+        first_reply={"changes": [{"thing": sw("$friend.first's phone"), "value": "on"}]},
     )
     assert result["command"] == first_payload["command"]
     assert result["instructions"][: len(first_payload["instructions"])] == first_payload["instructions"]

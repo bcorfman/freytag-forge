@@ -33,7 +33,7 @@ def test_fallback_line_does_not_name_the_goal():
     state = state_for()
     result = run_draft_line(state, "Examine the back door.", _bad_json, repair_used=True)
 
-    assert result.published == "Claire starts to look closer, and the drawer pulls the eye back."
+    assert result.published == sw("$player.first starts to look closer, and the drawer pulls the eye back.")
     assert "Goal" not in result.published
 
 

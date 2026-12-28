@@ -10,6 +10,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package import load_story_package
 from storygame.story_package.models import ItemPlacement
+from tests.story_words import sw
 from tests.test_observation_preview import _synthetic_package
 from tests.test_voiceable_knowledge import _real_recovery_state
 
@@ -161,4 +162,4 @@ def test_real_recovered_drawer_prompt_has_underside_line_and_no_recovery_cue() -
     prompt = provider._section_user_prompt(context)
 
     assert UNDERSIDE_LINE.format(name="drawer") in prompt
-    assert "may say this aloud: Claire finds Josephine" not in prompt
+    assert sw("may say this aloud: $player.first finds $friend.first") not in prompt
