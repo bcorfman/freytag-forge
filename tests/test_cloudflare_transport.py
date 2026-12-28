@@ -307,8 +307,8 @@ def test_moving_knowledge_stays_in_constraints_but_not_scene(monkeypatch) -> Non
     constraints = user_prompt.split("\n\nCONSTRAINTS:\n", 1)[1]
     assert statement not in scene
     assert situation not in scene
-    assert sw_frozen(f"- $friend.full may say this aloud: {statement}") in constraints
-    assert sw_frozen(f"- $theorist.full may say this aloud: {statement}") in constraints
+    assert f"- {sw('$friend.full')} may say this aloud: {statement}" in constraints
+    assert f"- {sw('$theorist.full')} may say this aloud: {statement}" in constraints
 
 
 def test_transport_caps_long_reply_and_records_telemetry(monkeypatch) -> None:

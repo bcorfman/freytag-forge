@@ -50,7 +50,7 @@ def test_what_the_case_and_cart_things_show_lives_in_their_placement_text() -> N
 
 
 def test_the_case_change_is_reflected_in_the_scene_details() -> None:
-    live = sw_frozen_data([list(beat.details) for beat in _scene(PACKAGE).beats.values()])
+    live = [list(beat.details) for beat in _scene(PACKAGE).beats.values()]
     assert live == [
         [
             "command corridor",
