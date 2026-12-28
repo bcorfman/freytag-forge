@@ -1,4 +1,4 @@
-"""The staging draft transport and the proof runner's canonical wire rendering."""
+"""The draft transport and the proof runner's canonical wire rendering."""
 
 from __future__ import annotations
 
