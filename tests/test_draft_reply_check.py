@@ -326,10 +326,10 @@ def test_a_model_claim_outside_an_exact_command_still_requires_review():
     (
         (None, sw("$player.initials.upper")),
         ("o:k_sl_1a_m_r1", sw("$player.initials.upper")),
-        (None, "C J D"),
-        (None, "C-J-D"),
-        (None, "C, J, and D"),
-        (None, "C.J.D."),
+        (None, sw("$player.initials_spaced.upper")),
+        (None, sw("$player.initials_hyphen.upper")),
+        (None, sw("$player.initials_and")),
+        (None, sw("$player.initials_dotted.upper") + "."),
     ),
 )
 def test_the_draft_cannot_tell_the_letters_without_an_approved_discovery(discovery, letters):

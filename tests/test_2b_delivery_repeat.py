@@ -28,13 +28,12 @@ def _entries(package_path: Path) -> dict[str, object]:
 def _rename_legacy_ids(value):
     if isinstance(value, str):
         for old, new in (
-            (sw("$neighbor.first.lower") + "_" + sw("$neighbor.last.lower"), "neighbor"),
-            (sw("$friend.last.lower"), "friend"),
-            (sw("$friend.first.lower"), "friend"),
-            (sw("$executive.first.lower"), "executive"),
-            (sw("$theorist.first.lower") + "_janus_role_known", "theorist_secret_system_role_known"),
-            (sw("$theorist.first.lower"), "theorist"),
-            (sw("$player.first.lower"), "player"),
+            (sw("frank_tillman"), "neighbor"),
+            (sw("josephine"), "friend"),
+            (sw("diana"), "executive"),
+            (sw("daniel_janus_role_known"), "theorist_secret_system_role_known"),
+            (sw("daniel"), "theorist"),
+            (sw("claire"), "player"),
             ("janus_archive", "secret_system_archive"),
             ("copied_janus_files", "copied_secret_system_files"),
             ("janus_evidence", "secret_system_evidence"),

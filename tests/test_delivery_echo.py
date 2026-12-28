@@ -24,12 +24,13 @@ def _entries(package_path: Path) -> dict[str, object]:
 def _rename_legacy_ids(value):
     if isinstance(value, str):
         for old, new in (
-            (sw("neighbor_neighbor_last"), "neighbor"),
-            (sw("$friend.last.lower"), "friend"),
-            (sw("$friend.first.lower"), "friend"),
-            (sw("$executive.first.lower"), "executive"),
-            (sw("$theorist.first.lower"), "theorist"),
-            (sw("$player.first.lower"), "player"),
+            (sw("claire"), "player"),
+            (sw("josephine"), "friend"),
+            (sw("daniel"), "theorist"),
+            (sw("preston"), "antagonist"),
+            (sw("diana"), "executive"),
+            (sw("patrol_officer"), "officer"),
+            (sw("frank_tillman"), "neighbor"),
         ):
             if value == old or value.startswith(old + "_"):
                 return new + value[len(old) :]

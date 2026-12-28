@@ -128,7 +128,7 @@ POST8_REVEALS = (
     ("k_sl_3c_d_r2", "Call the families of the missing."),
 )
 POSTC_REVEALS = POST8_REVEALS[:4]
-CLAIRE_PLACES = ("chamber", "maintenance_network", "facility_escape")
+PLAYER_PLACES = ("chamber", "maintenance_network", "facility_escape")
 POSTA_REVEALS = (("k_sl_3c_a_r1", "Send the evidence package."),)
 POSTC_LABEL = "synthetic post-turn-7: A-R1,B-R1,C-R1,C-R2 committed by scripted reveals; not a historical replay"
 CARRIED_LABEL = (
@@ -659,7 +659,7 @@ def apply_post8_prefix(package: Any, state: Any) -> dict[str, Any]:
     }
 
 
-def apply_postc_prefix(package: Any, state: Any, claire_place: str = "chamber") -> dict[str, Any]:
+def apply_postc_prefix(package: Any, state: Any, player_place: str = "chamber") -> dict[str, Any]:
     """Build the labelled post-turn-7 state with only the completed C chain."""
 
     engine = RuntimeEngine(state, None)
@@ -668,17 +668,17 @@ def apply_postc_prefix(package: Any, state: Any, claire_place: str = "chamber") 
         "maintenance_network": "k_sl_3c_c_r1",
         "facility_escape": "k_sl_3c_c_r2",
     }
-    if claire_place not in CLAIRE_PLACES:
-        raise ValueError(f"unknown {sw('$player.first')} place: {claire_place}")
+    if player_place not in PLAYER_PLACES:
+        raise ValueError(f"unknown {sw('$player.first')} place: {player_place}")
     for knowledge_id, command in POSTC_REVEALS:
-        if move_before.get(claire_place) == knowledge_id:
-            result = world_for(package, state.facts).move(f'{sw("$player.first.lower")}', claire_place)
+        if move_before.get(player_place) == knowledge_id:
+            result = world_for(package, state.facts).move(f'{sw("$player.first.lower")}', player_place)
             if not result.ok:
-                raise RuntimeError(f"could not move {sw('$player.first')} to {claire_place}: {result.reason}")
+                raise RuntimeError(f"could not move {sw('$player.first')} to {player_place}: {result.reason}")
             parent = world_for(package, state.facts).parent(f'{sw("$player.first.lower")}')
-            if parent != claire_place:
+            if parent != player_place:
                 raise RuntimeError(
-                    f"{sw('$player.first')} move failed: expected parent {claire_place}, got {parent or 'no parent'}"
+                    f"{sw('$player.first')} move failed: expected parent {player_place}, got {parent or 'no parent'}"
                 )
         engine.provider = _scripted_provider(package, knowledge_id)
         before = {record.id for record in state.turn_records}
@@ -730,13 +730,13 @@ def apply_posta_prefix(package: Any, state: Any) -> dict[str, Any]:
     }
 
 
-def apply_start_prefix(package: Any, state: Any, start: str, claire_place: str = "chamber") -> dict[str, Any] | None:
+def apply_start_prefix(package: Any, state: Any, start: str, player_place: str = "chamber") -> dict[str, Any] | None:
     if start == "posta":
         return apply_posta_prefix(package, state)
     if start == "post8":
         return apply_post8_prefix(package, state)
     if start == "postc":
-        return apply_postc_prefix(package, state, claire_place)
+        return apply_postc_prefix(package, state, player_place)
     return None
 
 
@@ -823,7 +823,7 @@ def run_row(
     provider_factory: Callable[[Any, dict[str, Any]], Any] | None = None,
     start: str = "entry",
     first_command: str | None = None,
-    claire_place: str = "chamber",
+    player_place: str = "chamber",
     capture_item_facts: bool = False,
     capture_ask: Callable[[Any, Any], Any] | None = None,
 ) -> dict[str, Any]:
@@ -837,8 +837,8 @@ def run_row(
     else:
         package, state = package_and_state(variation, "3C")
         assert_3c_entry_facts(state)
-        prefix = apply_start_prefix(package, state, start, claire_place)
-    claire_place_start = world_for(package, state.facts).parent(f'{sw("$player.first.lower")}') if claire_place != "chamber" else None
+        prefix = apply_start_prefix(package, state, start, player_place)
+    player_place_start = world_for(package, state.facts).parent(f'{sw("$player.first.lower")}') if player_place != "chamber" else None
     preflight_engine = RuntimeEngine(state, None)
     opening_universe = preflight_reveal_universe(preflight_engine, state, start)
     provider = provider_factory(state, variation) if provider_factory is not None else provider_for(state, variation)
@@ -1078,8 +1078,8 @@ def run_row(
         ],
         **derived,
     }
-    if claire_place != "chamber":
-        result[f'{sw("$player.first.lower")}_place_start'] = claire_place_start
+    if player_place != "chamber":
+        result[f'{sw("$player.first.lower")}_place_start'] = player_place_start
     return result
 
 
@@ -1210,7 +1210,7 @@ def plan_for(
     probe_mode: str = "play",
     arms: tuple[str, ...] = ARMS,
     first_command: str | None = None,
-    claire_place: str = "chamber",
+    player_place: str = "chamber",
     capture_item_facts: bool = False,
 ) -> None:
     universe_ids: dict[str, list[str]] = {}
@@ -1230,7 +1230,7 @@ def plan_for(
         else:
             package, state = package_and_state(variation, "3C")
             assert_3c_entry_facts(state)
-            apply_start_prefix(package, state, start, claire_place)
+            apply_start_prefix(package, state, start, player_place)
         universe_ids[arm] = preflight_reveal_universe(RuntimeEngine(state, None), state, start)
     if probe_mode == "commands":
         for _rep in range(1, n + 1):
@@ -1302,8 +1302,8 @@ def plan_for(
         plan["capture_item_facts"] = True
     if {"item-facts", "no-close", "families-offer"} & set(arms):
         plan["world_capture"] = True
-    if claire_place != "chamber":
-        plan[f'{sw("$player.first.lower")}_place'] = claire_place
+    if player_place != "chamber":
+        plan[f'{sw("$player.first.lower")}_place'] = player_place
     atomic_json(
         out / "plan.json",
         plan,
@@ -1332,7 +1332,7 @@ def dry_run(
     semantic: str,
     arms: tuple[str, ...],
     first_command: str | None,
-    claire_place: str = "chamber",
+    player_place: str = "chamber",
     capture_item_facts: bool = False,
 ) -> None:
     source = source_proof(arms)
@@ -1370,14 +1370,14 @@ def dry_run(
             if start in {"posta", "post8", "postc"}
             else None
         )
-    if claire_place != "chamber":
-        source[f'{sw("$player.first.lower")}_place'] = claire_place
+    if player_place != "chamber":
+        source[f'{sw("$player.first.lower")}_place'] = player_place
     if capture_item_facts:
         source["capture_item_facts"] = True
     if {"item-facts", "no-close", "families-offer"} & set(arms):
         source["world_capture"] = True
     atomic_json(out / "source.json", source)
-    plan_for(out, n, "dry", start, semantic, "play", arms, first_command, claire_place, capture_item_facts)
+    plan_for(out, n, "dry", start, semantic, "play", arms, first_command, player_place, capture_item_facts)
 
 
 def commands_source(semantic: str, start: str) -> dict[str, Any]:
@@ -1412,7 +1412,7 @@ def live_run(
     start: str,
     arms: tuple[str, ...],
     first_command: str | None,
-    claire_place: str = "chamber",
+    player_place: str = "chamber",
     capture_item_facts: bool = False,
 ) -> None:
     source = source_proof(arms)
@@ -1450,8 +1450,8 @@ def live_run(
             {arm: data["entry_text"] for arm, data in carried_source.items()} if carried_source is not None else None
         ),
     }
-    if claire_place != "chamber":
-        source_payload[f'{sw("$player.first.lower")}_place'] = claire_place
+    if player_place != "chamber":
+        source_payload[f'{sw("$player.first.lower")}_place'] = player_place
     if capture_item_facts:
         source_payload["capture_item_facts"] = True
     if {"item-facts", "no-close", "families-offer"} & set(arms):
@@ -1460,7 +1460,7 @@ def live_run(
         out / "source.json",
         source_payload,
     )
-    plan_for(out, n, "live", start, semantic, "play", arms, first_command, claire_place, capture_item_facts)
+    plan_for(out, n, "live", start, semantic, "play", arms, first_command, player_place, capture_item_facts)
     caps = POSTC_CAPS[n] if start == "postc" else CAPS[n]
     budget = SpendBudget(caps["cloudflare"], cloudflare_limit=caps["cloudflare"], player_limit=caps["raw_player"])
     rows: list[dict[str, Any]] = []
@@ -1476,7 +1476,7 @@ def live_run(
                         semantic=semantic,
                         start=start,
                         first_command=first_command,
-                        claire_place=claire_place,
+                        player_place=player_place,
                         capture_item_facts=capture_item_facts,
                     )
                 except ProbeRunFailure as error:
@@ -1602,13 +1602,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--confirm", action="store_true")
     parser.add_argument("--semantic", choices=("on", "off"), default="off")
     parser.add_argument("--start", choices=STARTS, default="entry")
-    parser.add_argument(f'--{sw("$player.first.lower")}-place', choices=CLAIRE_PLACES, default="chamber")
+    parser.add_argument(
+        f'--{sw("$player.first.lower")}-place',
+        choices=PLAYER_PLACES,
+        default="chamber",
+    )
     parser.add_argument("--arms", default="control,pre667")
     parser.add_argument("--first-command")
     parser.add_argument("--mode", choices=("play", "commands"), default="play")
     parser.add_argument("--capture-item-facts", action="store_true")
     args = parser.parse_args(argv)
-    if args.start != "postc" and args.claire_place != "chamber":
+    player_place = getattr(args, f'{sw("$player.first.lower")}_place')
+    if args.start != "postc" and player_place != "chamber":
         raise SystemExit(f'--{sw("$player.first.lower")}-place is only valid with --start postc')
     arms = tuple(item.strip() for item in args.arms.split(",") if item.strip())
     if not arms or any(arm not in ALL_ARMS for arm in arms) or len(set(arms)) != len(arms):
@@ -1635,7 +1640,7 @@ def main(argv: list[str] | None = None) -> int:
                     args.semantic,
                     arms,
                     args.first_command,
-                    args.claire_place,
+                    player_place,
                     args.capture_item_facts,
                 )
             return 0
@@ -1651,7 +1656,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.start,
                 arms,
                 args.first_command,
-                args.claire_place,
+                player_place,
                 args.capture_item_facts,
             )
     except Exception as error:
