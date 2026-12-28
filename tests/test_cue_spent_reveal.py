@@ -3,8 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 from types import SimpleNamespace
 
-from scripts.ringer.affordance.cue_eligibility_compare import _scene_states, _true_fact_ids
-from scripts.ringer.affordance.sibling_reachability import (
+from scripts.probes.affordance.cue_eligibility_compare import _scene_states, _true_fact_ids
+from scripts.probes.affordance.sibling_reachability import (
     _activate_unfired_storylets,
     _apply_reveal,
     _seed_reveal_state,

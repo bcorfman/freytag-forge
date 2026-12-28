@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from scripts.ringer.phase1 import act2_probe
+from scripts.probes.phase1 import act2_probe
 from storygame.runtime.validation import unconveyed_terms
 from storygame.story_package.loader import load_legacy_story_package, load_story_package
 from tests.story_words import sw, sw_frozen, sw_frozen_data

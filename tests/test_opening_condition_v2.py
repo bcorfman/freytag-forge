@@ -10,7 +10,7 @@ import pytest
 from storygame.runtime.cloudflare import CloudflareTurnProvider, NarrationProviderError
 
 ROOT = Path(__file__).parents[1]
-SCRIPT = ROOT / "scripts/ringer/environment_narration/opening_condition_v2.py"
+SCRIPT = ROOT / "scripts/probes/environment_narration/opening_condition_v2.py"
 
 
 def _tool():

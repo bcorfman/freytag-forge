@@ -17,7 +17,7 @@ from storygame.story_package.loader import load_story_package
 
 ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
-PROBE_PATH = ROOT / "scripts/ringer/environment_narration/drain_condition_judge_probe.py"
+PROBE_PATH = ROOT / "scripts/probes/environment_narration/drain_condition_judge_probe.py"
 PROBE_SPEC = importlib.util.spec_from_file_location("opening_condition_probe", PROBE_PATH)
 assert PROBE_SPEC is not None and PROBE_SPEC.loader is not None
 PROBE = importlib.util.module_from_spec(PROBE_SPEC)
@@ -49,7 +49,7 @@ def test_runtime_state_shape_is_unchanged_and_question_is_variant_e() -> None:
     expected_state, _expected_questions = PROBE.variant_b_payload(case)
     state, questions = opening_payload(case["narration"], case["thing"], case["command"])
     pinned = json.loads(
-        (ROOT / "scripts/ringer/environment_narration/drain_condition_judge/variant-e-question.json").read_text()
+        (ROOT / "scripts/probes/environment_narration/drain_condition_judge/variant-e-question.json").read_text()
     )
 
     assert state == expected_state

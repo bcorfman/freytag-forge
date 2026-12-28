@@ -16,7 +16,7 @@ LINE = "- The sample fixture contains a stable placeholder."
 
 
 def _probe_module():
-    path = ROOT / "scripts/ringer/stage7/3c_entry_replay_probe.py"
+    path = ROOT / "scripts/probes/stage7/3c_entry_replay_probe.py"
     spec = importlib.util.spec_from_file_location("entry_replay_probe", path)
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None

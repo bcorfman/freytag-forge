@@ -16,7 +16,7 @@ from tests.story_source.helpers import compiled_story_copy, patch_source
 from tests.story_words import sw
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts" / "ringer" / "environment_narration" / "hidden_bench_1b2_capture.py"
+SCRIPT = ROOT / "scripts" / "probes" / "environment_narration" / "hidden_bench_1b2_capture.py"
 PACKAGE_ROOT = ROOT / "data" / "stories" / "continuity-initiative"
 
 

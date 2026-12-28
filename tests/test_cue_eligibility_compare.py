@@ -88,7 +88,7 @@ def _synthetic_package() -> SimpleNamespace:
 
 
 def test_synthetic_package_classifies_spent_eligible_true_and_missing() -> None:
-    from scripts.ringer.affordance.cue_eligibility_compare import report
+    from scripts.probes.affordance.cue_eligibility_compare import report
 
     output = report(_synthetic_package())
 
@@ -104,7 +104,7 @@ def test_synthetic_package_classifies_spent_eligible_true_and_missing() -> None:
 
 
 def test_real_package_reports_no_real_spent_cases_and_not_stageable_1a_case() -> None:
-    from scripts.ringer.affordance.cue_eligibility_compare import report
+    from scripts.probes.affordance.cue_eligibility_compare import report
 
     output = report(PACKAGE)
 
@@ -126,9 +126,9 @@ def test_importing_script_does_not_change_real_cue_results() -> None:
     fact_ids = tuple(
         delivery.fact_id for delivery in PACKAGE.deliveries if delivery.scene_id == scene_id and delivery.cue_text
     )
-    sys.modules.pop("scripts.ringer.affordance.cue_eligibility_compare", None)
+    sys.modules.pop("scripts.probes.affordance.cue_eligibility_compare", None)
     before = tuple(RuntimeEngine._cue_reveal_available(holder, fact_id) for fact_id in fact_ids)
-    importlib.import_module("scripts.ringer.affordance.cue_eligibility_compare")
+    importlib.import_module("scripts.probes.affordance.cue_eligibility_compare")
     after = tuple(RuntimeEngine._cue_reveal_available(holder, fact_id) for fact_id in fact_ids)
 
     assert after == before
