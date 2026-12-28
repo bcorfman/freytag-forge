@@ -57,7 +57,7 @@ def _say(state, command: str) -> str:
     return run_draft_line(state, command, _model).published or ""
 
 
-def test_the_entry_carries_antagonist_on_the_air_and_josephines_prompt() -> None:
+def test_the_entry_carries_antagonist_on_the_air_and_friends_prompt() -> None:
     entry = SCENE["entry"]
 
     assert "terrorists" in entry

@@ -103,7 +103,7 @@ def test_request_things_list_has_the_phone_held_by_player() -> None:
     assert "kitchen floor" not in str(phone)
 
 
-def test_phone_stays_in_claires_hands_after_the_turn() -> None:
+def test_phone_stays_in_players_hands_after_the_turn() -> None:
     state = _state()
     model = _model(
         _reply(prose=sw("$player.first reads the text on $friend.first's phone."), about=[sw("$friend.first's phone")])

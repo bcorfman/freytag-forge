@@ -34,7 +34,7 @@ def test_the_cart_beat_finishes_the_job_instead_of_tipping_it_again() -> None:
         assert "Binders skid" not in text
 
 
-def test_dianas_technician_line_is_leverage_not_an_aside() -> None:
+def test_executives_technician_line_is_leverage_not_an_aside() -> None:
     scene = load((ROOT / "2C.yaml").read_text())
     added = [a["text"] for a in scene["entry_additions"] if "tech_found" in (a.get("when") or [])]
     assert len(added) == 1

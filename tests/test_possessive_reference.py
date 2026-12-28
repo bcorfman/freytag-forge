@@ -38,7 +38,7 @@ def test_my_phone_is_the_one_she_owns(command: str) -> None:
     assert ("phone", "player_phone") in result.resolutions
 
 
-def test_the_phone_stays_josephines_even_while_player_holds_it() -> None:
+def test_the_phone_stays_friends_even_while_player_holds_it() -> None:
     state = _state("1A")
     assert world_for(PACKAGE, state.facts).move("friend_phone", "player").ok
 

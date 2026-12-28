@@ -80,7 +80,7 @@ def test_executive_trades_tonights_transfers_because_the_case_already_holds_ever
     assert "every transfer under way tonight" in text
 
 
-def test_3b_entry_does_not_say_dianas_guards_wait_for_the_case_and_also_that_she_opened_an_empty_box() -> None:
+def test_3b_entry_does_not_say_executives_guards_wait_for_the_case_and_also_that_she_opened_an_empty_box() -> None:
     additions = [item["text"] for item in load_document(SCENES / "3B.yaml")["entry_additions"]]
     assert not any("waiting for the case she was promised" in text for text in additions)
     assert any("opened an empty box" in text for text in additions)

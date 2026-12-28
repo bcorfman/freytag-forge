@@ -101,14 +101,14 @@ def test_trying_to_stop_him_still_sends_him_with_his_own_words() -> None:
     assert _has(state, "relay_open") and state.current_scene_id == "3C"
 
 
-def test_the_feint_shows_josephines_people_drawing_fire_for_the_door() -> None:
+def test_the_feint_shows_friends_people_drawing_fire_for_the_door() -> None:
     state = _start()
     text = _say(state, "Use the radio to send her people to the wrong wing.")
     assert "Make it count." in text
     assert _has(state, "radio_feint_used")
 
 
-def test_refusing_dianas_terms_shreds_her_list_and_costs_the_fast_way() -> None:
+def test_refusing_executives_terms_shreds_her_list_and_costs_the_fast_way() -> None:
     state = _start("case_kept")
     _say(state, sw("Ask $theorist.first to use his old login."))
     office = _say(state, "Go into the office.")

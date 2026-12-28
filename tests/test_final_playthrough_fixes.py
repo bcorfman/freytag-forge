@@ -60,7 +60,7 @@ def test_the_pumps_cannot_be_worked_from_the_broadcast_chamber(command: str) -> 
     assert not _has(state, "evacuation_complete")
 
 
-def test_answering_him_on_air_after_the_evidence_is_claires_own_answer() -> None:
+def test_answering_him_on_air_after_the_evidence_is_players_own_answer() -> None:
     facts = ("national_facility_locations_broadcast", "truth_no_longer_containable")
     _state, result = _play(
         sw("Answer $antagonist.first on the air."), facts, fired=("SL-3C-A",), narrated=("k_sl_3c_a_r1",)

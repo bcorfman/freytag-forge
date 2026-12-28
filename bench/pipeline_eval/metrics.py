@@ -112,7 +112,7 @@ def clarification_unchanged(before: RuntimeSnapshot, after: RuntimeSnapshot) -> 
     """Check that clarification leaves turn, pressure events, and patrol clock unchanged."""
 
     # This is the check for "an ambiguous command must leave the turn counter,
-    # pressure events and patrol clock unchanged". The theorist's decision is that
+    # pressure events and patrol clock unchanged". The owner's decision is that
     # clarifications do not consume a story turn.
     return (
         before.turn_index == after.turn_index

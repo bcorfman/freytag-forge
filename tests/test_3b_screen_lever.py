@@ -42,7 +42,7 @@ def _variant(storylet_id: str, variant: str) -> dict:
     return next(r for r in _source_scene("3B")["reveals"] if r["storylet_id"] == storylet_id)["variants"][variant]
 
 
-def test_the_chime_cue_names_prestons_channel_and_dianas_fear() -> None:
+def test_the_chime_cue_names_antagonists_channel_and_executives_fear() -> None:
     says = _beat(_source_scene("3B"), "office_auto_3b")["say"]
     assert all("channel marked $antagonist.first" in item["text"] for item in says)
 

@@ -128,7 +128,7 @@ def test_the_best_path_is_reunion_then_the_paper_then_the_word() -> None:
     assert state.current_scene_id == "3B"
 
 
-def test_freeing_the_official_costs_daniels_login_and_not_a_single_block() -> None:
+def test_freeing_the_official_costs_theorists_login_and_not_a_single_block() -> None:
     state = _start()
     _say(state, sw("Go to $friend.first."))
     paper = _say(state, "Ask the official for the gate authorization.")
@@ -191,7 +191,7 @@ def test_the_word_still_works_after_the_count_and_keeps_the_two_block_cost() -> 
     assert state.current_scene_id == "3B"
 
 
-def test_daniels_flagged_login_leaves_only_josephines_runners_in_3b_and_3c_counts_them() -> None:
+def test_theorists_flagged_login_leaves_only_friends_runners_in_3b_and_3c_counts_them() -> None:
     additions = {tuple(item["when"]): str(item["text"]) for item in SCENE_3B["entry_additions"]}
     assert "I spent it on his door" in additions[("theorist_flagged_3a",)]
     state = state_from_snapshot(PACKAGE, load_entry_snapshot(STORY, "3B"), STORY)

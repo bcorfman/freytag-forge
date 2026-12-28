@@ -69,7 +69,7 @@ def test_3b_antagonist_takes_the_screen_and_the_executive_stops_bargaining() -> 
 
 
 # Run 2, 2C command 2: $theorist.first's "Yes" landed cold, after her offer in the previous reply.
-def test_2c_daniels_yes_is_answered_to_her_offer() -> None:
+def test_2c_theorists_yes_is_answered_to_her_offer() -> None:
     text = _text("2C")
     assert 'says, "Yes."' not in text
     assert text.count('"Yes," $theorist says to her offer') == 3

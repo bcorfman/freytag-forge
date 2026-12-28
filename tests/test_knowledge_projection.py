@@ -50,7 +50,7 @@ def _assert_story_fact(state: RuntimeState, fact_id: str) -> None:
     state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
 
 
-def test_josephines_route_terms_no_longer_collide_with_ordinary_phone_talk() -> None:
+def test_friends_route_terms_no_longer_collide_with_ordinary_phone_talk() -> None:
     term_to_knowledge = PACKAGE.knowledge_indexes.term_to_knowledge
 
     assert (

@@ -241,7 +241,7 @@ def test_sl_3a_a_text_when_with_reach() -> None:
     assert "the watch I gave you" in variant.text
 
 
-def test_the_uprising_signal_puts_the_stolen_radio_in_claires_hands():
+def test_the_uprising_signal_puts_the_stolen_radio_in_players_hands():
     state, _ = _engine()
     before = world_for(PACKAGE, state.facts)
     assert before.holder("secret_channel") is None
