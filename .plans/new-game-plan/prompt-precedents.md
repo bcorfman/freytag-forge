@@ -13,17 +13,17 @@ Part of [the new game plan](../new-game-plan.md). Free: Git history and saved re
 
 | Change | Kind | Result |
 |---|---|---|
-| `09e1d981` removed "If a thing is overturned, show someone set it upright." and "Only then show them sit on it or use it." | removal | seating steps narrated in order 12/12, was 6/8 |
+| `0f0aa715` removed "If a thing is overturned, show someone set it upright." and "Only then show them sit on it or use it." | removal | seating steps narrated in order 12/12, was 6/8 |
 | 3A captives talk line sent only when someone addresses them | removal | hijacked turns 20/20 to 0/20 (my 2026-09-30 note) |
 | 2B closing sentence dropped from appended text | removal | doubled sentence 8/8 to 0/8 |
 | 3A: "Josephine is beside the captives." added to the scene (the plot's own sentence) | material | invented woman 11/12 to 0/12 |
 | 3B.2 plot sentence added to SCENE | material | 15/15, was 4/15 (my 2026-09-30 note) |
-| `d4f02256` rules rewritten in plain words, naming the actual owner | wording | openings naming the owner 8/10 to 20/20 |
+| `16c1c853` rules rewritten in plain words, naming the actual owner | wording | openings naming the owner 8/10 to 20/20 |
 | "When the player talks to someone, that person answers." | rule | won: 10/15 against 5/15 |
 | go-into-a-place, plain-corridor, copy-refers rules | rules | lost (go-into-a-place 1/15 against 4/15) |
 | Outcome screen 4: added "- Josephine's phone. Held by: Claire." | material that names a thing | the model brought the phone up unasked 18/24, was 0/24 |
 | "A hand or pocket is not a new thing. ..." (this step) | rule that names the thing | invented hand or pocket on the kitchen glasses 4/6, was 2/6 (small samples) |
-| `75f3fd0b` simplified **judge** prompt | simplification | "steadier but more lenient, not adopted": simpler is not free |
+| `d5d88caf` simplified **judge** prompt | simplification | "steadier but more lenient, not adopted": simpler is not free |
 
 ## The current request against these
 
@@ -116,7 +116,7 @@ PLAYER:
 - Enter the medical level.
 ````
 
-## Example 2, replaced: tagged format before `f0f7caa0` (a bench fixture; the commit measured no before/after)
+## Example 2, replaced: tagged format before `6ca8e120` (a bench fixture; the commit measured no before/after)
 
 System:
 

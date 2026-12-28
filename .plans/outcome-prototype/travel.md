@@ -51,7 +51,7 @@ research plus offline probes (no model, no network). Revised the same day after 
 |---|---|
 | The story declares **2 connections**, both in 1A, with no access fact and no consequences. There are 8 transitions | loaded the package offline |
 | The route path needs a command whose first word is one of ten verbs, naming one route's destination or via and **no other entity**. "Go to my truck outside and get my laptop" falls through to the model | `traversal.match_traversal_command` |
-| All five blind-player runs (379 turns) ran on commits from before the route code (`50e7ca80`). After it, 14 of 1,284 turns used a route, all a scripted "Go outside." Limits: these are file dates (bench results are not in git), and hosted play does not appear | `identity.json` SHAs against git; analysis script |
+| All five blind-player runs (379 turns) ran on commits from before the route code (`c95c1c0d`). After it, 14 of 1,284 turns used a route, all a scripted "Go outside." Limits: these are file dates (bench results are not in git), and hosted play does not appear | `identity.json` SHAs against git; analysis script |
 | The narrated path moves people with no route check: `_apply_move` calls `World.move` on any resolved place, and `create_new_place` makes new areas | `item_facts.py` 263–266, 1327–1380, 1801–1840 |
 | Scene changes place everyone with `World.place` and reset companions from the scene's list. Composition: draft prose, complication, bridge, entry | `apply_scene_placements`; `engine.py` 418–523, 1412–1461 |
 | `World.place` does not carry companions; `World.move` and authored `on_assert` moves do, but only those alongside. `follow_connection` uses `place` | offline probe, 2A |

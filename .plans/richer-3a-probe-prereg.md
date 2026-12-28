@@ -44,7 +44,7 @@ the reader anyway.
   image repeated, the narrator inventing what a thing shows, and Josephine's explanation ("I held them") appearing before the tags are read.
 
 ## Design
-Arms `richer-3a-baseline` (frozen story from `e28473a1`, `bench/frozen/continuity-pre-richer-3a/`) and `richer-3a-candidate` (current
+Arms `richer-3a-baseline` (frozen story from `24b8b1d3`, `bench/frozen/continuity-pre-richer-3a/`) and `richer-3a-candidate` (current
 story, `entry_facts` held_transfers_seen and badge_craft_noted), script `richer-3a-detention` (nine imperative commands): `Free the
 captives.` `Read the wrist tags.` `Listen to the stolen radio.` `Enter the medical level.` `Ask Josephine about the lemon cake.` `Ask the
 senior official about the gate codes.` `Check the checkpoint reader.` `Tell the prisoners to start the uprising at the checkpoints.`
@@ -71,7 +71,7 @@ know"), and every outbound channel is watched (2C monitor light), so the broadca
 Daniel's ease at readers when he opens doors on the climb. The supervisor on Diana's purge list (a payoff for the 2A alarm log) is
 still not covered.
 
-## Result (run 2026-11-03/04, branch `richer-narration-3a`, commit `0606fa9c`)
+## Result (run 2026-11-03/04, branch `richer-narration-3a`, commit `4367e03d`)
 Outputs `bench/results/richer-3a-probe/{baseline,candidate}` (gitignored), 4 replicates each, none failed, 880 projected neurons. Every
 turn of both arms read by hand (scratchpad reports, not in the repo). Replicates reported separately; the judge scores are not real signal
 at 4 replicates (candidate 4.75 against baseline 3.0 of 7, `rewards_investigation` 4/4 against 0/4, but the gap is inside the interval). The
@@ -163,7 +163,7 @@ Re-probe not yet run. Proposed (needs Daniel's go, about 440 neurons): the candi
 pooled. Questions: echo on the tags, radios and proof; the reader contradiction; the proof turn rejected; the official on command 6 and the
 uprising on command 8, and the scene exit on command 9 in at least 3 of 4 replicates; narrator prompt length against the first run.
 
-### Amendment 1 result (candidate-run2, 2026-11-04, `bench/results/richer-3a-probe/candidate-run2`, 440 neurons, commit `69f229ff`)
+### Amendment 1 result (candidate-run2, 2026-11-04, `bench/results/richer-3a-probe/candidate-run2`, 440 neurons, commit `da13479f`)
 4 replicates, none failed, 0 rejected turns, every turn read. Not pooled with the first run; the baseline is unchanged and not rerun.
 
 - **Flake: fixed, 4/4.** The framed official (command 6) and the uprising (command 8) handed off in all four replicates (first run 1/4 in both
@@ -200,16 +200,16 @@ which wrote every sayable statement once per speaker present (3A, command 9: 3 s
 - **Proof delivery trimmed** (the echo cure the owner chose): "Josephine answers without a pause and gets every detail right: Saturday,
   the circle, the lemon cake." The sorry and the wall inference moved to the statement ("...a question about the kitchen calendar that
   the facility never saw"). Tests in `tests/test_richer_3a.py`.
-- **Speaker lines grouped** (`67dc6bb3`, `tests/test_speaker_lines_grouped.py`): each sayable statement is written once, naming every
+- **Speaker lines grouped** (`c6aa4b04`, `tests/test_speaker_lines_grouped.py`): each sayable statement is written once, naming every
   NPC who may say it ("A, B and C may say this aloud: ..."); no speaker is offered a statement they were not given. Same code comment
   and reasoning as the earlier protagonist skip. Full 3A state, eight reveals earned, same command: user prompt 7,668 to 5,253
   characters (-31%), CONSTRAINTS 5,682 to 3,267.
-- **Characters by presence** (`94e37d2f`, `tests/test_prompt_presence.py`): CHARACTERS introduces the protagonist, and a scene
+- **Characters by presence** (`1c28265e`, `tests/test_prompt_presence.py`): CHARACTERS introduces the protagonist, and a scene
   participant only when it is placed in the scene (the check the speaker lines use) or the player's command names it (the existing name
   matching, now public as `named_entity_ids`). A character who is not a scene participant is still never introduced. Whole-story entry
   prompts (old to now): 1A 3,333 to 3,074; 1B 3,009 to 2,750; 1C 2,732 to 2,473; 2A and
   2C unchanged; 2B 2,925 to 2,666; 3A 2,890 to 2,736; 3B 2,674 to 2,337; 3C 2,547 to 2,254. Full 3A state now 5,099 characters
-  (from 7,668). EARLIER IN THE STORY was already reference-keyed (it holds only earlier knowledge the command recalled; commit `522c00cd`).
+  (from 7,668). EARLIER IN THE STORY was already reference-keyed (it holds only earlier knowledge the command recalled; commit `15400d8d`).
 - **Quality risk to check:** Josephine is a participant but not present in 1A, 1B, 1C, 2B, 3B and 3C, so her biography now reaches the
   narrator only when the command names her ("Search Josephine's drawer" does; "Search the kitchen" does not). The place-feed fixture and
   one transport test changed for this reason. The 3A candidate script names Josephine on commands 5 only. Quick suite 4138 passed,
@@ -227,22 +227,22 @@ is also worth running because Josephine is the story's driver there.
 Daniel, on the presence rule: "remember the goal of changing the prompt was to reduce the amount of characters used; if you can keep the
 prior behavior and reduce the prompt size in a better way, then do that instead", then "my rules were about aggressively and dynamically
 trimming the prompt down to items/NPCs/memories that are actually within the context window". The presence rule of Amendment 2 was
-reverted (`cb44dc4c`), the safe cuts were built, and the rule came back in an amended form once Josephine's case was covered.
+reverted (`b5b72a2c`), the safe cuts were built, and the rule came back in an amended form once Josephine's case was covered.
 
 Measured first (3A deep state, 5,320 characters): fixed rules and speaker permissions were 3,217 (60%), the speaker lines alone 1,651 (31%),
 Characters 986, scene text 1,080. THINGS placement lines were already scoped to the scene and hidden items (all nine entry prompts total
 2,647 characters, only 202 of them for things apart from Claire), so the item rule had little left to take.
 
-- **Pick rules dropped on a turn with no candidates, placement lines that repeat the name dropped** (`99a48189`,
+- **Pick rules dropped on a turn with no candidates, placement lines that repeat the name dropped** (`6e372642`,
   `tests/test_prompt_inert_lines.py`): "When one or more offered candidates match ... randomly pick" and "Do not put a candidate's ID in
   grounding_ids" were followed by "This turn has no candidates", which cancels them (217 characters on every such turn). A turn that offers
   candidates reads exactly as before. One placement line read "splinters around the back door frame is around the back door frame."
   The moved pin: the quiet-turn assertion in `test_turn_prompt_matches_what_the_turn_actually_offers`, whose own docstring says a
   quiet turn must not invite a selection.
-- **Each set of speakers named once** (`d823a662`, `tests/test_speaker_header_once.py`): a set with two or more statements gets one
+- **Each set of speakers named once** (`e3fee9df`, `tests/test_speaker_header_once.py`): a set with two or more statements gets one
   header "A, B and C may say these aloud:" and nested lines; a set with one statement keeps the one-line form. Two 1B/1C pins that looked
   for the one-line form now use `speaker_may_say`, which accepts both and still fails if an observation is offered to Daniel.
-- **Characters: present, named, or brought up** (`3729577a`, `tests/test_prompt_presence.py`): a scene participant is introduced when
+- **Characters: present, named, or brought up** (`73050cba`, `tests/test_prompt_presence.py`): a scene participant is introduced when
   present, when the command names them, or when the scene objective, a statement the player has earned, or a statement an NPC may say
   names them. Beat prose, the scene frame and the entry text do not count (they would bring back every participant a scene merely
   mentions). A character who is not a scene participant is still never introduced. Josephine is introduced in 1A by the objective; she
@@ -256,7 +256,7 @@ Still open: relevance-to-the-command trimming of earned statements was NOT built
 scene, so an entity rule would remove almost none; it would need command or recency relevance and could cost narration quality).
 The re-probe below now also checks the narrator on turns where a participant dropped out (1C, 2B, 3A start).
 
-### Amendment 3 result (candidate-run3 and the 1A smoke, 2026-11-04, commit `ad5c9785`)
+### Amendment 3 result (candidate-run3 and the 1A smoke, 2026-11-04, commit `ab284904`)
 `bench/results/richer-3a-probe/candidate-run3` (440 neurons, 4 replicates, none failed, 0 rejected turns, every turn read; not pooled) and
 `bench/results/richer-1a-probe/smoke-trim` (88 neurons, 1 replicate, 7 turns, 0 rejected, every turn read).
 
@@ -284,7 +284,7 @@ The re-probe below now also checks the narrator on turns where a participant dro
 
 ## Amendment 4 (2026-11-04): diagnose defect 1, re-spotting, before the PR
 Daniel: "diagnose defect 1 first". Reading the recorded prompts first (free) changed the diagnosis. Amendment 3's line "none caused by a
-known change" was wrong: between run2 and run3 **two** things changed, not one. (a) The proof delivery was trimmed (commit `089b1bc7`:
+known change" was wrong: between run2 and run3 **two** things changed, not one. (a) The proof delivery was trimmed (commit `04b5c9ec`:
 "…the day, the circle, the lemon cake. She says she is sorry she missed the birthday. The facility never saw that wall." became
 "…Saturday, the circle, the lemon cake."), and (b) the prompt cuts of Amendment 3. Four of the seven "spots Josephine/Daniel" turns are
 command 5 ("Ask Josephine about the lemon cake.") in run3, the proof turn, where run2 and the baseline wrote "Claire calls out to Josephine…".
@@ -294,8 +294,8 @@ Remaining three spots: command 4 once (baseline also opens "She spots a group of
 
 **Question.** Which change moved command 5's lead-in: the trimmed delivery (a) or the prompt cuts (b)?
 **Arms, both 3A, first five commands of the probe script, 4 replicates, judges off, shipped transports, no retries, one opening each:**
-- `diag-3a-pretrim`: today's code, story with the old proof delivery restored (`599288d8`'s `knowledge.yaml`). Isolates (a).
-- `diag-3a-trim-oldcode`: code of `599288d8` (run2's), today's story (trimmed delivery). Isolates (b).
+- `diag-3a-pretrim`: today's code, story with the old proof delivery restored (`6248df18`'s `knowledge.yaml`). Isolates (a).
+- `diag-3a-trim-oldcode`: code of `6248df18` (run2's), today's story (trimmed delivery). Isolates (b).
 - Reference arms already run, not rerun: run2 (old code, old delivery) and run3 (today's code, trimmed delivery).
 **Cost.** 6 requests x 4 replicates x 11 neurons = about 264 per arm, about 530 in all.
 **Read.** Every command-5 narration and the openers of commands 1-5, by hand. Count command 5 leads that (i) have Claire ask or speak to
@@ -315,7 +315,7 @@ Echo (the narrator's question repeating the delivery) is checked on the same tur
   speaker per statement. The grouping is the suspect; Diana is not in play on this turn.
 Format test, 8 replicates per arm, today's code and story, a two-command script (`Enter the medical level.` `Ask Josephine about the
 lemon cake.`), judges off, in a scratch worktree where only the speaker-line format is switched by an environment variable (not committed):
-`nested` (today), `per_statement` (each statement once, all names before "may say this aloud", the format of `67dc6bb3`), and `per_name`
+`nested` (today), `per_statement` (each statement once, all names before "may say this aloud", the format of `c6aa4b04`), and `per_name`
 (the old one line per speaker per statement). Cost about 3.7 neurons a request, under 100 per arm. Read command 5 in each: calls out to
 Josephine (i), "spots Josephine" (ii), bare look-around (iii). Decision rule: if `per_name` keeps (i) in at least 6 of 8 and `nested` does
 not, grouping moves the lead-in. Then take the smallest format that keeps (i): `per_statement` first, since it saves most of the size.
@@ -329,12 +329,12 @@ failed, prompts checked (speaker lines present in all; format switch confirmed i
 
 | format | command-5 prompt | calls out to Josephine | "spots Josephine" | bare look-around |
 |---|---|---|---|---|
-| nested header (today, `d823a662`) | 2,511-2,539 | 0/6 | 6/6 | 0 |
-| one line per statement, all names before it (`67dc6bb3`) | 2,601-2,708 | 4/6 | 1/6 | 1/6 |
+| nested header (today, `e3fee9df`) | 2,511-2,539 | 0/6 | 6/6 | 0 |
+| one line per statement, all names before it (`c6aa4b04`) | 2,601-2,708 | 4/6 | 1/6 | 1/6 |
 | one line per speaker per statement (run2's) | 3,102-3,673 | 6/6 | 0/6 | 0 |
 
 Together with the isolating arms (`diag-trim-oldcode` 4/4 calls out, `diag-pretrim` 1/4), the old format gives 10/10 and the nested header
-0/6 + 1/4 on the same turn. **Defect 1 is caused by my speaker-header change (`d823a662`), at least on command 5 (4 of the 7 spots);
+0/6 + 1/4 on the same turn. **Defect 1 is caused by my speaker-header change (`e3fee9df`), at least on command 5 (4 of the 7 spots);
 the delivery trim and the removal of Diana are cleared.** Cause of the mechanism is not established; a plausible reading is that one
 header with a list of nested statements reads as scene facts rather than as what Josephine may say, so the narrator stops letting her
 speak first. The nested header saves about 100-170 characters over one-line-per-statement and 600-1,100 over the old format on this turn.
@@ -402,7 +402,7 @@ Decision (the owner, same day): build the old per-speaker format with speaker li
 command, "even if it doesn't help in this case". Measured safe on command 5: 16 of 16 across the three old-format arms.
 
 ### Amendment 4, part 10: what was built (2026-11-04)
-Commits `68972abb` (failing tests, `tests/test_speaker_lines.py`, replacing the nested-header tests) and `c339081a` (Ringer, one attempt,
+Commits `40e01415` (failing tests, `tests/test_speaker_lines.py`, replacing the nested-header tests) and `5c82d196` (Ringer, one attempt,
 44,033 tokens): `_speaker_constraint_lines(speakers, player_input)` writes one line per speaker per statement, "<name> may say this aloud:
 <statement>", for speakers who are present or named by the command; the nested header and the grouping are gone. Quick suite 4145 passed,
 32 skipped, ruff clean. The size saving of the nested header is given up (about 1,100 characters on command 5, speaker-heavy turns); the
@@ -424,7 +424,7 @@ Probe (opening only, one request per sample, 12 per arm, every narration read; ~
 Read: B fixes the defect; C does not. B's costs are small invented details to watch in the full 3A re-probe (the pistol first).
 
 ### Amendment 5, part 2: full 3A re-probe on the rebuilt speaker lines plus the scene-frame sentence (2026-11-04, `candidate-run4`, 4 reps, 440 neurons projected)
-Code at `7c7f1f6d`. Every turn read by hand; judge counts in brackets are run4 against run3.
+Code at `472472d7`. Every turn read by hand; judge counts in brackets are run4 against run3.
 - **Defect 2 fixed in the full run:** Josephine found in 4/4 openings, no look-alike, no "not Josephine" (run3 2/4, run2 2/4, first run 3/4),
   no scar. Invented opening line "Claire, what took you so long?" 2/4. Gun or pistol in 1 of 40 turns (baseline 4 of 40), none in openings.
 - **Command 5 re-spotting fixed:** 0/4 (run3 4/4) after the one-line-per-speaker rebuild. Replies on command 5 still add invented Josephine
@@ -455,10 +455,10 @@ Arms: C control; R pressure "Join the uprising", entry statement "Supporting the
 Not adopted yet: R (needs Daniel's go). Not fixed: the opening-plus-command-1 double meeting (authored cue and delivery both place Josephine).
 
 ## Amendment 6: step B of the open-issues plan, confirm R on the opening (2026-11-04, written BEFORE the billed run)
-Plan: `.plans/richer-3a-open-issues-plan.md` step B. Code at the commit that adds this text (step A is `7f2b6ff1`).
+Plan: `.plans/richer-3a-open-issues-plan.md` step B. Code at the commit that adds this text (step A is `51bd0a9e`).
 - **Question:** does R (pressure "Join the uprising", entry statement "Supporting the uprising is the immediate priority.", plot objective
   "Join the uprising") keep the opening free of the invented Josephine line, without losing the identity fix, in a fresh confirmation?
-- **Arms (one candidate cause):** control = the story at `7f2b6ff1`, frozen in `bench/frozen/continuity-pre-3a-r/` (variation
+- **Arms (one candidate cause):** control = the story at `51bd0a9e`, frozen in `bench/frozen/continuity-pre-3a-r/` (variation
   `richer-3a-b-control`, package/variation hash 53b5191274f3 0761a1cf8590); R = the current story with only the three R lines changed (variation
   `richer-3a-b-r`, hash 1cab61efc1b7 0761a1cf8590). Same code, same model/settings, same `thorough` entry state with `held_transfers_seen`, `badge_craft_noted`.
   The opening prompts differ only in the three R lines: `bench prompt` shows the pressure and entry-statement lines; the objective line ("Claire Donovan's objective is to join the uprising.") appears in the provider-path prompt dump of the step B test (before/after dumps diffed offline); the CHARACTERS name set is the same. The probe records the exact prompt of every sample, and the orchestrator diffs them before reading any narration.
@@ -498,7 +498,7 @@ prompts identical, user prompts differ in exactly the three R lines (objective, 
   merge is still Daniel's word.
 
 ## Amendment 7: step C of the open-issues plan, separate the opening from the earned reunion (2026-11-04, written BEFORE the candidate run and before any control narration was read)
-Plan: `.plans/richer-3a-open-issues-plan.md` step C. Code at `f9b1b86a`.
+Plan: `.plans/richer-3a-open-issues-plan.md` step C. Code at `a5fefb6d`.
 - **Question:** with R in place, does opening `k_sl_3a_a_r1`'s delivery with "Claire joins Josephine beside the captives." (instead of
   "Claire finds Josephine alive, speaking into a stolen radio beside the captives.") stop command 1 from presenting a second discovery of
   Josephine, while still giving one earned quiet moment and the lead to the medical level? Only that first sentence changes; the dose
@@ -553,7 +553,7 @@ run's budget shows 12 OpenAI judge calls (the runner's reply judge; unscored her
   joins Josephine. The official is a real 3A character on the captives, but it is a mild mismatch of attention; also appears nowhere in control.
 - **Not shown:** that the lead-up does not rediscover Josephine in other states (c4 onward), O2, or that the quiet moment is not doubled when
   A-r2 is earned first (offline test covers one composed turn only). Twelve zero-failure samples bound a failure rate only to about 22%.
-- **Decision:** adopt the C sentence on the branch (committed `f9b1b86a`). Step D takes C as its control.
+- **Decision:** adopt the C sentence on the branch (committed `a5fefb6d`). Step D takes C as its control.
 
 ## Amendment 8: step D1 of the open-issues plan, short established summaries for the reunion (2026-11-05, written BEFORE any D1 request)
 Plan: `.plans/richer-3a-open-issues-plan.md` step D1. Code: the commit that adds this text.
@@ -562,7 +562,7 @@ Plan: `.plans/richer-3a-open-issues-plan.md` step D1. Code: the commit that adds
   The two statements are the only change; every delivery, must_convey, requires, establishes and action_evidence is untouched (offline tests pin that).
   - A-r1: `Claire and Josephine have reunited. Josephine coordinates the prisoners through stolen radios and coded announcements.` (was 164 characters)
   - A-r2: `Josephine has explained that freeing this block means little without exposing the other sites.` (was 135)
-- **Arms:** control = the story at the step C commit (`41a63079`) frozen in `bench/frozen/continuity-pre-3a-d1/` (variation `richer-3a-d-control`,
+- **Arms:** control = the story at the step C commit (`4fa56331`) frozen in `bench/frozen/continuity-pre-3a-d1/` (variation `richer-3a-d-control`,
   package hash 855cae740555); D1 = the current story (variation `richer-3a-d1`, package hash 9a0f691afe9d). Same code, model, settings, `thorough` entry state with
   `held_transfers_seen` and `badge_craft_noted`.
 - **Frozen prompts (method):** `bench/frozen_prompts.py` builds each endpoint's prompt OFFLINE by scripting commands 1..N-1 of the nine-command
@@ -648,12 +648,12 @@ Plan: `.plans/richer-3a-open-issues-plan.md` step D1-V. Code: the commit that ad
 - **What D1-V breaks:** c5 was clean under D1 (12/12 cake question, 0/12 plan exchange, 0/12 malformed, 0/12 self-custody) and is not clean here (7/12 cake, 6/12 plan exchange, 2/12 malformed, 4/12 self-custody). Removing the six speaker lines changes c5 behaviour, which is Amendment 4's warning confirmed on a second pair of lines.
 - **Reproducibility note:** the D1 control reproduces Amendment 8 almost exactly (malformed samples 4, 5, 6 again; the same recited sentences), and many D1-V replies are word-for-word duplicates of each other. These twelve replays are close to one deterministic path per prompt, so the effective sample is far smaller than 12.
 - **Verdict:** D1-V rejected. `k_sl_3a_a_r1` and `k_sl_3a_a_r2` keep their speaker lines unless a later arm says otherwise, the last accepted state stays C, and D1's short statements stay experimental and unadopted (D1 c4 still recites 8/12 and degenerates 3/12 while D1-V trades that for a worse c5). O2 and O3 remain open. The next step is prompt diagnosis of the recorded replies, not a narrator rule. Possible diagnostics are not prescribed here; the owner decides. D2 does not start on an unaccepted reunion state.
-- **Revert (2026-11-05):** after the rejection, the two `voiceable: false` lines and the two tests that pinned them were removed from the branch; `knowledge.yaml`, `tests/test_richer_3a.py` and `tests/test_knowledge_projection.py` are byte-identical to `3255b379` (D1). The flagged story that produced `d1v-rows.json` is commit `9ac3c56a`. The variation `richer-3a-d1v` therefore now equals D1 on the branch and is kept only as a record; to rerun that arm, check out `9ac3c56a`.
+- **Revert (2026-11-05):** after the rejection, the two `voiceable: false` lines and the two tests that pinned them were removed from the branch; `knowledge.yaml`, `tests/test_richer_3a.py` and `tests/test_knowledge_projection.py` are byte-identical to `62887e5c` (D1). The flagged story that produced `d1v-rows.json` is commit `7bfa95c5`. The variation `richer-3a-d1v` therefore now equals D1 on the branch and is kept only as a record; to rerun that arm, check out `7bfa95c5`.
 
 ## Amendment 10: c9 replay of the radio custody effect (2026-11-05, written BEFORE any request; nothing billed yet)
-Plan: `.plans/richer-3a-open-issues-plan.md`, status entry "radio custody effect added". Code and story: commit `38d5ae8c` (world.yaml gains `on_assert: [{move: stolen_radio, parent: claire, text: with Claire}]` on `detention_uprising_started`).
+Plan: `.plans/richer-3a-open-issues-plan.md`, status entry "radio custody effect added". Code and story: commit `da2a079c` (world.yaml gains `on_assert: [{move: stolen_radio, parent: claire, text: with Claire}]` on `detention_uprising_started`).
 - **Question:** does recording the c8 hand-off in the world (the radio now held by Claire) reduce the narrator repeating the hand-off or the signal at c9 (open issue O4)? This is the only change between arms.
-- **Arms:** control = the story at `dc494384`, byte copy at `bench/frozen/continuity-pre-3a-radio/` (differs from the live package only in `world.yaml`, +3/-1 lines; package hash `9a0f691afe9d`, the same as D1's arm); candidate = current story (package hash `93569633f513`). Variations `bench/variations/richer-3a-radio-control.json` and `richer-3a-radio-candidate.json` (copies of `richer-3a-d1v` with only name and `story_package` changed). Both arms therefore carry the D1 reunion statements, which are experimental and not accepted; this tests the radio effect on the current branch, not on the accepted C state. Same code, model, settings, `thorough` entry state (`held_transfers_seen`, `badge_craft_noted`) and nine-command script as Amendments 8 and 9.
+- **Arms:** control = the story at `ded16959`, byte copy at `bench/frozen/continuity-pre-3a-radio/` (differs from the live package only in `world.yaml`, +3/-1 lines; package hash `9a0f691afe9d`, the same as D1's arm); candidate = current story (package hash `93569633f513`). Variations `bench/variations/richer-3a-radio-control.json` and `richer-3a-radio-candidate.json` (copies of `richer-3a-d1v` with only name and `story_package` changed). Both arms therefore carry the D1 reunion statements, which are experimental and not accepted; this tests the radio effect on the current branch, not on the accepted C state. Same code, model, settings, `thorough` entry state (`held_transfers_seen`, `badge_craft_noted`) and nine-command script as Amendments 8 and 9.
 - **Payload diff (offline, measured, zero neurons):** c8 is byte-identical in both arms (system 2,527 + user 4,681 = 7,208), so only c9 is replayed. At c9 the system prompt is identical (2,527); the user prompt goes 6,916 to 6,575 (total 9,443 to 9,102, 341 characters shorter). The ONLY difference is that the two SCENE lines for the uprising (`k_sl_3a_c_r1` and `k_sl_3a_c_r2`, "Josephine hands Claire the stolen radio and Claire gives the signal ...") are gone. All six per-speaker "may say this aloud" lines for those two statements (Josephine, Daniel, the senior official) remain in both arms. Mechanism, from `storygame/runtime/knowledge.py`: an entry whose asserted fact carries a world effect is "scene-hidden" (`_effect_item_ids`), so the world state replaces it in SCENE (the same existing mechanism as `relay_open` and `memory_card_recovered`). The radio does not appear in the THINGS lines in either arm. So the candidate removes 2 of 8 copies of the signal text, not all of them; a miss here would say that SCENE copies are not what drives the repeat.
 - **Frozen payloads (untracked, `bench/results/richer-3a-probe/radio/`):** `frozen-control.json` sha256 prefix `8f8d86856029`, `frozen-candidate.json` `3587eba82f48`, endpoint c9 only. The first c8+c9 captures are kept in `c8-c9-captures/`.
 - **Replay:** `.venv/bin/python -m bench.frozen_prompts replay bench/results/richer-3a-probe/radio/frozen-ARM.json --samples 12 --out bench/results/richer-3a-probe/radio/ARM-rows.json` for ARM in `control` and `candidate` (set `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src`). 1 endpoint x 12 samples x 2 arms = **24 requests (~88.8 neurons)**, no retries, errors kept, no replacements, no matcher or judge calls. Needs the owner's go-ahead (billed).
@@ -685,7 +685,7 @@ Plan: `.plans/richer-3a-open-issues-plan.md`, status entry "radio custody effect
 Plan: `.plans/richer-3a-open-issues-plan.md`, status entry "reunion world effect". Ringer run `3a-reunion-effect` (manifest `scripts/ringer/3a-open-issues/reunion-effect-manifest.json`, generator `reunion_effect.py`); the Ringer run reported FAIL because my check used a bash process substitution under `/bin/sh` (no assertion ran); the corrected check was re-run by hand in the kept worktree and passed (payload diff exact at c4 and c5, 424 tests passed and 2 skipped, ruff clean), and the patch was applied. Not committed.
 - **Question:** the Amendment 10 finding is that a completed event's statement in SCENE is what the narrator replays, and a world effect on the event's fact removes it from SCENE. Does the same mechanism on the reunion fact reduce D1's remaining c4 defects (the medical lead, statement recitation, re-describing Josephine) without bringing back the repeated reunion?
 - **Change:** `world.yaml`, fact `friend_reached`: `on_assert: [{accompany: josephine, with: claire}]`. Only `k_sl_3a_a_r1` and `k_sl_3a_a_r2` establish that fact, so both lose their SCENE line once earned. The effect is real world data, not a fake one: after the reunion Josephine goes with Claire (plot.md 3A: she leads Claire through the medical level, Claire, Josephine and Daniel fight upward; 3B declares companions `[daniel, josephine]`). The A-r1 delivery says Josephine "turns back to her coded announcements", so this claim is stronger than that sentence; that is why a miss reverts the effect (see Miss).
-- **Arms:** control = the story at HEAD `ac99c0b7` plus the uncommitted Ringer patch minus the effect, byte copy at `bench/frozen/continuity-pre-3a-reunion/` (package hash `93569633f513`, the same as the candidate of Amendment 10); candidate = current story (hash `b31e03f23ddb`). Variations `bench/variations/richer-3a-reunion-control.json` and `richer-3a-reunion-candidate.json` (copies of `richer-3a-radio-candidate` with only name and `story_package` changed). Both arms carry the D1 reunion statements (experimental, not accepted) and the radio effect, as in Amendment 10: this tests the effect on the current branch, not on the accepted C state. Same code, model, settings, `thorough` entry state and nine-command script as Amendments 8 to 10.
+- **Arms:** control = the story at HEAD `87d0eeac` plus the uncommitted Ringer patch minus the effect, byte copy at `bench/frozen/continuity-pre-3a-reunion/` (package hash `93569633f513`, the same as the candidate of Amendment 10); candidate = current story (hash `b31e03f23ddb`). Variations `bench/variations/richer-3a-reunion-control.json` and `richer-3a-reunion-candidate.json` (copies of `richer-3a-radio-candidate` with only name and `story_package` changed). Both arms carry the D1 reunion statements (experimental, not accepted) and the radio effect, as in Amendment 10: this tests the effect on the current branch, not on the accepted C state. Same code, model, settings, `thorough` entry state and nine-command script as Amendments 8 to 10.
 - **Payload diff (offline, measured twice: by hand in a scratch copy and by the Ringer check; zero neurons):** system prompt, request settings and committed facts are identical at c4 and c5. The user prompt differs by exactly four lines: the two SCENE lines ("Claire and Josephine have reunited. ..." and "Josephine has explained that ...") are gone, and Claire's line goes from `With Claire: Daniel.` to `With Claire: Daniel, Josephine.` All six per-speaker "may say this aloud" lines stay in both arms. c4 total 5,406 to 5,200; c5 5,837 to 5,631. **Confound, stated up front:** the companion line is a consequence of the effect and cannot be separated from it, so a win is credited to the effect as a whole (SCENE removal plus Josephine shown as with Claire), not to the SCENE removal alone.
 - **Frozen payloads (untracked, `bench/results/richer-3a-probe/reunion/`, sha256 prefixes):** `frozen-control-c4.json` `93363e7761cf`, `frozen-candidate-c4.json` `7ab661a530b9`, `frozen-control-c5.json` `818765fbeb07`, `frozen-candidate-c5.json` `295ef488e946`. The control c4 and c5 totals equal the D1 arm of Amendment 8 (5,406 and 5,837).
 - **Stages and cost (no retries, errors kept, no replacements, no matcher or judge calls; needs the owner's go-ahead, billed):** stage 1 = c4, `.venv/bin/python -m bench.frozen_prompts replay bench/results/richer-3a-probe/reunion/frozen-ARM-c4.json --samples 12 --out bench/results/richer-3a-probe/reunion/ARM-c4-rows.json` for ARM in `control` and `candidate` (PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src): 24 requests, ~88.8 neurons. Stage 2 = c5, only if stage 1 wins, same commands with `c5`: 24 requests, ~88.8 neurons. Maximum 177.6 neurons.

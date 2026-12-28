@@ -4,7 +4,7 @@ Part of [the new game plan](../new-game-plan.md). Status: **design only, nothing
 
 Inputs:
 - [today's M8 rerun, every reply word for word](m8-rerun-2026-12-18.md);
-- the 2026-12-02 and 2026-12-06 M8 records (`git show 2f4bc58a^:.plans/new-game-plan/step4-prereg.md`, lines 279, 779 and 790);
+- the 2026-12-02 and 2026-12-06 M8 records (`git show 8bea9e51^:.plans/new-game-plan/step4-prereg.md`, lines 279, 779 and 790);
 - the [player-naming ruling](e14-finish.md#ruling-the-player-naming-a-thing-does-not-create-it);
 - [prompt precedents](prompt-precedents.md) and the [line rules](instruction-trimming.md#rules-for-every-line-added-later).
 
@@ -27,14 +27,14 @@ When Kr folds a page into a paper airplane, the story says the airplane exists, 
    - M8-5 s1 `"torn piece of calendar"`;
    - M8-5 s2 `"a torn piece of calendar"`;
    - M8-5 s3 `"a torn piece of paper"`.
-3. **No retry ever asks for `made_from` now.** Since `ecfdeb91` (2026-12-16), a refused addition is dropped and the turn commits (`storygame/runtime/draft_judge.py:173-196`, `_drop_refused_additions` at 283-312). The model gets no retry, and the prose is not changed. That is how "The airplane is now on the workstation…" and "The torn strip is in Claire's hand." reached the player.
+3. **No retry ever asks for `made_from` now.** Since `0801a82b` (2026-12-16), a refused addition is dropped and the turn commits (`storygame/runtime/draft_judge.py:173-196`, `_drop_refused_additions` at 283-312). The model gets no retry, and the prose is not changed. That is how "The airplane is now on the workstation…" and "The torn strip is in Claire's hand." reached the player.
    - On 2026-12-06 a retry *did* fill `made_from: ["manuscript page"]`. It failed only because "manuscript page" did not match "manuscript pages" then.
    - It matches now: `bind_name("manuscript page")` gives `manuscript_pages`.
    - The retry text (`storygame/runtime/draft_repair.py:54-57`) still opens with "The player named that in the command, so do not add it."
-   - **Wider than crafting.** I replayed the saved first reply of M3-03 s1 ("Hang a coat on the back door.", from `git show 2f4bc58a^:.plans/new-game-plan/step4-run/m-fixes-proof/replies-official.md:411`) on today's code.
+   - **Wider than crafting.** I replayed the saved first reply of M3-03 s1 ("Hang a coat on the back door.", from `git show 8bea9e51^:.plans/new-game-plan/step4-run/m-fixes-proof/replies-official.md:411`) on today's code.
      - It commits with no retry.
      - It publishes "Claire tries to hang her coat on the back door…", although no coat exists.
-     - Before `ecfdeb91`, the retry replaced this with a failed search. So every named-only line that adds the named thing now ships prose that shows it.
+     - Before `0801a82b`, the retry replaced this with a failed search. So every named-only line that adds the named thing now ships prose that shows it.
 4. **The field would work if it were filled.** I replayed M8-4 s1 and M8-5 s1 word for word with only `made_from` added (`["manuscript page"]`, `["wall calendar"]`).
    - Both commit with no refusal.
    - The airplane's parent is the workstation.

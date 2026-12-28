@@ -1,6 +1,6 @@
-# Defects 3 to 9: verified causes and designs (Opus, read-only, at main 63cf4149, 2026-12-22)
+# Defects 3 to 9: verified causes and designs (Opus, read-only, at main 1d5ebeef, 2026-12-22)
 
-Staging runs the draft path (`storygame/web_demo.py:228-230`). Beat and storylet eligibility are shared with simulations; name binding, `clarify` and pressure moments are draft-only. No engine code changed since 994377c2.
+Staging runs the draft path (`storygame/web_demo.py:228-230`). Beat and storylet eligibility are shared with simulations; name binding, `clarify` and pressure moments are draft-only. No engine code changed since ce44398a.
 
 ## Defect 3: 2C swap contradicts itself. Cause: authored scene (not engine rule)
 1. The choice was never creditable: SL-2C-D and r3/r4/r5 require `executive_offer_heard` (`2C.yaml:385-386, 459-460, 512-513, 570-571`), set only by SL-2C-C, whose earn_when "answers $executive's offer by speaking..." (`2C.yaml:375`) excluded "demand Josephine from Diana". `decision_case_2c` (`250-256`) has no `when`, so at turn 2 it offered three choices the engine could not credit. Selecting `k_sl_2c_d_r5` at turn 3 without SL-2C-C raises "selected knowledge is not eligible". The narrator invented the swap, giving "Claire holds the case" at T2 and "Daniel does" at T5; at T5 `purge_window_2c` took its undecided branch.

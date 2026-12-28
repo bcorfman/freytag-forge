@@ -62,7 +62,7 @@ the fake-transport forecast must report maximum calls and tokens, counting revie
 
 ## Evaluation
 
-- **Arms:** (current) `phone-drawer-fix` at `ef43acb7` run through the hosted-style path with world
+- **Arms:** (current) `phone-drawer-fix` at `59024513` run through the hosted-style path with world
   capture; (prototype) the draft-turn path of [contract.md](contract.md). Same 70B model, Worker, story, splitter and setups. Both get the
   same story data: three `earn_when` sentences, `patrol_in_house` on `k_sl_1a_c_r1` and the drawer
   state. The current engine keeps one turn per typed line. The runner switches on today's free

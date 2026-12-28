@@ -1,4 +1,4 @@
-# Staging proof run, 2026-12-22 (staging SHA 2ceaa4cd, PRs 995 to 1001 merged)
+# Staging proof run, 2026-12-22 (staging SHA 91b0be27, PRs 995 to 1001 merged)
 
 Seeded blind-player runs, one replicate per scene, plus a 3A smoke. Scripts: `scripts/ringer/middle-playthrough/run_scene_2.sh`. Raw reports: `/home/bcorfman/dev/ringer-work/middle-playthrough-2/`.
 Estimate before: about $0.90 (smoke 13 turns about $0.10; full about 70 turns), cap 200 turns (about $2.40). Actual: 82 billed turns (13 smoke plus 69 across six scenes), about $0.65 to $0.90 estimated (the Worker returns no billing). Total wall time about 15 minutes.

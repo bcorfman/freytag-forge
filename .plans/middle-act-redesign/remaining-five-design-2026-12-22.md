@@ -1,4 +1,4 @@
-# Remaining five findings: causes and designs (Opus, read-only, main 1e6265ce, 2026-12-22)
+# Remaining five findings: causes and designs (Opus, read-only, main c313bf8c, 2026-12-22)
 
 Evidence: `ringer-work/middle-playthrough-2/scene-*/e2e-blind-player.json`. A beat fires on the first turn where `turns_since_entry >= at_turn` and its `when` holds (`engine.py:1561-1566`). Story edits go through the story CLI or yamlio, then `entry_snapshots write`.
 

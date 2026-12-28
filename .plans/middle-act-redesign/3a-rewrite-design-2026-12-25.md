@@ -4,7 +4,7 @@ The owner asked: "terrible compared to 1A through 2C... the player needs to have
 
 This design turns 3A into a scene built on choices. It has one clock and three real decisions. It follows the bar set by 1C (hints that escalate, one deadline, a cost you can see) and by 2B (a person you have to win over, a sweep clock).
 
-- Base: main 55f48be3.
+- Base: main a9b754df.
 - Story source only: 3A.yaml, 3A.match.yaml and catalog.yaml.
 - No engine change.
 - No 3B or 3C edits, so the 3C ending is untouched.

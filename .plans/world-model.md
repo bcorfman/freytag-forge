@@ -33,10 +33,10 @@ for diagnosis. The start-place rule and command-scoped state wording were
 kept; old removal experiments are not outstanding tasks.
 
 The full decision and measurement record is preserved in git at
-`5ea0119955c62b84699a8dc7878a4af770b55a7e`. Retrieve it with:
+`edf68bcbfd6dd8a18d50dd8940a55a7eff8b82ce`. Retrieve it with:
 
 ```sh
-git show 5ea0119955c62b84699a8dc7878a4af770b55a7e:.plans/world-model.md
+git show edf68bcbfd6dd8a18d50dd8940a55a7eff8b82ce:.plans/world-model.md
 ```
 
 For historical rationale, read section 12 (W1–W14) and the later dated

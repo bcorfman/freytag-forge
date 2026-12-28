@@ -1,4 +1,4 @@
-# Seeded blind-player runs, scenes 2A to 3C (staging, SHA 994377c2)
+# Seeded blind-player runs, scenes 2A to 3C (staging, SHA ce44398a)
 Each run starts at a scene's saved canonical entry state; the player is an LLM that only reads the screen. 'stuck' marks turns the harness counted as not advancing.
 
 

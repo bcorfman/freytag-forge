@@ -1,6 +1,6 @@
 # Game-path coverage ledger (step 1)
 
-Generated from baseline `f918c663d67d368645f9a24a47a28ffb29fb77d8`, package files hash `be926170fdc9a87a` (first 16 hex of sha256 over the seven source files).
+Generated from baseline `3993e3bc04d4a344b6c03c6da078873ab1aea18b`, package files hash `be926170fdc9a87a` (first 16 hex of sha256 over the seven source files).
 Generator: `.plans/game-path-completion-matrix-gen.py`. The 'Test files' columns count test files that mention the ID text.
 They show where to look, not that a journey covers the row. Journey IDs and live evidence are filled in by later steps.
 
@@ -271,7 +271,7 @@ Scripted histories prove reachability and downstream state, not free-text usabil
 |---|---|---|
 | N-1 | SL-1C-C-R2 (architects strategy) | Earned through 1C-C, but the 1C exit is forced: `bridge_1c_infiltration_needed` needs `national_detention_network_known`, which only R1 sets. |
 | N-2 | SL-2B-B-R3 (Claire was bait) | The 2B exit is forced: `bridge_2b_archive_crisis` needs two of three Daniel/Josephine facts and R3 supplies none, leaving at most `friend_resistance_known`. |
-| N-3 | SL-3C-D-R1, SL-3C-G-R1 (as `k_sl_3c_d_r2`), SL-3C-E-R1, SL-3C-E-R2 (3C aftermath) | Never offered. They need `captives_reaching_surface`, which only the old `resolution_escape` event sets; since `06b2ccb3` (3C rebuilt as a finite evacuation) the game ends through `resolution_archive_and_executive` / `evacuation_complete` first, so the Phase One / Phase Two reveal never plays. Pinned as a strict xfail in `tests/test_game_path_journeys.py` (`KNOWN_UNREACHABLE`); the nightly was red from 2026-11-02 until this pin. **Decision (owner, 2026-11-23): the epilogue must be reachable.** The strict xfail comes off when the repair lands and no new `KNOWN_UNREACHABLE` entry may be added. The repair is the dark factory's first structural-route ticket (class `unreachable_authored_content`); see 'Fun requirements and the N-3 decision' in `dark-factory-diagnostic-qualification-plan.md`. Story meaning starts in `plot.md`. |
+| N-3 | SL-3C-D-R1, SL-3C-G-R1 (as `k_sl_3c_d_r2`), SL-3C-E-R1, SL-3C-E-R2 (3C aftermath) | Never offered. They need `captives_reaching_surface`, which only the old `resolution_escape` event sets; since `0c3d8948` (3C rebuilt as a finite evacuation) the game ends through `resolution_archive_and_executive` / `evacuation_complete` first, so the Phase One / Phase Two reveal never plays. Pinned as a strict xfail in `tests/test_game_path_journeys.py` (`KNOWN_UNREACHABLE`); the nightly was red from 2026-11-02 until this pin. **Decision (owner, 2026-11-23): the epilogue must be reachable.** The strict xfail comes off when the repair lands and no new `KNOWN_UNREACHABLE` entry may be added. The repair is the dark factory's first structural-route ticket (class `unreachable_authored_content`); see 'Fun requirements and the N-3 decision' in `dark-factory-diagnostic-qualification-plan.md`. Story meaning starts in `plot.md`. |
 | J-1 | SL-1A-D-R1 (remaining files) | Reachable only after SL-1A-B-R2 (recording first); chained journey passes. The default policy never plays D. |
 | O-1 | SL-2C-A-R1 and both SL-2A-C executive_observes rows | Observer-only (not player-visible); not journeyed. Withholding the player-visible sibling of an observer row makes a required storylet unfinishable, which is a test artifact. |
 

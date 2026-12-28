@@ -98,7 +98,7 @@ Locked routes for the 3B and 3C facility exits. Not part of step 3 and not appro
 
 ## Build record
 
-**RF done, 2026-11-30:** `ae0d5692`. The draft turn is now `draft_turn.py` (the line level: the only
+**RF done, 2026-11-30:** `ea921351`. The draft turn is now `draft_turn.py` (the line level: the only
 caller of the model, the one repair, the call limit), `draft_judge.py` (judges a reply already
 obtained), `draft_records.py` and `draft_types.py`. Behaviour is unchanged: old and new code matched on
 1,954 scripted call sequences (every first draft, review, retry and second review, call counts 0 to 4,
@@ -114,7 +114,7 @@ ruff clean.
 
 **RF total: 836k** against 250 to 450k (1.9x; stop at 1.35M).
 
-**E2b done, 2026-11-30:** `e9f22f1c`. Every name the request shows now binds, at all nine scene
+**E2b done, 2026-11-30:** `75152427`. Every name the request shows now binds, at all nine scene
 starts, and so do eligible short forms. Cause of the 25 failures: all belonged to places other than
 Kr's, which the name binder did not look at. The request and the binder now share one listing.
 **Still open:** the story shows the full name "Frank Tillman" under another place at 1A's start. Whether
@@ -137,7 +137,7 @@ so in 12 of 42 sample turns the storyteller also gets background on things that 
 At 1B's start, nothing sent about the hidden token changed.
 
 **Group 1 merged, 2026-11-30:** [PR #854](https://github.com/bcorfman/freytag-forge/pull/854),
-`00df18ff`. The `main` run passed, including the staging deploy and evaluation.
+`4ad3c85b`. The `main` run passed, including the staging deploy and evaluation.
 
 **W5 done, 2026-11-30:** `World.create_batch`. Rounds 58 and 58b. Review of 58
 found that the save copied only a hand-written list of fact types, and that a package test built the
@@ -186,7 +186,7 @@ and one old test (`test_research_fragments_then_files_can_both_be_earned`) now p
 Ringer run `clue-order` (103k tokens, 1 attempt).
 
 **Group 2 merged, 2026-11-30:** [PR #855](https://github.com/bcorfman/freytag-forge/pull/855),
-`9e9e6404`. The `main` run passed, including the staging deploy and evaluation. The owner then said:
+`e06cd478`. The `main` run passed, including the staging deploy and evaluation. The owner then said:
 merge all open pull requests once their checks pass, and continue step 3 without waiting for the
 staging deploy.
 
@@ -228,7 +228,7 @@ the list of review reasons are now one function. Round 65 passed on attempt 2: *
 nothing outside it imports it.
 
 **Group 3 merged, 2026-12-01:** [PR #856](https://github.com/bcorfman/freytag-forge/pull/856),
-`f97260b2`.
+`cbafe019`.
 
 **E7 is split in two.** E7a: what needs review, a repair or a warning. E7b: the warning itself, saved
 while it waits, with continue and go back.
@@ -284,7 +284,7 @@ field that today's engine reads; that is safe only while one engine runs a sessi
 bring back ([fun.md section 8](../outcome-prototype/fun.md#8-warnings-that-do-not-break-the-spell)).
 
 **Group 4 merged, 2026-12-01:** [PR #857](https://github.com/bcorfman/freytag-forge/pull/857),
-`f8ecfc66`.
+`062a4d5c`.
 
 **E11a done, 2026-12-01:** promises and relationships are reviewed and stored, all or none. Round 72
 (passed on attempt 2): **225k.** Review found no fault. T10 scores a clean pass. One new instruction
@@ -350,7 +350,7 @@ Opus designer used about 197k Claude tokens, not counted in Codex totals.
 245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k: **about 5.63 million**
 against 3.0 to 6.0 million. No task passed 3x its top estimate.
 
-**Request growth over step 3**, measured offline on 27 scene-start requests against `892fe523`
+**Request growth over step 3**, measured offline on 27 scene-start requests against `a3dd4537`
 (before step 3): **3 more instruction lines on each** (13 to 22 lines now becomes 16 to 25, depending
 on the scene and command; the lowest was 12, now 15) and **about 1,420 more bytes** (23 to 29%), about
 1,240 of them in the reply format (the additions and commitments parts). Trim candidates, none

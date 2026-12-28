@@ -1,7 +1,7 @@
 # Richer narration with bounded invention
 
 Status: in progress. Last updated 2026-11-03. 1A, 1B, 1C, 2A, 2B and 2C are merged to main (2C as PR #750, merge commit
-`7186e9aa`). Scene 3A is built and preregistered on branch `richer-narration-3a` (probe awaits Daniel). Whole quick suite at the 2C merge: 4100 passed, 31 skipped. The full suite with
+`95601715`). Scene 3A is built and preregistered on branch `richer-narration-3a` (probe awaits Daniel). Whole quick suite at the 2C merge: 4100 passed, 31 skipped. The full suite with
 coverage has NOT been run; run it once at the very end.
 
 **Direction (Daniel, 2026-11-02):** richness comes from the plot itself, not runtime embellishment. The current story is an outline;
@@ -11,8 +11,8 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
 
 ## Resume here (in order)
 
-0000. **Scene 3A: plot drafted, tests committed, propagation running (2026-11-03, branch `richer-narration-3a`).** Plot `4090cc65`, failing
-   acceptance tests `be6a4d3c` (`tests/test_richer_3a.py`, hash `312644bb...`). Four optional quiet reveals, each with a job: wrist tags
+0000. **Scene 3A: plot drafted, tests committed, propagation running (2026-11-03, branch `richer-narration-3a`).** Plot `01e014db`, failing
+   acceptance tests `90482be8` (`tests/test_richer_3a.py`, hash `312644bb...`). Four optional quiet reveals, each with a job: wrist tags
    (every captive's transfer date is a week old; Josephine held them from the archive terminal, which answers 2B's "who held them"; with
    `held_transfers_seen` the tags carry the closing code), the loop in the stolen radios (coded announcements ride inside the facility's
    repeating message and change one word; pays off 1A/1B/1C, plants 3B/3C: "when it stops, everyone will know"), Josephine's private proof
@@ -25,7 +25,7 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    deliveries (a filler sentence, "repeating message on repeat") and reverted the worker's hack in `tests/test_hidden_bench_prose_probe.py`.
    Quick suite on the branch: 4127 passed, 31 skipped; ruff clean. The G entry carries an empty `leak_terms` list (the worker's choice so
    "stolen radio" stays safe before the reveal is earned). Probe preregistered in `.plans/richer-3a-probe-prereg.md`; arms
-   `richer-3a-baseline` (`bench/frozen/continuity-pre-richer-3a/`, from `e28473a1`) and `richer-3a-candidate`, script `richer-3a-detention`
+   `richer-3a-baseline` (`bench/frozen/continuity-pre-richer-3a/`, from `24b8b1d3`) and `richer-3a-candidate`, script `richer-3a-detention`
    (nine commands), about 440 neurons per arm. **Next:** Daniel runs the two `bench run` commands (billed), I read every turn, then the 3A PR
    (merge only on his word); then 3B, 3C.
    **Probe run and read (2026-11-04): richness supported** (result in the prereg). Details delivered 15/16 on their commands, invented
@@ -57,7 +57,7 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    the proof turn was caused by my nested speaker header, not by the trimmed delivery (old format 16/16 call out; nested 0/6; one line
    per statement 4/6; Josephine's lines only 0/6). Tried to keep the size: speakers limited to the one the command names (failed, 0/6),
    limited to present or named (kept, 6/6, but saves nothing in 3A, the official is present), SCENE dedup (command 5 kept, but command 4 re-spotted
-   Daniel 5/6; dropped). **Built (`c339081a`, tests first `68972abb`): the old one line per speaker per statement, speakers listed only
+   Daniel 5/6; dropped). **Built (`5c82d196`, tests first `40e01415`): the old one line per speaker per statement, speakers listed only
    when present or named by the command (Daniel: keep the limit even though it saves nothing in 3A); the nested header is gone.** Quick suite
    4145 passed, 32 skipped. Other cuts kept (pick rules, placement repeats, characters by presence). **Next:** a 3A re-probe (about 440
    neurons, Daniel's go) to recheck commands 4, 8, 9 and the "looks around" openers; defect 2 (opening look-alike) is still open.
@@ -75,8 +75,8 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    **Delivery repeat: fixed (2026-11-03, the owner approved).** `k_sl_2b_b_r4`/`r5` no longer restate the file pull or the build-record line that
    `k_sl_2b_a_r1` always delivers first (the repo's "send the narrator each fact once" rule). Their `must_convey` lost the two restating groups; an
    explicit `leak_terms` list keeps every vocabulary term they guarded (such as "left behind as bait") guarded in earlier scenes; the `act2_probe.py`
-   scripted copies match. Tests `tests/test_2b_delivery_repeat.py` (tests-first commit `24463175`). Quick suite 4074 passed, 30 skipped. NOT re-probed
-   live (the fix is subtractive; a re-probe would cost about 350 neurons per arm). **Echo fixes (2026-11-03, Daniel: "I don't want any echo on either scene"; tests-first `b0d4ae11`).** The narrator is shown the delivery text on a reveal turn and copies it, so the engine then repeats it. Probe, 8 replicates per arm, every narration read (scratchpad only, not in the repo): 2B badge checks, closing sentence "Daniel watches her read and says nothing" doubled 8/8 -> dropped it, 0/8. 1C door (`k_sl_1c_f_r1`): original doubled stance and quote 8/8; quote-only delivery left the lead-up ignoring Daniel in 7/8 ("him" with no referent); stance-only delivery doubled the stance 8/8; indirect speech and "turns his head" wording made the narrator ignore Daniel 7/8 and 8/8. **Chosen:** the delivery is only `Daniel says only, "Somebody has to watch the door."` and the stance moved into the 1C.2 Details line ("Daniel at the top of the stairs with his back to the processing line, watching the door"), the same technique as the pallets fix. Probe: stance never doubled, quote doubled 2/8; live confirmation on the real package 0/4 doubled, narrator follows "Watch Daniel" 4/4. **Residual 1C echo is possible (about 2 in 8)**; zero needs an engine change (not showing quiet reveals' delivery text to the narrator), which would touch 14 of 79 deliveries (1A 1, 1B 3, 1C 3, 2A 4, 2B 3; none in 2C, 3A to 3C) and narrows the "narrator sees its own delivery" exception, so it needs Daniel's go and its own probe first. Open: in one live 2B replicate the narrator missed "held, week" for `k_sl_2b_f_r1` (rejected turn; unrelated to this change; it delivered 4/4 in the original probe).
+   scripted copies match. Tests `tests/test_2b_delivery_repeat.py` (tests-first commit `d9849e4f`). Quick suite 4074 passed, 30 skipped. NOT re-probed
+   live (the fix is subtractive; a re-probe would cost about 350 neurons per arm). **Echo fixes (2026-11-03, Daniel: "I don't want any echo on either scene"; tests-first `c0602e9b`).** The narrator is shown the delivery text on a reveal turn and copies it, so the engine then repeats it. Probe, 8 replicates per arm, every narration read (scratchpad only, not in the repo): 2B badge checks, closing sentence "Daniel watches her read and says nothing" doubled 8/8 -> dropped it, 0/8. 1C door (`k_sl_1c_f_r1`): original doubled stance and quote 8/8; quote-only delivery left the lead-up ignoring Daniel in 7/8 ("him" with no referent); stance-only delivery doubled the stance 8/8; indirect speech and "turns his head" wording made the narrator ignore Daniel 7/8 and 8/8. **Chosen:** the delivery is only `Daniel says only, "Somebody has to watch the door."` and the stance moved into the 1C.2 Details line ("Daniel at the top of the stairs with his back to the processing line, watching the door"), the same technique as the pallets fix. Probe: stance never doubled, quote doubled 2/8; live confirmation on the real package 0/4 doubled, narrator follows "Watch Daniel" 4/4. **Residual 1C echo is possible (about 2 in 8)**; zero needs an engine change (not showing quiet reveals' delivery text to the narrator), which would touch 14 of 79 deliveries (1A 1, 1B 3, 1C 3, 2A 4, 2B 3; none in 2C, 3A to 3C) and narrows the "narrator sees its own delivery" exception, so it needs Daniel's go and its own probe first. Open: in one live 2B replicate the narrator missed "held, week" for `k_sl_2b_f_r1` (rejected turn; unrelated to this change; it delivered 4/4 in the original probe).
    **Scene 2C: MERGED (PR #750, 2026-11-03).** Details below.
    Scene 2C: built, probe preregistered, billed run awaits Daniel (2026-11-03, branch `richer-narration-2c`).** Three optional quiet
    reveals, each with a job: the corridor camera (held on Daniel during the offer; lets go when he says yes; pays off the 2A camera),
@@ -91,7 +91,7 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    that reuses an earlier scene's multiword term must either require the fact that earns it or leave it out. Ringer: two tasks
    (`manifest_2cr_data.json` partial, `manifest_2crf.json` fix and pins; scripts `mk_2cr_data.py`, `mk_2crf.py`). Quick suite on the
    branch: 4094 passed, 31 skipped; ruff clean. Probe: `.plans/richer-2c-probe-prereg.md`; arms `richer-2c-baseline`
-   (`bench/frozen/continuity-pre-richer-2c/`, from `159695e4`) and `richer-2c-candidate` (adds `entry_facts` held_transfers_seen and
+   (`bench/frozen/continuity-pre-richer-2c/`, from `4907ce82`) and `richer-2c-candidate` (adds `entry_facts` held_transfers_seen and
    ticket_header_matched, because the thorough entry state does not earn the optional 2B reveals), script `richer-2c-corridor`,
    about 264 neurons per arm. **Probe run and read (2026-11-03): richness supported** (result in the prereg): details 4/4 on their commands,
    baseline's invented material gone (including "Dr. Josephine Castillo" on the cart tags 2/4 and a camera turned toward the gate 4/4 that the
@@ -110,7 +110,7 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    Owed to later scenes: 2C.5 Josephine's second message travels as a maintenance ticket with the same header and closing code; 3A uses the
    held transfers (captives still alive because transfers were delayed); 3B/3C can surface Daniel's badge-reader knowledge when he opens doors.
 
-00. **Scene 2A: merged (PR #748).** The probe's one defect (return line direction) and the camera lead-in were fixed at the source (`61ae6bd2`).
+00. **Scene 2A: merged (PR #748).** The probe's one defect (return line direction) and the camera lead-in were fixed at the source (`edd2ab01`).
    Result in `.plans/richer-2a-probe-prereg.md`.
 
 0. **Term-ownership fix: merged (PR #747).** Cause of the 1B run-2 rejections was "emergency statement" being a leak term owned only by the 1C
@@ -123,7 +123,7 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    "dead drop" (leak term of the 1A card reveal, unearned under the default `bare` bench entry; real-play effect is an unchecked hypothesis).
    The narrator also recites reveal statements as Daniel's dialogue, repeats the picnic image 3 times, and the engine delivery text
    repeats what the narrator just wrote. Daniel's rule (2026-11-02, `richer-means-added-value-not-more-stuff`): richer means details with a job.
-2. **1B probe fixes landed (2026-11-02, commits `1f199adf` tests-first, the corrected test, and the data commit).** Free check (read
+2. **1B probe fixes landed (2026-11-02, commits `68aff2ad` tests-first, the corrected test, and the data commit).** Free check (read
    `narration_safety.py` and `KnowledgeGuards.unearned`): the "dead drop" rejections are a bench artifact, because the leak guard
    skips a term once any knowledge carrying it is earned, and the default `bare` entry earns none; so "dead drop" stays in the
    photograph statement and the thorough-entry rerun was dropped. Data fix, no engine change: `voiceable: false` on `k_sl_1b_a_r2`,
@@ -134,8 +134,8 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    word of another reveal ("man" made commands about the photograph ambiguous; the engine rewrites aliases to the display name).
    Acceptance tests: `tests/test_richer_1b_value.py`. Whole quick suite 3989 passed. A side effect to know: one known affordance gap
    (2B `friend_photograph`) disappeared and `tests/test_affordance_map.py` filters it; `bench/affordance_known_gaps.json` is stale.
-3. **Scene 1C richer, built (2026-11-02, branch `richer-narration-1c`, commits `b95ea988` plot, `b1fb18ee` tests, `544e53b7` data,
-   `5f7d35a3` prereg).** Added three optional quiet reveals, each with a job: water pallets whose lot number matches the park
+3. **Scene 1C richer, built (2026-11-02, branch `richer-narration-1c`, commits `b75938aa` plot, `7a61e830` tests, `999dd33e` data,
+   `3453538d` prereg).** Added three optional quiet reveals, each with a job: water pallets whose lot number matches the park
    thermos (pays off 1B), the park's emergency statement heard below (plants 3B/3C), Daniel watching the door not the line
    (plants his role for 2B). The woman-in-the-line pulse tell was proposed and cut (no payoff). 3A.1 plot prose now says the
    transfer dose wears off in the detention block (answers "how are sedated captives free?"); OWED: propagate that sentence into
@@ -144,7 +144,7 @@ rules for every scene are in "Richness rules" below and in the `richer-scene-che
    probe also measures the cost of curiosity); the billed run (about 350 neurons per arm) awaits Daniel's go. Open question for
    him after the run: move `transfer_window_1c` from turn 5 to 7 if exploring costs the choice. Known older quirk: `Watch the
    processing line for Josephine.` has no unique handoff (both captive reveals match it).
-4. **1C closeout landed (2026-11-02, branch `richer-narration-1c`).** Commits: `d5857830` (older 1C observations not voiceable),
+4. **1C closeout landed (2026-11-02, branch `richer-narration-1c`).** Commits: `08495205` (older 1C observations not voiceable),
    the restatement commit (new audit check `delivery_restates_scene`, three delivery sentences rewritten, doc note), and the closeout
    commit (optional reveals E, F, G `latest_turn` 3 to 4; engine tie-break in `uniquely_matched_authored_handoff`: among complete
    matches the one with the most evidence groups wins, equal ones still deliver none; 3A reunion delivery now says the captives are
@@ -200,24 +200,24 @@ launch unsandboxed (billed) workers from Claude; bench runs are plain commands. 
 
 ## Progress
 
-- **Step 1, worldkeeper layer: done, `c4f80d8f`.** New `worldkeeper/incidental.py`
+- **Step 1, worldkeeper layer: done, `7931c2b1`.** New `worldkeeper/incidental.py`
   (policy, templates, per-turn/scene/game allowances, immutable facets,
   all-or-nothing batch on a cloned backend, resolver never called), a `clone()` on
   `FactBackend`/`MemoryBackend`, and `wk_incidental`/`wk_facet`/`wk_fixed` facts.
   Tests: `packages/worldkeeper/tests/test_incidental.py` (fixed acceptance file,
-  tests-first commit `69b75213`, fixture fix after). Verified: 112 worldkeeper tests,
+  tests-first commit `da7934f5`, fixture fix after). Verified: 112 worldkeeper tests,
   Ruff, and five storygame world suites; Ringer check also ran the quick tier.
   Not yet done: the storygame adapter (`world_model.py`) that builds a policy from
   the package, and routing any narrator creation through `apply_embellishments`.
   Full suite and coverage not run (run once at the end).
-- **Step 2a/2b done, `e16335d7`:** worldkeeper cleanup (no placeholder facts, one clone
+- **Step 2a/2b done, `cca986b7`:** worldkeeper cleanup (no placeholder facts, one clone
   per batch) and the package side: `props:` in world.yaml, per-item `facets` and
   `authored_facets`, scene `prop_pool`, loader checks, `incidental_policy_for(package)`
   in `storygame/runtime/world_model.py`, and `docs/markdown-story-authoring/incidental-props-and-facets.md`.
   Tests: `tests/test_incidental_package.py` (fixed acceptance file) plus the quick tier
   (3625 passed). New test files must be registered with
   `scripts/regen_shard_durations.py --missing-only` (it refuses while a test cannot import).
-- **Step 2c done, `0c5a3a46` (after `9679062a`):** `embellishments` reply field accepted by
+- **Step 2c done, `af7d14fa` (after `9679062a`):** `embellishments` reply field accepted by
   `ItemFactsProvider`, typed in `storygame/runtime/embellishments.py`, checked before commit inside
   the narration retry loop (`embellishment_rejected`/`embellishment_malformed` retry, then fail
   closed), committed after capture with a whole-turn rollback (`embellishment_diverged`), and applied
@@ -226,7 +226,7 @@ launch unsandboxed (billed) workers from Claude; bench runs are plain commands. 
   they dropped authored reveals; the test that seemed to need them used a narration that skipped a
   scheduled handoff turn. A package with no policy rejects any embellishments. Prompts are untouched,
   so live behavior is unchanged until step 3.
-- **Step 2d, condition routing done, `5a926922`:** `World.route_condition_phrases` (worldkeeper) and
+- **Step 2d, condition routing done, `183e3c15`:** `World.route_condition_phrases` (worldkeeper) and
   `_apply_state` (storygame). Under a package policy, a phrase equal to exactly one approved facet value
   becomes that facet; the rest stay conditions on existing things; incidental props take facets only;
   every dropped phrase is an issue. Tests: `tests/test_condition_facets.py`,
@@ -245,39 +245,39 @@ launch unsandboxed (billed) workers from Claude; bench runs are plain commands. 
   calls `set_conditions` when a phrase was only refused (`elif routed.leftover or routed.refused`), which
   clears existing conditions; the intended rule is to skip the call whenever nothing is left over. Add a
   test and fix it in the next code task.
-- **Done, `945a7912` (was queued):** make
+- **Done, `a4d5ba93` (was queued):** make
   `storygame/audit.py::_ambiguous_owned_item_findings` scene-aware. It currently flags a bare noun in any scene
   when an owned item of that name exists anywhere in the package (scene 1A was flagged for 1B's
   `friend_photograph`). Count an owned item only for scenes where it is listed or placed. Daniel's rule:
   the engine scopes similar items by scene and asks to clarify; authors must not contort nouns. Then the 1A kitchen
   "snapshot" may be renamed "photograph" if he prefers it.
-- **Richer 1A propagated, commit below the lint commit `945a7912`:** world.yaml, knowledge.yaml, storylets.md,
+- **Richer 1A propagated, commit below the lint commit `a4d5ba93`:** world.yaml, knowledge.yaml, storylets.md,
   storylet-routes.yaml, scene 1A front matter, and 24 files of pins; whole suite passes (3940). Audit deltas to
   tune: two new `beat_overprojection` findings (1A.3 projects at turn 2, reveal earnable at turn 3; 1A.4 projects at
   turn 2, reveal earnable at turn 4: align storylet windows or conditions), and 1A's estimated turn payload grew
   22,539 to 27,854 characters (the audit's budget is 12,000 and was already exceeded): check how the payload is
   bounded per turn before adding more per-scene material.
-- **Done, `519a6c60` (was owed):** rename the kitchen "snapshot" to "photograph" (the owner's choice; name "lake photograph",
+- **Done, `a3397a19` (was owed):** rename the kitchen "snapshot" to "photograph" (the owner's choice; name "lake photograph",
   scoped_aliases photograph and photo so 1B's friend_photograph still resolves in its own scene) and drop the
   possessive in "On Claire's truck radio ..." (the scene-aware lint no longer needs it).
 - **1A opening probe, 2026-11-02:** preregistered in `.plans/richer-1a-probe-prereg.md` (with Amendment 1 and a
-  disclosure of two unplanned partial live runs, about 20 to 30 requests). Bench bug fixed (`e982d51a`: a walk between
+  disclosure of two unplanned partial live runs, about 20 to 30 requests). Bench bug fixed (`1f6c1983`: a walk between
   places in runtime mode). Smoke row (one candidate replicate, pre-fix) read by hand; it found the photograph invented
   as a landscape, the kitchen reveal delivered as one block, and Frank unreachable once the patrol entered; all fixed in
-  `1bb68d81`. Full run (4 replicates per arm, 7 commands, baseline `richer-1a-baseline` vs `richer-1a-candidate`) is
+  `6617e033`. Full run (4 replicates per arm, 7 commands, baseline `richer-1a-baseline` vs `richer-1a-candidate`) is
   awaiting Daniel: Claude cannot launch an unsandboxed Ringer worker, so he runs the two bench commands himself with
   `!`; then Claude reads every turn and writes the result into the prereg.
-- **1A neighbor fix applied, `b13ba90c`:** Frank's reveal now needs only two evidence groups, his placement text says he
+- **1A neighbor fix applied, `49de429d`:** Frank's reveal now needs only two evidence groups, his placement text says he
   is the elderly neighbor, and the calendar is a paper calendar. The candidate arm is to be rerun (4 replicates, output
   `bench/results/richer-1a-probe/candidate-run2`) by Daniel, reported as a second run and not pooled.
-- **1B in progress (2026-11-02):** plot prose committed (`128ff1f2`): an abandoned park (bicycle, empty dog leash, a picnic
+- **1B in progress (2026-11-02):** plot prose committed (`78a8a9ab`): an abandoned park (bicycle, empty dog leash, a picnic
   with one cup tipped and one half full), the looping loudspeaker with Daniel mouthing the words a half-beat ahead (plants
   his hidden role and the 3B/3C broadcast fight), an emergency-water thermos that corroborates his warning, and the keypad he
   never looks at plus a freshly oiled drain latch. Acceptance tests `tests/test_richer_1b.py` committed failing
-  (`c3bad43d`); the propagation task carries the 1A lessons (plain names, scoped aliases, exact evidence groups, aligned
+  (`b7b6f4bd`); the propagation task carries the 1A lessons (plain names, scoped aliases, exact evidence groups, aligned
   windows). Check the 1B photograph depiction in the next probe: a held item shows only "Held by", so what it shows must
   live in its name or reveal text.
-- **1B propagation partially landed, `e97be597`:** world, knowledge, routes, front matter and pins; the worker's priorities
+- **1B propagation partially landed, `eb0081bf`:** world, knowledge, routes, front matter and pins; the worker's priorities
   (1, 30, 30) were wrong and are now -1. Remaining: `tests/test_richer_1b.py` thermos and stranger tests and
   `test_hidden_bench_matcher_probe` wait on the evidence-ranking engine task (`tests/test_candidate_ranking.py`, committed
   failing). After it lands: offline replay, then the 1B probe (`.plans/richer-1b-probe-prereg.md`).
@@ -346,7 +346,7 @@ prose freely. This bounds consequences without requiring authors to place every
 incidental object beforehand. Arbitrary free-text invention plus a model's
 claim that it is harmless is not a reliable safety boundary.
 
-At reviewed HEAD `398b88c4`, `cloudflare.py` forbids new objects in both turn and
+At reviewed HEAD `68a335fc`, `cloudflare.py` forbids new objects in both turn and
 opening rules. Yet `ItemFactsProvider.apply_item_facts()` can create unknown
 things and places, and `_apply_state()` stores unmatched state text as free
 conditions. `World.create()` checks structural validity, not invention budgets;

@@ -1,4 +1,4 @@
-# Playthrough findings, 2026-12-21 (staging SHA 994377c2, PR #993 merged)
+# Playthrough findings, 2026-12-21 (staging SHA ce44398a, PR #993 merged)
 
 Seeded blind-player runs, one replicate each, started cold from each scene's saved canonical entry state (so they are not whole-path evidence). Opus read the transcripts (`playthrough-2026-12-21-transcript.md`). Raw reports and logs: `/home/bcorfman/dev/ringer-work/middle-playthrough/<run>/` (outside the repo; may be cleaned). Run scripts: `scripts/ringer/middle-playthrough/`. Spend: 75 billed turns, about $0.60 to $0.80 estimated (the Worker returns no billing); cap was $2.40.
 

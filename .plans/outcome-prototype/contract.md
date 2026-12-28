@@ -2,7 +2,7 @@
 
 Status: **frozen** (2026-11-28). A change now needs a dated note saying why. Nothing is built. It implements
 [new-game-plan.md](../new-game-plan.md) and replaces the six-operation interpreter contract (git
-`a2c03249`), including its rule that the narrator creates nothing. Companions:
+`023673ff`), including its rule that the narrator creates nothing. Companions:
 [fun.md](fun.md) (fun design), [tdd.md](tdd.md) (what is proven first),
 [evaluation.md](evaluation.md), [transactions/](transactions/README.md) (worked examples).
 
