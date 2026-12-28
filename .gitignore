@@ -145,3 +145,6 @@ node_modules/
 
 # factory runtime state (spend ledger, lessons); never committed
 factory/state/
+
+# Local Cloudflare tool cache (holds account details)
+.wrangler/
