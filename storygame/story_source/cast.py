@@ -9,7 +9,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
-CHARACTER_IDS = ("player", "friend", "theorist", "antagonist", "executive", "officer")
+CHARACTER_IDS = ("player", "friend", "theorist", "antagonist", "executive", "officer", "neighbor")
 _ALLOWED_FIELDS = {"name", "nickname", "initials", "narrator_bio"}
 _WORD = re.compile(r"^[A-Z][A-Za-z]+$")
 _WHOLE_WORD = re.compile(r"(?<![A-Za-z])(?P<word>[A-Za-z]+)(?![A-Za-z])", re.IGNORECASE)

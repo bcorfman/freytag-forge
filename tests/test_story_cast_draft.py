@@ -8,13 +8,10 @@ from fastapi.testclient import TestClient
 
 from storygame.runtime.draft_live import render_request
 from storygame.web_demo import create_demo_app
-from tests.test_story_cast import CAST, ROOT
+from tests.test_story_cast import CAST, ROOT, default_name_words
 
 SCENES = ("1A", "1B", "1C", "2A", "2B", "2C", "3A", "3B", "3C")
-FORBIDDEN = re.compile(
-    r"\b(?:claire|josephine|daniel|preston|diana|josie|donovan|castillo|voss|whitlock|delgado|cjd)\b",
-    re.IGNORECASE,
-)
+FORBIDDEN = re.compile(rf"\b(?:{'|'.join(map(re.escape, default_name_words()))})\b", re.IGNORECASE)
 
 
 def _reply() -> str:

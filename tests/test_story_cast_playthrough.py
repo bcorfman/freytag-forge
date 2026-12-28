@@ -15,15 +15,11 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import create_demo_app
-from tests.test_story_cast import CAST, ROOT
+from tests.test_story_cast import CAST, ROOT, default_name_words
 
 SCENES = ("1A", "1B", "1C", "2A", "2B", "2C", "3A", "3B", "3C")
 COMMANDS = ("Look around.", "Examine the drawer.")
-FORBIDDEN = re.compile(
-    r"\b(?:claire|josephine|daniel|preston|diana|josie|donovan|castillo|"
-    r"voss|whitlock|delgado|cjd)\b",
-    re.IGNORECASE,
-)
+FORBIDDEN = re.compile(rf"\b(?:{'|'.join(map(re.escape, default_name_words()))})\b", re.IGNORECASE)
 
 
 class _Response:

@@ -35,7 +35,7 @@ The workflow files are the authority:
 Set `STORY_CAST` on the production service to show different character names.
 Leave it unset on staging. Unset or empty means the names in the story source.
 An invalid value stops the app from starting; no partial cast is applied. The
-value is JSON with all six ids (replace every `…`):
+value is JSON with all seven ids (replace every `…`):
 
 ```json
 {"player": {"name": "… …", "initials": "…"},
@@ -43,7 +43,8 @@ value is JSON with all six ids (replace every `…`):
  "theorist": {"name": "… …"},
  "antagonist": {"name": "… …"},
  "executive": {"name": "… …"},
- "officer": {"name": "Officer …"}}
+ "officer": {"name": "Officer …"},
+ "neighbor": {"name": "… …"}}
 ```
 
 Names use plain letters only (no hyphens, apostrophes, accents or inner
