@@ -95,6 +95,7 @@ def _catalog_values(catalog: Mapping[str, Any]) -> dict[str, dict[str, str]]:
                 "default": "",
                 "full": record["name"],
                 "first": first,
+                "initial": first[:1],
                 "last": last,
                 "nickname": str(record["nickname"]) if isinstance(record.get("nickname"), str) else "",
             }

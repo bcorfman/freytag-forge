@@ -84,7 +84,7 @@ outline:
   - mug of tea on the workstation
   - reading glasses on the floor with the manuscript pages
   - wall calendar and lake photograph
-  prose: "$player sees the chair on its side, the manuscript pages strewn across the floor, crumpled a little but not torn, and the back door ajar through the doorway to the back hall. $friend's tablet and work bag are missing. The tea is still steaming when $player arrives. By the third turn it is only faintly warm. $friend's glasses are on the floor, unbroken, and her phone is still in the kitchen.\n\nA close look at the door, or a clear view from the house or side yard from turn four, lets $player put those clues together. The deadbolt is still thrown. The splinters point outward: someone broke the door from within. The rest of the room looks arranged. $player suspects that $friend did not leave on her own.\n\nBack in the kitchen, the calendar and lake photograph catch her eye if she hasn't already looked at them. Saturday is circled in $friend's handwriting: K, lemon cake. It is $player's birthday. A pear-shaped magnet holds the photograph of the two of them at a lake.\n\nThe fresh scratches beside the drawer handle remind $player how they left notes beneath desk drawers in college. A closer look gives her the letters $player.initials. The drawer contains the usual stapler, batteries, pens, and binder clips. When closed, it rides high enough to leave a gap below its lower edge."
+  prose: "$player sees the chair on its side, the manuscript pages strewn across the floor, crumpled a little but not torn, and the back door ajar through the doorway to the back hall. $friend's tablet and work bag are missing. The tea is still steaming when $player arrives. By the third turn it is only faintly warm. $friend's glasses are on the floor, unbroken, and her phone is still in the kitchen.\n\nA close look at the door, or a clear view from the house or side yard from turn four, lets $player put those clues together. The deadbolt is still thrown. The splinters point outward: someone broke the door from within. The rest of the room looks arranged. $player suspects that $friend did not leave on her own.\n\nBack in the kitchen, the calendar and lake photograph catch her eye if she hasn't already looked at them. Saturday is circled in $friend's handwriting: $player.initial, lemon cake. It is $player's birthday. A pear-shaped magnet holds the photograph of the two of them at a lake.\n\nThe fresh scratches beside the drawer handle remind $player how they left notes beneath desk drawers in college. A closer look gives her the letters $player.initials. The drawer contains the usual stapler, batteries, pens, and binder clips. When closed, it rides high enough to leave a gap below its lower edge."
 - id: 1A.2
   anchor: scene-1a2--friends-last-investigation
   title: $friend’s Last Investigation
@@ -708,7 +708,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: "On the wall calendar Saturday is circled in her handwriting: K, lemon cake. It is $player's birthday. The photograph beside it shows the two of them laughing at a lake."
+      text: "On the wall calendar Saturday is circled in her handwriting: $player.initial, lemon cake. It is $player's birthday. The photograph beside it shows the two of them laughing at a lake."
       earn_when: looks closely at the wall calendar
     r2:
       realization_id: SL-1A-L-R2
@@ -743,7 +743,7 @@ reveals:
         kind: public
         character_ids: []
         player_visible: true
-      text: "The photograph under the pear-shaped magnet shows the two of them laughing at a lake. Beside it, on the wall calendar, Saturday is circled in her handwriting: K, lemon cake. It is $player's birthday."
+      text: "The photograph under the pear-shaped magnet shows the two of them laughing at a lake. Beside it, on the wall calendar, Saturday is circled in her handwriting: $player.initial, lemon cake. It is $player's birthday."
 - id: sl_1a_h
   storylet_id: SL-1A-H
   title: The Same Ninety Seconds
@@ -1810,5 +1810,5 @@ lines:
   drawer_search_1a: searches the drawer, the gap in the drawer, or the space beneath it
   federal_program_boundary_1a: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
   door_deduction_1a: The frame is split around the deadbolt. The bolt is still thrown. The splinters around the frame point outward. The door was broken from inside. $player thinks of the chair lying almost neatly on its side, and the pages crumpled but not torn. The tablet and work bag are gone. She doubts $friend left on her own.
-  kitchen_walls_after_door_1a: On the wall calendar, Saturday is circled in her handwriting and marked K, lemon cake. It is $player's birthday. The photograph beside it shows the two of them laughing at a lake.
+  kitchen_walls_after_door_1a: On the wall calendar, Saturday is circled in her handwriting and marked $player.initial, lemon cake. It is $player's birthday. The photograph beside it shows the two of them laughing at a lake.
   kitchen_still_life_1a: Her unbroken reading glasses lie on the floor beside the manuscript pages, which are marked in red pen. She never goes anywhere without them.

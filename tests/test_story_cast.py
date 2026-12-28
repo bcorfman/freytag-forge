@@ -43,6 +43,7 @@ def test_no_cast_is_unchanged_and_cast_replaces_catalog_names() -> None:
     assert load_story_package(ROOT, cast=None).model_dump_json() == original.model_dump_json()
     package = load_story_package(ROOT, cast=CAST)
     dumped = package.model_dump_json().casefold()
+    assert "d, lemon cake" in dumped
     for value in default_name_words():
         assert not re.search(rf"\b{re.escape(value)}\b", dumped), value
     assert "Dana" in package.model_dump_json()
