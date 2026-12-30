@@ -4,7 +4,7 @@ Story: [delgado-break-outline.md](delgado-break-outline.md). Text for owner revi
 
 ## Resume here
 
-Branch `feat/delgado-storyline`, not pushed. Tasks 1 and 2 are done and committed (quick suite and acceptance tests pass; full suite and live model not run). No story declares a break yet. Next: task 3, after the owner chooses fixed text or outline only and reads the text.
+Branch `feat/delgado-storyline`, not pushed. Tasks 1 and 2 are committed (quick suite passes; full suite not run). 70B comparison run 2026-12-30, 36 requests: [delgado-prose-compare.md](delgado-prose-compare.md). The 70B drops clues and ending beats. Pending owner decision: fixed text for clues, decisions and endings, 70B for the rest. Task 3 waits on that and on the owner reading the fixed passages.
 
 ## Order (owner, 2026-12-30: start small)
 
