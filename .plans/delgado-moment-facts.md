@@ -26,7 +26,7 @@
 - The folder names refer to $friend and $player's old college dorm: the building, its poor cafeteria food, and a roommate who used to sing. $friend chose them so that only $player would recognize them as a message.
 - The recording is damaged and short. $friend speaks very quietly. She addresses $player by name and tells her not to trust the emergency broadcasts. A door is heard opening near $friend, and the recording stops.
 - The files name the $federal_program. It was preparing to choose who remains.
-- The files also name a bench in the park where $friend traded information.
+- The files also name a bench in the park where $friend traded information. The passage must say that the files name this park bench; it is where she goes next.
 - The officer reads the part about choosing more than once. It troubles him.
 - He carries a printed list of people to check. He puts it away from view, with the printed side down.
 - He gives his name for the first time, $officer.last, and admits he should have given it earlier.
@@ -107,7 +107,6 @@
 - $friend is alive and $player has her back.
 - The vans are still running. The place they go to still exists, and the people in charge of it are free.
 - $friend can explain what the place is for. $officer.last can prove that he signed for her.
-- If the second woman was also brought off the van: she is awake, has been given a coat, and says her own name aloud twice.
 - If $player told the husband earlier what the broken door meant: he sees his wife's name written down. He tells $player that until then he had believed his wife left him.
 - The story ends here.
 
@@ -136,5 +135,5 @@
 - They hide behind pallets of bottled water. The door at the bottom of the ramp closes at that moment.
 - $theorist speaks quietly. He must convey that there is a large building below ground, that people have not believed him about it, that they cannot get in through this door tonight, that he knows what the place is short of, and that he has a printer.
 - A guard with a flashlight begins to check the dock.
-- If $player gave $friend her watch at the van: $player no longer has it on. $friend has it inside, and it will tell her that $player was there.
+- If $player gave $friend her watch at the van: $player no longer has her watch on. $friend has the watch inside, and it will tell her that $player was there.
 - The planned story continues from here. This is not the end.
