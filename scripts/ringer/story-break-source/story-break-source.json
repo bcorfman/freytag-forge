@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "story-break-source",
+   "task_type": "code-feature",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 story engine. Your current directory IS the repository; edit files here only, and never commit.\n\nGOAL: story authors can declare story breaks in the story source file source/catalog.yaml. The model and loader checks already exist: see StoryBreak and WorldSource.story_breaks in storygame/story_package/models.py and storygame/story_package/loader.py. The source compiler does not read the key yet.\n\nAdd an optional top-level catalog key story_breaks: a list of records with exactly the keys id, scene_id, thing, holder, fact, warning.\n- storygame/story_source/l1_root.py: allow and validate it the way other catalog lists are validated (unknown or missing record keys are diagnostics).\n- storygame/story_source/c_world.py: compile it into WorldSource.story_breaks. Cast placeholders in the warning must be substituted the same way as in other catalog prose.\n- storygame/story_source/convert_catalog.py: write it back when present, omit it when empty (as protected_entities does).\nNo story data changes, and no generated artifact may change.\n\nWrite tests/story_source/test_story_breaks.py asserting: a declared break reaches package.world.story_breaks with all six fields and no \"$\" left in the warning; a record with a misspelled key is refused; a story without the key has an empty tuple. Then add the new file to tests/shard_durations.json with: python scripts/regen_shard_durations.py --missing-only\nIf docs/story-authoring.md (or a file under docs/story-authoring/) lists catalog keys, add two lines there for story_breaks.\n\nBefore finishing run ruff check --fix and ruff format on each .py file you changed. Edit only: storygame/story_source/c_world.py, l1_root.py, convert_catalog.py, tests/story_source/test_story_breaks.py, tests/shard_durations.json, and that one doc.\nRun tests with: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q -p no:cacheprovider <files>\nSome tests need ./.venv; that is an environment matter, do not work on it.",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/story-break-source/check.sh",
+   "verified": "A break written in the story file loads with cast names, bad records are refused, and existing tests pass.",
+   "timeout_s": 1500,
+   "check_timeout_s": 900
+  }
+ ]
+}
