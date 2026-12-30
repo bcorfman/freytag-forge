@@ -42,6 +42,7 @@ _CATALOG_KEYS = {
     "connections",
     "protected_knowledge",
     "protected_entities",
+    "story_breaks",
     "disclosure_guards",
     "unplaced_facts",
 }
@@ -353,7 +354,13 @@ def _validate_catalog(file: str, value: dict[object, object], diagnostics: list[
     """Validate catalog sections and the shape of their world records."""
 
     _unknown_keys(diagnostics, file, "root", value, _CATALOG_KEYS)
-    _required(diagnostics, file, "root", value, _CATALOG_KEYS - {"schema", "protected_entities", "names", "terms"})
+    _required(
+        diagnostics,
+        file,
+        "root",
+        value,
+        _CATALOG_KEYS - {"schema", "protected_entities", "story_breaks", "names", "terms"},
+    )
     for section in ("places", "characters", "groups", "items"):
         records = _id_map(diagnostics, file, section, value.get(section)) if section in value else None
         if records is not None:
@@ -474,6 +481,29 @@ def _validate_simple_maps(file: str, value: dict[object, object], diagnostics: l
     if "protected_entities" in value:
         protected_entities = value["protected_entities"]
         _string_list(diagnostics, file, "root", "protected_entities", protected_entities)
+    if "story_breaks" in value:
+        _validate_story_breaks(file, value["story_breaks"], diagnostics)
+
+
+def _validate_story_breaks(file: str, value: object, diagnostics: list[Diagnostic]) -> None:
+    """Validate the optional list of game-break records."""
+
+    if not _type_check(diagnostics, file, "root", "story_breaks", value, list):
+        return
+    assert isinstance(value, list)
+    fields = {"id", "scene_id", "thing", "holder", "fact", "warning"}
+    for index, record in enumerate(value):
+        address = _path("story_breaks", index)
+        if not _type_check(diagnostics, file, address, "story_break", record, dict):
+            continue
+        assert isinstance(record, dict)
+        _unknown_keys(diagnostics, file, address, record, fields)
+        _required(diagnostics, file, address, record, fields)
+        _field(diagnostics, file, address, record, "id", str, pattern=_ID)
+        _field(diagnostics, file, address, record, "scene_id", str, pattern=_SCENE_ID)
+        for name in ("thing", "holder", "fact"):
+            _field(diagnostics, file, address, record, name, str, pattern=_ID)
+        _field(diagnostics, file, address, record, "warning", str)
 
 
 def _validate_catalog_record(
