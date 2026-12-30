@@ -4,7 +4,7 @@ Story: [delgado-break-outline.md](delgado-break-outline.md). Text for owner revi
 
 ## Resume here
 
-Branch `feat/delgado-storyline`, not pushed. Task 1 is done and committed (quick suite and acceptance test pass; full suite and live model not run). No story declares a break yet. Next: task 2.
+Branch `feat/delgado-storyline`, not pushed. Tasks 1 and 2 are done and committed (quick suite and acceptance tests pass; full suite and live model not run). No story declares a break yet. Next: task 3, after the owner chooses fixed text or outline only and reads the text.
 
 ## Order (owner, 2026-12-30: start small)
 
