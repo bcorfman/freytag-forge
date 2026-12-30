@@ -23,7 +23,7 @@
 - Place: $player's truck, parked near $friend's house. $player is in it. The officer has come back alone with the card.
 - He has already tried the card on his patrol car's laptop. He heard a woman say $player's name. The folder names meant nothing to him, and he took them for a code.
 - He sits in the passenger seat and gives $player the card. She opens it on her laptop.
-- The folder names refer to $friend and $player's old college dorm: the building, its poor cafeteria food, and a roommate who used to sing. $friend chose them so that only $player would recognize them as a message.
+- $player reads three folder names on the screen: "Larkin Hall", "Thursday meatloaf" and "Shower soprano". She tells him what they are: the dorm she and $friend lived in at college, its bad cafeteria food, and a roommate who sang. She says $friend chose them so that only $player would know they were a message.
 - The recording is damaged and short. $friend speaks very quietly. She addresses $player by name and tells her not to trust the emergency broadcasts. A door is heard opening near $friend, and the recording stops.
 - The files name the $federal_program. It was preparing to choose who remains.
 - The files also name a bench in the park where $friend traded information. The passage must say that the files name this park bench; it is where she goes next.
@@ -100,28 +100,33 @@
 - Present: $player, $friend, $officer.last, and the husband, who wears a cardigan. His wife was taken.
 - $friend has woken and has just asked how many people were on the van with her.
 - $officer.last answers. There were eleven others, so twelve counting her. There were also twelve on the van before.
-- He has removed his badge. He signed for $friend in his own name, so by morning every patrol will be looking for him. He cannot go back.
+- $officer.last says aloud that he has taken off his badge: he signed for $friend in his own name, every patrol will be looking for him by morning, and he cannot go back.
 - He sits at the table and asks the husband for his wife's name. He writes it on the blank side of his printed list. Until now his job has only been to check people off that list. Writing a name is new to him, and he is slow at it.
 - He gives the card to $friend. She uses $player's laptop and begins to go through her files from the first folder.
 - The emergency broadcast can be heard outside. It promises help.
 - $friend is alive and $player has her back.
 - The vans are still running. The place they go to still exists, and the people in charge of it are free.
 - $friend can explain what the place is for. $officer.last can prove that he signed for her.
-- If $player told the husband earlier what the broken door meant: he sees his wife's name written down. He tells $player that until then he had believed his wife left him.
+- The husband sees his wife's name written on the list. It is the husband, not $officer.last, who then tells $player that until tonight he believed his wife had left him.
 - The story ends here.
 
 ## ending_b
-- Place: the husband's house, late at night. Present: $player and $friend. $officer.last is not there.
-- $friend has woken and has just asked how many people were on the van with her.
-- $player does not know. She searched only for $friend, and she says so. $friend accepts this. Both are quiet afterward.
-- $friend is alive and $player has her back.
-- The van arrived one captive short, and that has been noticed by now.
-- The vans will run again tomorrow. The people who send them are free and in no danger.
-- $friend and $player must travel far away in the morning.
-- $officer.last is elsewhere in the city. He distracted the guard and did not look. He delivered the card, got it signed for, and finished his shift at ten with no trouble.
-- At six the next day he is given a new list of addresses. He sits in his car and reads the first entry: the address, the side of the street, and the number of people in the house. He delays before he drives off.
-- If $player copied the card earlier: the guard has the card, but the files are on her laptop, open between her and $friend on the sofa. $friend looks through the folders. She is pleased that the one named for the roommate is there.
-- The story ends here.
+- The passage has two parts with a blank line between them. Part one is in the husband's house with $player and $friend. Part two leaves $player and follows $officer.last across the city, where she cannot see him. Both parts must be written.
+- Part one: late at night. $friend has woken and asks how many people were on the van with her.
+- $player does not know. She searched only for $friend, and she says so. $friend accepts this.
+- The guard at the checkpoint took the card. $player copied its files before that, and they are open on her laptop on the sofa between them.
+- $friend looks through the folders. She finds the one named for the roommate and is pleased.
+- $player says the van arrived one captive short, and by now someone will have noticed.
+- $player says the vans run again tomorrow.
+- $player says the people who send the vans are free and in no danger.
+- $player says the two of them must be far away by morning.
+- Then both are quiet. Part one ends here.
+- Part two: the next morning at six. $officer.last sits alone in his patrol car. Part two has no dialogue.
+- He thinks back to last night. He drew the guard's attention and did not look.
+- He delivered the card and got a signature for it.
+- He went off duty at ten, and nobody gave him any trouble.
+- This morning he has been given a new list of addresses. He reads the first entry: the address, which side of the street, and how many people live in the house.
+- He stays parked for a long while. Then he drives off. The last sentence of the passage is the car leaving.
 
 ## ending_c
 - Place: the park checkpoint at night, then the freight terminal.
