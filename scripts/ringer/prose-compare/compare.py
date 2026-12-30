@@ -11,6 +11,10 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+import yaml
+
+from storygame.story_source.variables import resolve_text
+
 SYSTEM_PROMPT = (
     "You narrate an interactive story in the present tense, third person, "
     "following Claire. Use only the facts in the brief. Show events through "
@@ -18,52 +22,51 @@ SYSTEM_PROMPT = (
     "happen later. Write only the passage, 60 to 150 words."
 )
 MOMENTS = (
-    ("warning", "1A-1", "warning", ("## 2.",)),
-    ("handover", "1A-2", "handover", ("## 2.",)),
-    ("together", "1A-4", "hearing it together", ("## 2.", "## 3.")),
-    ("park", "1-3", "the park opening", ("### Stage 1.",)),
-    ("search_team", "1-6", "the search team", ("### Stage 1.",)),
-    ("door", "2-3", "the broken door", ("### Stage 2.",)),
-    ("van_doors", "3-2", "the van doors", ("### Stage 3.",)),
-    ("errand", "4-2", "the errand", ("### Stage 4.",)),
-    ("signature", "5-4", "the signature", ("### Stage 5.",)),
-    ("ending_a", "Ending A", "ending A", ("**A.",)),
-    ("ending_b", "Ending B", "ending B", ("**B.",)),
-    ("ending_c", "Ending C", "ending C", ("**C.",)),
+    ("warning", "1A-1", "warning"),
+    ("handover", "1A-2", "handover"),
+    ("together", "1A-4", "hearing it together"),
+    ("park", "1-3", "the park opening"),
+    ("search_team", "1-6", "the search team"),
+    ("door", "2-3", "the broken door"),
+    ("van_doors", "3-2", "the van doors"),
+    ("errand", "4-2", "the errand"),
+    ("signature", "5-4", "the signature"),
+    ("ending_a", "Ending A", "ending A"),
+    ("ending_b", "Ending B", "ending B"),
+    ("ending_c", "Ending C", "ending C"),
 )
 
 
-def section(text: str, heading: str) -> str:
-    """Return a markdown section beginning at *heading*."""
+def moment_facts(text: str, moment_id: str, *, keep_conditions: bool) -> str:
+    """Return normalized facts for one moment."""
     lines = text.splitlines()
-    start = next((index for index, line in enumerate(lines) if line.startswith(heading)), None)
+    heading = f"## {moment_id}"
+    start = next((index for index, line in enumerate(lines) if line == heading), None)
     if start is None:
         raise ValueError(f"missing heading {heading!r}")
-    level = len(heading) - len(heading.lstrip("#")) if heading.startswith("#") else 0
     end = len(lines)
-    if level:
-        for index in range(start + 1, len(lines)):
-            line = lines[index]
-            if line.startswith("#") and len(line) - len(line.lstrip("#")) <= level:
-                end = index
-                break
-    elif heading.startswith("**"):
-        for index in range(start + 1, len(lines)):
-            line = lines[index]
-            if re.match(r"^\*\*[ABC]\.\s", line) or (line.startswith("#") and len(line) - len(line.lstrip("#")) <= 2):
-                end = index
-                break
-    return "\n".join(lines[start:end]).strip()
+    for index in range(start + 1, len(lines)):
+        if lines[index].startswith("#"):
+            end = index
+            break
+    facts = []
+    conditional = re.compile(r"^- If (?P<condition>[^:]+): (?P<fact>.+)$")
+    for line in lines[start + 1 : end]:
+        match = conditional.fullmatch(line)
+        if match:
+            if not keep_conditions and "has read the card" in match["condition"]:
+                continue
+            line = f"- {match['fact'][:1].upper()}{match['fact'][1:]}"
+        facts.append(line)
+    return "\n".join(facts).strip()
 
 
-def fair_outline(text: str) -> str:
-    """Remove outline examples that could be copied into a model request."""
-    kept: list[str] = []
-    for line in text.splitlines():
-        if line.lstrip().startswith(">"):
-            continue
-        kept.append(re.sub(r'"[^"\n]*"', "", line))
-    return "\n".join(kept).strip()
+def resolve_cast(text: str, catalog: dict) -> str:
+    """Resolve story variables using the default story catalog."""
+    resolved = resolve_text(text, catalog)
+    if "$" in resolved:
+        raise ValueError("unresolved story variable")
+    return resolved
 
 
 def prose_passage(text: str, code: str) -> str:
@@ -87,19 +90,21 @@ def prose_passage(text: str, code: str) -> str:
 
 
 def build_requests(root: Path) -> list[dict[str, str]]:
-    outline = (root / ".plans/delgado-break-outline.md").read_text(encoding="utf-8")
+    facts_text = (root / ".plans/delgado-moment-facts.md").read_text(encoding="utf-8")
     prose = (root / ".plans/delgado-break-prose.md").read_text(encoding="utf-8")
-    common = "\n\n".join(fair_outline(section(outline, heading)) for heading in ("## 1.", "## 5."))
+    catalog = yaml.safe_load(
+        (root / "data/stories/continuity-initiative/source/catalog.yaml").read_text(encoding="utf-8")
+    )
     requests = []
-    for moment_id, code, name, sources in MOMENTS:
-        facts = "\n\n".join(fair_outline(section(outline, source)) for source in sources)
-        user = f"Write the passage for this moment: {name}.\n\n{common}\n\n{facts}"
+    for moment_id, code, name in MOMENTS:
+        facts = moment_facts(facts_text, moment_id, keep_conditions=moment_id != "warning")
+        user = resolve_cast(f"Write the passage for this moment: {name}.\n\n{facts}", catalog)
         requests.append(
             {
                 "id": moment_id,
                 "system": SYSTEM_PROMPT,
                 "user": user,
-                "opus": prose_passage(prose, code),
+                "opus": resolve_cast(prose_passage(prose, code), catalog),
             }
         )
     return requests
