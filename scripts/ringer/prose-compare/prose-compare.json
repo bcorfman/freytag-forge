@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "prose-compare",
+   "task_type": "code-feature",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree. Your current directory IS the repository; create exactly one file, scripts/ringer/prose-compare/compare.py, and change nothing else. Never commit. Do not call any network service while working.\n\nGOAL: a small script comparing how a cheap narration model writes story passages against existing hand-written ones. Standard library only.\n\nInputs, read from the repository root: .plans/delgado-break-outline.md (facts) and .plans/delgado-break-prose.md (the existing passages, under \"### <code>. <title>\" headings).\n\nTwelve moments (id: prose heading code -> outline source sections): warning: 1A-1 -> section \"## 2.\"; handover: 1A-2 -> \"## 2.\"; together: 1A-4 -> \"## 2.\" and \"## 3.\"; park: 1-3 -> \"### Stage 1.\"; search_team: 1-6 -> \"### Stage 1.\"; door: 2-3 -> \"### Stage 2.\"; van_doors: 3-2 -> \"### Stage 3.\"; errand: 4-2 -> \"### Stage 4.\"; signature: 5-4 -> \"### Stage 5.\"; ending_a, ending_b, ending_c: the Ending A, B and C headings in the prose file -> the matching \"**A. / **B. / **C.\" paragraph of the outline section \"## 7.\".\n\nEach request has a fixed system prompt and a user brief. System prompt: \"You narrate an interactive story in the present tense, third person, following Claire. Use only the facts in the brief. Show events through what people do and say; do not explain themes or announce what will happen later. Write only the passage, 60 to 150 words.\" User brief: the line \"Write the passage for this moment: <plain neutral name of the moment>.\", then the outline's \"## 1.\" section (how things work), the \"## 5.\" cast table, and the moment's outline source sections. FAIRNESS RULE: before using any outline text, remove every blockquote line (starting \">\") and every double-quoted string, so the model cannot copy the outline's sample lines. Never put any text from the prose file into a request.\n\nCommand line: --out DIR (required), --dry-run (write DIR/requests.json: a list of {id, system, user, opus} and send nothing), --smoke (send only the first moment once), --samples N (default 3). Without --dry-run, read CLOUDFLARE_WORKER_URL and CLOUDFLARE_WORKER_TOKEN from the environment and POST JSON {\"system\",\"user\",\"max_tokens\":400} with headers Content-Type, Authorization \"Bearer <token>\" and User-Agent set to BROWSER_USER_AGENT imported from storygame.runtime.cloudflare; the response JSON has \"narration\" and \"model\". Save each reply immediately to DIR/replies.json keyed \"<id>/<sample>\" and skip keys already there, so a rerun never pays twice. Stop on the first HTTP or parse error with a clear message; never retry automatically. Then write DIR/report.md: for each moment a heading, the Opus passage verbatim, then every model reply verbatim labelled with its sample number. Never edit or drop a reply. Print the number of requests sent, the model name, and an estimated cost using characters/4 as tokens at 0.293 USD per million input and 2.253 per million output.\n\nRun ruff check --fix and ruff format on the file, then: PYTHONPATH=$PWD /home/bcorfman/dev/freytag-forge/.venv/bin/python scripts/ringer/prose-compare/compare.py --dry-run --out ./out_dry and inspect requests.json, then delete out_dry.",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/prose-compare/check.sh",
+   "verified": "The script builds 12 requests with no sample lines or Opus text in them, and sends nothing in a dry run.",
+   "timeout_s": 900,
+   "check_timeout_s": 300
+  }
+ ]
+}
