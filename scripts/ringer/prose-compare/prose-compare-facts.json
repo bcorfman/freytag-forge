@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "prose-compare-facts",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree. Your current directory IS the repository; edit exactly one file, scripts/ringer/prose-compare/compare.py. Never commit. No network calls.\n\nChange where the request brief comes from. Stop using .plans/delgado-break-outline.md entirely (remove the section and quote-stripping code). The brief for each of the 12 moments is now the section \"## <id>\" of .plans/delgado-moment-facts.md, after one line \"Write the passage for this moment: <name>.\".\n\nConditional bullets start \"- If <condition>: <fact>\". For moment \"warning\", drop the bullet about the player having READ the card, and keep the \"has not read\" one. For every other conditional bullet anywhere, keep the fact and remove the \"If <condition>: \" prefix (capitalise what remains).\n\nReplace every cast placeholder ($player, $friend, $officer.last, $theorist.first, $theorist.last, $federal_program and any other $name) in both the brief and the existing prose passage with the story's default names, using the same cast substitution the story source compiler uses (see storygame/story_source and storygame/story_package). No \"$\" may remain in either.\n\nKeep everything else (system prompt, flags, resume, report, cost). Run ruff check --fix and ruff format, then: PYTHONPATH=$PWD /home/bcorfman/dev/freytag-forge/.venv/bin/python scripts/ringer/prose-compare/compare.py --dry-run --out ./out_dry , inspect requests.json, then delete out_dry.",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/prose-compare/check.sh",
+   "verified": "The 12 requests are built from the bare facts, with names filled in and no hand-written story lines.",
+   "timeout_s": 900,
+   "check_timeout_s": 300
+  }
+ ]
+}
