@@ -579,6 +579,22 @@ class CharacterPlacement(_Model):
     text: str | None = Field(default=None, min_length=1)
 
 
+class StoryBreak(_Model):
+    id: str = Field(pattern=_ID)
+    scene_id: str = Field(pattern=_SCENE_ID)
+    thing: str = Field(pattern=_ID)
+    holder: str = Field(pattern=_ID)
+    fact: str = Field(pattern=_ID)
+    warning: str = Field(min_length=1)
+
+    @field_validator("warning")
+    @classmethod
+    def non_blank_warning(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("story break warning must be non-blank")
+        return value
+
+
 def placement_text(placement: str | ItemPlacement) -> str | None:
     if isinstance(placement, str):
         return placement
@@ -632,6 +648,7 @@ class WorldSource(_Model):
     protected_entities: tuple[str, ...] = ()
     disclosure_guards: tuple[DisclosureGuard, ...] = ()
     props: tuple[PropDeclaration, ...] = ()
+    story_breaks: tuple[StoryBreak, ...] = Field(default=(), exclude_if=lambda value: not value)
 
     @model_validator(mode="after")
     def validate_character_name_facts(self):

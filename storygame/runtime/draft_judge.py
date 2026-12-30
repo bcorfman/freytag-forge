@@ -18,7 +18,7 @@ from storygame.runtime.draft_additions import (
     validate_placements,
 )
 from storygame.runtime.draft_changes import apply_changes
-from storygame.runtime.draft_checks import review_reasons, warning_needed
+from storygame.runtime.draft_checks import review_reasons, story_break_for, warning_needed
 from storygame.runtime.draft_commitments import apply_commitments
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_names import bind_name, extended_entity
@@ -55,6 +55,7 @@ from storygame.runtime.draft_types import (
 )
 from storygame.runtime.engine import NarrationSegment, RuntimeEngine
 from storygame.runtime.engine_text import draft_name, fixed_article_name, protagonist_name
+from storygame.runtime.facts import Fact
 from storygame.runtime.reference_binding import _explicit_names
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.validation import ProposalValidationError
@@ -989,6 +990,9 @@ def _commit(context):
         segments = (*proposal.segments, *boarding_segments)
         proposal = proposal.model_copy(update={"segments": segments})
     starting.apply_proposal(proposal, canonical_event_ids=(canonical_event_id,) if canonical_event_id else ())
+    story_break = story_break_for(context.before, starting, context.change_result.records)
+    if story_break is not None:
+        starting.facts.assert_fact(Fact(predicate=story_break.fact, subject="story", value="true"))
     if _warning_required(context, starting):
         return prepare_draft_warning(
             context, starting, proposal, canonical_event_id, staged_cue_fact_id, staged_cue_stage

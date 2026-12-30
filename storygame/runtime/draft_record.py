@@ -141,7 +141,7 @@ class _DroppedChange(_RecordModel):
 
 
 class _Warning(_RecordModel):
-    sources: list[Literal["dependency", "protected_list"]] = Field(min_length=1)
+    sources: list[Literal["dependency", "protected_list", "story_break"]] = Field(min_length=1)
     threatened_ids: list[str]
     by: str | None = None
     route_remained: bool | None = None

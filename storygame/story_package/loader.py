@@ -887,6 +887,20 @@ def _validate(package: StoryPackage) -> None:
     if package.protagonist_id not in {entity.id for entity in package.world.npcs}:
         raise StoryPackageError("protagonist_id must name an NPC")
     npc_ids = {npc.id for npc in package.world.npcs}
+    break_ids = [item.id for item in package.world.story_breaks]
+    if len(break_ids) != len(set(break_ids)):
+        duplicate = next(item for item in break_ids if break_ids.count(item) > 1)
+        raise StoryPackageError(f"duplicate story break '{duplicate}'")
+    item_ids = {item.id for item in package.world.items}
+    for story_break in package.world.story_breaks:
+        if story_break.scene_id not in scenes:
+            raise StoryPackageError(f"story break '{story_break.id}' references unknown scene '{story_break.scene_id}'")
+        if story_break.thing not in item_ids:
+            raise StoryPackageError(f"story break '{story_break.id}' references unknown item '{story_break.thing}'")
+        if story_break.holder not in npc_ids:
+            raise StoryPackageError(f"story break '{story_break.id}' references unknown NPC '{story_break.holder}'")
+        if story_break.fact not in package.world.facts:
+            raise StoryPackageError(f"story break '{story_break.id}' references unknown fact '{story_break.fact}'")
     for scene in package.scenes:
         invalid_placements = set(scene.metadata.item_placements) - set(scene.metadata.item_ids)
         if invalid_placements:

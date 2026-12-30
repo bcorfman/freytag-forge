@@ -6,6 +6,7 @@ from collections.abc import Mapping, Sequence
 
 from storygame.runtime.draft_names import NameBinding, bind_name
 from storygame.runtime.draft_reply import Change, DraftReply
+from storygame.runtime.facts import Fact
 from storygame.runtime.validation import ProgressionValidator, unavailable_entity_ids
 
 
@@ -68,4 +69,23 @@ def warning_needed(before, after, records: Sequence[Mapping[str, object]]) -> bo
     validator = ProgressionValidator(after.package)
     old_unsatisfied = set(validator.unsatisfied_dependencies(after.current_scene_id, before.facts))
     new_unsatisfied = set(validator.unsatisfied_dependencies(after.current_scene_id, after.facts))
-    return protected_by_player or bool(new_unsatisfied - old_unsatisfied)
+    return (
+        bool(story_break_for(before, after, records)) or protected_by_player or bool(new_unsatisfied - old_unsatisfied)
+    )
+
+
+def story_break_for(before, after, records: Sequence[Mapping[str, object]]):
+    for story_break in after.package.world.story_breaks:
+        fact = Fact(predicate=story_break.fact, subject="story", value="true")
+        if before.current_scene_id != story_break.scene_id or fact in before.facts.asserted:
+            continue
+        if any(
+            record.get("op") == "place"
+            and record.get("thing") == story_break.thing
+            and record.get("to") == story_break.holder
+            and record.get("by") == after.package.world.protagonist_id
+            and not record.get("engine_added")
+            for record in records
+        ):
+            return story_break
+    return None

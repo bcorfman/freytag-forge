@@ -2,6 +2,7 @@
 set -euo pipefail
 PY=/home/bcorfman/dev/freytag-forge/.venv/bin/python
 export PYTHONPATH=$PWD TMPDIR=/tmp
+[ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv
 allowed='^(storygame/story_package/(models|loader)\.py|storygame/runtime/draft_(checks|judge|pending|record)\.py|tests/test_draft_story_break\.py|tests/shard_durations\.json)$'
 extra=$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev "$allowed" || true)
 [ -z "$extra" ] || { echo "files outside the allowed list: $extra"; exit 1; }
