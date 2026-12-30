@@ -89,22 +89,34 @@ def prose_passage(text: str, code: str) -> str:
     return "\n".join(passage)
 
 
-def build_requests(root: Path) -> list[dict[str, str]]:
+def build_requests(root: Path, variant: str = "v1") -> list[dict[str, str]]:
     facts_text = (root / ".plans/delgado-moment-facts.md").read_text(encoding="utf-8")
     prose = (root / ".plans/delgado-break-prose.md").read_text(encoding="utf-8")
     catalog = yaml.safe_load(
         (root / "data/stories/continuity-initiative/source/catalog.yaml").read_text(encoding="utf-8")
     )
+    system = SYSTEM_PROMPT
+    if variant == "v2":
+        sample = resolve_cast(prose_passage(prose, "2-2"), catalog)
+        system = (
+            (root / "scripts/ringer/prose-compare/system-v2.txt")
+            .read_text(encoding="utf-8")
+            .replace("{sample}", sample)
+        )
     requests = []
     for moment_id, code, name in MOMENTS:
         facts = moment_facts(facts_text, moment_id, keep_conditions=moment_id != "warning")
+        opus = resolve_cast(prose_passage(prose, code), catalog)
         user = resolve_cast(f"Write the passage for this moment: {name}.\n\n{facts}", catalog)
+        if variant == "v2":
+            words = max(60, round(len(opus.split()) / 10) * 10)
+            user += f"\n\nLength: about {words} words."
         requests.append(
             {
                 "id": moment_id,
-                "system": SYSTEM_PROMPT,
+                "system": system,
                 "user": user,
-                "opus": resolve_cast(prose_passage(prose, code), catalog),
+                "opus": opus,
             }
         )
     return requests
@@ -116,16 +128,17 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--samples", type=int, default=3)
+    parser.add_argument("--variant", choices=("v1", "v2"), default="v1")
     args = parser.parse_args()
     if args.samples < 1:
         parser.error("--samples must be at least 1")
     return args
 
 
-def request_model(url: str, token: str, system: str, user: str) -> tuple[str, str]:
+def request_model(url: str, token: str, system: str, user: str, max_tokens: int) -> tuple[str, str]:
     from storygame.runtime.cloudflare import BROWSER_USER_AGENT
 
-    payload = json.dumps({"system": system, "user": user, "max_tokens": 400}).encode()
+    payload = json.dumps({"system": system, "user": user, "max_tokens": max_tokens}).encode()
     request = Request(
         url,
         data=payload,
@@ -165,7 +178,7 @@ def main() -> None:
     args = arguments()
     root = Path.cwd()
     args.out.mkdir(parents=True, exist_ok=True)
-    requests = build_requests(root)
+    requests = build_requests(root, args.variant)
     if args.smoke:
         requests = requests[:1]
         sample_count = 1
@@ -193,6 +206,7 @@ def main() -> None:
     sent = 0
     input_chars = output_chars = 0
     models: set[str] = set()
+    max_tokens = 700 if args.variant == "v2" else 400
     for request in requests:
         for sample in range(1, sample_count + 1):
             key = f"{request['id']}/{sample}"
@@ -201,7 +215,7 @@ def main() -> None:
                 models.add(record.get("model", "unknown"))
                 continue
             try:
-                narration, model = request_model(url, token, request["system"], request["user"])
+                narration, model = request_model(url, token, request["system"], request["user"], max_tokens)
             except RuntimeError as error:
                 raise SystemExit(str(error)) from error
             replies[key] = {"narration": narration, "model": model}
