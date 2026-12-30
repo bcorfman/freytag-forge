@@ -4,7 +4,7 @@ Story: [delgado-break-outline.md](delgado-break-outline.md). Text for owner revi
 
 ## Resume here
 
-Branch `feat/delgado-storyline`, not pushed. Tasks 1 and 2 are committed (quick suite passes; full suite not run). 70B comparison run 2026-12-30, 36 requests: [delgado-prose-compare.md](delgado-prose-compare.md). The 70B drops clues and ending beats. Pending owner decision: fixed text for clues, decisions and endings, 70B for the rest. Task 3 waits on that and on the owner reading the fixed passages.
+Branch `feat/delgado-storyline`, not pushed. Tasks 1 and 2 are committed (quick suite passes; full suite not run). 70B comparison run 2026-12-30, 36 requests: [delgado-prose-compare.md](delgado-prose-compare.md). The 70B drops clues and ending beats. Pending owner decision: fixed text for clues, decisions and endings, 70B for the rest. Task 3 waits on that and on the owner reading the fixed passages. Second prompt (voice sample, every fact, length per moment) run the same day: [delgado-prose-compare-v2.md](delgado-prose-compare-v2.md). Much better, still drops the park bench (3 of 3) and most of ending B's close. Recommended: fixed text for the hearing-it-together passage and the endings only.
 
 ## Order (owner, 2026-12-30: start small)
 
