@@ -252,3 +252,8 @@ The outline fixes what must change in each stage, never how.
 2. **Would the guard let her off?** It's the moment the whole climax rests on.
 3. **May a storyline end with only Josie saved?** A and B do. The alternative is for every path to return to the planned story.
 4. **Which is right about Josie's time inside?** She is taken in 1A, but in 3A she says she has had the captives ready for six weeks. Here she never goes in, so nobody leads that uprising.
+
+## Owner decisions
+
+- 2026-12-30: go ahead and build. Ending C may rejoin the planned story and run past the 120-turn ceiling (up to about 135 turns), because the player broke the main plot.
+- 2026-12-30: ending C losing 1C's service route is accepted; it is a cost of leaving the main plot.
