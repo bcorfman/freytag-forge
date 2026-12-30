@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "prose-compare-v2",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree. Your current directory IS the repository; edit exactly one file, scripts/ringer/prose-compare/compare.py. Never commit. No network calls.\n\nAdd a flag --variant with choices v1 (default) and v2. v1 behaves exactly as today. In v2:\n1. The system prompt is the text of scripts/ringer/prose-compare/system-v2.txt with '{sample}' replaced by the existing prose passage for heading code '2-2' from .plans/delgado-break-prose.md (same extraction as prose_passage, cast placeholders resolved the same way as the other passages). The same system prompt for all 12 moments.\n2. Each user brief is the v1 brief followed by '\\n\\nLength: about N words.' where N = max(60, round(len(opus_passage.split()) / 10) * 10) and opus_passage is that moment's resolved Opus passage.\n3. The model request sends max_tokens 700 (v1 keeps 400).\nThe 'opus' field, resume, report and cost logic stay unchanged.\n\nRun ruff check --fix and ruff format, then PYTHONPATH=$PWD /home/bcorfman/dev/freytag-forge/.venv/bin/python scripts/ringer/prose-compare/compare.py --variant v2 --dry-run --out ./out_dry , inspect requests.json, then delete out_dry.",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/prose-compare/check-v2.sh",
+   "verified": "The new requests carry the new prompt, the voice sample and a length per moment; the old ones are unchanged.",
+   "timeout_s": 900,
+   "check_timeout_s": 300
+  }
+ ]
+}
