@@ -8,7 +8,7 @@ Branch `feat/delgado-storyline`, not pushed. Tasks 1 and 2 are committed (quick 
 
 Outline rules: one fact per line; stage each as something said or done; give real names for anything it would otherwise invent; no line may contradict a later one ("both are quiet" before a speech ended the passage early); name the speaker, never a bare "he".
 
-Task 3, found 2026-12-30 (nothing built yet): (a) the live draft narrator gets no per-scene passage outline (only world state, goal, pressure, known statements, opportunities; non-verbatim beat text is never sent), so the comparisons do not carry over until that is added and measured on the live prompt. (b) Story source allows one exit per scene; stage 1 needs a second from 1A. The 1A changes alone do not.
+Task 3 progress 2026-12-30: passage notes feature built and committed (`passages` in story source, sent only while its conditions hold). On the real game prompt: full sentences as notes get copied word for word, so write short notes; hand-over warned 5 of 5 through the feature; recording (11 notes) accepted 4 of 5 and drops items, so split it. Not started: the passages and story break in story data, the other 1A changes, the second exit from 1A, stage 1.
 
 ## Order (owner, 2026-12-30: start small)
 
