@@ -1220,7 +1220,7 @@ reveals:
       when:
         officer_waiting_1b: true
         daniel_met_1b: false
-      text: '"They may run when they see me," the officer says, but he gets out and walks with $player. When she looks across the path again, the man is gone.'
+      text: '"Your call," the officer says. He gets out and walks with $player. When she looks across the path again, the man is gone.'
       earn_when: asks or tells the officer to come with her
       draft_exact_handoff: true
 

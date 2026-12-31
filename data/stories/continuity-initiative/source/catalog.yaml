@@ -1147,7 +1147,7 @@ passages:
   present: officer
   tells: k_sl_1b_k_r1
   notes:
-  - '$officer.last, speaking: warns whoever she met may run from the uniform'
+  - '$officer.last, speaking, only: "Your call."'
   - '$officer.last gets out of the truck and walks beside $player.first'
   - 'across the path: a man looks up; sees her; sees the uniform behind her'
   - '$player.first looks again: only the path'
