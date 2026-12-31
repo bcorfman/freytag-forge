@@ -245,6 +245,7 @@ def _commit_without_discovery_context(context: DraftContext, review_raw: str) ->
             review=context.review,
         )
         return DraftLineResult("", (record,))
+    context.base["_draft_prose_published"] = True
     result = _commit(context)
     record = record_update(result.records[-1], {"refusals": [denied], "discovery": context.discovery})
     return DraftLineResult(record.text, (record,))
@@ -747,6 +748,9 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             and item.draft_exact_handoff
             and not (changes.records or reply.commitments)
         )
+    include_draft_prose = not (
+        use_authored_observation or (reveal_id is not None and _find_covers_reply(starting, reveal_id, reply, changes))
+    )
     try:
         proposal, projection = _validated_proposal(
             starting,
@@ -755,10 +759,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             reveal_id,
             delivery_text,
             listed_names=listed_text_in(prepared.request.payload),
-            include_draft_prose=not (
-                use_authored_observation
-                or (reveal_id is not None and _find_covers_reply(starting, reveal_id, reply, changes))
-            ),
+            include_draft_prose=include_draft_prose,
         )
     except ProposalValidationError as error:
         record = finish_refusal(
@@ -773,7 +774,8 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
         return DraftLineResult("", (record,))
     reasons = tuple(review_reasons(reply, starting, changes.records))
     review = _review_request(prepared, reply, parsed, reveal_id, projection) if reasons else None
-    return proposal, reveal_id, delivery_text, projection, discovery, review, reasons
+    base["_draft_prose_published"] = include_draft_prose
+    return proposal, reveal_id, delivery_text, projection, discovery, review, reasons, include_draft_prose
 
 
 def _narration_refusal(error):

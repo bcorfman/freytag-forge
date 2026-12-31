@@ -22,6 +22,7 @@ def model_call(usable: bool, kind: str = "draft") -> dict[str, object]:
 
 def record_update(record: PieceRecord, values: dict) -> PieceRecord:
     data = record.model_dump(mode="python")
+    data["draft_prose_published"] = record.draft_prose_published
     data.update(values)
     return PieceRecord.model_validate(data)
 
@@ -59,6 +60,7 @@ def committed_reply_fields(context, state: RuntimeState) -> dict:
         "raw_replies": [context.raw] + ([context.review_raw] if context.review_raw is not None else []),
         "parsed_reply": context.parsed,
         "draft_prose": context.reply.prose,
+        "draft_prose_published": context.base.get("_draft_prose_published", True),
         "model_calls": context.draft_calls,
         "about_ids": about_ids,
         "changes": list(context.change_result.records),

@@ -243,7 +243,7 @@ claims:
     must_convey:
     - - hands
       - puts the $evidence_case.noun
-      - hand over
+      - hand over the $evidence_case.noun
     - - latch
       - carts stay
       - stay where they are
@@ -445,7 +445,7 @@ claims:
     must_convey:
     - - lock turns
     - - stairs
-      - door opens
+      - stair door opens
   k_sl_2c_i_r2:
     aliases:
     - $theorist forces the transfer stair door, and a siren starts somewhere above.

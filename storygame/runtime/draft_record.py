@@ -237,6 +237,7 @@ class PieceRecord(_RecordModel):
     tentpole_fired: str | None = None
     model_calls: list[_ModelCall] = []
     draft_prose: str | None = None
+    draft_prose_published: bool = Field(default=True, exclude=True)
 
     @model_validator(mode="after")
     def _check_consistency(self) -> PieceRecord:

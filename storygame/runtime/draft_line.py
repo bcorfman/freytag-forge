@@ -56,23 +56,22 @@ def restore_line_records(records: Sequence[PieceRecord], stop: str) -> tuple[Pie
 
 
 def composed_line_rejected(state: RuntimeState, records: Sequence[PieceRecord]) -> bool:
-    prose = [record.draft_prose for record in records if record.outcome == "committed" and record.draft_prose]
+    published_records = [
+        record
+        for record in records
+        if record.outcome == "committed" and record.draft_prose_published and record.draft_prose
+    ]
+    prose = [record.draft_prose for record in published_records]
     if not prose:
         return False
     proposal = ResolvedTurnProposal(
         segments=tuple(
             NarrationSegment(kind="narration", text=record.draft_prose or "", grounding_ids=tuple(record.grounding_ids))
-            for record in records
-            if record.outcome == "committed" and record.draft_prose
+            for record in published_records
         )
     )
     engine = RuntimeEngine(state, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
-    listed_names = tuple(
-        name
-        for record in records
-        if record.outcome == "committed" and record.draft_prose
-        for name in record.listed_names
-    )
+    listed_names = tuple(name for record in published_records for name in record.listed_names)
     try:
         engine.narration_validator.validate(state, state, proposal, engine.projector, "", listed_names=listed_names)
     except ProposalValidationError:
