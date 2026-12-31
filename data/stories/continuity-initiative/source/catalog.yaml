@@ -1122,6 +1122,7 @@ passages:
   - 'files: the $federal_program; plan to choose who remains'
   - 'files: park bench, $friend.first''s dead drop'
   - 'officer, speaking: name is $officer.last; late in saying so'
+  - 'officer, speaking: asks whether somebody will be at the bench; wants to come'
 - id: officer_away_1a
   scene_id: 1A
   when:
@@ -1129,3 +1130,44 @@ passages:
   notes:
   - 'officer: gone; drove away with the card'
   - he is not in the house
+- id: officer_comes_1b
+  scene_id: 1B
+  if_command: asks the officer to come with her
+  when:
+    card_returned_1a: true
+    officer_along: false
+  present: officer
+  tells: k_sl_1b_k_r1
+  notes:
+  - '$officer.last gets out of the truck and walks beside $player.first'
+  - 'across the path: a man looks up; sees her; sees the uniform behind her'
+  - '$player.first looks again: only the path'
+- id: bench_with_officer_1b
+  scene_id: 1B
+  if_command: searches under the bench
+  when:
+    officer_along: true
+    bench_clues_recovered: false
+  present: officer
+  tells: k_sl_1b_d_r3
+  notes:
+  - 'under the bench: a $route_clue.noun, a folded paper, a photograph'
+  - 'photograph: the man who was standing there a minute ago'
+  - 'paper: route from the park to the freight terminal; $friend_designation underlined twice'
+  - '$officer.last, speaking: asks whether that was a friend of hers'
+  - '$player.first, speaking: he was about to be'
+- id: search_team_1b
+  scene_id: 1B
+  when:
+    officer_along: true
+    bench_clues_recovered: true
+    delgado_cleared: false
+  present: officer
+  sets: delgado_cleared
+  words:
+  - radio
+  notes:
+  - 'search team arrives, looking for her truck'
+  - '$officer.last, speaking: she is cooperating; he is with her'
+  - 'team leader checks by radio; the reply puzzles him'
+  - 'team leader, speaking: they say let her go'

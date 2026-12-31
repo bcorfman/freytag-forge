@@ -1,6 +1,50 @@
 schema: 1
 scene: 1B
 claims:
+  k_sl_1b_d_r3:
+    aliases:
+    - bench clues recovered with the officer
+    action_evidence:
+    - - look
+      - search
+      - inspect
+      - check
+      - feel
+      - reach
+    - - under
+      - beneath
+      - underside
+      - underneath
+    - - park bench
+      - bench
+    must_convey:
+    - - $route_clue.noun
+      - token
+    - - photograph
+      - photo
+    - - $friend_designation
+    leak_terms: []
+  k_sl_1b_k_r1:
+    aliases:
+    - officer walks with her
+    action_evidence:
+    - - ask
+      - tell
+      - bring
+      - take
+      - get
+      - invite
+    - - officer
+      - $officer.last
+    - - come
+      - with
+      - along
+      - walk
+      - bring
+    must_convey:
+    - - officer
+      - $officer.last
+    leak_terms: []
   k_sl_1b_d_r1:
     aliases:
     - bench clues recovered
