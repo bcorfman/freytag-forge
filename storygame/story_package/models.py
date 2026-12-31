@@ -595,6 +595,23 @@ class StoryBreak(_Model):
         return value
 
 
+class Passage(_Model):
+    id: str = Field(pattern=_ID)
+    scene_id: str = Field(pattern=_SCENE_ID)
+    notes: tuple[str, ...] = Field(min_length=1, max_length=16)
+    if_command: str = ""
+    when: Mapping[str, bool] = {}
+    holding: str | None = Field(default=None, pattern=_ID)
+    present: str | None = Field(default=None, pattern=_ID)
+
+    @field_validator("notes")
+    @classmethod
+    def non_blank_notes(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        if any(not note.strip() for note in value):
+            raise ValueError("passage notes must be non-blank")
+        return value
+
+
 def placement_text(placement: str | ItemPlacement) -> str | None:
     if isinstance(placement, str):
         return placement
@@ -649,6 +666,7 @@ class WorldSource(_Model):
     disclosure_guards: tuple[DisclosureGuard, ...] = ()
     props: tuple[PropDeclaration, ...] = ()
     story_breaks: tuple[StoryBreak, ...] = Field(default=(), exclude_if=lambda value: not value)
+    passages: tuple[Passage, ...] = Field(default=(), exclude_if=lambda value: not value)
 
     @model_validator(mode="after")
     def validate_character_name_facts(self):

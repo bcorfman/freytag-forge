@@ -196,6 +196,7 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
             "already_shown",
             "not_known_yet",
             "repair",
+            "moment",
         },
         "payload",
     )
@@ -314,6 +315,17 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
             if "draft_words" in problem:
                 line += f" Draft words: {_value(problem['draft_words'])}."
             user.append(line)
+    if "moment" in payload:
+        moment = payload["moment"]
+        _check(moment, {"if", "notes"}, "moment")
+        if not isinstance(moment["notes"], list):
+            raise ValueError("moment.notes must be a list")
+        heading = (
+            f"IF THE COMMAND {_value(moment['if'])}, notes for the prose, all of them, in order:"
+            if "if" in moment
+            else "THIS MOMENT, notes for the prose, all of them, in order:"
+        )
+        user.extend(["", heading, *(f"- {_value(note)}" for note in moment["notes"])])
     user.extend(
         [
             "",

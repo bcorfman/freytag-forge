@@ -43,6 +43,7 @@ _CATALOG_KEYS = {
     "protected_knowledge",
     "protected_entities",
     "story_breaks",
+    "passages",
     "disclosure_guards",
     "unplaced_facts",
 }
@@ -359,7 +360,7 @@ def _validate_catalog(file: str, value: dict[object, object], diagnostics: list[
         file,
         "root",
         value,
-        _CATALOG_KEYS - {"schema", "protected_entities", "story_breaks", "names", "terms"},
+        _CATALOG_KEYS - {"schema", "protected_entities", "story_breaks", "passages", "names", "terms"},
     )
     for section in ("places", "characters", "groups", "items"):
         records = _id_map(diagnostics, file, section, value.get(section)) if section in value else None
@@ -483,6 +484,8 @@ def _validate_simple_maps(file: str, value: dict[object, object], diagnostics: l
         _string_list(diagnostics, file, "root", "protected_entities", protected_entities)
     if "story_breaks" in value:
         _validate_story_breaks(file, value["story_breaks"], diagnostics)
+    if "passages" in value:
+        _validate_passages(file, value["passages"], diagnostics)
 
 
 def _validate_story_breaks(file: str, value: object, diagnostics: list[Diagnostic]) -> None:
@@ -504,6 +507,37 @@ def _validate_story_breaks(file: str, value: object, diagnostics: list[Diagnosti
         for name in ("thing", "holder", "fact"):
             _field(diagnostics, file, address, record, name, str, pattern=_ID)
         _field(diagnostics, file, address, record, "warning", str)
+
+
+def _validate_passages(file: str, value: object, diagnostics: list[Diagnostic]) -> None:
+    """Validate the optional list of moment passage records."""
+
+    if not _type_check(diagnostics, file, "root", "passages", value, list):
+        return
+    assert isinstance(value, list)
+    fields = {"id", "scene_id", "notes", "if_command", "when", "holding", "present"}
+    required = {"id", "scene_id", "notes"}
+    for index, record in enumerate(value):
+        address = _path("passages", index)
+        if not _type_check(diagnostics, file, address, "passage", record, dict):
+            continue
+        assert isinstance(record, dict)
+        _unknown_keys(diagnostics, file, address, record, fields)
+        _required(diagnostics, file, address, record, required)
+        _field(diagnostics, file, address, record, "id", str, pattern=_ID)
+        _field(diagnostics, file, address, record, "scene_id", str, pattern=_SCENE_ID)
+        _string_list(diagnostics, file, address, "notes", record.get("notes"))
+        _field(diagnostics, file, address, record, "if_command", str)
+        _field(diagnostics, file, address, record, "holding", str, pattern=_ID)
+        _field(diagnostics, file, address, record, "present", str, pattern=_ID)
+        if "when" in record:
+            when = record["when"]
+            if not _type_check(diagnostics, file, address, "when", when, dict):
+                continue
+            assert isinstance(when, dict)
+            for fact_id, expected in when.items():
+                _field(diagnostics, file, _path(f"{address}.when", str(fact_id)), str(fact_id), bool)
+                _type_check(diagnostics, file, _path(f"{address}.when", str(fact_id)), str(fact_id), expected, bool)
 
 
 def _validate_catalog_record(

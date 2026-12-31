@@ -15,6 +15,7 @@ from storygame.story_package.models import (
     KindDeclaration,
     Location,
     Npc,
+    Passage,
     PropDeclaration,
     StoryBreak,
     WorldEffect,
@@ -90,6 +91,7 @@ def build_world(
     }
     guards = tuple(_guard(identifier, record) for identifier, record in _records(catalog.get("disclosure_guards")))
     story_breaks = tuple(StoryBreak.model_validate(record) for record in catalog.get("story_breaks", ()))
+    passages = tuple(Passage.model_validate(record) for record in catalog.get("passages", ()))
     names = {identifier: record["name"] for identifier, record in _records(catalog.get("names"))}
     protected_entities = catalog.get("protected_entities", [])
     if not isinstance(protected_entities, list) or not all(isinstance(item, str) for item in protected_entities):
@@ -121,6 +123,7 @@ def build_world(
         protected_entities=tuple(protected_entities),
         disclosure_guards=guards,
         story_breaks=story_breaks,
+        passages=passages,
     )
 
 

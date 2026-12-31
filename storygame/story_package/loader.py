@@ -901,6 +901,23 @@ def _validate(package: StoryPackage) -> None:
             raise StoryPackageError(f"story break '{story_break.id}' references unknown NPC '{story_break.holder}'")
         if story_break.fact not in package.world.facts:
             raise StoryPackageError(f"story break '{story_break.id}' references unknown fact '{story_break.fact}'")
+    passage_ids = [item.id for item in package.world.passages]
+    if len(passage_ids) != len(set(passage_ids)):
+        duplicate = next(item for item in passage_ids if passage_ids.count(item) > 1)
+        raise StoryPackageError(f"duplicate passage '{duplicate}'")
+    item_ids = {item.id for item in package.world.items}
+    fact_ids = set(package.world.facts)
+    for passage in package.world.passages:
+        if passage.scene_id not in scenes:
+            raise StoryPackageError(f"passage '{passage.id}' references unknown scene '{passage.scene_id}'")
+        unknown_facts = set(passage.when) - fact_ids
+        if unknown_facts:
+            unknown = next(iter(unknown_facts))
+            raise StoryPackageError(f"passage '{passage.id}' references unknown fact '{unknown}'")
+        if passage.holding is not None and passage.holding not in item_ids:
+            raise StoryPackageError(f"passage '{passage.id}' references unknown item '{passage.holding}'")
+        if passage.present is not None and passage.present not in npc_ids:
+            raise StoryPackageError(f"passage '{passage.id}' references unknown NPC '{passage.present}'")
     for scene in package.scenes:
         invalid_placements = set(scene.metadata.item_placements) - set(scene.metadata.item_ids)
         if invalid_placements:
