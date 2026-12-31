@@ -64,6 +64,7 @@ from storygame.runtime.engine_text import (
     draft_name,
     fixed_actor_name,
     fixed_article_name,
+    protagonist_name,
 )
 from storygame.runtime.reference_resolution import Clarification, answer_option, rewrite_owner_aware_command
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
@@ -1058,6 +1059,15 @@ def _last_retry(prepared, record, second, first_request, model, earlier, calls_u
     failed = second.records[-1]
     if not failed.fallback or failed.stop != "piece_failure" or failed.stopped_by_call_limit:
         return second
+    if any(item.code == "held_story_move" for item in record.refusals):
+        noted = record_update(
+            failed,
+            {
+                "text": f"{protagonist_name(prepared.source_state.package)} starts to, then stops.",
+                "fallback": True,
+            },
+        )
+        return DraftLineResult(noted.text, (noted,), question=second.question)
     rescue_discovery = prepared.forced_discovery or prepared.authored_handoff
     if record.fallback and rescue_discovery is not None:
         handle = next(

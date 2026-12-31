@@ -15,6 +15,7 @@ from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_reply import ALLOWED_DAMAGE_VALUES, ReplyRefused, read_changes
 from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.engine_text import protagonist_name
+from storygame.runtime.validation import ProgressionValidator, predicate_matches
 from storygame.runtime.world_model import world_for
 
 MAX_LINE_CALLS = 4
@@ -99,6 +100,11 @@ _REASONS = {
     "find_owns_custody": "Only a listed discovery can hand that to someone. Leave it where it is.",
     "protected_harm_not_by_player": "That harm must not happen unless the player character causes it.",
     "narration_safety": "The prose says something it may not say here.",
+    "held_story_move": (
+        "That move cannot be completed without changing the story's current situation. "
+        "Show the protagonist beginning it and stopping, with a reason the character would have; "
+        "make no world changes."
+    ),
 }
 
 
@@ -464,6 +470,8 @@ def repair_payload(
         else []
     )
     payload["instructions"] = [*payload["instructions"], *REPAIR_LINES, *near_miss, *travel]
+    if any(item.get("code") == "held_story_move" for item in refusals):
+        payload["instructions"].extend(_held_story_guidance(state))
     problems = []
     for refusal in refusals:
         code = refusal["code"]
@@ -597,6 +605,35 @@ def repair_payload(
         )
     payload["repair"] = {"previous_reply": previous_reply, "problems": problems}
     return payload
+
+
+def _held_story_guidance(state) -> list[str]:
+    if state is None:
+        return []
+    scene = next(item.metadata for item in state.package.scenes if item.metadata.scene_id == state.current_scene_id)
+    lines = [
+        f"The current scene objective is: {scene.objective}",
+        "Use the objective to steer the scene back toward its planned story.",
+    ]
+    validator = ProgressionValidator(state.package)
+    facts = state.facts
+    transitions = validator._reachable_transitions(state.current_scene_id)
+    missing = {
+        trigger.fact_id
+        for transition in transitions
+        if any(not predicate_matches(trigger, facts) for trigger in transition.triggers)
+        for trigger in transition.triggers
+        if not predicate_matches(trigger, facts)
+    }
+    authored = []
+    for delivery in state.package.deliveries:
+        if delivery.fact_id not in missing:
+            continue
+        for text in (delivery.cue_text, delivery.nudge_text):
+            if text and text not in authored:
+                authored.append(text)
+    lines.extend(f"Authored steering cue: {text}" for text in authored)
+    return lines
 
 
 def last_retry_payload(first_payload: Mapping) -> dict:

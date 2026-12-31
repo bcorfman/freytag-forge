@@ -18,7 +18,7 @@ from storygame.runtime.draft_additions import (
     validate_placements,
 )
 from storygame.runtime.draft_changes import apply_changes
-from storygame.runtime.draft_checks import review_reasons, story_break_for, warning_needed
+from storygame.runtime.draft_checks import held_story_move_fields, review_reasons, story_break_for, warning_needed
 from storygame.runtime.draft_commitments import apply_commitments
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_names import bind_name, extended_entity
@@ -76,6 +76,19 @@ def judge_draft(
     context = _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_entity_id)
     if isinstance(context, DraftLineResult):
         return context
+    held_fields = held_story_move_fields(context.before, context.starting, context.change_result.records)
+    if held_fields:
+        record = finish_refusal(
+            context.base,
+            stop="piece_failure",
+            refusals=[refusal(9, "held_story_move", held_fields)],
+            raw_replies=[context.raw],
+            parsed=context.parsed,
+            prose=context.reply.prose,
+            model_calls=context.draft_calls,
+            usable=True,
+        )
+        return DraftLineResult("", (record,))
     owned_by_handle = {
         handle: _discovery_owned_moves(context, reveal_id) for handle, reveal_id in prepared.request.handles.items()
     }

@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from copy import deepcopy
 
+import pytest
+
 from storygame.runtime.draft_cues import cue_sent
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_history import records_from_log
@@ -174,6 +176,7 @@ def test_bad_example_b05_injected_state(tmp_path):
     assert _score(spoiled).unscored == ()
 
 
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_bad_example_b08_fun_state_not_restored(tmp_path):
     run = run_real_case("T20", tmp_path)
     assert _score(run).failed == ()
@@ -189,6 +192,7 @@ def test_bad_example_b08_fun_state_not_restored(tmp_path):
     assert _score(spoiled).unscored == ()
 
 
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_bad_example_b08_quiet_count_not_restored(tmp_path, monkeypatch):
     case, held, model, snapshots, package = _warning_run(tmp_path, monkeypatch)
     clean = score_line(case, records=held.records, published="", calls=model.log, snapshots=snapshots, package=package)
@@ -235,6 +239,7 @@ def test_bad_example_b08_quiet_count_not_restored(tmp_path, monkeypatch):
     ).failed == (("on_go_back: equals(piece_checkpoint, all fields and fun state)", "fun_state_not_restored"),)
 
 
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_bad_example_b08_thread_not_restored(tmp_path, monkeypatch):
     case, held, model, snapshots, package = _warning_run(tmp_path, monkeypatch)
     clean = score_line(case, records=held.records, published="", calls=model.log, snapshots=snapshots, package=package)

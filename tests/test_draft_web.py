@@ -324,6 +324,7 @@ def _prepare_warning(tmp_path, model):
     return session, response
 
 
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_staging_warning_continue_and_go_back(tmp_path):
     session, response = _prepare_warning(tmp_path, _warning_model())
     assert response.status_code == 200

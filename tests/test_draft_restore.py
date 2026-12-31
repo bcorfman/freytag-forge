@@ -43,6 +43,7 @@ def _reply(prose: str = sw("$player.first studies the back door."), **overrides)
     return value
 
 
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_a_go_back_record_carries_nothing_counted() -> None:
     state = _state()
     world = world_for(state.package, state.facts)
@@ -87,6 +88,7 @@ def test_a_go_back_record_carries_nothing_counted() -> None:
 
 
 @pytest.mark.parametrize("reload", (False, True))
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_go_back_returns_the_fun_state(tmp_path, monkeypatch, reload: bool) -> None:
     from storygame.runtime import draft_cue_wiring
 
@@ -215,6 +217,7 @@ def test_a_lost_line_returns_the_fun_state() -> None:
     assert state.model_dump(mode="json", exclude={"package"}) == before
 
 
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_cue_sent_uses_continue_once_and_never_counts_restored() -> None:
     state, result = _warning_state_and_result()
     record = result.records[0]
@@ -230,6 +233,7 @@ def test_cue_sent_uses_continue_once_and_never_counts_restored() -> None:
     assert cue_sent(restored, "closing") is False
 
 
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_a_cue_on_a_warned_piece_counts_only_after_continue() -> None:
     _state_before, result = _warning_state_and_result()
     record = result.records[0]
@@ -241,6 +245,7 @@ def test_a_cue_on_a_warned_piece_counts_only_after_continue() -> None:
     assert sent_closing_thread_ids([continued]) == ["t1"]
 
 
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_t20_scores_clean_after_save_load_and_go_back(tmp_path) -> None:
     case = CASES["T20"]
     case = {**case, "expect": {**case["expect"], "model_calls": 1}}

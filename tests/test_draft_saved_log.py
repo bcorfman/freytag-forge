@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_history import record_to_log, records_from_log
 from storygame.runtime.draft_pending import resolve_draft_warning
@@ -129,6 +131,7 @@ def _warning_state_and_result():
     return state, run_draft_line(state, sw("Destroy $friend.first's $key_evidence.noun."), model, repair_used=True)
 
 
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_a_held_warning_replaces_its_entry(tmp_path):
     for decision in ("go_back", "continue"):
         state, result = _warning_state_and_result()
@@ -143,6 +146,7 @@ def test_a_held_warning_replaces_its_entry(tmp_path):
         assert result.records[0].stop == "warning"
 
 
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_no_copy_of_the_log_is_held():
     state, _result = _warning_state_and_result()
     pending = state.pending_draft

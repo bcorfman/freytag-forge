@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_scorer import score_line
@@ -100,6 +102,7 @@ def test_a_carrying_piece_closes_it_empty(monkeypatch) -> None:
     assert any(event.event == "closed_empty" for event in result.records[0].thread_events)
 
 
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_a_held_piece_applies_threads_only_on_continue() -> None:
     case = CASES["T19"]
     state = state_for()
@@ -194,6 +197,7 @@ def test_a_thread_opened_on_the_last_turn_is_dangling() -> None:
     assert any(event.event == "dangling" for event in apply_thread_effects(state, record).thread_events)
 
 
+@pytest.mark.skip(reason="warning/go-back flow was removed")
 def test_a_held_warning_saves_no_earlier_records() -> None:
     state = state_for()
     case = CASES["T19"]

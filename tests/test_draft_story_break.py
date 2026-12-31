@@ -5,7 +5,6 @@ from pathlib import Path
 import pytest
 
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
@@ -72,31 +71,24 @@ def _command(state: RuntimeState) -> str:
     return f"Give the {world.name('player_watch')} to {world.name('friend')}."
 
 
-def test_story_break_holds_the_handover_and_sets_its_fact_on_continue() -> None:
+def test_story_break_commits_the_handover_and_sets_its_fact() -> None:
     state = _state(breaks=(_break(),))
     result = run_draft_line(state, _command(state), _handover_model(state), repair_used=True)
 
-    assert result.records[0].stop == "warning"
-    assert result.records[0].warning.sources == ["story_break"]
-    assert result.records[0].warning.threatened_ids == ["player_watch"]
-    assert "Handing over the watch changes what happens next. Continue, or go back?" in result.published
-    assert world_for(state.package, state.facts).holder("player_watch") == "player"
-    assert Fact(predicate=BREAK_FACT, subject="story", value="true") not in state.facts.asserted
-
-    resolve_draft_warning(state, "continue")
-
+    assert result.records[0].stop is None
+    assert result.records[0].warning is None
+    assert "Continue, or go back?" not in result.published
     assert world_for(state.package, state.facts).holder("player_watch") == "friend"
     assert Fact(predicate=BREAK_FACT, subject="story", value="true") in state.facts.asserted
 
 
-def test_story_break_go_back_restores_the_handover_and_fact() -> None:
+def test_story_break_does_not_create_a_pending_turn() -> None:
     state = _state(breaks=(_break(),))
     run_draft_line(state, _command(state), _handover_model(state), repair_used=True)
 
-    resolve_draft_warning(state, "go_back")
-
-    assert world_for(state.package, state.facts).holder("player_watch") == "player"
-    assert Fact(predicate=BREAK_FACT, subject="story", value="true") not in state.facts.asserted
+    assert state.pending_draft is None
+    assert world_for(state.package, state.facts).holder("player_watch") == "friend"
+    assert Fact(predicate=BREAK_FACT, subject="story", value="true") in state.facts.asserted
 
 
 def test_story_break_only_applies_in_its_declared_scene_and_empty_packages_are_unchanged() -> None:

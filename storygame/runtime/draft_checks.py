@@ -53,25 +53,50 @@ def protected_harm_refusals(
 
 
 def warning_needed(before, after, records: Sequence[Mapping[str, object]]) -> bool:
-    """Whether the accepted reviewed transaction needs the not-yet-built warning."""
+    """Whether the candidate would need the removed warning path."""
+    return held_story_move(before, after, records)
+
+
+def held_story_move(before, after, records: Sequence[Mapping[str, object]]) -> bool:
+    """Whether a player move must be refused and repaired to preserve the route."""
+    if not records:
+        return False
     newly_unavailable = unavailable_entity_ids(after.package, after.facts) - unavailable_entity_ids(
         after.package, before.facts
     )
     protected = set(after.package.world.protected_entities)
-    protagonist = after.package.world.protagonist_id
-    protected_by_player = any(
-        record.get("thing") in protected & newly_unavailable
-        and record.get("by") == protagonist
+    validator = ProgressionValidator(after.package)
+    old_unsatisfied = set(validator.unsatisfied_dependencies(after.current_scene_id, before.facts))
+    new_unsatisfied = set(validator.unsatisfied_dependencies(after.current_scene_id, after.facts))
+    if story_break_for(before, after, records):
+        return False
+    if new_unsatisfied - old_unsatisfied:
+        return True
+    if protected & newly_unavailable:
+        return True
+
+    # unsatisfied_dependencies honors fallbacks. A player can still destroy a
+    # concrete item that a reachable exit explicitly needs, even when a
+    # fallback keeps the exit technically satisfiable; that is a held move too.
+    needed = {
+        dependency
+        for transition in validator._reachable_transitions(after.current_scene_id)
+        for dependency in transition.required_dependencies
+    }
+    return any(
+        record.get("thing") in needed & newly_unavailable
         and record.get("op") in {"damage", "state"}
         and not record.get("engine_added")
         for record in records
     )
-    validator = ProgressionValidator(after.package)
-    old_unsatisfied = set(validator.unsatisfied_dependencies(after.current_scene_id, before.facts))
-    new_unsatisfied = set(validator.unsatisfied_dependencies(after.current_scene_id, after.facts))
-    return (
-        bool(story_break_for(before, after, records)) or protected_by_player or bool(new_unsatisfied - old_unsatisfied)
-    )
+
+
+def held_story_move_fields(before, after, records: Sequence[Mapping[str, object]]) -> list[str]:
+    """Return safe reply fields to identify a held move to the repair prompt."""
+    if not held_story_move(before, after, records):
+        return []
+    fields = [f"changes.{index}" for index, record in enumerate(records) if not record.get("engine_added")]
+    return fields or ["changes"]
 
 
 def story_break_for(before, after, records: Sequence[Mapping[str, object]]):
