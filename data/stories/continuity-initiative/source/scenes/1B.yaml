@@ -334,7 +334,7 @@ beats:
   sets:
     stage1_stopped: true
   say:
-  - text: This route stops here for now.
+  - text: The story for this choice is only written up to here.
     verbatim: true
   trailing: true
 - id: stranger_glances_1b

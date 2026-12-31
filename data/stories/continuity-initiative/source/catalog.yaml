@@ -1134,6 +1134,7 @@ passages:
   scene_id: 1B
   when:
     card_returned_1a: true
+    officer_name_known: false
     officer_asked_1b: false
     officer_along: false
     daniel_met_1b: false
