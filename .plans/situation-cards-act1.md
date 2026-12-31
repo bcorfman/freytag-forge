@@ -42,15 +42,14 @@ These are the main story's goals, taken from the repo.
 2. **Act 1, after the patrol leaves: he tells her.** *(1 or 2 turns)* He has just watched the officer go in and out, and he kept quiet about her. If she goes back to the fence, he tells her the rest. The men had vests and good manners. Marian was dizzy, and they said they would take her to a clinic. She did not want to go. He told her not to make a fuss, and he gave her his hand up the step. He said he would lock the house and be right behind her. The van left while he was finding his keys. He asks Claire to find her.
 3. **Act 1, the ramp: the hand.** *(no added turn)* The captive who stumbles puts one hand out to the side, as if someone always takes it. Nobody does. The hooded woman is one step behind her. There is time for one crossing, and Claire has to think about Josie.
 4. **Act 2, the carts: the crisis.** *(no added turn)* This is the existing choice between the case and the carts. In the first cart, a hand comes out from under the strap, held out to the side. Claire knows that hand. If she gives up the case or swaps it, Marian goes back down to the blocks. If she refuses, or waits too long, Marian's cart rolls with the rest.
-5. **Act 3, the detention floor: the climax.** *(1 turn, after the reunion with Josie)* Marian is in the front row. She asks one thing: "Did he send you?" Then she says what he did. Claire has to answer her: tell her that Frank confessed, cover for him, or give her nothing.
-6. **Act 3, dawn: the step.** *(no added turn, part of the closing text)* Frank has seen the broadcast. He brings a city bus to the surface gates. "I took the 14," he says. "They'll want it back." He stands at the door and gives each person his hand up the step.
+5. **Act 3, the detention floor: the climax and the end.** *(1 turn, after the reunion with Josie)* Marian is in the front row. She asks one thing: "Did he send you?" Then she says what he did. Claire has to answer her: tell her that Frank confessed, cover for him, or give her nothing. Marian decides there whether she will take his hand again, and says or shows it. The thread ends here. There is no bus and no meeting at dawn, and the closing text leaves them to Josie and Claire.
 
 **How it ends**
 
-- **Claire told her that he confessed.** Marian looks at his hand for a long time. She takes it. "You can drive," she says. "I'm not ready to talk to you." She takes the seat right behind him.
-- **Claire covered for him, or said that she did not know.** Marian was there, so she knows what he left out. She climbs up without his hand and sits at the very back. He watches her in the mirror the whole way.
-- **Claire gave her nothing.** Marian stops at the foot of the step. "You said you'd be right behind me." The people waiting behind her go quiet. The story leaves them there.
-- **The carts rolled.** Frank looks at every face. When the last one is aboard, his hand is still out. Claire takes it, climbs up, and sits in the seat right behind him. She does not have to say it.
+- **Claire told her that he confessed.** Marian holds her own hand out in front of her and looks at it for a long time. "Tell him he can drive me home," she says. "I'm not ready to talk to him."
+- **Claire covered for him, or said that she did not know.** Marian was there, so she knows what is being left out. "He still can't say it," she says. "Tell him I'll get up the step on my own."
+- **Claire gave her nothing.** "He said he'd be right behind me," Marian says, and does not ask again.
+- **The carts rolled.** Marian is gone, and Claire saw the hand go. There is no added text.
 
 **If the player skips a step**
 
@@ -92,14 +91,12 @@ Delgado's storyline is in [delgado-break-outline.md](delgado-break-outline.md). 
 
 **3. The van (Delgado's route, stages 5 and 6).** The outline puts a woman beside Josie who cannot stay upright. That woman becomes Marian, with one hand held out to the side. Taking her as well as Josie doubles the time and the questions. If Claire does, the step at the end is Frank's own front step, and what Claire tells Marian on the way there decides whether she takes his hand.
 
-**4. The barrier (planned route, dawn, one line).** Frank had to get his bus past a checkpoint. "Young officer lifted the bar for me," he says. "He asked me to look out for somebody. Lucia." Frank has been looking at every face for two people. Whether she is there is left open, because her ending has not been decided.
-
 **If the player opens only one**
-- **Only Frank's:** the card plays as written. Point 4 is left out, because Delgado has not learned about Lucia.
-- **Only Delgado's:** Frank is still the man at the table, and he tells his story there for the first time. Point 4 is used only if Frank's thread was opened too.
+- **Only Frank's:** the card plays as written.
+- **Only Delgado's:** Frank is still the man at the table, and he tells his story there for the first time.
 
 **Clashes to settle**
-- **Two different routes.** If Delgado walks into the park with Claire, Daniel leaves, and the ramp, the carts and the dawn bus do not happen. Frank's card then runs through points 2 and 3 instead. If Delgado waits at the truck, he goes back to his patrol, and only points 1 and 4 can happen.
+- **Two different routes.** If Delgado walks into the park with Claire, Daniel leaves, and the ramp and the carts do not happen. Frank's card then runs through points 2 and 3 instead. If Delgado waits at the truck, he goes back to his patrol, and only point 1 can happen.
 - **If the van leaves with Josie (ending C):** Marian is still on it. Claire reaches the terminal after the ramp door has closed, so she misses the hand at the ramp. She has seen it at the van, and the carts still work. Claire is not offered Marian without Josie.
 - **The house is closed.** The game closes Josie's house and yard once Claire leaves, and Frank's fence with them. Point 2 needs his house to be open when Claire comes back with Delgado.
 - **The broken door.** In the outline, the husband slept through it, and his own back door was broken from the inside. Frank was awake, and Marian walked out of the front. The broken door Claire shows Delgado has to be Josie's, next door.
@@ -122,7 +119,7 @@ Delgado's storyline is in [delgado-break-outline.md](delgado-break-outline.md). 
 
 Everything on the card is new except the "Already true" lines and the existing scenes they use. These inventions touch established material:
 
-1. **Frank:** he helped the men take his wife, and he brings a bus at dawn.
+1. **Frank:** he helped the men take his wife.
 2. **Frank's wife:** her name, Marian. She is the captive who stumbles at the ramp, and later she is in the first cart. The woman who whispers from a cart today says she was held for a week, so that is someone else.
-3. **Later scenes:** the ramp, the carts, the detention floor and the closing text each need a few extra lines that appear only when the thread is open.
+3. **Later scenes:** the ramp, the carts, and the detention floor each need a few extra lines that appear only when the thread is open.
 4. **Where the two meet:** Delgado questions Frank at the fence, Frank and Marian take the places of the outline's husband and wife, and Delgado lifts the bar for the bus and asks about Lucia.
