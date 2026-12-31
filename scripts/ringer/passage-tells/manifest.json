@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "passage-tells",
+   "task_type": "code-feature",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 story engine. Your current directory IS the repository; edit files here only, never commit, and write no notes or memories anywhere outside it. Test first.\n\nBackground: story source can declare \"passages\" (storygame/story_package/models.py Passage; storygame/runtime/draft_request.py sends the notes of the first passage whose conditions hold, as payload[\"moment\"]). Problem: when the narrator claims a discovery and its changes only concern that discovery's things, draft_judge.py publishes only the authored discovery text and throws the model's prose away (_find_covers_reply / include_draft_prose). So a passage that describes a discovery is never seen by the player.\n\nAdd three optional Passage fields, and support them in loader validation and the story source catalog the same way the existing passage fields are supported:\n- tells: a knowledge claim id (the discovery this passage narrates) or None.\n- sets: a fact id or None.\n- words: tuple of strings, default empty. sets and words come together or not at all.\nThe loader refuses an unknown claim or fact, naming the passage id.\n\nBehaviour, only while that passage is the active one for the turn (decide the active passage from the same state the request was built from):\nA. tells: the request omits the instruction line \"Leave protected discovery text to the game.\" and omits the told claim's not_yet_known entry. Other discoveries' handling is unchanged.\nB. tells: when the reply claims that discovery (eligible as today) and the prose satisfies the claim's must_convey groups (reuse the existing unconveyed_terms logic on the delivery), the MODEL'S PROSE is what gets published, exactly once, and the authored discovery text is not published. The discovery's facts and moves commit exactly as they do today, and the published prose still goes through the existing narration safety checks.\nC. tells: when the prose misses a must_convey group and the turn's one repair has not been used, ask for the repair, telling the model which required words are missing. If it still misses (or the repair is already used), behave exactly as today (authored text published, facts commit). The turn must never be rejected just for missing words.\nD. sets/words: when a committed turn's PUBLISHED text contains every one of the words (case-insensitive) while the passage was active, assert the fact true. Otherwise do not. Use the existing way the runtime commits facts; facts are the sole mutable truth.\n\nWith no passage, or a passage without these fields, requests and results must be byte-identical to today's. No story data changes. Write tests/test_draft_passage_tells.py covering A to D, add it to tests/shard_durations.json with: python scripts/regen_shard_durations.py --missing-only. Add the fields to docs/story-authoring.md's passages line. Run ruff check --fix and ruff format on changed .py files. Some existing tests pin request or record shapes; if one fails, keep behaviour unchanged rather than editing the pin.\nRun tests with: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q -p no:cacheprovider <files>",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/passage-tells/check.sh",
+   "verified": "A passage that narrates a discovery is what the player sees, and can set a fact from what was published.",
+   "timeout_s": 2500,
+   "check_timeout_s": 900
+  }
+ ]
+}
