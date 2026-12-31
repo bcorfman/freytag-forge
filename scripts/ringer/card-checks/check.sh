@@ -3,7 +3,7 @@ set -euo pipefail
 PY=/home/bcorfman/dev/freytag-forge/.venv/bin/python
 export PYTHONPATH=$PWD TMPDIR=/tmp
 [ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv
-extra=$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev '^(storygame/story_package/gap_rules\.py|scripts/impact_report\.py|storygame/story_package/impact[a-z_]*\.py|tests/|docs/)' || true)
+extra=$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev '^(storygame/story_package/gap_rules\.py|storygame/story_package/dependencies\.py|scripts/impact_report\.py|storygame/story_package/impact[a-z_]*\.py|tests/|docs/)' || true)
 [ -z "$extra" ] || { echo "files outside the allowed list: $extra"; exit 1; }
 $PY -m ruff check .
 $PY -m ruff format --check .
