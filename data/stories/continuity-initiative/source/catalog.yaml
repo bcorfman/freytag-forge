@@ -1122,3 +1122,10 @@ passages:
   - 'files: the $federal_program; plan to choose who remains'
   - 'files: park bench, $friend.first''s dead drop'
   - 'officer, speaking: name is $officer.last; late in saying so'
+- id: officer_away_1a
+  scene_id: 1A
+  when:
+    card_away: true
+  notes:
+  - 'officer: gone; drove away with the card'
+  - he is not in the house

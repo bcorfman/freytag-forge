@@ -17,7 +17,7 @@ Eval 2026-12-30, live 70B, partial games, scored by Opus (fun/coherence/continui
 Fixed after the eval: the stall (new late beat `card_unread_returned_1a`), the return beat now prints after narration, reading passage no longer needs her to hold the card. Re-check live: reading showed live prose 6 of 6, his "tried the card" line stayed his 6 of 6.
 
 Open defects, worst first:
-1. The turn he returns still narrates him inside the house demanding the card (5 of 5 samples): the request never says he left with it.
+1. FIXED 2026-12-31 (passage `officer_away_1a`, outline notes only): the narrator no longer puts him in the house; control 4 of 5, fixed 0 of 5. Owner cares only about this one; 2-7 are not wanted work.
 2. The reading turn runs straight into the park; hold the exit for the Stage 1 choice.
 3. The late beat gives only one turn to read after the return.
 4. "Play the recording" is not covered by the passage and shows old text.
