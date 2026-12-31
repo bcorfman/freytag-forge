@@ -188,7 +188,7 @@ def test_a_failed_retry_publishes_the_failed_search_for_what_the_player_asked_fo
     result = run_draft_line(state_for(), "Pour a glass of water at the sink.", fake)
     assert "glass" in result.published
     assert "water flows" in result.published
-    assert result.records[0].dropped_changes[0].reason == "unknown_thing"
+    assert result.records[0].dropped_changes[0].reason == "undeclared_value"
 
 
 def test_a_failed_retry_after_a_player_named_thing_names_that_thing():

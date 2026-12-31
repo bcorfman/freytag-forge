@@ -40,6 +40,9 @@ Part of [the world-model grounding guide](../world-model-grounding.md).
   The only way to reveal one is a story fact's `on_assert`:
   `{move: ..., parent: ...}` plus `{reveal: ...}`. A hidden thing is never
   shown to the narrator, so its declared place cannot leak.
+- A thing moved into a closed container remains in the narrator's THINGS list
+  with that container as its place. An authored thing inside a closed container
+  stays unlisted until it becomes visible.
 - **Story facts that restate a physical relation declare the effect once.**
   Use `on_assert` with `move`, `reveal`, `accompany` or `set_axis`. The
   binding is one-way: narrated moves never change story facts.

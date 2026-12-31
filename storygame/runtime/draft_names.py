@@ -28,6 +28,11 @@ def known_ids(state: RuntimeState) -> frozenset[str]:
     if protagonist_area is not None:
         ids.update((protagonist_area, *world.chain(protagonist_area)))
         ids.update(
+            entity_id
+            for entity_id in world.listed_area_contents(protagonist_area)
+            if world.is_moved(entity_id) and world.is_shut_away(entity_id)
+        )
+        ids.update(
             connection.to_place_id
             for connection in state.package.connections
             if world.contains(connection.from_place_id, protagonist_area)
@@ -209,6 +214,11 @@ def _short_name_ids(state, world, ids, name: str) -> set[str]:
             scope_world=world,
         )
     ) & set(ids)
+    protagonist_area = world.area(protagonist_id)
+    if protagonist_area is not None:
+        matches.update(
+            entity_id for entity_id in world.scoped_alias_ids(name, protagonist_area) if world.is_background(entity_id)
+        )
     return {
         entity_id
         for entity_id in matches

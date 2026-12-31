@@ -616,6 +616,7 @@
     "tests/test_world_seats.py": 2.06,
     "tests/test_world_second_package.py": 1.1,
     "tests/test_background_things.py": 1.47,
-    "tests/test_cupboard_opens.py": 0.02
+    "tests/test_cupboard_opens.py": 0.02,
+    "tests/test_cupboard_put.py": 4.79
   }
 }

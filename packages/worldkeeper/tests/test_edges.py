@@ -189,3 +189,54 @@ def test_is_shut_away_only_for_closed_containers():
     assert not w.is_shut_away("hidden")
     assert w.is_visible("table_item")
     assert not w.is_shut_away("table_item")
+
+
+def test_moved_shut_away_things_are_listed_but_authored_contents_are_not():
+    schema = WorldSchema.from_data(
+        {
+            "entities": [
+                {"id": "room", "name": "room", "kind": "area"},
+                {"id": "box", "name": "box", "kind": "container", "openable": True, "contents": ["authored"]},
+                {"id": "moved", "name": "moved", "kind": "thing"},
+            ]
+        }
+    )
+    w = World(schema, MemoryBackend())
+    assert w.seed().ok
+    assert w.place("box", "room").ok
+    assert w.place("moved", "room").ok
+    assert w.move("moved", "box").ok
+    assert w.set_axis("box", "closed").ok
+
+    assert "authored" not in w.listed_area_contents("room")
+    assert "moved" in w.listed_area_contents("room")
+
+
+def test_scoped_alias_ids_are_limited_to_one_area():
+    schema = WorldSchema.from_data(
+        {
+            "entities": [
+                {"id": "kitchen", "name": "kitchen", "kind": "area"},
+                {"id": "park", "name": "park", "kind": "area"},
+                {
+                    "id": "kitchen_box",
+                    "name": "kitchen box",
+                    "kind": "container",
+                    "scoped_aliases": ["box"],
+                },
+                {
+                    "id": "park_box",
+                    "name": "park box",
+                    "kind": "container",
+                    "scoped_aliases": ["box"],
+                },
+            ]
+        }
+    )
+    w = World(schema, MemoryBackend())
+    assert w.seed().ok
+    assert w.place("kitchen_box", "kitchen").ok
+    assert w.place("park_box", "park").ok
+
+    assert w.scoped_alias_ids("box", "kitchen") == ("kitchen_box",)
+    assert w.scoped_alias_ids("box", "park") == ("park_box",)

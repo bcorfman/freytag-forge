@@ -737,7 +737,18 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
     def scene_view(self, observer_id) -> tuple[ViewEntry, ...]:
         """Return the sorted, non-area scene entries available to an observer."""
         entries = []
-        for entity_id in sorted(self.perceivable_ids(observer_id)):
+        visible_ids = set(self.perceivable_ids(observer_id))
+        observer_area = self.area(observer_id)
+        if observer_area is not None:
+            visible_ids.update(
+                entity_id
+                for entity_id in self.entity_ids()
+                if self.is_a(entity_id, "thing")
+                and self.area(entity_id) == observer_area
+                and self.is_shut_away(entity_id)
+                and self.is_moved(entity_id)
+            )
+        for entity_id in sorted(visible_ids):
             if self.is_a(entity_id, "area"):
                 continue
             values = self.axis_values(entity_id)
@@ -1385,10 +1396,26 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         entity = self._entity(entity_id)
         return entity.scoped_aliases if entity else ()
 
+    def scoped_alias_ids(self, alias, area_id) -> tuple[str, ...]:
+        """Return entities using a scoped alias in one containing area."""
+        if not isinstance(alias, str) or not alias.strip() or not self.exists(area_id):
+            return ()
+        wanted = self._normalize(alias)
+        return tuple(
+            entity_id
+            for entity_id in self.entity_ids()
+            if self.area(entity_id) == area_id
+            and any(self._normalize(candidate) == wanted for candidate in self.scoped_aliases(entity_id))
+        )
+
     def is_background(self, entity_id) -> bool:
         """Return whether an entity is a fixed room-kind preset."""
         entity = self._entity(entity_id)
         return bool(entity and entity.background)
+
+    def is_moved(self, entity_id) -> bool:
+        """Return whether an entity has been moved from its authored placement."""
+        return bool(self._facts("wk_moved", entity_id))
 
     def background_ordinary(self, entity_id) -> bool:
         """Return whether a background thing still has its untouched state."""
@@ -1420,6 +1447,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             or entity_id == parent_id
             or entity_id in self.chain(parent_id)
             or self.is_hidden(parent_id)
+            or self.is_background(parent_id)
             or any(self._is_a(parent_id, kind) for kind in ("area", "container", "supporter", "character"))
         ):
             return parent_id
@@ -1907,6 +1935,18 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             if not self.is_a(candidate, "area") and self.is_visible(candidate)
         )
 
+    def listed_area_contents(self, area_id):
+        """Return direct visible contents and moved things shut away below an area."""
+        return tuple(
+            candidate
+            for candidate in self.entity_ids()
+            if not self.is_a(candidate, "area")
+            and (
+                (self.parent(candidate) == area_id and self.is_visible(candidate))
+                or (self.area(candidate) == area_id and self.is_shut_away(candidate) and self.is_moved(candidate))
+            )
+        )
+
     def contents_complete(self, entity_id):
         """Return whether an entity's declared direct contents are complete."""
         entity = self._entity(entity_id)
@@ -2269,8 +2309,12 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             self._is_a(parent_id, "area") or self.is_enterable(parent_id)
         ):
             return "characters can only be in areas or enterable things"
-        if not self._is_a(entity_id, "character") and not any(
-            self._is_a(parent_id, candidate) for candidate in ("area", "container", "supporter", "character")
+        if (
+            not self._is_a(entity_id, "character")
+            and not any(
+                self._is_a(parent_id, candidate) for candidate in ("area", "container", "supporter", "character")
+            )
+            and not self.is_background(parent_id)
         ):
             return "that parent cannot hold things"
         return None
