@@ -382,6 +382,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "kitchen_counter",
+        "value": "kitchen"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "kitchen_refrigerator",
         "value": "kitchen"
       },
@@ -576,6 +582,12 @@
         "predicate": "wk_place_text",
         "subject": "kitchen_calendar",
         "value": "a paper calendar hanging on the wall by the refrigerator"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "kitchen_counter",
+        "value": "along the kitchen wall beside the refrigerator"
       },
       {
         "object": null,
@@ -803,6 +815,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "kitchen_calendar",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "kitchen_counter",
         "value": "in"
       },
       {

@@ -744,6 +744,12 @@ items:
     - fridge
     kind: supporter
     fixed: true
+  kitchen_counter:
+    name: kitchen counter
+    scoped_aliases:
+    - counter
+    kind: supporter
+    fixed: true
   refrigerator_magnet:
     name: pear-shaped magnet
     scoped_aliases:
