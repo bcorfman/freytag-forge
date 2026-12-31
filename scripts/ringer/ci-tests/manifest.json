@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "ci-tests",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 project. Edit only tests/test_cloudflare_transport.py and tests/test_draft_repair.py; never commit; write no notes or memories outside the repo. Run ONLY these two files: PYTHONPATH=$PWD TMPDIR=/tmp timeout 600 /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q --no-cov -p no:cacheprovider -n 16 tests/test_cloudflare_transport.py tests/test_draft_repair.py\nTwo intended changes broke one test each.\n1. Scene 1A reading discovery k_sl_1a_b_r1 gained a written text variant (text_when). test_shadow_narrowing_hides_other_candidates_from_the_prompt_not_the_resolver builds a package that strips delivery text via compiled_package; an item with variants must also have them stripped. Keep what the test proves. (tests/test_markdown_story_package.py was fixed the same way.)\n2. When both the draft and its repair are unreadable AND the command matches an authored discovery, the runtime now publishes the written discovery with no third (prose-only) call. test_one_repair_per_line uses 'Inspect the back door.', which matches a discovery. Keep that test proving one repair per line, and keep coverage of the prose-only third call by using a command that matches no discovery; add an assertion for the two-call case only if tests/test_unreadable_find.py does not already cover it.\nIf a failure looks like a real defect, leave it failing and explain.",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/ci-tests/check.sh",
+   "verified": "The two tests CI failed now pass.",
+   "timeout_s": 900,
+   "check_timeout_s": 400
+  }
+ ]
+}
