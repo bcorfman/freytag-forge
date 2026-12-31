@@ -31,7 +31,9 @@ Stage 1, 2026-12-31 (branch `feat/delgado-stage1`, not merged): built inside 1B.
 
 Checks: focused tests 457 passed; normal route offline identical. Live, one run per choice after the Lucia change (39 requests, about $0.04; replies in `.plans/delgado-stage1-live.md`). The "Your call." change has not run live.
 
-Open: 1A reading turn can lose the card into the laptop (held by nobody); Opus's three alternatives for live story (situation cards, recommended first) await the owner.
+Owner, 2026-12-31: the card has no further purpose once the dead drop is found, so who holds it after reading does not matter. The unwritten later stages of the outline still use it (he is ordered to hand it to the van); revise that when they are written.
+
+Open: Opus's three alternatives for live story (situation cards, recommended first) await the owner.
 
 ## Order (owner, 2026-12-30: start small)
 
