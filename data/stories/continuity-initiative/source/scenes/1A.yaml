@@ -235,6 +235,20 @@ facts:
     purpose: A patrol officer came into $friend's house and was inside it.
   officer_name_known:
     purpose: $player has learned the patrol officer's name.
+  card_handed_over:
+    purpose: $player gave $friend's $key_evidence.noun to the officer.
+  card_away:
+    purpose: The officer has $friend's $key_evidence.noun and $player does not.
+  card_returned_1a:
+    purpose: The officer has brought the $key_evidence.noun back to $player at her truck.
+    on_assert:
+    - move: player
+      parent: truck_driver_seat
+    - move: officer
+      parent: truck_passenger_seat
+    - move: key_evidence
+      parent: player
+      text: with $player
   friend_tea_noticed:
     purpose: $player has noticed that the tea on the workstation has stopped steaming.
   officer_at_door_noted_1a:
@@ -471,6 +485,7 @@ beats:
 - id: card_unread_1a
   at_turn: 12
   when:
+    card_handed_over: false
     key_evidence_recovered: true
     friend_lead_actionable: false
   sets:
@@ -500,6 +515,18 @@ beats:
     when:
       patrol_in_house: true
   - text: A federal emergency patrol turns onto $friend's street.
+    verbatim: true
+- id: officer_returns_card_1a
+  at_turn: 13
+  when:
+    card_handed_over: true
+    key_evidence_recovered: true
+  sets:
+    card_away: false
+    card_returned_1a: true
+    patrol_return_pressure: true
+  say:
+  - text: The patrol car that left pulls up beside $player's truck. The officer climbs into the passenger seat and holds out $friend's $key_evidence.noun.
     verbatim: true
 - id: home_search_narrows_1a
   at_turn: 11
@@ -1316,6 +1343,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
+        card_away: false
         key_evidence_recovered: true
       text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the $federal_program and point to a dead drop at a bench in the park.
       earn_when: plugs $friend's recovered $key_evidence.noun into her laptop or reads the files on it
@@ -1349,6 +1377,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
+        card_away: false
         key_evidence_recovered: true
       text: The card holds a damaged recording. $friend's voice warns, "Do not trust the emergency broadcasts."
       earn_when: plays $friend's damaged recording
@@ -1613,6 +1642,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
+        card_away: false
         key_evidence_recovered: true
         friend_warning_known: true
       text: The rest of the files on $friend's $key_evidence.noun hold her research. They name the exchange point where she traded information.

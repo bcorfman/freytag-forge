@@ -1074,3 +1074,52 @@ terms:
     short_name: stencils
   loop_voice:
     office: acting coordinator of the federal emergency response
+story_breaks:
+- id: card_handover_1a
+  scene_id: 1A
+  thing: key_evidence
+  holder: officer
+  fact: card_handed_over
+  warning: $friend.first hid this where only $player.first would look. If $player.first gives it to the officer, she may never learn what it says, and the story will go another way.
+  also_sets:
+    card_away: true
+    patrol_departed: true
+    patrol_on_scene: false
+    patrol_in_house: false
+passages:
+- id: card_handover_1a
+  scene_id: 1A
+  if_command: gives the card to the officer
+  when:
+    card_handed_over: false
+  holding: key_evidence
+  present: officer
+  notes:
+  - 'officer: hand already out; still surprised'
+  - he remarks, in speech, that people rarely hand things over
+  - 'card: nothing written on it; he checks both sides'
+  - 'radio: calls him away'
+  - 'to $player.first, in speech: do not leave; he will be back'
+  - he leaves, taking the card
+- id: card_read_with_officer_1a
+  scene_id: 1A
+  if_command: reads the card
+  when:
+    card_returned_1a: true
+    federal_program_known: false
+  holding: key_evidence
+  present: officer
+  tells: k_sl_1a_b_r1
+  sets: officer_name_known
+  words:
+  - $officer.last
+  notes:
+  - 'officer, speaking: tried the card on the patrol laptop; a woman''s voice said "$player.first"'
+  - 'screen: folders "Larkin Hall", "Thursday meatloaf", "Shower soprano"'
+  - '$player.first, speaking: college dorm with $friend.first; bad cafeteria food; roommate who sang'
+  - '$player.first, speaking: $friend.first chose them, a message only $player.first would recognise'
+  - 'recording, $friend.first''s voice: $player.first''s name; do not trust the emergency broadcasts'
+  - 'recording: a door opens behind her; audio ends'
+  - 'files: the $federal_program; plan to choose who remains'
+  - 'files: park bench, $friend.first''s dead drop'
+  - 'officer, speaking: name is $officer.last; late in saying so'
