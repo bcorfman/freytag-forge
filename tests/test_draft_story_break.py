@@ -76,7 +76,6 @@ def test_story_break_commits_the_handover_and_sets_its_fact() -> None:
     result = run_draft_line(state, _command(state), _handover_model(state), repair_used=True)
 
     assert result.records[0].stop is None
-    assert result.records[0].warning is None
     assert "Continue, or go back?" not in result.published
     assert world_for(state.package, state.facts).holder("player_watch") == "friend"
     assert Fact(predicate=BREAK_FACT, subject="story", value="true") in state.facts.asserted
@@ -86,7 +85,6 @@ def test_story_break_does_not_create_a_pending_turn() -> None:
     state = _state(breaks=(_break(),))
     run_draft_line(state, _command(state), _handover_model(state), repair_used=True)
 
-    assert state.pending_draft is None
     assert world_for(state.package, state.facts).holder("player_watch") == "friend"
     assert Fact(predicate=BREAK_FACT, subject="story", value="true") in state.facts.asserted
 

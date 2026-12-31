@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -92,6 +93,27 @@ def test_a_restored_line_adds_nothing():
     result = run_draft_line(state, "Examine the back door.", fail)
     assert result.records[0].stop == "infrastructure"
     assert state.model_dump(mode="json", exclude={"package"}) == before
+
+
+def test_a_saved_pending_draft_warning_loads_as_go_back(tmp_path):
+    state = _state()
+    store = RuntimeStateSqliteStore(tmp_path / "runtime.sqlite")
+    store.save("session", state)
+    before = state.snapshot().model_dump(mode="json")
+    payload = json.loads(RuntimeStateSqliteStore._payload(state))
+    payload["pending_draft"] = {"before": before, "record": {"stop": "warning"}}
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    with store._connect() as connection:
+        connection.execute(
+            "UPDATE runtime_snapshots SET payload = ?, payload_hash = ? WHERE session_id = ?",
+            (encoded, hashlib.sha256(encoded.encode()).hexdigest(), "session"),
+        )
+
+    loaded = store.load("session", PACKAGE)
+
+    assert loaded.turn_index == before["turn_index"]
+    assert loaded.current_scene_id == before["current_scene_id"]
+    assert "pending_draft" not in loaded.model_dump(mode="json", exclude={"package"})
 
 
 def _warning_state_and_result():

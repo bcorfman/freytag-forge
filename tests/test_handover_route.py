@@ -75,7 +75,6 @@ def test_handing_the_card_to_the_officer_commits_immediately() -> None:
     )
 
     assert result.records[0].stop is None
-    assert result.records[0].warning is None
     assert sw("$player.first gives the memory card") in result.published
     assert world_for(state.package, state.facts).holder("key_evidence") == "officer"
     assert all(

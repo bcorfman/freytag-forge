@@ -104,8 +104,6 @@ def test_player_harm_and_lost_needs_is_held() -> None:
     )
 
     assert result.records[0].stop is None
-    assert result.records[0].warning is None
-    assert state.pending_draft is None
     assert world_for(state.package, state.facts).status("officer") == "incapacitated"
 
 
@@ -141,7 +139,6 @@ def test_changes_that_touch_a_need_or_a_listed_one_are_held() -> None:
     assert record.review is None
     assert [item.code for item in record.refusals] == ["held_story_move"]
     assert record.stop == "piece_failure"
-    assert record.warning is None
     assert record.changes == []
     assert world_for(state.package, state.facts).status("friend") is None
 
@@ -188,5 +185,4 @@ def test_a_story_event_at_the_start_of_the_turn_does_not_warn(monkeypatch: pytes
     )
 
     assert result.records[0].stop is None
-    assert result.records[0].warning is None
     assert result.records[0].line_restored is False

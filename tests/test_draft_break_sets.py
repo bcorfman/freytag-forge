@@ -76,7 +76,6 @@ def test_continue_commits_also_sets_and_runs_world_effects() -> None:
 
     result = run_draft_line(state, _command(state), _model(state), repair_used=True)
     assert result.records[0].stop is None
-    assert result.records[0].warning is None
     assert Fact(predicate="patrol_departed", subject="story", value="true") in state.facts.asserted
     assert world_for(state.package, state.facts).area("officer") == "patrol_staging"
 
@@ -86,7 +85,6 @@ def test_story_break_commits_also_sets_without_pending_state() -> None:
 
     run_draft_line(state, _command(state), _model(state), repair_used=True)
 
-    assert state.pending_draft is None
     assert Fact(predicate="patrol_departed", subject="story", value="true") in state.facts.asserted
 
 

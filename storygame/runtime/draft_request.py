@@ -548,7 +548,7 @@ def _build_draft_payload(
     off_route = is_off_route(state)
     outline: dict[str, str] = {}
     if off_route:
-        outline["goal"] = "None now. The planned story can no longer finish."
+        outline["goal"] = "None now. The planned route has no set goal."
     if projection.pressure and _outline_words(projection.pressure) != _outline_words(current_scene.metadata.objective):
         outline["pressure"] = projection.pressure
     flags["outline"] = bool(outline)

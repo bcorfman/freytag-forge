@@ -17,7 +17,6 @@ from storygame.runtime.draft_history import append_records, records_from_log
 from storygame.runtime.draft_judge import finish_review, judge_draft, listed_names_in
 from storygame.runtime.draft_near_miss import near_miss_entity, near_miss_lines
 from storygame.runtime.draft_pacing import SceneBaseline, quiet_count, stall_count
-from storygame.runtime.draft_pending import update_pending_draft_record
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
     finish_refusal,
@@ -952,8 +951,6 @@ def run_draft_line(
         draft_line.publish_state(state, working)
     else:
         state.draft_log = append_records(state.draft_log, records)
-        if working.pending_draft is not None:
-            draft_line.publish_state(state, working, pending_only=True)
         state.pending_reference_question = question
     return DraftLineResult(draft_line.compose_published(records), tuple(records), question=question_options)
 
@@ -1249,7 +1246,6 @@ def _merge_repair(record, repaired, published, near_cue, state, question=None):
     )
     if near_cue is not None:
         merged = record_update(merged, {"cues": [*merged.cues, near_cue]})
-    update_pending_draft_record(state, merged)
     return DraftLineResult(_published_record(merged, published), (merged,), question=question)
 
 

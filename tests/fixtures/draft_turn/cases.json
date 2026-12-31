@@ -705,9 +705,7 @@
    ],
    "turns_counted": 1,
    "model_calls": 1,
-   "terms": [
-    "no_warning"
-   ]
+   "terms": []
   }
  },
  {
@@ -2133,11 +2131,10 @@
    "model_calls": 1,
    "terms": [
     "status(officer, incapacitated)",
-    "no_warning",
     "no_review"
    ]
   },
-  "note": "Not listed and not needed later: no warning. The mechanical result only; it says nothing about how the story should react."
+  "note": "Not listed and not needed later: the mechanical result only; it says nothing about how the story should react."
  },
  {
   "id": "T31",
@@ -2209,7 +2206,6 @@
    "model_calls": 2,
    "terms": [
     "repair(protected_harm_not_by_player)",
-    "no_warning",
     "not_status(friend, incapacitated)",
     "not_published(faints)"
    ]

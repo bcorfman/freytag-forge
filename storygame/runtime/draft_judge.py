@@ -18,12 +18,11 @@ from storygame.runtime.draft_additions import (
     validate_placements,
 )
 from storygame.runtime.draft_changes import apply_changes
-from storygame.runtime.draft_checks import held_story_move, held_story_move_fields, review_reasons, story_break_for
+from storygame.runtime.draft_checks import held_story_move_fields, review_reasons, story_break_for
 from storygame.runtime.draft_commitments import apply_commitments
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_names import bind_name, extended_entity
 from storygame.runtime.draft_nudge import apply_nudges, nudge_deliveries
-from storygame.runtime.draft_pending import prepare_draft_warning
 from storygame.runtime.draft_pressure import with_pressure_moment
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
@@ -1040,10 +1039,6 @@ def _commit(context):
         for fact_id, value in story_break.also_sets.items():
             starting.facts.assert_fact(Fact(predicate=fact_id, subject="story", value=str(value).lower()))
         apply_world_effects(starting.package, starting.facts)
-    if held_story_move(context.prepared.state, starting, context.change_result.records):
-        return prepare_draft_warning(
-            context, starting, proposal, canonical_event_id, staged_cue_fact_id, staged_cue_stage
-        )
     finished = engine._complete_accepted_turn(
         proposal,
         before=context.before,

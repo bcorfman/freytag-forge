@@ -27,7 +27,7 @@ def compose_published(records: Sequence[PieceRecord]) -> str:
 
 
 def should_stop(record: PieceRecord, before_scene: str, state: RuntimeState) -> bool:
-    return record.stop in {"clarification", "fixed", "warning", "piece_failure", "infrastructure"} or (
+    return record.stop in {"clarification", "fixed", "piece_failure", "infrastructure"} or (
         record.outcome == "committed" and (state.current_scene_id != before_scene or state.story_complete)
     )
 
@@ -48,7 +48,6 @@ def restore_line_records(records: Sequence[PieceRecord], stop: str) -> tuple[Pie
                 facts_added=[],
                 facts_removed=[],
                 fallback=False,
-                warning=None,
                 text="",
             )
         restored.append(record_update(record, values))
@@ -79,10 +78,7 @@ def composed_line_rejected(state: RuntimeState, records: Sequence[PieceRecord]) 
     return False
 
 
-def publish_state(live: RuntimeState, working: RuntimeState, *, pending_only: bool = False) -> None:
-    if pending_only:
-        live.pending_draft = deepcopy(working.pending_draft)
-        return
+def publish_state(live: RuntimeState, working: RuntimeState) -> None:
     for field in RuntimeState.model_fields:
         if field != "package":
             setattr(live, field, deepcopy(getattr(working, field)))

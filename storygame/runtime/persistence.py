@@ -71,6 +71,17 @@ class RuntimeStateSqliteStore:
         if hashlib.sha256(payload.encode()).hexdigest() != digest:
             raise RuntimeSaveError("save integrity check failed")
         try:
-            return RuntimeState.model_validate({**json.loads(payload), "package": package})
+            values = json.loads(payload)
+            pending_draft = values.pop("pending_draft", None)
+            if pending_draft is not None:
+                # Draft warnings were an intermediate UI state.  Old saves
+                # resume from their pre-warning snapshot, which is the old
+                # go-back choice, and discard the warning record.
+                before = pending_draft.get("before")
+                if isinstance(before, dict):
+                    before = {key: value for key, value in before.items() if key != "version"}
+                    draft_log = values.get("draft_log")
+                    values = {**before, "draft_log": draft_log[:-1] if isinstance(draft_log, list) else []}
+            return RuntimeState.model_validate({**values, "package": package})
         except (json.JSONDecodeError, ValidationError, TypeError) as error:
             raise RuntimeSaveError("save payload is invalid") from error

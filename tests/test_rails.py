@@ -64,7 +64,6 @@ def test_breaking_a_needed_thing_is_held_and_the_repair_writes_the_stop() -> Non
     assert sw(stop) in result.published
     assert "snaps the card" not in result.published
     assert "Continue, or go back?" not in result.published
-    assert state.pending_draft is None
     assert _card_is_whole(state)
     repair = str(model.requests[1].payload)
     assert PACKAGE_OBJECTIVE_1A in repair
@@ -92,7 +91,6 @@ def test_harming_a_needed_person_is_held() -> None:
     result = run_draft_line(state, sw("Knock out $friend.first."), model)
 
     assert HOLD in result.published
-    assert state.pending_draft is None
     assert world_for(state.package, state.facts).status("friend") != "incapacitated"
 
 
@@ -105,6 +103,5 @@ def test_handing_the_card_to_the_officer_happens_at_once() -> None:
 
     assert "gives the memory card" in result.published
     assert "Continue, or go back?" not in result.published
-    assert state.pending_draft is None
     assert world_for(state.package, state.facts).holder("key_evidence") == "officer"
     assert Fact(predicate="card_handed_over", subject="story", value="true") in state.facts.asserted
