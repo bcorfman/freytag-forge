@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "passage-state",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 story engine. Your current directory IS the repository; edit files here only, never commit, and write no notes or memories anywhere outside it. Test first.\n\nBug in storygame/runtime/draft_judge.py: the active passage (draft_request.active_passage) is looked up in the judge with the state AFTER the reply's changes were applied (active_passage(starting) in _build_proposal). A passage with `holding: key_evidence` therefore switches off when the reply puts the card into the laptop, and the player gets the authored text instead of the live prose. The passage must be decided from the same state the request was built from (prepared.state), everywhere the judge looks it up.\n\nWrite tests/test_draft_passage_state.py (follow tests/test_draft_passage_tells.py): a reply whose changes make the passage's holding condition false still publishes the live prose and still applies passage sets/words. Add it to tests/shard_durations.json with: python scripts/regen_shard_durations.py --missing-only. Run ruff check --fix and ruff format on changed .py files.\nRun tests with: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q -p no:cacheprovider <files>",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/passage-state/check.sh",
+   "verified": "A passage stays active for the reply it was sent with.",
+   "timeout_s": 1500,
+   "check_timeout_s": 900
+  }
+ ]
+}
