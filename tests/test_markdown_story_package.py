@@ -392,6 +392,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "service_route_used_in_confrontation",
         "los_angeles_facility_lost",
         "transfer_stairs_reached",
+        "card_handed_over",
     }
     assert mapped_facts <= set(package.world.facts)
     assert set(package.world.facts) - pacing_facts - pacing_only_facts <= mapped_facts
