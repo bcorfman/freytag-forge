@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "handover-tests",
+   "task_type": "test-hardening",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 story engine. Your current directory IS the repository. Create only tests/test_handover_route.py (and add it to tests/shard_durations.json with: python scripts/regen_shard_durations.py --missing-only). Never commit; change no data and no code; write no notes or memories outside the repo.\n\nThe shipped story data (data/stories/continuity-initiative/source: catalog.yaml story_breaks and passages; scenes/1A.yaml beats officer_returns_card_1a and card_unread_returned_1a) adds a route where the player gives Josie's memory card to the officer in scene 1A. Write regression tests that play it offline with FakeModel or a stub model, following tests/test_draft_passage_state.py and tests/test_draft_story_break.py (load the real package, seed state with facts, use run_draft_line and resolve_draft_warning):\n1. Giving the card to the officer warns; continue leaves him holding it and sets card_handed_over and patrol_departed.\n2. Once the card has been returned (card_returned_1a) and the player never reads it (issues unrelated commands), the game leaves scene 1A within a few turns: no stall.\n3. After the return, a reply that claims the reading discovery while putting the card into the laptop publishes the live prose.\n4. While the officer has the card (card_handed_over, card_away true), the reading discovery is not eligible.\nEach test must be fast (under 10 seconds). Run ruff check --fix and ruff format on the new file.\nRun tests with: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_handover_route.py",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/handover-tests/check.sh",
+   "verified": "The hand-over route cannot stall, hides the card while he has it, and shows the live reading.",
+   "timeout_s": 1500,
+   "check_timeout_s": 900
+  }
+ ]
+}
