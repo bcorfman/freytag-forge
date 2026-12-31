@@ -538,7 +538,7 @@ beats:
     card_read_1a: true
     patrol_return_pressure: true
   say:
-  - text: $player stops searching the house. $friend's $key_evidence.noun is the only lead she has, and the only thing that can read it is the laptop in her truck. She has the files open. They name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information. A transfer sheet among the files lists $officer.last, $sister.first. "That's my sister," the officer says.
+  - text: $player stops searching the house. $friend's $key_evidence.noun is the only lead she has, and the only thing that can read it is the laptop in her truck. She has the files open. They name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information. A transfer sheet among the files has a line for $sister.first, under the officer's family name. "That's my sister," the officer says.
     verbatim: true
   delivers:
   - k_card_read_1a
@@ -1367,7 +1367,7 @@ reveals:
       text_when:
       - when:
         - card_returned_1a
-        text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the $federal_program and point to a dead drop at a bench in the park. A transfer sheet among them lists $officer.last, $sister.first. "That's my sister," the officer says.
+        text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the $federal_program and point to a dead drop at a bench in the park. A transfer sheet among them has a line for $sister.first, under the officer's family name. "That's my sister," the officer says.
     r2:
       realization_id: SL-1A-B-R2
       intent: $player plays the recovered card's damaged warning before reading the remaining files.
