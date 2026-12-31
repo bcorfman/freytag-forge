@@ -131,6 +131,8 @@ facts:
     purpose: The officer has talked a search team into letting $player go.
   officer_waiting_1b:
     purpose: The officer who came back is waiting at the truck.
+  daniel_met_1b:
+    purpose: $theorist has introduced himself, so it is too late to bring the officer.
   stage1_stopped:
     purpose: The built part of this route has ended.
   gate_held_for_bench_1b:
@@ -295,6 +297,12 @@ beats:
     card_returned_1a: true
   sets:
     officer_waiting_1b: true
+- id: daniel_met_1b
+  at_turn: 1
+  when:
+    theorist_identified: true
+  sets:
+    daniel_met_1b: true
 - id: stage1_stop_1b
   at_turn: 1
   when:
@@ -1185,6 +1193,7 @@ reveals:
       repeatable: false
       when:
         officer_waiting_1b: true
+        daniel_met_1b: false
       text: The officer gets out of the truck and walks with $player. When she looks across the path again, the man is gone.
       earn_when: asks or tells the officer to come with her
       draft_exact_handoff: true

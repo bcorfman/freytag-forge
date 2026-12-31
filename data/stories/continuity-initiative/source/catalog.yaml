@@ -1136,6 +1136,7 @@ passages:
   when:
     card_returned_1a: true
     officer_along: false
+    daniel_met_1b: false
   present: officer
   tells: k_sl_1b_k_r1
   notes:

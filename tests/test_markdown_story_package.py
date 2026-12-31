@@ -370,6 +370,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         sw("The rest of the house is quiet. $friend.first is not in it."),
     )
     pacing_facts = {effect.fact_id for event in package.pacing.events for effect in event.effects}
+    passage_facts = {passage.sets for passage in package.world.passages if passage.sets is not None}
     mapped_facts = set(package.knowledge_indexes.facts_to_knowledge)
     pacing_only_facts = {
         "evidence_gap_development_record",
@@ -395,7 +396,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "card_handed_over",
     }
     assert mapped_facts <= set(package.world.facts)
-    assert set(package.world.facts) - pacing_facts - pacing_only_facts <= mapped_facts
+    assert set(package.world.facts) - pacing_facts - passage_facts - pacing_only_facts <= mapped_facts
     unmapped_realizations = {
         "storylet:SL-2A-D:SL-2A-D-R1",
         "storylet:SL-2B-D:SL-2B-D-R1",
@@ -680,6 +681,8 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_1b_c_r2",
         "k_sl_1b_i_r1",
         "k_sl_1b_i_r2",
+        "k_sl_1b_k_r1",
+        "k_sl_1b_d_r3",
         "k_sl_1c_a_r1",
         "k_sl_1c_b_r1",
         "k_sl_1c_b_r2",

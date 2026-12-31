@@ -398,6 +398,10 @@ def _producer_records(package: StoryPackage, fact_id: str, value: object = True)
             for effect in claim.establishes
         ):
             producers.append(_Producer("claim", f"claim {claim.id} from {_claim_source(claim)}", claim.id))
+    if value is True:
+        for passage in package.world.passages:
+            if passage.sets == fact_id:
+                producers.append(_Producer("passage", f"passage {passage.id}", passage.id))
     for delivery in package.deliveries:
         if any(cost.fact_id == fact_id and _same_value(_operation_value(cost), value) for cost in delivery.costs):
             producers.append(
@@ -586,7 +590,7 @@ def _no_producer_results(package: StoryPackage, root: Path, anchor: str, exits: 
     for (fact_id, value), readers in scoped.items():
         if predicate_matches(FactPredicate(fact_id=fact_id, equals=value), start.facts):
             continue
-        if producers(package, fact_id, value):
+        if producers(package, fact_id, value) or _producer_records(package, fact_id, value):
             continue
         evidence = tuple(
             _located(root, f"{kind} {record_id} reads {fact_id}.", record_id) for kind, record_id in readers

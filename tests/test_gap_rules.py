@@ -9,6 +9,7 @@ import yaml
 from scripts.gap_rules import main
 from storygame.story_package.gap_rules import (
     RULES,
+    _producer_records,
     custody_checks,
     exit_transitions,
     render_rule_results,
@@ -84,6 +85,14 @@ def test_real_data_reports_the_known_results() -> None:
 
     custody_results = run_gap_rules(ROOT, "t_2c_3a", ["custody"])
     assert {result.subject for result in custody_results} == set()
+
+
+def test_passage_set_fact_counts_as_a_true_producer() -> None:
+    package = load_story_package(ROOT)
+
+    producers = _producer_records(package, "delgado_cleared")
+
+    assert [(producer.kind, producer.record_id) for producer in producers] == [("passage", "search_team_1b")]
 
 
 def test_custody_checks_include_every_pair_with_a_result() -> None:
