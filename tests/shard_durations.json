@@ -201,6 +201,7 @@
     "tests/test_canonical_event_delivery.py": 1.0,
     "tests/test_carried_ticket_does_not_lure.py": 0.03,
     "tests/test_carry_matrix.py": 4.9,
+    "tests/test_cast_sister.py": 3.34,
     "tests/test_character_short_name.py": 0.04,
     "tests/test_closed_place_travel.py": 0.19,
     "tests/test_cloudflare_transport.py": 25.0,

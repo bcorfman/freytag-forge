@@ -48,7 +48,8 @@ railway config apply --project "$RAILWAY_PROJECT_ID" --environment staging
 The story source holds default character names. Set `STORY_CAST` on a Railway
 service to show different ones; staging sets it. Unset or empty means the names in the story source.
 An invalid value stops the app from starting; no partial cast is applied. The
-value is JSON with all seven ids (replace every `…`):
+value is JSON with the seven required ids and may include the optional `sister`
+entry (replace every `…`):
 
 ```json
 {"player": {"name": "… …", "initials": "…"},
@@ -57,7 +58,8 @@ value is JSON with all seven ids (replace every `…`):
  "antagonist": {"name": "… …"},
  "executive": {"name": "… …"},
  "officer": {"name": "Officer …"},
- "neighbor": {"name": "… …"}}
+ "neighbor": {"name": "… …"},
+ "sister": {"name": "… …"}}
 ```
 
 Names use plain letters only (no hyphens, apostrophes, accents or inner
