@@ -783,6 +783,32 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             )
         )
 
+    def left_things_on_named_places(self, command, initial_world, observer_id, published_text=""):
+        """Return visible things newly left on a place named by the command."""
+        place_ids = self.named_in(
+            command,
+            (
+                entity_id
+                for entity_id in self.entity_ids()
+                if self.is_a(entity_id, "area") or self.is_a(entity_id, "furniture")
+            ),
+        )
+        named_text = str(published_text).casefold()
+        result = []
+        for place_id in sorted(place_ids):
+            for thing_id in self.contents(place_id):
+                if (
+                    not self.is_a(thing_id, "thing")
+                    or self.is_hidden(thing_id)
+                    or not self.is_visible(thing_id)
+                    or thing_id not in self.perceivable_ids(observer_id)
+                    or (initial_world.exists(thing_id) and initial_world.parent(thing_id) == place_id)
+                    or any(name.casefold() in named_text for name in self.names(thing_id))
+                ):
+                    continue
+                result.append((self.name(thing_id), self.name(place_id)))
+        return tuple(result)
+
     def people_elsewhere(self, observer_id, ids, areas) -> frozenset[str]:
         """Return visible people in the given areas other than the observer's area."""
         observer_area = self.area(observer_id)

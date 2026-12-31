@@ -389,6 +389,7 @@
     "tests/test_late_scene_repro.py": 1.61,
     "tests/test_leak_terms.py": 0.61,
     "tests/test_leak_terms_enforced.py": 0.27,
+    "tests/test_left_things.py": 0.81,
     "tests/test_lighthouse_ending.py": 0.16,
     "tests/test_live_baseline_opening_check.py": 7.33,
     "tests/test_live_baseline_scene_start.py": 0.37,
