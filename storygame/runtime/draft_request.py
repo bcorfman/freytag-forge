@@ -223,7 +223,9 @@ def _outline_words(text: str) -> list[str]:
     return re.sub(r"[^A-Za-z0-9\s]", "", text.casefold()).split()
 
 
-def _scene(state: RuntimeState, *, pool=None, narrowed=False, excluded_ids=frozenset()) -> tuple[dict, frozenset[str]]:
+def _scene(
+    state: RuntimeState, *, pool=None, narrowed=False, excluded_ids=frozenset(), named=frozenset()
+) -> tuple[dict, frozenset[str]]:
     world = world_for(state.package, state.facts)
     protagonist_id = state.package.world.protagonist_id
     area_id = world.area(protagonist_id)
@@ -231,6 +233,8 @@ def _scene(state: RuntimeState, *, pool=None, narrowed=False, excluded_ids=froze
     thing_ids = set()
     for entry in world.scene_view(protagonist_id):
         if entry.entity_id in excluded_ids:
+            continue
+        if world.background_ordinary(entry.entity_id) and entry.entity_id not in named:
             continue
         row = {"name": _name(state, world, entry.entity_id)}
         is_thing = not (world.is_a(entry.entity_id, "character") or world.is_a(entry.entity_id, "group"))
@@ -531,6 +535,10 @@ def _request_scope(state: RuntimeState, world, places: dict, place_ids: frozense
     for entity in (*state.package.world.locations, *state.package.world.items, *state.package.world.groups):
         if entity.id in shown and entity.scoped_aliases:
             scoped_aliases[entity.id] = entity.scoped_aliases
+    for entity_id in shown:
+        aliases = world.scoped_aliases(entity_id)
+        if aliases:
+            scoped_aliases[entity_id] = aliases
     protagonist_label = protagonist_name(state.package)
     for entity_id in shown:
         aliases = list(scoped_aliases.get(entity_id, ()))
@@ -610,7 +618,7 @@ def _build_draft_payload(
     flags["discovery"] = bool(handles)
     remembered, _remembered_id = remembered_detail(state, earlier)
     flags["remembered"] = remembered is not None
-    scene, scene_thing_ids = _scene(state, pool=pool, narrowed=narrowed, excluded_ids=excluded_ids)
+    scene, scene_thing_ids = _scene(state, pool=pool, narrowed=narrowed, excluded_ids=excluded_ids, named=named)
     flags["placed"] = any("placed" in row for row in scene["things"])
     flags["owned"] = any(
         (owner_id := world.owner(entity_id)) is not None

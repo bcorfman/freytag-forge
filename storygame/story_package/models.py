@@ -352,6 +352,8 @@ class Group(Entity):
 class Location(Entity):
     parent: str | None = Field(default=None, pattern=_ID)
     owner: str | None = Field(default=None, pattern=_ID)
+    room_kind: str | None = None
+    background_remove: tuple[str, ...] = ()
     description: str | None = None
     closes_when: str | None = Field(default=None, pattern=_ID)
     reached_through: str | None = Field(default=None, pattern=_ID)

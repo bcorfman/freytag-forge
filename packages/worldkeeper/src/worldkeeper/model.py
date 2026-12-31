@@ -22,6 +22,23 @@ BASE_KINDS = {
     "vehicle": ("container",),
 }
 
+BACKGROUND_PRESETS = {
+    "kitchen": (
+        ("kitchen counter", "supporter", ("counter",)),
+        ("kitchen sink", "container", ("sink",)),
+        ("kitchen stove", "supporter", ("stove",)),
+        ("kitchen cupboard", "container", ("cupboard",)),
+        ("kitchen table", "supporter", ("table",)),
+    ),
+    "park": (
+        ("park lawn", "thing", ("lawn", "grass")),
+        ("park path", "thing", ("path",)),
+        ("park trees", "thing", ("trees",)),
+        ("park lamp post", "thing", ("lamp post",)),
+        ("park trash can", "container", ("trash can", "bin")),
+    ),
+}
+
 
 @dataclass(frozen=True)
 class Fact:
@@ -151,6 +168,8 @@ class _Entity:
     view: tuple[dict[str, Any], ...] = ()
     contents_complete: bool = False
     description: str | None = None
+    scoped_aliases: tuple[str, ...] = ()
+    background: bool = False
 
 
 def _slug(text):
@@ -399,6 +418,8 @@ class WorldSchema:
                 tuple(view),
                 contents_complete,
                 description,
+                tuple(entity_data.get("scoped_aliases", ())),
+                False,
             )
         for entity in list(entities.values()):
             if entity.parent and (
@@ -450,6 +471,48 @@ class WorldSchema:
                 if content_id in entities:
                     raise SchemaError("duplicate expanded content")
                 entities[content_id] = _Entity(content_id, content_name, "thing", parent=entity.id)
+        authored_forms = {
+            form.casefold()
+            for entity_data in raw_entities
+            for form in (
+                entity_data.get("name", ""),
+                *entity_data.get("aliases", ()),
+                *entity_data.get("scoped_aliases", ()),
+            )
+        }
+        for area in tuple(entities.values()):
+            if not schema.kind_is(area.kind, "area"):
+                continue
+            room_kind = next((source.get("room_kind") for source in raw_entities if source.get("id") == area.id), None)
+            if room_kind not in BACKGROUND_PRESETS:
+                continue
+            removed = {
+                str(value).casefold()
+                for value in next(
+                    (source.get("background_remove", ()) for source in raw_entities if source.get("id") == area.id),
+                    (),
+                )
+            }
+            for name, kind, aliases in BACKGROUND_PRESETS[room_kind]:
+                if name.casefold() in authored_forms or name.casefold() in removed:
+                    continue
+                available_aliases = tuple(
+                    alias
+                    for alias in aliases
+                    if alias.casefold() not in authored_forms and alias.casefold() not in removed
+                )
+                entity_id = f"__background_{_slug(name)}_{area.id}"
+                if entity_id in entities:
+                    raise SchemaError("duplicate background entity")
+                entities[entity_id] = _Entity(
+                    entity_id,
+                    name,
+                    kind,
+                    scoped_aliases=available_aliases,
+                    parent=area.id,
+                    fixed=True,
+                    background=True,
+                )
         for entity in entities.values():
             for target_id in entity.opens:
                 if target_id == entity.id:
@@ -1310,7 +1373,35 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
 
     def parent(self, entity_id):
         """Return an entity parent, or no parent."""
-        return self._entity(entity_id).parent if self._is_a(entity_id, "area") else self._value("wk_parent", entity_id)
+        entity = self._entity(entity_id)
+        if entity is None:
+            return None
+        return entity.parent if self._is_a(entity_id, "area") else self._value("wk_parent", entity_id) or entity.parent
+
+    def scoped_aliases(self, entity_id) -> tuple[str, ...]:
+        """Return aliases that require scene scope rather than global resolution."""
+        entity = self._entity(entity_id)
+        return entity.scoped_aliases if entity else ()
+
+    def is_background(self, entity_id) -> bool:
+        """Return whether an entity is a fixed room-kind preset."""
+        entity = self._entity(entity_id)
+        return bool(entity and entity.background)
+
+    def background_ordinary(self, entity_id) -> bool:
+        """Return whether a background thing still has its untouched state."""
+        if not self.is_background(entity_id):
+            return False
+        return not (
+            self._facts("wk_parent", entity_id)
+            and (
+                self._facts("wk_moved", entity_id)
+                or self._facts("wk_place_text", entity_id)
+                or self.contents(entity_id)
+                or self.conditions(entity_id)
+                or self.axis_values(entity_id)
+            )
+        )
 
     def holding_destination(self, entity_id, parent_id, *, under=False):
         """Where entity_id may actually be placed when asked to go to parent_id."""

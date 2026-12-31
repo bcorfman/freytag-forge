@@ -1074,7 +1074,17 @@ class ItemFactsProvider(CloudflareTurnProvider):
             protagonist_id=self.state.package.world.protagonist_id,
             scope_world=world,
         )
-        return matches[0] if matches else None
+        if matches:
+            return matches[0]
+        wanted = name.strip().casefold()
+        scoped = tuple(
+            entity_id
+            for entity_id in world.entity_ids()
+            if any(alias.casefold() == wanted for alias in world.scoped_aliases(entity_id))
+            and world.area(entity_id)
+            in {world.area(self.state.package.world.protagonist_id), scene.metadata.location_id}
+        )
+        return scoped[0] if len(scoped) == 1 else None
 
     def _resolve_scoped_group(self, world, name):
         """Resolve the legacy group-only entry point through the shared resolver."""

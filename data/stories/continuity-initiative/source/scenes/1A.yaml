@@ -41,7 +41,6 @@ items:
 - player_watch
 - kitchen_refrigerator
 - refrigerator_magnet
-- kitchen_counter
 - drawer_markings
 - drawer_pens
 - drawer_binder_clips
@@ -321,9 +320,6 @@ placements:
   kitchen_refrigerator:
     parent: kitchen
     text: against the kitchen wall
-  kitchen_counter:
-    parent: kitchen
-    text: along the kitchen wall beside the refrigerator
   refrigerator_magnet:
     parent: kitchen_refrigerator
     text: holding the lake photograph to the refrigerator
