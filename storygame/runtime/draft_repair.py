@@ -15,8 +15,9 @@ from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_reply import ALLOWED_DAMAGE_VALUES, ReplyRefused, read_changes
 from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.engine_text import protagonist_name
-from storygame.runtime.validation import ProgressionValidator, predicate_matches
+from storygame.runtime.validation import predicate_matches
 from storygame.runtime.world_model import world_for
+from storygame.story_package.models import FactPredicate
 
 MAX_LINE_CALLS = 4
 REPAIR_LINES = (
@@ -615,9 +616,13 @@ def _held_story_guidance(state) -> list[str]:
         f"The current scene objective is: {scene.objective}",
         "Use the objective to steer the scene back toward its planned story.",
     ]
-    validator = ProgressionValidator(state.package)
     facts = state.facts
-    transitions = validator._reachable_transitions(state.current_scene_id)
+    transitions = tuple(
+        transition
+        for transition in state.package.pacing.transitions
+        if transition.source_scene_id == state.current_scene_id
+    )
+    required_entities = {dependency for transition in transitions for dependency in transition.required_dependencies}
     missing = {
         trigger.fact_id
         for transition in transitions
@@ -625,9 +630,28 @@ def _held_story_guidance(state) -> list[str]:
         for trigger in transition.triggers
         if not predicate_matches(trigger, facts)
     }
+    missing.update(
+        delivery.fact_id
+        for delivery in state.package.deliveries
+        if delivery.scene_id == state.current_scene_id
+        if delivery.source_entity_id in required_entities
+        and not predicate_matches(FactPredicate(fact_id=delivery.fact_id, equals=True), facts)
+    )
     authored = []
     for delivery in state.package.deliveries:
         if delivery.fact_id not in missing:
+            continue
+        claims = tuple(
+            claim
+            for claim in state.package.knowledge.knowledge
+            if any(
+                effect.op == "assert" and effect.fact_id == delivery.fact_id and str(effect.value).lower() == "true"
+                for effect in claim.establishes
+            )
+        )
+        if claims and not any(
+            all(predicate_matches(requirement, facts) for requirement in claim.requires) for claim in claims
+        ):
             continue
         for text in (delivery.cue_text, delivery.nudge_text):
             if text and text not in authored:

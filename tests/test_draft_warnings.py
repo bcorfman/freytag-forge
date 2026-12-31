@@ -17,8 +17,20 @@ def test_protected_harm_is_held_without_warning_or_pending_draft() -> None:
     world = world_for(state.package, state.facts)
     assert world.move("friend", "kitchen", by="player").ok
     harm = [{"op": "damage", "thing": sw("$friend.first"), "value": "incapacitated", "by": sw("$player.first")}]
-    reply = {"prose": sw("$player.first knocks her out."), "attempt": {"about": [sw("$friend.first")], "relocates": []}, "clarify": [], "additions": [], "changes": harm, "commitments": [], "discovery": None}
-    result = run_draft_line(state, sw("Knock out $friend.first."), FakeModel([{"kind": "draft", "piece": 1, "reply": reply}, {"kind": "draft", "piece": 1, "reply": reply}]))
+    reply = {
+        "prose": sw("$player.first knocks her out."),
+        "attempt": {"about": [sw("$friend.first")], "relocates": []},
+        "clarify": [],
+        "additions": [],
+        "changes": harm,
+        "commitments": [],
+        "discovery": None,
+    }
+    result = run_draft_line(
+        state,
+        sw("Knock out $friend.first."),
+        FakeModel([{"kind": "draft", "piece": 1, "reply": reply}, {"kind": "draft", "piece": 1, "reply": reply}]),
+    )
 
     assert result.records[0].stop == "piece_failure"
     assert result.records[0].warning is None
@@ -28,7 +40,15 @@ def test_protected_harm_is_held_without_warning_or_pending_draft() -> None:
 
 def test_normal_turn_has_no_warning_state() -> None:
     state = RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
-    reply = {"prose": sw("$player.first looks around."), "attempt": {"about": [], "relocates": []}, "clarify": [], "additions": [], "changes": [], "commitments": [], "discovery": None}
+    reply = {
+        "prose": sw("$player.first looks around."),
+        "attempt": {"about": [], "relocates": []},
+        "clarify": [],
+        "additions": [],
+        "changes": [],
+        "commitments": [],
+        "discovery": None,
+    }
     result = run_draft_line(state, "Look around.", FakeModel([{"kind": "draft", "piece": 1, "reply": reply}]))
 
     assert result.records[0].stop != "warning"

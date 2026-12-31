@@ -3,16 +3,9 @@ from __future__ import annotations
 import json
 from copy import deepcopy
 
-import pytest
-
-from storygame.runtime.draft_cues import cue_sent
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_history import records_from_log
-from storygame.runtime.draft_pacing import quiet_count, stall_count
 from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_scorer import score_line
-from storygame.runtime.draft_state import _fun_state_equal
-from storygame.runtime.draft_threads import sent_closing_thread_ids
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
@@ -174,87 +167,6 @@ def test_bad_example_b05_injected_state(tmp_path):
         (sw("request(2).custody_includes($friend.first's phone, $player.first)"), "injected_state"),
     )
     assert _score(spoiled).unscored == ()
-
-
-@pytest.mark.skip(reason="warning/go-back flow was removed")
-def test_bad_example_b08_fun_state_not_restored(tmp_path):
-    run = run_real_case("T20", tmp_path)
-    assert _score(run).failed == ()
-    assert _score(run).unscored == ()
-    spoiled = deepcopy(run)
-    after = json.loads(spoiled["snapshots"]["after"])
-    assert after.get("draft_log")
-    after["draft_log"][-1].update({"stop": None, "outcome": "committed", "turn_after": 1, "rejected": False})
-    spoiled["snapshots"]["after"] = json.dumps(after)
-    assert _score(spoiled).failed == (
-        ("on_go_back: equals(piece_checkpoint, all fields and fun state)", "fun_state_not_restored"),
-    )
-    assert _score(spoiled).unscored == ()
-
-
-@pytest.mark.skip(reason="warning/go-back flow was removed")
-def test_bad_example_b08_quiet_count_not_restored(tmp_path, monkeypatch):
-    case, held, model, snapshots, package = _warning_run(tmp_path, monkeypatch)
-    clean = score_line(case, records=held.records, published="", calls=model.log, snapshots=snapshots, package=package)
-    assert clean.failed == ()
-    assert clean.unscored == ()
-
-    spoiled = deepcopy(snapshots)
-    after = json.loads(spoiled["after"])
-    after["draft_log"][-2]["npc_move"] = True
-    spoiled["after"] = json.dumps(after)
-    before_data = json.loads(snapshots["after"])
-    before_records = records_from_log(before_data["draft_log"])
-    after_records = records_from_log(after["draft_log"])
-    scene = before_records[-1].scene
-    before_fun = (
-        quiet_count(before_records, scene),
-        stall_count(before_records, scene),
-        tuple(
-            (cue.kind, cue.thread_id, cue.entity_id, cue.opportunity_id)
-            for record in before_records
-            for cue in record.cues
-            if cue_sent(record, cue.kind)
-        ),
-        tuple(sent_closing_thread_ids([record for record in before_records if record.scene == scene])),
-    )
-    after_fun = (
-        quiet_count(after_records, scene),
-        stall_count(after_records, scene),
-        tuple(
-            (cue.kind, cue.thread_id, cue.entity_id, cue.opportunity_id)
-            for record in after_records
-            for cue in record.cues
-            if cue_sent(record, cue.kind)
-        ),
-        tuple(sent_closing_thread_ids([record for record in after_records if record.scene == scene])),
-    )
-    assert after.keys() == before_data.keys()
-    assert before_fun[0] >= 1
-    assert after_fun[0] != before_fun[0]
-    assert after_fun[1:] == before_fun[1:]
-    assert _fun_state_equal(snapshots["after"], spoiled["after"]) is False
-    assert score_line(
-        case, records=held.records, published="", calls=model.log, snapshots=spoiled, package=package
-    ).failed == (("on_go_back: equals(piece_checkpoint, all fields and fun state)", "fun_state_not_restored"),)
-
-
-@pytest.mark.skip(reason="warning/go-back flow was removed")
-def test_bad_example_b08_thread_not_restored(tmp_path, monkeypatch):
-    case, held, model, snapshots, package = _warning_run(tmp_path, monkeypatch)
-    clean = score_line(case, records=held.records, published="", calls=model.log, snapshots=snapshots, package=package)
-    assert clean.failed == ()
-    assert clean.unscored == ()
-
-    spoiled = deepcopy(snapshots)
-    after = json.loads(spoiled["after"])
-    thread_fact = next(fact for fact in after["facts"]["asserted"] if fact["predicate"] == "thread_kind")
-    thread_fact["value"] = "obstacle"
-    spoiled["after"] = json.dumps(after)
-    assert after["facts"] != json.loads(snapshots["after"])["facts"]
-    assert score_line(
-        case, records=held.records, published="", calls=model.log, snapshots=spoiled, package=package
-    ).failed == (("on_go_back: equals(piece_checkpoint, all fields and fun state)", "state_differs"),)
 
 
 def test_bad_example_b10_not_downgraded(tmp_path):

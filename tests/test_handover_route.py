@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState

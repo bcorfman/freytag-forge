@@ -324,39 +324,6 @@ def _prepare_warning(tmp_path, model):
     return session, response
 
 
-@pytest.mark.skip(reason="warning/go-back flow was removed")
-def test_staging_warning_continue_and_go_back(tmp_path):
-    session, response = _prepare_warning(tmp_path, _warning_model())
-    assert response.status_code == 200
-    warning = response.json()["game_break"]
-    assert warning["warning_id"] and warning["reason"]
-    assert "The card snaps." not in response.text
-    with TestClient(_app(tmp_path, FakeModel([]))) as client:
-        resolved = client.post(
-            "/api/v1/game-break",
-            json={"session_id": session["session_id"], "warning_id": warning["warning_id"], "decision": "proceed"},
-        )
-    assert resolved.status_code == 200
-    assert "snaps the card" in resolved.text
-
-    back_path = tmp_path / "go-back"
-    back_path.mkdir()
-    back_session, back_response = _prepare_warning(back_path, _warning_model())
-    back_warning = back_response.json()["game_break"]
-    with TestClient(_app(back_path, FakeModel([]))) as client:
-        returned = client.post(
-            "/api/v1/game-break",
-            json={
-                "session_id": back_session["session_id"],
-                "warning_id": back_warning["warning_id"],
-                "decision": "return_to_scene",
-            },
-        )
-    assert returned.status_code == 200
-    assert "holds back" in returned.text
-    assert "snaps the card" not in returned.text
-
-
 def test_wrong_warning_id_returns_409_without_changing_state(tmp_path):
     session, response = _prepare_warning(tmp_path, _warning_model())
     before = _saved(tmp_path, session["session_id"]).snapshot()

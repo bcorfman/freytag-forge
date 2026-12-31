@@ -13,9 +13,7 @@ from tests.story_words import sw
 ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
 HOLD = "starts to, then stops"
-PACKAGE_OBJECTIVE_1A = next(
-    scene.metadata.objective for scene in PACKAGE.scenes if scene.metadata.scene_id == "1A"
-)
+PACKAGE_OBJECTIVE_1A = next(scene.metadata.objective for scene in PACKAGE.scenes if scene.metadata.scene_id == "1A")
 
 
 def _state() -> RuntimeState:

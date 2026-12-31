@@ -52,11 +52,6 @@ def protected_harm_refusals(
     return refusals
 
 
-def warning_needed(before, after, records: Sequence[Mapping[str, object]]) -> bool:
-    """Whether the candidate would need the removed warning path."""
-    return held_story_move(before, after, records)
-
-
 def held_story_move(before, after, records: Sequence[Mapping[str, object]]) -> bool:
     """Whether a player move must be refused and repaired to preserve the route."""
     if not records:

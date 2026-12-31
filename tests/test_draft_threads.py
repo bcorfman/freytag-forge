@@ -3,17 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
-
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_scorer import score_line
 from storygame.runtime.draft_threads import apply_thread_effects
 from storygame.runtime.draft_turn import run_draft_line
-from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.story_words import sw, sw_data
 
@@ -102,27 +97,6 @@ def test_a_carrying_piece_closes_it_empty(monkeypatch) -> None:
     assert any(event.event == "closed_empty" for event in result.records[0].thread_events)
 
 
-@pytest.mark.skip(reason="warning/go-back flow was removed")
-def test_a_held_piece_applies_threads_only_on_continue() -> None:
-    case = CASES["T19"]
-    state = state_for()
-    for fact in (
-        Fact(predicate="friend_warning_known", subject="story", value="true"),
-        Fact(predicate="key_evidence_recovered", subject="story", value="true"),
-        Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r0", value="true"),
-        Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r2", value="true"),
-    ):
-        state.facts.assert_fact(fact)
-    world = world_for(state.package, state.facts)
-    world.set_status("friend_phone", "destroyed")
-    world.reveal("key_evidence")
-    world.move("key_evidence", "player", by="player")
-    held = run_draft_line(state, case["line"], FakeModel(case["calls"]), repair_used=True)
-    assert held.records[0].stop == "warning"
-    assert not held.records[0].thread_events
-    assert resolve_draft_warning(state, "continue").records[0].warning.choice == "continue"
-
-
 def test_t08_and_t09_score_cleanly() -> None:
     for case_id in ("T08", "T09"):
         case = CASES[case_id]
@@ -195,25 +169,3 @@ def test_a_thread_opened_on_the_last_turn_is_dangling() -> None:
     result = run_draft_line(state, CASES["T08"]["line"], FakeModel(CASES["T08"]["calls"]), line_index=1)
     record = result.records[0].model_copy(update={"story_complete": True})
     assert any(event.event == "dangling" for event in apply_thread_effects(state, record).thread_events)
-
-
-@pytest.mark.skip(reason="warning/go-back flow was removed")
-def test_a_held_warning_saves_no_earlier_records() -> None:
-    state = state_for()
-    case = CASES["T19"]
-    first = run_draft_line(state, CASES["T08"]["line"], FakeModel(CASES["T08"]["calls"]), line_index=1)
-    for fact in (
-        Fact(predicate="friend_warning_known", subject="story", value="true"),
-        Fact(predicate="key_evidence_recovered", subject="story", value="true"),
-        Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r0", value="true"),
-        Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r2", value="true"),
-    ):
-        state.facts.assert_fact(fact)
-    world = world_for(state.package, state.facts)
-    world.set_status("friend_phone", "destroyed")
-    world.reveal("key_evidence")
-    world.move("key_evidence", "player", by="player")
-    run_draft_line(state, case["line"], FakeModel(case["calls"]), earlier=first.records, repair_used=True)
-    assert state.pending_draft is not None
-    assert "earlier" not in state.pending_draft
-    assert set(state.pending_draft) >= {"sent_closing_thread_ids", "record"}

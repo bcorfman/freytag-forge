@@ -17,7 +17,15 @@ def _state(case_id: str | None = None) -> RuntimeState:
 
 def test_warning_case_turns_do_not_create_warning_state() -> None:
     state = RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
-    reply = {"prose": sw("$player.first looks around."), "attempt": {"about": [], "relocates": []}, "clarify": [], "additions": [], "changes": [], "commitments": [], "discovery": None}
+    reply = {
+        "prose": sw("$player.first looks around."),
+        "attempt": {"about": [], "relocates": []},
+        "clarify": [],
+        "additions": [],
+        "changes": [],
+        "commitments": [],
+        "discovery": None,
+    }
     result = run_draft_line(state, "Look around.", FakeModel([{"kind": "draft", "piece": 1, "reply": reply}]))
 
     assert result.records[0].stop != "warning"
