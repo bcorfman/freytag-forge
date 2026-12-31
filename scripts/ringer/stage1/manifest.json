@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "stage1-pins",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 project. Never commit; write no notes or memories outside the repo. Edit only storygame/story_package/gap_rules.py and these files in tests/: test_audit_unbound_item.py, test_hidden_bench_discovery.py, test_markdown_story_package.py, test_gap_rules.py, test_entry_snapshots.py, test_scene_relative_pacing.py, test_story_golden.py, test_voiceable_knowledge.py, test_world_model.py. Never edit story data.\n\nThe story scene 1B (data/stories/continuity-initiative/source) gained an intended new route: reveals k_sl_1b_k_r1 (storylet SL-1B-K) and k_sl_1b_d_r3, facts officer_along, officer_waiting_1b, delgado_cleared, stage1_stopped, pacing beats officer_waits_1b and stage1_stop_1b, and passages officer_comes_1b, bench_with_officer_1b, search_team_1b in source/catalog.yaml. About ten tests fail at HEAD. Two kinds of fix:\n1. Real checker gap: a passage with `sets: <fact>` asserts that fact at runtime (see the end of storygame/runtime/draft_judge.py; package.world.passages), so it is a producer of that fact. storygame/story_package/gap_rules.py _producer_records must list it (only for value True). Likewise the fact-mapping check in tests/test_markdown_story_package.py (test_continuity_package_loads_all_scene_headings_and_storylets) must count passage-set facts as produced, derived from the package, not a typed fact name. Add one small test in tests/test_gap_rules.py that fails without the gap_rules change.\n2. Exact pinned lists and counts: update them to include the new intended entries. Keep every assertion as strict as before; no loosening, skipping or filtering out the new ids.\nIf a failure looks like a real story or runtime defect instead of a stale pin, do not hide it: leave that test failing and explain.\nRun: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q --no-cov -p no:cacheprovider -n 16  (about 4 minutes for the full suite; run single files while working).",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/stage1/check.sh",
+   "verified": "The full suite passes with the new park route and passage-set facts count as producers.",
+   "timeout_s": 1800,
+   "check_timeout_s": 900
+  }
+ ]
+}
