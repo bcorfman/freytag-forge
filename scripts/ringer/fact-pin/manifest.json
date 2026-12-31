@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "fact-pin",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 project. Edit only tests/test_markdown_story_package.py; never commit. In test_continuity_package_loads_all_scene_headings_and_storylets, the set pacing_only_facts lists facts that no knowledge claim maps to. The story now declares a fact card_handed_over that a story break sets (data/stories/continuity-initiative/source/catalog.yaml story_breaks), so add \"card_handed_over\" to that set. Change nothing else.\nRun: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_markdown_story_package.py",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/fact-pin/check.sh",
+   "verified": "The pinned fact list includes the hand-over fact.",
+   "timeout_s": 900,
+   "check_timeout_s": 900
+  }
+ ]
+}
