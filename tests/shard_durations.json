@@ -68,6 +68,7 @@
     "tests/story_source/test_parity_indexes.py": 0.01,
     "tests/story_source/test_parity_order_hides_content.py": 0.01,
     "tests/story_source/test_parity_within_scene_order.py": 0.01,
+    "tests/story_source/test_passage_source.py": 0.4,
     "tests/story_source/test_passages.py": 0.23,
     "tests/story_source/test_reader.py": 0.14,
     "tests/story_source/test_scene_lines.py": 15.78,

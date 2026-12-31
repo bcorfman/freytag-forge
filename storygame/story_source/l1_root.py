@@ -553,9 +553,8 @@ def _validate_passages(file: str, value: object, diagnostics: list[Diagnostic]) 
             if not _type_check(diagnostics, file, address, "when", when, dict):
                 continue
             assert isinstance(when, dict)
-            for fact_id, expected in when.items():
-                _field(diagnostics, file, _path(f"{address}.when", str(fact_id)), str(fact_id), bool)
-                _type_check(diagnostics, file, _path(f"{address}.when", str(fact_id)), str(fact_id), expected, bool)
+            for fact_id in when:
+                _field(diagnostics, file, _path(f"{address}.when", str(fact_id)), when, str(fact_id), bool)
 
 
 def _validate_catalog_record(
