@@ -27,13 +27,11 @@ Open defects, worst first:
 
 Blocked on owner: Stage 1 ends by leaving for Stage 2, which does not exist. Temporary stop for testing, or build Stage 2 with it?
 
-Stage 1, 2026-12-31 (branch `feat/delgado-stage1`, not merged): built inside 1B, no new scene. In the park the player may ask the officer to come (`officer_along`); not asking is "stay". Bring him: the man leaves, the bench find, a search team lets her go, then "This route stops here for now." (temporary stop; Stage 2 not built). Normal route offline: text and requests byte-identical to before. Passage `sets` now counts as a producer in gap rules. Full suite passed.
+Stage 1, 2026-12-31 (branch `feat/delgado-stage1`, not merged): built inside 1B. Reading the card with him beside her shows his sister Lucia on a transfer sheet. In the park he stays in the truck, says why, and asks her to tell him what she learns; going on without him is the planned story. Asking him along starts his route: the contact leaves, the bench find (or, after scene turn 8, the team takes it first), he lies to the search team, "The story for this choice is only written up to here." When replies are unreadable on a command that earns a discovery, the written text is published and recorded. Later stages with Lucia are not written (owner: later).
 
-Added after review: he asks to come on the first park turn (`officer_asks_1b`); if the bench is not searched by scene turn 8 the search team takes what is under it, then releases her; he leaves the truck once Daniel has introduced himself on the stay route; no pursuit line once he is with her. Full suite 6761 passed, 1 skipped. Normal route offline identical.
+Checks: focused tests 457 passed; normal route offline identical. Live, one run per choice after the Lucia change (39 requests, about $0.04; replies in `.plans/delgado-stage1-live.md`). The "Your call." change has not run live.
 
-Live 70B (replies in `.plans/delgado-stage1-live.md`): bring route asked, joined, man left, released, stopped (21 requests, about $0.02). That run printed a pursuit line after the release (fixed since, offline only). The bench-window and stay-route changes have not run live.
-
-Open: 1A reading turn can fall back; the card ends up in the laptop (held by nobody) after some reading turns; his name stays unrecorded in 1B if the reading turn missed it.
+Open: 1A reading turn can lose the card into the laptop (held by nobody); Opus's three alternatives for live story (situation cards, recommended first) await the owner.
 
 ## Order (owner, 2026-12-30: start small)
 

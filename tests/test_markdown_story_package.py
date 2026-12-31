@@ -870,7 +870,9 @@ def test_loader_rejects_invalid_authored_handoff(tmp_path: Path, mutate: object,
 def test_evidence_without_delivery_text_still_loads(tmp_path: Path) -> None:
     root = copied_package(tmp_path)
     source, scene = _source_document(root, "scenes/1A.yaml")
-    _knowledge_item(scene, "k_sl_1a_b_r1").pop("text")  # type: ignore[union-attr]
+    item = _knowledge_item(scene, "k_sl_1a_b_r1")
+    item.pop("text_when", None)
+    item.pop("text")  # type: ignore[union-attr]
     _write_source(source, scene)
 
     package = load_story_package(root)
