@@ -603,6 +603,15 @@ class Passage(_Model):
     when: Mapping[str, bool] = {}
     holding: str | None = Field(default=None, pattern=_ID)
     present: str | None = Field(default=None, pattern=_ID)
+    tells: str | None = Field(default=None, pattern=_ID)
+    sets: str | None = Field(default=None, pattern=_ID)
+    words: tuple[str, ...] = ()
+
+    @model_validator(mode="after")
+    def paired_set_words(self) -> Passage:
+        if (self.sets is None) != (not self.words):
+            raise ValueError("passage sets and words must be provided together")
+        return self
 
     @field_validator("notes")
     @classmethod

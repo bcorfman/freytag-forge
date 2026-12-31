@@ -45,6 +45,25 @@ _PASSAGE_INSTRUCTION = (
 )
 
 
+def active_passage(state: RuntimeState):
+    protagonist_id = state.package.world.protagonist_id
+    world = world_for(state.package, state.facts)
+    for passage in state.package.world.passages:
+        if passage.scene_id != state.current_scene_id:
+            continue
+        if any(
+            any(str(fact.value).lower() == "true" for fact in state.facts.matching(fact_id, "story")) != expected
+            for fact_id, expected in passage.when.items()
+        ):
+            continue
+        if passage.holding is not None and world.holder(passage.holding) != protagonist_id:
+            continue
+        if passage.present is not None and world.area(passage.present) != world.area(protagonist_id):
+            continue
+        return passage
+    return None
+
+
 ALWAYS_LINES = (
     "Interpret the player's command in the scene provided.",
     "Keep the player's intended target.",
@@ -644,12 +663,18 @@ def _build_draft_payload(
     already_shown = already_shown[shown_skip:]
     committed_ids = {item.id for item in projection.committed_knowledge}
     not_known_yet = []
+    passage = active_passage(state)
+    told_claim = passage.tells if passage is not None else None
+    told_not_known = next(
+        (item.not_yet_known for item in state.package.knowledge.knowledge if item.id == told_claim), None
+    )
     for item in state.package.knowledge.knowledge:
         if (
             item.not_yet_known is not None
             and state.current_scene_id in item.available_in_scenes
             and item.id not in committed_ids
             and item.not_yet_known not in not_known_yet
+            and item.not_yet_known != told_not_known
         ):
             not_known_yet.append(item.not_yet_known)
     for text in not_known_yet:
@@ -677,26 +702,18 @@ def _build_draft_payload(
     payload["instructions"][insert_at:insert_at] = [
         line for key in briefing_keys if briefing_values[key] for line in BRIEFING_LINES[key]
     ]
-    protagonist_id = state.package.world.protagonist_id
-    for passage in state.package.world.passages:
-        if passage.scene_id != state.current_scene_id:
-            continue
-        if any(
-            any(str(fact.value).lower() == "true" for fact in state.facts.matching(fact_id, "story")) != expected
-            for fact_id, expected in passage.when.items()
-        ):
-            continue
-        if passage.holding is not None and world.holder(passage.holding) != protagonist_id:
-            continue
-        if passage.present is not None and world.area(passage.present) != world.area(protagonist_id):
-            continue
+    if passage is not None:
         payload["moment"] = {
             **({"if": passage.if_command} if passage.if_command else {}),
             "notes": list(passage.notes),
         }
         insert_at = payload["instructions"].index("Return only a JSON object that follows the reply format.")
-        payload["instructions"].insert(insert_at, _PASSAGE_INSTRUCTION)
-        break
+        if passage.tells is None:
+            payload["instructions"].insert(insert_at, _PASSAGE_INSTRUCTION)
+        else:
+            payload["instructions"] = [
+                line for line in payload["instructions"] if line != "Leave protected discovery text to the game."
+            ]
     return payload
 
 

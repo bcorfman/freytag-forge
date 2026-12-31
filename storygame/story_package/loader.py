@@ -907,6 +907,7 @@ def _validate(package: StoryPackage) -> None:
         raise StoryPackageError(f"duplicate passage '{duplicate}'")
     item_ids = {item.id for item in package.world.items}
     fact_ids = set(package.world.facts)
+    claim_ids = {item.id for item in package.knowledge.knowledge}
     for passage in package.world.passages:
         if passage.scene_id not in scenes:
             raise StoryPackageError(f"passage '{passage.id}' references unknown scene '{passage.scene_id}'")
@@ -918,6 +919,10 @@ def _validate(package: StoryPackage) -> None:
             raise StoryPackageError(f"passage '{passage.id}' references unknown item '{passage.holding}'")
         if passage.present is not None and passage.present not in npc_ids:
             raise StoryPackageError(f"passage '{passage.id}' references unknown NPC '{passage.present}'")
+        if passage.tells is not None and passage.tells not in claim_ids:
+            raise StoryPackageError(f"passage '{passage.id}' references unknown claim '{passage.tells}'")
+        if passage.sets is not None and passage.sets not in fact_ids:
+            raise StoryPackageError(f"passage '{passage.id}' references unknown fact '{passage.sets}'")
     for scene in package.scenes:
         invalid_placements = set(scene.metadata.item_placements) - set(scene.metadata.item_ids)
         if invalid_placements:

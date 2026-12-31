@@ -515,7 +515,7 @@ def _validate_passages(file: str, value: object, diagnostics: list[Diagnostic]) 
     if not _type_check(diagnostics, file, "root", "passages", value, list):
         return
     assert isinstance(value, list)
-    fields = {"id", "scene_id", "notes", "if_command", "when", "holding", "present"}
+    fields = {"id", "scene_id", "notes", "if_command", "when", "holding", "present", "tells", "sets", "words"}
     required = {"id", "scene_id", "notes"}
     for index, record in enumerate(value):
         address = _path("passages", index)
@@ -530,6 +530,10 @@ def _validate_passages(file: str, value: object, diagnostics: list[Diagnostic]) 
         _field(diagnostics, file, address, record, "if_command", str)
         _field(diagnostics, file, address, record, "holding", str, pattern=_ID)
         _field(diagnostics, file, address, record, "present", str, pattern=_ID)
+        _field(diagnostics, file, address, record, "tells", str, pattern=_ID)
+        _field(diagnostics, file, address, record, "sets", str, pattern=_ID)
+        if "words" in record:
+            _string_list(diagnostics, file, address, "words", record["words"])
         if "when" in record:
             when = record["when"]
             if not _type_check(diagnostics, file, address, "when", when, dict):

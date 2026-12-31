@@ -326,6 +326,8 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
             else "THIS MOMENT, notes for the prose, all of them, in order:"
         )
         user.extend(["", heading, *(f"- {_value(note)}" for note in moment["notes"])])
+        if "Leave protected discovery text to the game." in lines:
+            user.append("Leave protected discovery text to the game.")
     user.extend(
         [
             "",

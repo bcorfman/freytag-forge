@@ -6,6 +6,7 @@ import json
 import re
 from collections.abc import Callable, Mapping, Sequence
 from copy import deepcopy
+from dataclasses import replace
 
 from storygame.runtime import draft_line
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
@@ -422,6 +423,7 @@ def _prepare_piece(
     pacing_earlier: Sequence[PieceRecord] | None = None,
     include_cue: bool = True,
     answered: str | None = None,
+    repair_used: bool = False,
 ) -> PreparedPiece:
     state.require_turn_allowed()
     if state.story_complete:
@@ -522,6 +524,7 @@ def _prepare_piece(
         projection=setup_engine.last_projection,
         source_state=state,
         forced_discovery=forced_discovery,
+        repair_used=repair_used,
     )
 
 
@@ -796,6 +799,7 @@ def _run_piece(
             pacing_earlier=pacing_earlier,
             include_cue=include_cue,
             answered=answered,
+            repair_used=repair_used,
         )
     except DraftRequestTooLarge as error:
         return _request_too_large_result(
@@ -1023,7 +1027,7 @@ def _repair_once(
             return first_result
         return DraftLineResult("", (_repair_transport(record),))
     second = _judge_piece(
-        prepared,
+        replace(prepared, request=repair_request),
         raw,
         earlier=earlier,
         draft_calls=[model_call(True)],
