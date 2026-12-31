@@ -749,7 +749,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             and item.draft_exact_handoff
             and not (changes.records or reply.commitments)
         )
-        passage = active_passage(starting)
+        passage = active_passage(prepared.state)
         tells = passage is not None and passage.tells == reveal_id
         missing = unconveyed_terms(item.must_convey, reply.prose) if tells else ()
         if missing and not prepared.repair_used and "repair" not in prepared.request.payload:
