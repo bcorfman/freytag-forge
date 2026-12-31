@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "route-pins",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 project. Edit only tests/test_complication_text_safety.py and tests/test_pacing_links_story.py; never commit; write no notes or memories outside the repo.\n\nThe story (data/stories/continuity-initiative/source/scenes/1A.yaml) has two new pacing beats, officer_returns_card_1a and card_unread_returned_1a, both trailing and at_turn 13 like patrol_returns_1a. Three tests fail:\n1. test_complication_text_is_accepted_on_event_firing_turn for those two beats: the test marks only beats with an EARLIER at_turn as already fired, so another beat due on the same turn and scheduled before (same scene, same at_turn, earlier in package.pacing.events) prints its text instead. The runtime prints one text beat per turn, so for a trailing event also mark same-turn beats that come earlier in package.pacing.events as fired. Keep every assertion.\n2. test_real_story_declares_all_pacing_links: add (\"card_unread_returned_1a\", \"k_card_read_1a\") to EXPECTED_DECLARATIONS.\nRun: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_complication_text_safety.py tests/test_pacing_links_story.py",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/route-pins/check.sh",
+   "verified": "The full suite passes with the two new beats.",
+   "timeout_s": 1500,
+   "check_timeout_s": 900
+  }
+ ]
+}
