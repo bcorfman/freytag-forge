@@ -133,6 +133,15 @@ facts:
     purpose: The officer who came back is waiting at the truck.
   daniel_met_1b:
     purpose: $theorist has introduced himself, so it is too late to bring the officer.
+  officer_asked_1b:
+    purpose: The officer has asked to come into the park.
+  bench_window_closed_1b:
+    purpose: The search team reached the bench before $player did.
+  officer_gone_1b:
+    purpose: The officer left the truck after $player went on without him.
+    on_assert:
+    - move: officer
+      parent: patrol_staging
   stage1_stopped:
     purpose: The built part of this route has ended.
   gate_held_for_bench_1b:
@@ -303,6 +312,21 @@ beats:
     theorist_identified: true
   sets:
     daniel_met_1b: true
+- id: bench_window_1b
+  at_turn: 8
+  when:
+    officer_along: true
+    bench_clues_recovered: false
+  sets:
+    bench_window_closed_1b: true
+- id: officer_leaves_1b
+  at_turn: 1
+  when:
+    card_returned_1a: true
+    officer_along: false
+    theorist_identified: true
+  sets:
+    officer_gone_1b: true
 - id: stage1_stop_1b
   at_turn: 1
   when:
@@ -498,6 +522,7 @@ reveals:
       repeatable: false
       when:
         officer_along: true
+        bench_window_closed_1b: false
       text: $player reaches under the bench and comes up with a $route_clue.noun, a handwritten $coded_clue.noun and $friend's photograph. On the paper, $friend has underlined $friend_designation twice. $player pockets all three.
       earn_when: looks, searches, inspects or checks beneath the park bench
       draft_exact_handoff: true

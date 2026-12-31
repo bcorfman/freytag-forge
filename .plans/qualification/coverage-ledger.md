@@ -97,6 +97,8 @@ Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 - `park_lockdown_1b`: not exercised
 - `officer_waits_1b`: not exercised
 - `daniel_met_1b`: not exercised
+- `bench_window_1b`: not exercised
+- `officer_leaves_1b`: not exercised
 - `stage1_stop_1b`: not exercised
 - `stranger_glances_1b`: not exercised
 - `stranger_mouths_hint_1b`: not exercised
