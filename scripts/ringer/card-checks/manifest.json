@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "card-checks",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 story engine. Your current directory IS the repository; edit files here only, never commit, do not edit anything under data/ or .plans/, and write no notes or memories anywhere outside it.\n\nThe last data commit (git show HEAD) added passages with `when` conditions, reveals gated on `card_away: false`, and a new fact card_returned_1a with world effects. These tests now fail: tests/test_situation_trace.py (3), tests/test_world_model.py::test_shipped_package_declares_expected_world_effects, tests/test_impact_report.py::test_condition_fields_are_complete_and_real_reads_have_consumers. Fix them without weakening any of them:\n1. storygame/story_package/gap_rules.py _baseline asserts every predicate in claim.requires (and a pacing event's when) as \"true\", ignoring predicate.equals. A condition that requires false must be asserted false (or left unasserted). Fix that.\n2. The impact report does not know Passage.when is a condition that reads facts (and StoryBreak.also_sets writes facts). Teach it to report a passage as a consumer of the facts in its `when`, and add (Passage, \"when\") to the test's _CONDITION_FIELDS.\n3. tests/test_world_model.py pins the facts with world effects; add card_returned_1a with exactly the effects the data declares (check them against the source).\nRun ruff check --fix and ruff format on changed .py files.\nRun tests with: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q -p no:cacheprovider <files>",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/card-checks/check.sh",
+   "verified": "The story audits understand conditions that require a fact to be false, and passages.",
+   "timeout_s": 2500,
+   "check_timeout_s": 900
+  }
+ ]
+}
