@@ -14,13 +14,18 @@ Built 2026-12-30: the four open problems except the second exit; 1A hand-over wa
 
 Eval 2026-12-30, live 70B, partial games, scored by Opus (fun/coherence/continuity/pacing): hand-over 6/4/4/5, go-back control 6/7/7/7. Reading turn published live prose in the last run. Request count about 55, about $0.05.
 
-Open defects from the eval, worst first:
-1. Stall: if the returned card is never read, 1A never ends (confirmed offline to turn 27).
-2. Officer still demands the card after having it or returning it: return beat applies before narration (try `trailing: true`); no hand-over fact reaches the request.
-3. His reason for coming back is lost: his "tried the card" note became Claire's own screen.
-4. The reading turn runs straight into the park; hold the exit for the Stage 1 choice.
-5. Waiting in the kitchen then moves Claire into the truck at the return.
-6. He dodges questions; "the officer, Frank" fusion (before hand-over); flat go-back line.
+Fixed after the eval: the stall (new late beat `card_unread_returned_1a`), the return beat now prints after narration, reading passage no longer needs her to hold the card. Re-check live: reading showed live prose 6 of 6, his "tried the card" line stayed his 6 of 6.
+
+Open defects, worst first:
+1. The turn he returns still narrates him inside the house demanding the card (5 of 5 samples): the request never says he left with it.
+2. The reading turn runs straight into the park; hold the exit for the Stage 1 choice.
+3. The late beat gives only one turn to read after the return.
+4. "Play the recording" is not covered by the passage and shows old text.
+5. Giving him the card again raises no warning, and the late beat can then say she has the files open.
+6. Waiting in the kitchen moves Claire into the truck at the return.
+7. He dodges questions; "the officer, Frank" fusion; flat go-back line.
+
+Blocked on owner: Stage 1 ends by leaving for Stage 2, which does not exist. Temporary stop for testing, or build Stage 2 with it?
 
 ## Order (owner, 2026-12-30: start small)
 
