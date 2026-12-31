@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "break-sets",
+   "task_type": "code-feature",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 story engine. Your current directory IS the repository; edit files here only, never commit, and write no notes or memories anywhere outside it. Test first.\n\n1. StoryBreak (storygame/story_package/models.py) gets an optional `also_sets`: mapping of fact id to bool, default empty. When the player chooses continue on a story break (the place that asserts story_break.fact: draft_judge.py, and check draft_pending.py), also commit each of these facts with that value, using the existing way the runtime commits facts so that the facts' on_assert world effects happen (for example patrol_departed moves the officer, and anything he holds goes with him). A false value means the fact is no longer true. go back commits nothing. Loader refuses unknown facts, naming the break id. The story source catalog key story_breaks accepts `also_sets` (l1_root.py validation, and c_world/convert_catalog if needed), omitted when empty. Add it to the story_breaks line in docs/story-authoring.md.\n\n2. Fix two mistakes in the last change to passages with `tells`:\n - storygame/runtime/draft_request.py now inserts the passage instruction (\"The moment list is notes, not sentences. ...\") only when tells is None. It must be inserted for EVERY active passage; when tells is set, \"Leave protected discovery text to the game.\" is additionally removed.\n - storygame/runtime/draft_wire.py appends \"Leave protected discovery text to the game.\" to the user text after the moment notes. Remove that; it duplicates the instruction line.\n\nWith no passages and no breaks, requests and results are byte-identical to today's. No story data changes. Write tests/test_draft_break_sets.py, add it to tests/shard_durations.json with: python scripts/regen_shard_durations.py --missing-only. Run ruff check --fix and ruff format on changed .py files.\nRun tests with: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q -p no:cacheprovider <files>",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/break-sets/check.sh",
+   "verified": "Continuing past the hand-over warning also sends the officer away, and telling passages keep their instruction.",
+   "timeout_s": 2500,
+   "check_timeout_s": 900
+  }
+ ]
+}
