@@ -1129,7 +1129,7 @@ passages:
   - 'officer, speaking: name is $officer.last; late in saying so'
   - 'files: a transfer sheet; one line reads "$officer.last, $sister.first"'
   - '$officer.last, speaking: that is his sister; they told him she was in a safe shelter'
-  - '$officer.last, speaking: he cannot open these folders without $player.first; wherever this goes, he is coming'
+  - '$officer.last, speaking: he cannot open these folders without $player.first; he asks her to find out where his sister is'
 - id: officer_away_1a
   scene_id: 1A
   when:
@@ -1137,22 +1137,6 @@ passages:
   notes:
   - 'officer: gone; drove away with the card'
   - he is not in the house
-- id: officer_asks_1b
-  scene_id: 1B
-  when:
-    card_returned_1a: true
-    officer_name_known: false
-    officer_asked_1b: false
-    officer_along: false
-    officer_stays_back_1b: false
-    daniel_met_1b: false
-  sets: officer_asked_1b
-  words:
-  - $officer.last
-  notes:
-  - 'the officer: still at her truck, beside the park'
-  - 'officer, speaking: gives his name, $officer.last'
-  - '$officer.last, speaking: his sister is on that sheet; he is coming to the bench'
 - id: officer_comes_1b
   scene_id: 1B
   if_command: asks the officer to come with her
@@ -1163,6 +1147,7 @@ passages:
   present: officer
   tells: k_sl_1b_k_r1
   notes:
+  - '$officer.last, speaking: warns whoever she met may run from the uniform'
   - '$officer.last gets out of the truck and walks beside $player.first'
   - 'across the path: a man looks up; sees her; sees the uniform behind her'
   - '$player.first looks again: only the path'

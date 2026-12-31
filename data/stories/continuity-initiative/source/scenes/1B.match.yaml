@@ -24,22 +24,6 @@ claims:
       - photo
     - - $friend_designation
     leak_terms: []
-  k_sl_1b_k_r2:
-    aliases:
-    - officer waits at the truck
-    action_evidence:
-    - - tell
-      - ask
-      - persuade
-      - convince
-    - - officer
-      - $officer.last
-    - - wait
-      - stay
-      - scare
-    must_convey:
-    - - truck
-    leak_terms: []
   k_sl_1b_k_r1:
     aliases:
     - officer walks with her

@@ -38,7 +38,10 @@ setting:
 - Dry leaves skitter across the empty paths.
 prop_pool: []
 entry: "The park is quiet enough for $player to hear the loudspeaker clearly. A bicycle stands on its kickstand. At the fence, an empty leash pulls tight in the wind. The bench where $friend met her source is just off the service path. Across the path a man looks up when $player stops at it. There is nobody else left for him to be watching.\n\n"
-entry_additions: []
+entry_additions:
+- when:
+  - card_returned_1a
+  text: 'The officer stays in the truck. "If whoever she met sees this uniform, they''re gone," he says. "I''ll wait here. If you learn where my sister is, you tell me."'
 entry_claims:
 - claim_id: k_scene_1b_entry
   says: The park is an immediate place of pursuit and uncertainty.
@@ -133,8 +136,6 @@ facts:
     purpose: The officer who came back is waiting at the truck.
   daniel_met_1b:
     purpose: $theorist has introduced himself, so it is too late to bring the officer.
-  officer_asked_1b:
-    purpose: The officer has asked to come into the park.
   bench_window_closed_1b:
     purpose: The search team reached the bench before $player did.
   officer_gone_1b:
@@ -142,8 +143,6 @@ facts:
     on_assert:
     - move: officer
       parent: patrol_staging
-  officer_stays_back_1b:
-    purpose: $player has talked the officer into waiting at the truck.
   stage1_stopped:
     purpose: The built part of this route has ended.
   gate_held_for_bench_1b:
@@ -329,18 +328,6 @@ beats:
     theorist_identified: true
   sets:
     officer_gone_1b: true
-- id: officer_follows_1b
-  at_turn: 1
-  when:
-    card_returned_1a: true
-    officer_along: false
-    officer_stays_back_1b: false
-    theorist_identified: false
-  sets:
-    officer_along: true
-  say:
-  - text: The officer does not wait to be asked. He gets out of the truck and follows $player. When she looks across the path again, the man is gone.
-    verbatim: true
 - id: stage1_stop_1b
   at_turn: 1
   when:
@@ -1233,41 +1220,8 @@ reveals:
       when:
         officer_waiting_1b: true
         daniel_met_1b: false
-      text: The officer gets out of the truck and walks with $player. When she looks across the path again, the man is gone.
+      text: '"They may run when they see me," the officer says, but he gets out and walks with $player. When she looks across the path again, the man is gone.'
       earn_when: asks or tells the officer to come with her
-      draft_exact_handoff: true
-    r2:
-      realization_id: SL-1B-K-R2
-      intent: $player talks the officer into waiting at the truck.
-      commits:
-        officer_stays_back_1b: true
-      helps_exit: []
-      from_outline:
-      - 1B.1
-      claim_id: k_sl_1b_k_r2
-      says: $player tells the officer his uniform would scare her contact away, and he agrees to wait at the truck.
-      entities:
-      - player
-      - officer
-      - player_truck
-      reach:
-      - player
-      relevance:
-        entity_ids:
-        - player
-        priority: 10
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: false
-      repeatable: false
-      when:
-        officer_waiting_1b: true
-        officer_along: false
-        daniel_met_1b: false
-      text: '"One look at that uniform and whoever she met is gone," $player says. The officer thinks about it. "All right. I''ll wait in the truck. But if you learn where my sister is, you tell me."'
-      earn_when: tells or persuades the officer to wait, stay back or stay in the truck
       draft_exact_handoff: true
 
 bridge:
