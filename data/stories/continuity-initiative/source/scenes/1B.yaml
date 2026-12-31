@@ -279,7 +279,7 @@ beats:
 - id: pursuit_1b
   at_turn: 4
   when:
-    delgado_cleared: false
+    officer_along: false
     park_pursuit_resolved: false
   sets:
     pursuit_closing_in: true
