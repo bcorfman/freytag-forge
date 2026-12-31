@@ -586,6 +586,7 @@ class StoryBreak(_Model):
     holder: str = Field(pattern=_ID)
     fact: str = Field(pattern=_ID)
     warning: str = Field(min_length=1)
+    also_sets: dict[str, StrictBool] = Field(default_factory=dict)
 
     @field_validator("warning")
     @classmethod

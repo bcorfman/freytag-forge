@@ -494,19 +494,33 @@ def _validate_story_breaks(file: str, value: object, diagnostics: list[Diagnosti
     if not _type_check(diagnostics, file, "root", "story_breaks", value, list):
         return
     assert isinstance(value, list)
-    fields = {"id", "scene_id", "thing", "holder", "fact", "warning"}
+    fields = {"id", "scene_id", "thing", "holder", "fact", "warning", "also_sets"}
     for index, record in enumerate(value):
         address = _path("story_breaks", index)
         if not _type_check(diagnostics, file, address, "story_break", record, dict):
             continue
         assert isinstance(record, dict)
         _unknown_keys(diagnostics, file, address, record, fields)
-        _required(diagnostics, file, address, record, fields)
+        _required(diagnostics, file, address, record, fields - {"also_sets"})
         _field(diagnostics, file, address, record, "id", str, pattern=_ID)
         _field(diagnostics, file, address, record, "scene_id", str, pattern=_SCENE_ID)
         for name in ("thing", "holder", "fact"):
             _field(diagnostics, file, address, record, name, str, pattern=_ID)
         _field(diagnostics, file, address, record, "warning", str)
+        if "also_sets" in record:
+            also_sets = record["also_sets"]
+            if _type_check(diagnostics, file, address, "also_sets", also_sets, dict):
+                assert isinstance(also_sets, dict)
+                for fact_id, value in also_sets.items():
+                    fact_address = _path(address, "also_sets")
+                    if (
+                        _type_check(diagnostics, file, fact_address, str(fact_id), fact_id, str)
+                        and _ID.fullmatch(fact_id) is None
+                    ):
+                        diagnostics.append(
+                            _diagnostic("L1.id_pattern", file, fact_address, str(fact_id), "fact id is invalid")
+                        )
+                    _type_check(diagnostics, file, fact_address, str(fact_id), value, bool)
 
 
 def _validate_passages(file: str, value: object, diagnostics: list[Diagnostic]) -> None:

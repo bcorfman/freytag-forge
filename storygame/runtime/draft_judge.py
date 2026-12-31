@@ -60,7 +60,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.reference_binding import _explicit_names
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.validation import ProposalValidationError, unconveyed_terms
-from storygame.runtime.world_model import world_for
+from storygame.runtime.world_model import apply_world_effects, world_for
 
 
 def judge_draft(
@@ -1024,6 +1024,9 @@ def _commit(context):
     story_break = story_break_for(context.before, starting, context.change_result.records)
     if story_break is not None:
         starting.facts.assert_fact(Fact(predicate=story_break.fact, subject="story", value="true"))
+        for fact_id, value in story_break.also_sets.items():
+            starting.facts.assert_fact(Fact(predicate=fact_id, subject="story", value=str(value).lower()))
+        apply_world_effects(starting.package, starting.facts)
     if _warning_required(context, starting):
         return prepare_draft_warning(
             context, starting, proposal, canonical_event_id, staged_cue_fact_id, staged_cue_stage

@@ -708,9 +708,8 @@ def _build_draft_payload(
             "notes": list(passage.notes),
         }
         insert_at = payload["instructions"].index("Return only a JSON object that follows the reply format.")
-        if passage.tells is None:
-            payload["instructions"].insert(insert_at, _PASSAGE_INSTRUCTION)
-        else:
+        payload["instructions"].insert(insert_at, _PASSAGE_INSTRUCTION)
+        if passage.tells is not None:
             payload["instructions"] = [
                 line for line in payload["instructions"] if line != "Leave protected discovery text to the game."
             ]

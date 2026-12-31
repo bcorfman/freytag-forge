@@ -40,6 +40,7 @@ def test_declared_story_break_reaches_world_with_resolved_warning(tmp_path: Path
             "holder": "friend",
             "fact": "memory_card_recovered",
             "warning": "Laura still has the memory card.",
+            "also_sets": {},
         }
     ]
     assert "$" not in package.world.story_breaks[0].warning

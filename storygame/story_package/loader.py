@@ -887,6 +887,7 @@ def _validate(package: StoryPackage) -> None:
     if package.protagonist_id not in {entity.id for entity in package.world.npcs}:
         raise StoryPackageError("protagonist_id must name an NPC")
     npc_ids = {npc.id for npc in package.world.npcs}
+    fact_ids = set(package.world.facts)
     break_ids = [item.id for item in package.world.story_breaks]
     if len(break_ids) != len(set(break_ids)):
         duplicate = next(item for item in break_ids if break_ids.count(item) > 1)
@@ -901,12 +902,15 @@ def _validate(package: StoryPackage) -> None:
             raise StoryPackageError(f"story break '{story_break.id}' references unknown NPC '{story_break.holder}'")
         if story_break.fact not in package.world.facts:
             raise StoryPackageError(f"story break '{story_break.id}' references unknown fact '{story_break.fact}'")
+        unknown_also_sets = set(story_break.also_sets) - fact_ids
+        if unknown_also_sets:
+            unknown = next(iter(sorted(unknown_also_sets)))
+            raise StoryPackageError(f"story break '{story_break.id}' references unknown fact '{unknown}' in also_sets")
     passage_ids = [item.id for item in package.world.passages]
     if len(passage_ids) != len(set(passage_ids)):
         duplicate = next(item for item in passage_ids if passage_ids.count(item) > 1)
         raise StoryPackageError(f"duplicate passage '{duplicate}'")
     item_ids = {item.id for item in package.world.items}
-    fact_ids = set(package.world.facts)
     claim_ids = {item.id for item in package.knowledge.knowledge}
     for passage in package.world.passages:
         if passage.scene_id not in scenes:

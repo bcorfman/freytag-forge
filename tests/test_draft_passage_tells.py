@@ -65,6 +65,7 @@ def test_told_passage_removes_protected_instruction_and_its_not_yet_known_line()
 
     payload = build_draft_payload(state, command="Search the drawer.", projection=projection)
 
+    assert any("The moment list is notes, not sentences." in line for line in payload["instructions"])
     assert "Leave protected discovery text to the game." not in payload["instructions"]
     assert "Whether Josie left anything behind for Claire." not in payload.get("not_known_yet", [])
 

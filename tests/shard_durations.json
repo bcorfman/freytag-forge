@@ -239,6 +239,7 @@
     "tests/test_draft_additions.py": 3.67,
     "tests/test_draft_attempt_makes.py": 0.42,
     "tests/test_draft_bad_additions.py": 5.02,
+    "tests/test_draft_break_sets.py": 2.66,
     "tests/test_draft_case_scores.py": 3.6,
     "tests/test_draft_checks.py": 0.0,
     "tests/test_draft_clarify_scenarios.py": 5.78,
