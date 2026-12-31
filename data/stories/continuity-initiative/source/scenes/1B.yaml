@@ -142,6 +142,8 @@ facts:
     on_assert:
     - move: officer
       parent: patrol_staging
+  officer_stays_back_1b:
+    purpose: $player has talked the officer into waiting at the truck.
   stage1_stopped:
     purpose: The built part of this route has ended.
   gate_held_for_bench_1b:
@@ -327,6 +329,18 @@ beats:
     theorist_identified: true
   sets:
     officer_gone_1b: true
+- id: officer_follows_1b
+  at_turn: 1
+  when:
+    card_returned_1a: true
+    officer_along: false
+    officer_stays_back_1b: false
+    theorist_identified: false
+  sets:
+    officer_along: true
+  say:
+  - text: The officer does not wait to be asked. He gets out of the truck and follows $player. When she looks across the path again, the man is gone.
+    verbatim: true
 - id: stage1_stop_1b
   at_turn: 1
   when:
@@ -1221,6 +1235,39 @@ reveals:
         daniel_met_1b: false
       text: The officer gets out of the truck and walks with $player. When she looks across the path again, the man is gone.
       earn_when: asks or tells the officer to come with her
+      draft_exact_handoff: true
+    r2:
+      realization_id: SL-1B-K-R2
+      intent: $player talks the officer into waiting at the truck.
+      commits:
+        officer_stays_back_1b: true
+      helps_exit: []
+      from_outline:
+      - 1B.1
+      claim_id: k_sl_1b_k_r2
+      says: $player tells the officer his uniform would scare her contact away, and he agrees to wait at the truck.
+      entities:
+      - player
+      - officer
+      - player_truck
+      reach:
+      - player
+      relevance:
+        entity_ids:
+        - player
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        officer_waiting_1b: true
+        officer_along: false
+        daniel_met_1b: false
+      text: '"One look at that uniform and whoever she met is gone," $player says. The officer looks at his own sleeve, then at the path. "All right. I''ll wait in the truck. But if you learn where she is, I hear it."'
+      earn_when: tells or persuades the officer to wait, stay back or stay in the truck
       draft_exact_handoff: true
 
 bridge:

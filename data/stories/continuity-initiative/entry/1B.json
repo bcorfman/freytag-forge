@@ -334,6 +334,12 @@
       {
         "object": "captive",
         "predicate": "wk_axis",
+        "subject": "sister",
+        "value": "free"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
         "subject": "theorist",
         "value": "free"
       },

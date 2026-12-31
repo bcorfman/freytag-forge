@@ -538,7 +538,7 @@ beats:
     card_read_1a: true
     patrol_return_pressure: true
   say:
-  - text: $player stops searching the house. $friend's $key_evidence.noun is the only lead she has, and the only thing that can read it is the laptop in her truck. She has the files open. They name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
+  - text: $player stops searching the house. $friend's $key_evidence.noun is the only lead she has, and the only thing that can read it is the laptop in her truck. She has the files open. They name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information. A transfer sheet among the files lists $officer.last, $sister.first. "That's my sister," the officer says. "Wherever this goes, I'm coming with you."
     verbatim: true
   delivers:
   - k_card_read_1a
@@ -1147,7 +1147,8 @@ reveals:
       - 1A.1
       claim_id: k_card_read_1a
       says: The files from the card have been read in the truck.
-      entities: []
+      entities:
+      - sister
       reach: []
       relevance:
         entity_ids: []
@@ -1344,6 +1345,7 @@ reveals:
       - key_evidence
       - player_laptop
       - park_bench
+      - sister
       reach:
       - player_laptop
       relevance:
@@ -1362,6 +1364,10 @@ reveals:
         key_evidence_recovered: true
       text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the $federal_program and point to a dead drop at a bench in the park.
       earn_when: plugs $friend's recovered $key_evidence.noun into her laptop or reads the files on it
+      text_when:
+      - when:
+        - card_returned_1a
+        text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the $federal_program and point to a dead drop at a bench in the park. A transfer sheet among them lists $officer.last, $sister.first. "That's my sister," the officer says. "Wherever this goes, I'm coming with you."
     r2:
       realization_id: SL-1A-B-R2
       intent: $player plays the recovered card's damaged warning before reading the remaining files.

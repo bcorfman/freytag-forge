@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 12, 3C: 17.
+Realization counts: 1A: 25, 1B: 18, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 12, 3C: 17.
 
 ## 1A
 
@@ -85,6 +85,7 @@ Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 - `k_sl_1b_i_r2`: **reachable_by_nightly_journey**
 - `k_sl_1b_j_r1`: **reachable_by_nightly_journey**
 - `k_sl_1b_k_r1`: **reachable_by_nightly_journey**
+- `k_sl_1b_k_r2`: **reachable_by_nightly_journey**
 - `k_stranger_took_over_1b`: **observer_only**
 
 ### EARNED EXITS
@@ -99,6 +100,7 @@ Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 - `daniel_met_1b`: not exercised
 - `bench_window_1b`: not exercised
 - `officer_leaves_1b`: not exercised
+- `officer_follows_1b`: not exercised
 - `stage1_stop_1b`: not exercised
 - `stranger_glances_1b`: not exercised
 - `stranger_mouths_hint_1b`: not exercised

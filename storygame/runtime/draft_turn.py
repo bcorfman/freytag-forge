@@ -450,6 +450,7 @@ def _prepare_piece(
     setup_engine.last_projection = setup_engine.projector.project(setup_state, PLAYER_AUDIENCE, "")
     handles = offered_opportunities(setup_engine.last_projection)
     forced_discovery = _seated_use_discovery(setup_state, piece, setup_engine.last_projection)
+    authored_handoff = None
     if forced_discovery not in handles.values():
         offered = tuple(
             candidate for candidate in setup_engine.last_projection.reveal_universe if candidate.id in handles.values()
@@ -459,10 +460,13 @@ def _prepare_piece(
             for candidate in offered
             if setup_state.package.knowledge_indexes.by_id[candidate.id].draft_exact_handoff
         )
-        handoff = uniquely_matched_authored_handoff(piece, offered, whole_command_ids=exact_ids) if exact_ids else None
-        forced_discovery = handoff.candidate.id if handoff and handoff.candidate.id in exact_ids else None
+        handoff = uniquely_matched_authored_handoff(piece, offered, whole_command_ids=exact_ids)
+        authored_handoff = handoff.candidate.id if handoff else None
+        forced_discovery = authored_handoff if handoff and handoff.candidate.id in exact_ids else None
     if forced_discovery in delivered_claims:
         forced_discovery = None
+    if authored_handoff in delivered_claims:
+        authored_handoff = None
     payload, trimmed = _build_draft_payload_with_trim(
         setup_state,
         command=piece,
@@ -524,6 +528,7 @@ def _prepare_piece(
         projection=setup_engine.last_projection,
         source_state=state,
         forced_discovery=forced_discovery,
+        authored_handoff=authored_handoff,
         repair_used=repair_used,
     )
 
@@ -1053,6 +1058,41 @@ def _last_retry(prepared, record, second, first_request, model, earlier, calls_u
     failed = second.records[-1]
     if not failed.fallback or failed.stop != "piece_failure" or failed.stopped_by_call_limit:
         return second
+    rescue_discovery = prepared.forced_discovery or prepared.authored_handoff
+    if record.fallback and rescue_discovery is not None:
+        handle = next(
+            (handle for handle, reveal_id in prepared.request.handles.items() if reveal_id == rescue_discovery),
+            None,
+        )
+        candidate = next(
+            (candidate for candidate in prepared.projection.reveal_universe if candidate.id == rescue_discovery),
+            None,
+        )
+        if handle is not None and candidate is not None and isinstance(candidate.delivery_text, str):
+            raw = json.dumps(
+                {
+                    "prose": candidate.delivery_text,
+                    "attempt": {"about": [], "relocates": [], "makes": []},
+                    "clarify": [],
+                    "additions": [],
+                    "changes": [],
+                    "commitments": [],
+                    "discovery": handle,
+                }
+            )
+            authored = _judge_piece(
+                prepared, raw, earlier=earlier, draft_calls=[], answered_entity_id=answered_entity_id
+            )
+            if not isinstance(authored, PendingReview) and authored.records[-1].outcome == "committed":
+                kept = record_update(
+                    authored.records[-1],
+                    {
+                        "raw_replies": [*failed.raw_replies, *authored.records[-1].raw_replies],
+                        "refusals": [*failed.refusals, *authored.records[-1].refusals],
+                        "model_calls": [*failed.model_calls, *authored.records[-1].model_calls],
+                    },
+                )
+                return DraftLineResult(authored.published, (kept,), question=authored.question)
     if calls_used + len(record.model_calls) + len(failed.model_calls) >= MAX_LINE_CALLS:
         return second
     request = DraftRequest(

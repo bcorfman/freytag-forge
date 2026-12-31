@@ -247,6 +247,11 @@ characters:
     narrator_bio: A young, polite federal patrol officer who works from a printed list and does not like what the list asks of him.
     unnamed_label: the officer
     named_by: officer_name_known
+  sister:
+    name: Lucia $officer.last
+    aliases:
+    - $sister.first
+    narrator_bio: The younger sister of the federal patrol officer. She is missing, and he was told she had gone to a safe shelter.
   neighbor:
     name: Frank Tillman
     aliases:
@@ -1122,7 +1127,9 @@ passages:
   - 'files: the $federal_program; plan to choose who remains'
   - 'files: park bench, $friend.first''s dead drop'
   - 'officer, speaking: name is $officer.last; late in saying so'
-  - 'officer, speaking: asks whether somebody will be at the bench; wants to come'
+  - 'files: a transfer sheet; one line reads "$officer.last, $sister.first"'
+  - '$officer.last, speaking: that is his sister; they told him she was in a safe shelter'
+  - '$officer.last, speaking: he cannot open these folders without $player.first; wherever this goes, he is coming'
 - id: officer_away_1a
   scene_id: 1A
   when:
@@ -1137,6 +1144,7 @@ passages:
     officer_name_known: false
     officer_asked_1b: false
     officer_along: false
+    officer_stays_back_1b: false
     daniel_met_1b: false
   sets: officer_asked_1b
   words:
@@ -1144,7 +1152,7 @@ passages:
   notes:
   - 'the officer: still at her truck, beside the park'
   - 'officer, speaking: gives his name, $officer.last'
-  - '$officer.last, speaking: asks whether somebody will be at the bench; wants to come'
+  - '$officer.last, speaking: his sister is on that sheet; he is coming to the bench'
 - id: officer_comes_1b
   scene_id: 1B
   if_command: asks the officer to come with her
@@ -1172,7 +1180,7 @@ passages:
   notes:
   - 'search team arrives, looking for her truck'
   - 'they reach the bench first; one takes something from underneath; $player.first never sees what'
-  - '$officer.last, speaking: she is cooperating; he is with her'
+  - '$officer.last, speaking, a lie: she is helping him on his orders; he gives his own badge number'
   - 'team leader checks by radio; the reply puzzles him'
   - 'team leader, speaking: they say let her go'
 - id: bench_with_officer_1b
@@ -1201,6 +1209,6 @@ passages:
   - let her go
   notes:
   - 'search team arrives, looking for her truck'
-  - '$officer.last, speaking: she is cooperating; he is with her'
+  - '$officer.last, speaking, a lie: she is helping him on his orders; he gives his own badge number'
   - 'team leader checks by radio; the reply puzzles him'
   - 'team leader, speaking: they say let her go'
