@@ -662,6 +662,12 @@
   "world": {
     "facts": [
       {
+        "object": "open",
+        "predicate": "wk_axis",
+        "subject": "__background_kitchen_cupboard_kitchen",
+        "value": "closed"
+      },
+      {
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "antagonist",

@@ -24,18 +24,18 @@ BASE_KINDS = {
 
 BACKGROUND_PRESETS = {
     "kitchen": (
-        ("kitchen counter", "supporter", ("counter",)),
-        ("kitchen sink", "container", ("sink",)),
-        ("kitchen stove", "supporter", ("stove",)),
-        ("kitchen cupboard", "container", ("cupboard",)),
-        ("kitchen table", "supporter", ("table",)),
+        ("kitchen counter", "supporter", ("counter",), False, False),
+        ("kitchen sink", "container", ("sink",), False, False),
+        ("kitchen stove", "supporter", ("stove",), False, False),
+        ("kitchen cupboard", "container", ("cupboard",), True, False),
+        ("kitchen table", "supporter", ("table",), False, False),
     ),
     "park": (
-        ("park lawn", "thing", ("lawn", "grass")),
-        ("park path", "thing", ("path",)),
-        ("park trees", "thing", ("trees",)),
-        ("park lamp post", "thing", ("lamp post",)),
-        ("park trash can", "container", ("trash can", "bin")),
+        ("park lawn", "thing", ("lawn", "grass"), False, False),
+        ("park path", "thing", ("path",), False, False),
+        ("park trees", "thing", ("trees",), False, False),
+        ("park lamp post", "thing", ("lamp post",), False, False),
+        ("park trash can", "container", ("trash can", "bin"), False, False),
     ),
 }
 
@@ -493,7 +493,7 @@ class WorldSchema:
                     (),
                 )
             }
-            for name, kind, aliases in BACKGROUND_PRESETS[room_kind]:
+            for name, kind, aliases, openable, open in BACKGROUND_PRESETS[room_kind]:
                 if name.casefold() in authored_forms or name.casefold() in removed:
                     continue
                 available_aliases = tuple(
@@ -511,6 +511,8 @@ class WorldSchema:
                     scoped_aliases=available_aliases,
                     parent=area.id,
                     fixed=True,
+                    openable=openable,
+                    open=open,
                     background=True,
                 )
         for entity in entities.values():
@@ -1392,6 +1394,11 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         """Return whether a background thing still has its untouched state."""
         if not self.is_background(entity_id):
             return False
+        axis_values = {
+            axis: pole
+            for axis, pole in self.axis_values(entity_id).items()
+            if not (axis == "open" and pole == "closed")
+        }
         return not (
             self._facts("wk_parent", entity_id)
             and (
@@ -1399,7 +1406,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
                 or self._facts("wk_place_text", entity_id)
                 or self.contents(entity_id)
                 or self.conditions(entity_id)
-                or self.axis_values(entity_id)
+                or axis_values
             )
         )
 
