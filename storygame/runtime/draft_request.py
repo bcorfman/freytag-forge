@@ -25,6 +25,7 @@ from storygame.runtime.draft_types import DraftRequestTooLarge
 from storygame.runtime.engine_text import draft_name, protagonist_name
 from storygame.runtime.knowledge import KnowledgeProjector, TurnKnowledgeContext
 from storygame.runtime.state import RuntimeState
+from storygame.runtime.validation import predicate_matches
 from storygame.runtime.world_model import display_name, world_for
 from storygame.story_package.models import scene_entry_texts
 
@@ -62,6 +63,59 @@ def active_passage(state: RuntimeState):
             continue
         return passage
     return None
+
+
+def due_verbatim_beat(state: RuntimeState) -> str | None:
+    delivery = state.last_turn_delivery
+    if delivery.complication_verbatim:
+        return delivery.complication_text
+    turns_since_entry = state.turn_index - state.scene_entered_at_turn
+    world = world_for(state.package, state.facts)
+    protagonist_id = state.package.world.protagonist_id
+    for event in sorted(
+        state.package.pacing.events,
+        key=lambda item: (item.where is not None, item.trailing if item.where is not None else False),
+    ):
+        if (
+            event.scene_id != state.current_scene_id
+            or not event.trailing
+            or event.where is None
+            or event.id in state.fired_event_ids
+            or turns_since_entry != event.at_turn
+            or not all(predicate_matches(predicate, state.facts) for predicate in event.when)
+        ):
+            continue
+        in_where = (
+            event.where is None
+            or world.area(protagonist_id) == event.where
+            or world.contains(event.where, protagonist_id)
+        )
+        if not in_where and (not event.realizations or event.realizations[0].elsewhere is None):
+            continue
+        realization = next(
+            (
+                candidate
+                for candidate in event.realizations
+                if all(predicate_matches(predicate, state.facts) for predicate in candidate.when)
+            ),
+            None,
+        )
+        if realization is None or not realization.verbatim:
+            continue
+        text = realization.text if in_where else realization.elsewhere
+        if text is not None:
+            return text
+    return None
+
+
+def due_verbatim_beat_lines(state: RuntimeState) -> list[str]:
+    text = due_verbatim_beat(state)
+    if text is None:
+        return []
+    return [
+        f"After your reply, the game will add this exact text: {text}",
+        "Do not write this event yourself.",
+    ]
 
 
 ALWAYS_LINES = (

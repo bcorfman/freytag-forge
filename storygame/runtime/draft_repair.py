@@ -13,6 +13,7 @@ from storygame.runtime.draft_cues import cue_sent
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_reply import ALLOWED_DAMAGE_VALUES, ReplyRefused, read_changes
+from storygame.runtime.draft_request import _PASSAGE_INSTRUCTION
 from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.validation import predicate_matches
@@ -472,7 +473,10 @@ def repair_payload(
     )
     payload["instructions"] = [*payload["instructions"], *REPAIR_LINES, *near_miss, *travel]
     if any(item.get("code") == "held_story_move" for item in refusals):
+        payload.pop("moment", None)
+        payload["instructions"] = [line for line in payload["instructions"] if line != _PASSAGE_INSTRUCTION]
         payload["instructions"].extend(_held_story_guidance(state))
+        payload["instructions"].append(_held_next_attention(first_payload, first_reply))
     problems = []
     for refusal in refusals:
         code = refusal["code"]
@@ -606,6 +610,29 @@ def repair_payload(
         )
     payload["repair"] = {"previous_reply": previous_reply, "problems": problems}
     return payload
+
+
+def _held_next_attention(payload: Mapping, first_reply: Mapping | None) -> str:
+    scene = payload.get("scene")
+    people = scene.get("people", ()) if isinstance(scene, Mapping) else ()
+    choices = [row.get("name") for row in people if isinstance(row, Mapping) and row.get("name")]
+    if not choices:
+        opportunities = payload.get("opportunities", ())
+        choices = [row.get("earn_when") for row in opportunities if isinstance(row, Mapping) and row.get("earn_when")]
+    choice = str(choices[0]) if choices else "one listed person or opportunity"
+    stopped = None
+    changes = first_reply.get("changes") if isinstance(first_reply, Mapping) else None
+    if isinstance(changes, Sequence) and not isinstance(changes, (str, bytes)):
+        for change in changes:
+            if isinstance(change, Mapping) and isinstance(change.get("thing"), str):
+                stopped = change["thing"]
+                break
+    if stopped:
+        return (
+            f"End with the protagonist's attention on {choice}, which is still possible here. "
+            f"Do not move toward handing over or using up {stopped}."
+        )
+    return f"End with the protagonist's attention on {choice}, which is still possible here."
 
 
 def _held_story_guidance(state) -> list[str]:

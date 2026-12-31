@@ -46,6 +46,7 @@ from storygame.runtime.draft_request import (
     _build_draft_payload_with_trim,
     _places,
     _request_scope,
+    due_verbatim_beat_lines,
     offered_opportunities,
 )
 from storygame.runtime.draft_threads import failed_thread_events
@@ -477,6 +478,9 @@ def _prepare_piece(
         answered=answered,
     )
     payload = {**payload, "command": rewrite_owner_aware_command(setup_state, piece)}
+    due_beat_lines = due_verbatim_beat_lines(setup_state)
+    if due_beat_lines:
+        payload["instructions"] = [*payload["instructions"], *due_beat_lines]
     request = DraftRequest(
         kind="draft",
         piece=piece_index,
