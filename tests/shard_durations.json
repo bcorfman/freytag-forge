@@ -302,7 +302,6 @@
     "tests/test_draft_route_return.py": 3.0,
     "tests/test_draft_saved_log.py": 10.0,
     "tests/test_draft_scorer.py": 1.97,
-    "tests/test_draft_scorer_pairs.py": 3.6,
     "tests/test_draft_short_move_repair.py": 3.8,
     "tests/test_draft_stand_from_seat.py": 3.14,
     "tests/test_draft_story_break.py": 3.98,
@@ -312,8 +311,6 @@
     "tests/test_draft_travel_repair.py": 1.7,
     "tests/test_draft_turn.py": 2.19,
     "tests/test_draft_vehicle_seat.py": 5.55,
-    "tests/test_draft_warning_cases.py": 1.62,
-    "tests/test_draft_warnings.py": 0.0,
     "tests/test_draft_web.py": 6.74,
     "tests/test_draft_wire.py": 0.01,
     "tests/test_drain_scene_state_payload.py": 0.08,
@@ -359,6 +356,8 @@
     "tests/test_head_noun_names.py": 1.1,
     "tests/test_hedged_request.py": 0.26,
     "tests/test_held_by_echo.py": 0.09,
+    "tests/test_held_exit.py": 0.6,
+    "tests/test_held_steering.py": 0.05,
     "tests/test_hidden_bench_1b2_capture.py": 0.03,
     "tests/test_hidden_bench_discovery.py": 4.53,
     "tests/test_hidden_clues_cannot_be_missed.py": 3.8,
@@ -487,6 +486,7 @@
     "tests/test_protected_entities.py": 4.23,
     "tests/test_quick_suite.py": 0.73,
     "tests/test_quiet_turn_beats.py": 50.11,
+    "tests/test_rails.py": 1.76,
     "tests/test_raw_language_corpus.py": 0.19,
     "tests/test_recent_cue_reference.py": 49.95,
     "tests/test_recent_cue_unit.py": 4.85,
@@ -597,6 +597,7 @@
     "tests/test_turn_telemetry.py": 0.25,
     "tests/test_underside_exhausted.py": 0.68,
     "tests/test_unknown_identity_not_creation.py": 0.27,
+    "tests/test_unreadable_find.py": 1.03,
     "tests/test_vehicle_landing.py": 0.16,
     "tests/test_verbatim_complication.py": 0.47,
     "tests/test_voiceable_knowledge.py": 0.85,
@@ -611,7 +612,6 @@
     "tests/test_world_model.py": 2.93,
     "tests/test_world_placements.py": 5.29,
     "tests/test_world_seats.py": 2.06,
-    "tests/test_world_second_package.py": 1.1,
-    "tests/test_unreadable_find.py": 1.03
+    "tests/test_world_second_package.py": 1.1
   }
 }
