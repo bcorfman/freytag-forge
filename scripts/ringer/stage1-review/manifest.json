@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "stage1-review",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 project. Never commit; write no notes or memories outside the repo. Edit only storygame/story_package/gap_rules.py, tests/test_entry_snapshots.py, tests/test_gap_rules.py and tests/test_world_model.py. Never edit story data.\n1. In gap_rules.py a line reads `if producers(package, fact_id, value) or _producer_records(package, fact_id, value):`. The second half now accepts pacing, claim and delivery producers, which may loosen the no_producer rule. Narrow it so the only addition over `producers(...)` is a passage producer (records with kind \"passage\").\n2. Three tests fail because scene 1B story data gained intended entries (passages officer_asks_1b and team_takes_bench_1b; facts officer_asked_1b, bench_window_closed_1b, officer_gone_1b; beats bench_window_1b and officer_leaves_1b): update the pinned values to the exact new ones, keeping each assertion as strict. delgado_cleared now has two passage producers. If a failure looks like a real defect, leave it failing and explain.\nRun: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q --no-cov -p no:cacheprovider -n 16  (full suite about 4 minutes; run single files while working).",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/stage1-review/check.sh",
+   "verified": "The suite passes and only passage producers were added to the missing-producer rule.",
+   "timeout_s": 1800,
+   "check_timeout_s": 900
+  }
+ ]
+}

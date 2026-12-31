@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "unreadable-find",
+   "task_type": "code-feature",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 project (story-agnostic runtime; never put story names or ids in storygame code). Never commit; write no notes or memories outside the repo; do not edit data/.\nProblem: in storygame/runtime/draft_turn.py, when the draft reply and its repair are both unreadable (refusal codes such as bad_json / not_object), _last_retry asks the model for prose only and publishes it with no discovery and no changes. If the player's command was one that should reveal an authored discovery, the player sees invented prose and the discovery is never recorded.\nWanted: in exactly that case (both replies unreadable, AND the command uniquely matches one offered authored discovery, see uniquely_matched_authored_handoff in candidate_matcher.py and how forced_discovery is chosen in draft_turn.py; match any offered candidate with action evidence and delivery text, not only draft_exact_handoff ones, but never one already delivered), make no third model call: publish that discovery's authored delivery text and commit it (facts, world effects, custody) through the same committing path a normal granted discovery uses, with no invented changes, fallback False. Keep the refusals and raw replies in the record. All other failures, and unreadable replies on commands with no matching discovery, behave exactly as before. Do not bypass eligibility gates: only discoveries already offered for this turn.\nPut tests in tests/test_unreadable_find.py: the file scripts/ringer/unreadable-find/test_unreadable_find.py holds the acceptance tests; the check copies it to tests/test_unreadable_find.py, so copy it there yourself, unchanged, and make it pass (it fails now). Run: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q --no-cov -p no:cacheprovider -n 16  (full suite about 4 minutes; run single files while working).",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/unreadable-find/check.sh",
+   "verified": "An unreadable reply on a turn that should reveal something now shows the written discovery and records it.",
+   "timeout_s": 1800,
+   "check_timeout_s": 900
+  }
+ ]
+}

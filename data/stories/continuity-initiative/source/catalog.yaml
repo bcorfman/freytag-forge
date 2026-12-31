@@ -247,6 +247,11 @@ characters:
     narrator_bio: A young, polite federal patrol officer who works from a printed list and does not like what the list asks of him.
     unnamed_label: the officer
     named_by: officer_name_known
+  sister:
+    name: Lucia $officer.last
+    aliases:
+    - $sister.first
+    narrator_bio: The younger sister of the federal patrol officer. She is missing, and he was told she had gone to a safe shelter.
   neighbor:
     name: Frank Tillman
     aliases:
@@ -1122,6 +1127,9 @@ passages:
   - 'files: the $federal_program; plan to choose who remains'
   - 'files: park bench, $friend.first''s dead drop'
   - 'officer, speaking: name is $officer.last; late in saying so'
+  - 'files: a transfer sheet; one line reads "$officer.last, $sister.first"'
+  - '$officer.last, speaking: that is his sister; they told him she was in a safe shelter'
+  - '$officer.last, speaking: he cannot open these folders without $player.first; he asks her to find out where his sister is'
 - id: officer_away_1a
   scene_id: 1A
   when:
@@ -1129,3 +1137,63 @@ passages:
   notes:
   - 'officer: gone; drove away with the card'
   - he is not in the house
+- id: officer_comes_1b
+  scene_id: 1B
+  if_command: asks the officer to come with her
+  when:
+    card_returned_1a: true
+    officer_along: false
+    daniel_met_1b: false
+  present: officer
+  tells: k_sl_1b_k_r1
+  notes:
+  - '$officer.last, speaking, only: "Your call."'
+  - '$officer.last gets out of the truck and walks beside $player.first'
+  - 'across the path: a man looks up; sees her; sees the uniform behind her'
+  - '$player.first looks again: only the path'
+- id: team_takes_bench_1b
+  scene_id: 1B
+  when:
+    officer_along: true
+    bench_window_closed_1b: true
+    bench_clues_recovered: false
+    delgado_cleared: false
+  present: officer
+  sets: delgado_cleared
+  words:
+  - let her go
+  notes:
+  - 'search team arrives, looking for her truck'
+  - 'they reach the bench first; one takes something from underneath; $player.first never sees what'
+  - '$officer.last, speaking, a lie: she is helping him on his orders; he gives his own badge number'
+  - 'team leader checks by radio; the reply puzzles him'
+  - 'team leader, speaking: they say let her go'
+- id: bench_with_officer_1b
+  scene_id: 1B
+  if_command: searches under the bench
+  when:
+    officer_along: true
+    bench_clues_recovered: false
+  present: officer
+  tells: k_sl_1b_d_r3
+  notes:
+  - 'under the bench: a $route_clue.noun, a folded paper, a photograph'
+  - 'photograph: the man who was standing there a minute ago'
+  - 'paper: a route out of the park; $friend_designation underlined twice'
+  - '$officer.last, speaking: asks whether that was a friend of hers'
+  - '$player.first, speaking: he was about to be'
+- id: search_team_1b
+  scene_id: 1B
+  when:
+    officer_along: true
+    bench_clues_recovered: true
+    delgado_cleared: false
+  present: officer
+  sets: delgado_cleared
+  words:
+  - let her go
+  notes:
+  - 'search team arrives, looking for her truck'
+  - '$officer.last, speaking, a lie: she is helping him on his orders; he gives his own badge number'
+  - 'team leader checks by radio; the reply puzzles him'
+  - 'team leader, speaking: they say let her go'

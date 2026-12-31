@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "lucia-tests",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 project. Edit only tests/test_entry_snapshots.py and tests/test_markdown_story_package.py; never commit; write no notes or memories outside the repo. Run ONLY these two files, never the whole suite: PYTHONPATH=$PWD TMPDIR=/tmp timeout 600 /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q --no-cov -p no:cacheprovider tests/test_entry_snapshots.py tests/test_markdown_story_package.py\nStory data changed on purpose (scene 1A reading discovery k_sl_1a_b_r1 gained a written text variant; scene 1B changed its passages and entry text). Two tests fail: a stale count of optional chains (update to the exact new value), and test_evidence_without_delivery_text_still_loads, which strips delivery text from an item that now has variants. Keep what that test proves (evidence without delivery text loads) with the smallest change. If a failure looks like a real defect, leave it failing and explain.",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/lucia-tests/check.sh",
+   "verified": "The focused tests pass with the officer's sister added.",
+   "timeout_s": 900,
+   "check_timeout_s": 400
+  }
+ ]
+}

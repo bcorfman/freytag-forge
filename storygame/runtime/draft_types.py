@@ -50,6 +50,7 @@ class PreparedPiece:
     projection: object
     source_state: object
     forced_discovery: str | None = None
+    authored_handoff: str | None = None
     repair_used: bool = False
 
 

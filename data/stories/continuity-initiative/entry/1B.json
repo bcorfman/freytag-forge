@@ -13,7 +13,8 @@
       "SL-1B-E",
       "SL-1B-F",
       "SL-1B-G",
-      "SL-1B-J"
+      "SL-1B-J",
+      "SL-1B-K"
     ],
     "cue_stages": [],
     "current_scene_id": "1B",
@@ -328,6 +329,12 @@
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "shift_supervisor",
+        "value": "free"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "sister",
         "value": "free"
       },
       {

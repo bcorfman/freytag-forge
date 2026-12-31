@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 25, 1B: 15, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 12, 3C: 17.
+Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 12, 3C: 17.
 
 ## 1A
 
@@ -76,6 +76,7 @@ Realization counts: 1A: 25, 1B: 15, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 - `k_sl_1b_c_r1`: **reachable_by_nightly_journey**
 - `k_sl_1b_c_r2`: **reachable_by_nightly_journey**
 - `k_sl_1b_d_r1`: **reachable_by_nightly_journey**
+- `k_sl_1b_d_r3`: **reachable_by_nightly_journey**
 - `k_sl_1b_e_r1`: **reachable_by_nightly_journey**
 - `k_sl_1b_f_r1`: **reachable_by_nightly_journey**
 - `k_sl_1b_g_r1`: **reachable_by_nightly_journey**
@@ -83,6 +84,7 @@ Realization counts: 1A: 25, 1B: 15, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 - `k_sl_1b_i_r1`: **reachable_by_nightly_journey**
 - `k_sl_1b_i_r2`: **reachable_by_nightly_journey**
 - `k_sl_1b_j_r1`: **reachable_by_nightly_journey**
+- `k_sl_1b_k_r1`: **reachable_by_nightly_journey**
 - `k_stranger_took_over_1b`: **observer_only**
 
 ### EARNED EXITS
@@ -93,13 +95,18 @@ Realization counts: 1A: 25, 1B: 15, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 
 - `pursuit_1b`: not exercised
 - `park_lockdown_1b`: not exercised
+- `officer_waits_1b`: not exercised
+- `daniel_met_1b`: not exercised
+- `bench_window_1b`: not exercised
+- `officer_leaves_1b`: not exercised
+- `stage1_stop_1b`: not exercised
 - `stranger_glances_1b`: not exercised
 - `stranger_mouths_hint_1b`: not exercised
 - `stranger_takes_over_1b`: not exercised
 
 ### ENTRY-STATE CLASSES
 
-- facts: bench_clues_recovered, missing_may_be_alive, theorist_identified, transport_route_departure_ready; journeys: 0
+- facts: bench_clues_recovered, missing_may_be_alive, officer_along, theorist_identified, transport_route_departure_ready; journeys: 0
 
 ### ACTION CLASSES
 

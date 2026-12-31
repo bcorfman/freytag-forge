@@ -46,6 +46,7 @@
       "bridge_2a_badge_in",
       "bridge_2b_archive_crisis",
       "card_unread_1a",
+      "daniel_met_1b",
       "friend_tea_cools_1a",
       "friend_tea_noticed_1a",
       "home_search_narrows_1a",
@@ -107,6 +108,12 @@
     {
       "object": null,
       "predicate": "case_taken",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "daniel_met_1b",
       "subject": "story",
       "value": "true"
     },
@@ -658,6 +665,12 @@
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "shift_supervisor",
+        "value": "free"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "sister",
         "value": "free"
       },
       {

@@ -56,6 +56,12 @@ def compiled_package(tmp_path: Path):
                 "source/scenes/1A.yaml",
                 f"reveals[sl_1a_{knowledge_id.split('_')[3]}].variants.r{knowledge_id[-1]}.text",
             )
+            if PACKAGE.knowledge_indexes.by_id[knowledge_id].delivery_variants:
+                patch_source(
+                    root,
+                    "source/scenes/1A.yaml",
+                    f"reveals[sl_1a_{knowledge_id.split('_')[3]}].variants.r{knowledge_id[-1]}.text_when",
+                )
             if PACKAGE.knowledge_indexes.by_id[knowledge_id].draft_exact_handoff:
                 patch_source(
                     root,

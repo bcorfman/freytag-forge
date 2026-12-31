@@ -51,6 +51,7 @@
       "bridge_2c_combined_plan",
       "bridge_2c_stairs_forced",
       "card_unread_1a",
+      "daniel_met_1b",
       "friend_tea_cools_1a",
       "friend_tea_noticed_1a",
       "home_search_narrows_1a",
@@ -137,6 +138,12 @@
     {
       "object": null,
       "predicate": "combined_broadcast_rescue_plan_known",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "daniel_met_1b",
       "subject": "story",
       "value": "true"
     },
@@ -772,6 +779,12 @@
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "shift_supervisor",
+        "value": "free"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "sister",
         "value": "free"
       },
       {

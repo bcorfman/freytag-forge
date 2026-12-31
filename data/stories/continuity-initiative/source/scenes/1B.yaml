@@ -38,7 +38,10 @@ setting:
 - Dry leaves skitter across the empty paths.
 prop_pool: []
 entry: "The park is quiet enough for $player to hear the loudspeaker clearly. A bicycle stands on its kickstand. At the fence, an empty leash pulls tight in the wind. The bench where $friend met her source is just off the service path. Across the path a man looks up when $player stops at it. There is nobody else left for him to be watching.\n\n"
-entry_additions: []
+entry_additions:
+- when:
+  - card_returned_1a
+  text: 'The officer stays in the truck. "If whoever she met sees this uniform, they''re gone," he says. "I''ll wait here. If you learn where my sister is, you tell me."'
 entry_claims:
 - claim_id: k_scene_1b_entry
   says: The park is an immediate place of pursuit and uncertainty.
@@ -119,6 +122,29 @@ outline:
   - gate keypad
   prose: "A tactical team arrives, proving $player was tracked from $friend's house. $player and $theorist escape through a storm-drain system, but $theorist is forced to use specialized codes to unlock a secured service gate.\n\nAt the secured service gate $theorist does not look at the keypad. His fingers know it. The storm-drain grate lifts without a sound, its latch freshly oiled, as if someone prepared this way out ahead of time.\n\n$player realizes $theorist retains access to government systems and may be more deeply involved than he admits."
 facts:
+  officer_along:
+    purpose: $player asked the officer to come with her in the park.
+    on_assert:
+    - move: officer
+      parent: los_angeles_park
+      text: beside $player
+    - move: theorist
+      parent: theorist_hideout
+  delgado_cleared:
+    purpose: The officer has talked a search team into letting $player go.
+  officer_waiting_1b:
+    purpose: The officer who came back is waiting at the truck.
+  daniel_met_1b:
+    purpose: $theorist has introduced himself, so it is too late to bring the officer.
+  bench_window_closed_1b:
+    purpose: The search team reached the bench before $player did.
+  officer_gone_1b:
+    purpose: The officer left the truck after $player went on without him.
+    on_assert:
+    - move: officer
+      parent: patrol_staging
+  stage1_stopped:
+    purpose: The built part of this route has ended.
   gate_held_for_bench_1b:
     purpose: $theorist has refused to open the service gate until $player has what $friend left under the bench.
   bench_underside_pointed_out:
@@ -254,6 +280,7 @@ beats:
 - id: pursuit_1b
   at_turn: 4
   when:
+    officer_along: false
     park_pursuit_resolved: false
   sets:
     pursuit_closing_in: true
@@ -267,15 +294,54 @@ beats:
 - id: park_lockdown_1b
   at_turn: 8
   when:
+    delgado_cleared: false
     park_pursuit_resolved: false
   sets:
     park_lockdown_spreading: true
   say:
   - text: Emergency teams close the footpaths one by one. The service exits are becoming the only way out of the park.
     verbatim: true
+- id: officer_waits_1b
+  at_turn: 1
+  when:
+    card_returned_1a: true
+  sets:
+    officer_waiting_1b: true
+- id: daniel_met_1b
+  at_turn: 1
+  when:
+    theorist_identified: true
+  sets:
+    daniel_met_1b: true
+- id: bench_window_1b
+  at_turn: 8
+  when:
+    officer_along: true
+    bench_clues_recovered: false
+  sets:
+    bench_window_closed_1b: true
+- id: officer_leaves_1b
+  at_turn: 1
+  when:
+    card_returned_1a: true
+    officer_along: false
+    theorist_identified: true
+  sets:
+    officer_gone_1b: true
+- id: stage1_stop_1b
+  at_turn: 1
+  when:
+    delgado_cleared: true
+  sets:
+    stage1_stopped: true
+  say:
+  - text: The story for this choice is only written up to here.
+    verbatim: true
+  trailing: true
 - id: stranger_glances_1b
   at_turn: 3
   when:
+    officer_along: false
     bench_clues_recovered: false
     theorist_identified: false
   say:
@@ -286,6 +352,7 @@ beats:
 - id: stranger_mouths_hint_1b
   at_turn: 5
   when:
+    officer_along: false
     bench_clues_recovered: false
     theorist_identified: false
   say:
@@ -296,6 +363,7 @@ beats:
 - id: stranger_takes_over_1b
   at_turn: 7
   when:
+    officer_along: false
     park_pursuit_resolved: false
   sets:
     stranger_took_over_1b: true
@@ -384,6 +452,8 @@ reveals:
         kind: public
         character_ids: []
         player_visible: true
+      when:
+        officer_along: false
       voiceable: false
       repeatable: false
       text: $player reaches under the bench and comes up with a $route_clue.noun, a handwritten $coded_clue.noun and $friend's photograph. Three square notches bite into the token's edge. On the paper, a pencil rubbing of that edge sits beside a row of numbers. Below it, $friend has underlined $friend_designation twice. $player pockets all three. Across the path the man takes one step toward the bench and stops.
@@ -417,10 +487,46 @@ reveals:
         kind: world_only
         character_ids: []
         player_visible: false
+      when:
+        officer_along: false
       voiceable: true
       repeatable: false
       commits_subset:
         stranger_took_over_1b: true
+    r3:
+      realization_id: SL-1B-D-R3
+      intent: $player searches beneath the park bench with the officer beside her.
+      commits:
+        bench_clues_recovered: true
+      helps_exit: []
+      from_outline:
+      - 1B.1
+      claim_id: k_sl_1b_d_r3
+      says: $player finds $friend's $route_clue.noun, handwritten $coded_clue.noun and photograph under the park bench while the officer watches.
+      entities:
+      - player
+      - park_bench
+      - route_clue
+      - coded_clue
+      - friend_photograph
+      reach:
+      - park_bench
+      relevance:
+        entity_ids:
+        - park_bench
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        officer_along: true
+        bench_window_closed_1b: false
+      text: $player reaches under the bench and comes up with a $route_clue.noun, a handwritten $coded_clue.noun and $friend's photograph. On the paper, $friend has underlined $friend_designation twice. $player pockets all three.
+      earn_when: looks, searches, inspects or checks beneath the park bench
+      draft_exact_handoff: true
 - id: sl_1b_a
   storylet_id: SL-1B-A
   title: The Dead Drop Has More Than One Meaning
@@ -612,6 +718,7 @@ reveals:
       voiceable: false
       repeatable: false
       when:
+        officer_along: false
         bench_clues_recovered: false
       text: The man gives $player nothing. His eyes go to the bench, then back to her, and he says nothing at all.
       earn_when: questions, talks to, shows something to, or follows the waiting man without asking about $friend
@@ -671,6 +778,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
+        officer_along: false
         bench_clues_recovered: true
       text: The man looks from the photograph to $player. "$lines.theorist_introduction_1b The missing people are being moved alive." $lines.tactical_team_closing_1b $lines.theorist_gate_access_1b He tells $player to follow him.
       earn_when: shows, holds up, hands, asks, questions, approaches, or confronts the man, watcher, or stranger with $friend's photograph
@@ -696,6 +804,8 @@ reveals:
         kind: public
         character_ids: []
         player_visible: true
+      when:
+        officer_along: false
       voiceable: true
       repeatable: false
       text: The stranger lowers his voice. "I knew $friend. $lines.theorist_introduction_1b Some of the missing may have survived." He glances past $player toward the service path. $lines.tactical_team_closing_1b $lines.theorist_gate_access_1b He tells $player to follow him.
@@ -752,6 +862,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
+        officer_along: false
         theorist_identified: true
         missing_may_be_alive: true
         bench_clues_recovered: true
@@ -780,6 +891,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
+        officer_along: false
         theorist_identified: true
         missing_may_be_alive: true
         bench_clues_recovered: true
@@ -837,6 +949,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
+        officer_along: false
         theorist_identified: true
         missing_may_be_alive: true
         bench_clues_recovered: false
@@ -865,6 +978,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
+        officer_along: false
         theorist_identified: true
         missing_may_be_alive: true
         bench_clues_recovered: false
@@ -989,6 +1103,7 @@ reveals:
       voiceable: false
       repeatable: false
       when:
+        officer_along: false
         theorist_identified: false
       text: "The loudspeaker on its pole starts the emergency statement again: a man's calm voice that signs off as the $loop_voice.office. The man by the service path mouths the words a half-beat ahead of it. He even takes the breath before the sign-off. When he sees $player watching, he stops. He shrugs. \"Same breath, same place, every pass. Everybody says that proves it's a tape. I say he's that disciplined.\""
       earn_when: listens to the loudspeaker or watches the stranger while the broadcast plays
@@ -1049,6 +1164,66 @@ reveals:
         missing_may_be_alive: true
       text: The thermos carries a county emergency-water label, and a lot number is stamped on its cap. Its twin cup sits beside it, still half full. Someone sat here, drank, and was taken. The person beside them was not.
       earn_when: examines the thermos, its label or its cap
+- id: sl_1b_k
+  storylet_id: SL-1B-K
+  title: Bring the Officer
+  guidance:
+    pressure_role: Let $player choose to take the officer with her into the park.
+    window:
+      earliest_turn: 0
+      target_turn: 1
+      latest_turn: 12
+    available_while:
+      officer_along: false
+    boundaries:
+    - theorist_history
+    - secret_system_selection_system
+    - secret_system_phase_two
+  from_outline:
+  - 1B.1
+  notes:
+    available_when: The officer brought the $key_evidence.noun back and is waiting at the truck.
+    participants: "- $player.first $player.last\n- The officer"
+    dramatic_purpose: '- Give $player a choice that changes who will approach her.'
+    possible_realizations: '- $player asks the officer to come with her.'
+    effects: '- Sets `officer_along`.'
+    completion: '- The officer walks with her.'
+    abort: '- $player leaves scene 1B.'
+    protected_boundary: "- Does not identify $theorist or explain why $player is free."
+  variants:
+    r1:
+      realization_id: SL-1B-K-R1
+      intent: $player asks the officer to come with her to the bench.
+      commits:
+        officer_along: true
+      helps_exit: []
+      from_outline:
+      - 1B.1
+      claim_id: k_sl_1b_k_r1
+      says: The officer gets out and walks with $player into the park, and the man across the path leaves.
+      entities:
+      - player
+      - officer
+      - player_truck
+      reach:
+      - player
+      relevance:
+        entity_ids:
+        - player
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        officer_waiting_1b: true
+        daniel_met_1b: false
+      text: '"Your call," the officer says. He gets out and walks with $player. When she looks across the path again, the man is gone.'
+      earn_when: asks or tells the officer to come with her
+      draft_exact_handoff: true
+
 bridge:
 - id: bridge_1b_departure
   kind: bridge
@@ -1122,6 +1297,7 @@ order:
   - SL-1B-B
   - SL-1B-C
   - SL-1B-I
+  - SL-1B-K
   deliveries:
   - park_pursuit_resolved
   - transport_route_identified
