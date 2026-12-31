@@ -8,6 +8,8 @@ Branch `feat/delgado-storyline`, not pushed. Tasks 1 and 2 are committed (quick 
 
 Outline rules: one fact per line; stage each as something said or done; give real names for anything it would otherwise invent; no line may contradict a later one ("both are quiet" before a speech ended the passage early); name the speaker, never a bare "he".
 
+Task 3, found 2026-12-30 (nothing built yet): (a) the live draft narrator gets no per-scene passage outline (only world state, goal, pressure, known statements, opportunities; non-verbatim beat text is never sent), so the comparisons do not carry over until that is added and measured on the live prompt. (b) Story source allows one exit per scene; stage 1 needs a second from 1A. The 1A changes alone do not.
+
 ## Order (owner, 2026-12-30: start small)
 
 1. The declared hand-over warning, with continue and go back.
