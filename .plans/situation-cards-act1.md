@@ -32,7 +32,7 @@ These are the main story's goals, taken from the repo.
 
 **The heart of it:** Frank spent forty years giving people his hand up the step of a bus. This morning he helped his wife up into the van.
 
-**The question that drives it:** Will Marian ever take his hand again?
+**The question that drives it:** Will Claire do to Marian what Frank did?
 
 **Already true:** Frank is a retired bus driver in his seventies, and he lives next door to Josie. He talks to Claire at the fence between the yards. His wife is one of the missing. He saw two vans and two men with a clipboard checking addresses. "They skipped the house next door." He says he is not sure what he saw, and he does not want the patrol to know that he talked.
 
@@ -41,27 +41,35 @@ These are the main story's goals, taken from the repo.
 1. **Act 1, Josie's house: something is missing from his story.** *(1 turn, his existing scene at the fence)* He tells Claire about the vans, the clipboard and the house the men skipped. He never says that they came to his own door. If she asks, he goes back to the vans.
 2. **Act 1, after the patrol leaves: he tells her.** *(1 or 2 turns)* He has just watched the officer go in and out, and he kept quiet about her. If she goes back to the fence, he tells her the rest. The men had vests and good manners. Marian was dizzy, and they said they would take her to a clinic. She did not want to go. He told her not to make a fuss, and he gave her his hand up the step. He said he would lock the house and be right behind her. The van left while he was finding his keys. He asks Claire to find her.
 3. **Act 1, the ramp: the hand.** *(no added turn)* The captive who stumbles puts one hand out to the side, as if someone always takes it. Nobody does. The hooded woman is one step behind her. There is time for one crossing, and Claire has to think about Josie.
-4. **Act 2, the carts: the crisis.** *(no added turn)* This is the existing choice between the case and the carts. In the first cart, a hand comes out from under the strap, held out to the side. Claire knows that hand. If she gives up the case or swaps it, Marian goes back down to the blocks. If she refuses, or waits too long, Marian's cart rolls with the rest.
-5. **Act 3, the detention floor: the climax and the end.** *(1 turn, after the reunion with Josie)* Marian is in the front row. She asks one thing: "Did he send you?" Then she says what he did. Claire has to answer her: tell her that Frank confessed, cover for him, or give her nothing. Marian decides there whether she will take his hand again, and says or shows it. The thread ends here. There is no bus and no meeting at dawn, and the closing text leaves them to Josie and Claire.
+4. **Act 2, the carts: the crisis.** *(no added turn)* This is the existing choice between the case and the carts. In the first cart, a hand comes out from under the strap, held out to the side. Claire knows that hand. If she gives up the case or swaps it, Marian goes back down to the blocks, half carrying the drugged man who was strapped in beside her. If she refuses, or waits too long, Marian's cart rolls with the rest.
+5. **Act 3, the detention floor: the climax and the end.** *(2 turns: Marian's refusal, then what Claire does about it. After the reunion with Josie, and before the word that starts the uprising)* Josie is ready: "Say when." Everyone is getting up except Marian. The man from the cart cannot stand yet. The dose is wearing off, and he needs a minute. Marian will not leave him. Claire holds out a hand to help her up, and Marian looks at it and does not take it. "The last hand I took put me in that van. He said he'd be right behind me."
+
+**The choice:** Claire can wait for the man, get Marian moving without him, or go without them both. She has to choose while the count is coming. Waiting takes one turn. If the count arrives in that turn, two holding blocks seal with people inside, as they do today when the word comes late.
 
 **How it ends**
 
-- **Claire told her that he confessed.** Marian holds her own hand out in front of her and looks at it for a long time. "Tell him he can drive me home," she says. "I'm not ready to talk to him."
-- **Claire covered for him, or said that she did not know.** Marian was there, so she knows what is being left out. "He still can't say it," she says. "Tell him I'll get up the step on my own."
-- **Claire gave her nothing.** "He said he'd be right behind me," Marian says, and does not ask again.
-- **The carts rolled.** Marian is gone, and Claire saw the hand go. There is no added text.
+- **Claire waits.** She gets under the man's other arm. For a long minute nothing happens, and then his feet find the floor. "That's all he had to do," Marian says. "Wait one minute." She holds her hand out to the side, and Claire takes it. The three of them go up with the others.
+  - *If Frank told Claire what he did,* she can tell Marian that he was looking for his keys. "Of course he was," Marian says. She laughs, and then she has to stop walking. "I am going to make such a fuss."
+  - *If the count came,* two doors boom shut while they stand there. Marian looks at the doors, then at the man, and says nothing more.
+- **Claire gets her moving without him.** Any promise will do, such as "He'll be right behind you." Marian goes still, because she has heard that before. She lets go of the man and climbs, with both hands held against her chest. At the top she looks back down the stairs. Nobody is behind her. She does not look at Claire again.
+- **Claire goes without them, or lets the moment pass.** The word is given and the crowd goes around them. Marian sits down again beside the man and takes his hand. "Go on," she tells Claire. "Somebody should wait." That is the last Claire sees of her.
+- **The carts rolled (step 4).** The thread ended there, with the hand going out through the far doors. Nothing is added on the detention floor.
+
+The thread ends in this scene. Nothing is added at dawn, and the closing text belongs to Josie and Claire.
+
+**Why this choice:** Claire is in a hurry, she means well, and an old woman is making a fuss. That is exactly where Frank stood. The player finds out what she would have done.
 
 **If the player skips a step**
 
-- She never went back to the fence: she does not know what he did. Marian tells her on the detention floor, and she has to answer without warning.
-- She never asked about his house at all: the thread stays closed. The hand at the ramp, the hand in the cart and the bus are left out.
+- She never went back to the fence: she does not know what Frank did until Marian says it. The choice is the same, but Claire cannot tell her about the keys, and Marian goes up still thinking that he may have known.
+- She never asked about his house at all: the thread stays closed. The hand at the ramp, the hand in the cart and Marian on the detention floor are left out.
 
-**What it costs:** one or two turns at Josie's house while patrols are near, one turn before the count on the detention floor, and a choice about the case that now has a face on it.
+**What it costs:** one or two turns at Josie's house while patrols are near, two turns before the count on the detention floor, and a choice about the case that now has a face on it.
 
 **What the main story gains**
 
 - The case or the carts is the crisis of Act 2. Today, the people in the carts are strangers. Marian makes that choice hurt.
-- The rescue at dawn gets one person the player has known about since Josie's house.
+- The count on the detention floor is a real clock with a real cost. Marian gives Claire a good reason to be late.
 - The facility knows Marian only by a number. Frank gives Claire her name.
 
 **Notes**
@@ -69,7 +77,8 @@ These are the main story's goals, taken from the repo.
 - Frank: careful, tired; looks at his own front door, then away
 - Frank, speaking: "I told her not to make a fuss."
 - he does not cry, and he does not ask to be forgiven
-- Marian: sharp, dry, not frail
+- Marian: sharp, dry, not frail; wide awake, because she stopped drinking their water
+- the man from the cart: no name, does not speak
 - the sign is always the same: one hand, held out to the side
 - no one says that it was not his fault, unless Claire does
 
@@ -89,7 +98,7 @@ Delgado's storyline is in [delgado-break-outline.md](delgado-break-outline.md). 
 - *What it costs:* Frank asked Claire not to tell the patrol, and she has brought the patrol to his table.
 - *Later:* at the checkpoint, Delgado lifts the bar for a van. He knows now what Frank's hand on the step felt like.
 
-**3. The van (Delgado's route, stages 5 and 6).** The outline puts a woman beside Josie who cannot stay upright. That woman becomes Marian, with one hand held out to the side. Taking her as well as Josie doubles the time and the questions. If Claire does, the step at the end is Frank's own front step, and what Claire tells Marian on the way there decides whether she takes his hand.
+**3. The van (Delgado's route, stages 5 and 6).** The outline puts a woman beside Josie who cannot stay upright. That woman becomes Marian, with one hand held out to the side. Taking her as well as Josie doubles the time and the questions. If Claire does, she sees Marian walk back into Frank's kitchen. If she does not, she has to sit at Frank's table without her. This takes the place of step 5.
 
 **If the player opens only one**
 - **Only Frank's:** the card plays as written.
@@ -112,7 +121,7 @@ Delgado's storyline is in [delgado-break-outline.md](delgado-break-outline.md). 
 ## Threads that were cut
 
 - **The pump tech, who knocks on the pipes and gets an answer.** It begins in Act 2, and then nothing happens until dawn, so it has no crisis and no climax. The only place for one is the flood, which is already the most crowded part of the story. It also needed a new character.
-- **The runner, who writes letters from a dead mother.** It needs about four turns on the detention floor, and the count comes on the fifth. That is also where Claire and Josie have their one quiet moment together. Its hard choice, a kind lie or the truth, is the same choice Marian gives Claire on the same floor. Its worst ending loses two people on a path where the story says everyone got out. It also needed new characters.
+- **The runner, who writes letters from a dead mother.** It needs about four turns on the detention floor, and the count comes on the fifth. That is also where Claire and Josie have their one quiet moment together. Marian already gives Claire a hard choice on the same floor. Its worst ending loses two people on a path where the story says everyone got out. It also needed new characters.
 - **The night clerk.** The owner rejected it.
 
 ## What I had to invent
@@ -120,6 +129,6 @@ Delgado's storyline is in [delgado-break-outline.md](delgado-break-outline.md). 
 Everything on the card is new except the "Already true" lines and the existing scenes they use. These inventions touch established material:
 
 1. **Frank:** he helped the men take his wife.
-2. **Frank's wife:** her name, Marian. She is the captive who stumbles at the ramp, and later she is in the first cart. The woman who whispers from a cart today says she was held for a week, so that is someone else.
+2. **Frank's wife:** her name, Marian. She is the captive who stumbles at the ramp, and later she is in the first cart. The woman who whispers from a cart today says she was held for a week, so that is someone else. The drugged man beside Marian is one of the captives already in the carts. He has no name and no story.
 3. **Later scenes:** the ramp, the carts, and the detention floor each need a few extra lines that appear only when the thread is open.
-4. **Where the two meet:** Delgado questions Frank at the fence, Frank and Marian take the places of the outline's husband and wife, and Delgado lifts the bar for the bus and asks about Lucia.
+4. **Where the two meet:** Delgado questions Frank at the fence, and Frank and Marian take the places of the outline's husband and wife.
