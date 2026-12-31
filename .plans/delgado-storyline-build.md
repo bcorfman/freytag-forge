@@ -29,7 +29,11 @@ Blocked on owner: Stage 1 ends by leaving for Stage 2, which does not exist. Tem
 
 Stage 1, 2026-12-31 (branch `feat/delgado-stage1`, not merged): built inside 1B, no new scene. In the park the player may ask the officer to come (`officer_along`); not asking is "stay". Bring him: the man leaves, the bench find, a search team lets her go, then "This route stops here for now." (temporary stop; Stage 2 not built). Normal route offline: text and requests byte-identical to before. Passage `sets` now counts as a producer in gap rules. Full suite passed.
 
-Live 70B, one run per route (44 requests, about $0.04): both park routes played. Open: in the bring run the 1A reading turn fell back (bad_json twice), so his question and name never appeared before the choice; in the stay run the narrator mentioned him waiting in the truck. The late-ask block was added after the live run.
+Added after review: he asks to come on the first park turn (`officer_asks_1b`); if the bench is not searched by scene turn 8 the search team takes what is under it, then releases her; he leaves the truck once Daniel has introduced himself on the stay route; no pursuit line once he is with her. Full suite 6761 passed, 1 skipped. Normal route offline identical.
+
+Live 70B (replies in `.plans/delgado-stage1-live.md`): bring route asked, joined, man left, released, stopped (21 requests, about $0.02). That run printed a pursuit line after the release (fixed since, offline only). The bench-window and stay-route changes have not run live.
+
+Open: 1A reading turn can fall back; the card ends up in the laptop (held by nobody) after some reading turns; his name stays unrecorded in 1B if the reading turn missed it.
 
 ## Order (owner, 2026-12-30: start small)
 

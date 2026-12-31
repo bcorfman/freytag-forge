@@ -358,4 +358,5 @@ def test_shipped_package_declares_expected_world_effects() -> None:
         "gate_authorization_with_friend",
         "official_freed_3a",
         "officer_along",
+        "officer_gone_1b",
     }

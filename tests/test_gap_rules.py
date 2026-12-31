@@ -92,7 +92,10 @@ def test_passage_set_fact_counts_as_a_true_producer() -> None:
 
     producers = _producer_records(package, "delgado_cleared")
 
-    assert [(producer.kind, producer.record_id) for producer in producers] == [("passage", "search_team_1b")]
+    assert [(producer.kind, producer.record_id) for producer in producers] == [
+        ("passage", "team_takes_bench_1b"),
+        ("passage", "search_team_1b"),
+    ]
 
 
 def test_custody_checks_include_every_pair_with_a_result() -> None:

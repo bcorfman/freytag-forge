@@ -590,7 +590,9 @@ def _no_producer_results(package: StoryPackage, root: Path, anchor: str, exits: 
     for (fact_id, value), readers in scoped.items():
         if predicate_matches(FactPredicate(fact_id=fact_id, equals=value), start.facts):
             continue
-        if producers(package, fact_id, value) or _producer_records(package, fact_id, value):
+        if producers(package, fact_id, value) or any(
+            producer.kind == "passage" for producer in _producer_records(package, fact_id, value)
+        ):
             continue
         evidence = tuple(
             _located(root, f"{kind} {record_id} reads {fact_id}.", record_id) for kind, record_id in readers
