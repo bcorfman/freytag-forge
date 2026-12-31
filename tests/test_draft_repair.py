@@ -421,7 +421,7 @@ def test_one_repair_per_line():
             {"kind": "draft", "piece": 1, "raw": "{"},
         ]
     )
-    result = run_draft_line(state, "Inspect the back door.", fake)
+    result = run_draft_line(state, "Hum a tune.", fake)
     assert len(fake.log) == 3
     assert sum("repair" in call["payload"] for call in fake.log) == 1
     assert result.records[0].repair.attempted
