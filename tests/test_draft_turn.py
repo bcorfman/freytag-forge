@@ -863,7 +863,7 @@ def test_opens_line_stays_first_through_a_handoff_nudge():
     assert result.published == f"{sw('$player.first opens the drawer. ')}Draft prose. {nudge_text}"
 
 
-def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
+def test_plot_break_refusal_is_atomic_after_phone_setup_and_revealed_card():
     def setup(state):
         world = world_for(state.package, state.facts)
         assert world.set_status("friend_phone", "destroyed").ok
@@ -901,12 +901,11 @@ def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
         ),
         repair_used=True,
     )
-    assert [item.code for item in result.records[0].refusals] == []
-    assert result.records[0].stop == "warning"
+    assert [item.code for item in result.records[0].refusals] == ["held_story_move"]
+    assert result.records[0].stop == "piece_failure"
     assert result.records[0].review is None
-    assert len(result.records[0].changes) == 1
-    assert payload(state) != before
-    assert state.pending_draft is not None
+    assert result.records[0].changes == []
+    assert payload(state) == before
 
 
 def test_npc_move_is_recorded_with_actor():

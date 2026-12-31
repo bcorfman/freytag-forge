@@ -9,7 +9,7 @@ Freeform roleplay where every move changes what can happen next.
 - **Earn every reveal.** Secrets land only when your action earns them, in the author's own words.
 - **Canon holds.** No invented facts, wrong speakers, or plot jumping ahead. 
 - **Delay costs you.** The clock keeps running, so every detour is a real choice.
-- **Break the story on purpose.** Moves that would wreck what comes next warn you first. Push on or take it back.
+- **Your choices about people change the story.** Moves that would wreck it are stopped in the story, not with a warning.
 - **Any story, one engine.** Authors write declarative YAML and edit it with a story CLI; the engine plays it.
 
 ## Not your parser's world model

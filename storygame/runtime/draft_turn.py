@@ -17,7 +17,6 @@ from storygame.runtime.draft_history import append_records, records_from_log
 from storygame.runtime.draft_judge import finish_review, judge_draft, listed_names_in
 from storygame.runtime.draft_near_miss import near_miss_entity, near_miss_lines
 from storygame.runtime.draft_pacing import SceneBaseline, quiet_count, stall_count
-from storygame.runtime.draft_pending import update_pending_draft_record
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
     finish_refusal,
@@ -47,6 +46,7 @@ from storygame.runtime.draft_request import (
     _build_draft_payload_with_trim,
     _places,
     _request_scope,
+    due_verbatim_beat_lines,
     offered_opportunities,
 )
 from storygame.runtime.draft_threads import failed_thread_events
@@ -64,6 +64,7 @@ from storygame.runtime.engine_text import (
     draft_name,
     fixed_actor_name,
     fixed_article_name,
+    protagonist_name,
 )
 from storygame.runtime.reference_resolution import Clarification, answer_option, rewrite_owner_aware_command
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
@@ -477,6 +478,9 @@ def _prepare_piece(
         answered=answered,
     )
     payload = {**payload, "command": rewrite_owner_aware_command(setup_state, piece)}
+    due_beat_lines = due_verbatim_beat_lines(setup_state)
+    if due_beat_lines:
+        payload["instructions"] = [*payload["instructions"], *due_beat_lines]
     request = DraftRequest(
         kind="draft",
         piece=piece_index,
@@ -951,8 +955,6 @@ def run_draft_line(
         draft_line.publish_state(state, working)
     else:
         state.draft_log = append_records(state.draft_log, records)
-        if working.pending_draft is not None:
-            draft_line.publish_state(state, working, pending_only=True)
         state.pending_reference_question = question
     return DraftLineResult(draft_line.compose_published(records), tuple(records), question=question_options)
 
@@ -1058,6 +1060,15 @@ def _last_retry(prepared, record, second, first_request, model, earlier, calls_u
     failed = second.records[-1]
     if not failed.fallback or failed.stop != "piece_failure" or failed.stopped_by_call_limit:
         return second
+    if any(item.code == "held_story_move" for item in record.refusals):
+        noted = record_update(
+            failed,
+            {
+                "text": f"{protagonist_name(prepared.source_state.package)} starts to, then stops.",
+                "fallback": True,
+            },
+        )
+        return DraftLineResult(noted.text, (noted,), question=second.question)
     rescue_discovery = prepared.forced_discovery or prepared.authored_handoff
     if record.fallback and rescue_discovery is not None:
         handle = next(
@@ -1239,7 +1250,6 @@ def _merge_repair(record, repaired, published, near_cue, state, question=None):
     )
     if near_cue is not None:
         merged = record_update(merged, {"cues": [*merged.cues, near_cue]})
-    update_pending_draft_record(state, merged)
     return DraftLineResult(_published_record(merged, published), (merged,), question=question)
 
 

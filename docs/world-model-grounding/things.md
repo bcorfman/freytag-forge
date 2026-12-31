@@ -44,5 +44,5 @@ Part of [the world-model grounding guide](../world-model-grounding.md).
   binding is one-way: narrated moves never change story facts.
 - **A thing needed later may name its unusable pole with `unavailable:`.** For
   example, the transit token can use `destroyed`. When a reply puts it on that
-  pole, the game stops and asks the player to go on or go back.
+  pole, the move is stopped in the story after one repair attempt.
 

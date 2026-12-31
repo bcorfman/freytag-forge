@@ -21,7 +21,6 @@ BASELINE = SceneBaseline(frozenset({"hero", "npc", "group", "place", "old"}), fr
 
 
 def rec(**changes) -> PieceRecord:
-    warning_choice = changes.pop("choice", None)
     value = {
         "line_index": 1,
         "piece_index": 1,
@@ -36,15 +35,10 @@ def rec(**changes) -> PieceRecord:
     value.update(changes)
     if value.get("stop") is not None:
         value["turn_after"] = value["turn_before"]
-    if value.get("stop") in {"clarification", "fixed", "infrastructure", "composed_rejected", "warning"}:
+    if value.get("stop") in {"clarification", "fixed", "infrastructure", "composed_rejected"}:
         value["outcome"] = "noncommitted"
     if value.get("stop") == "piece_failure":
         value.update(outcome="rejected", rejected=True)
-    if value.get("stop") == "warning":
-        value.update(
-            game_break={},
-            warning={"sources": ["dependency"], "threatened_ids": [], "choice": warning_choice},
-        )
     return PieceRecord(**value)
 
 
@@ -76,8 +70,6 @@ def test_record_fields_are_strict_and_commitments_round_trip():
         rec(stop="infrastructure"),
         rec(stop="composed_rejected"),
         rec(stop="piece_failure"),
-        rec(stop="warning", choice=None),
-        rec(stop="warning", choice="go_back"),
         rec(line_restored=True),
     ],
 )
@@ -88,12 +80,6 @@ def test_uncharged_records_do_not_count_anywhere_or_enter_history(item):
     assert not pressure_seen([item], "s")
     assert quiet_count([item], "s") == 0
     assert progress_kind(rec(about_ids=["old"]), [item], BASELINE) == "exploration"
-
-
-def test_continued_warning_is_charged():
-    item = rec(stop="warning", choice="continue")
-    assert is_charged(item)
-    assert pressure_seen([item.model_copy(update={"pressure_event": True})], "s")
 
 
 def test_reveal_requires_granted_and_exploration_is_new_old_world_id():
@@ -231,10 +217,8 @@ def test_stall_groups_pieces_by_line_and_handles_recovery_failure_and_progress()
 
 
 @pytest.mark.parametrize("stop", ["clarification", "fixed", "infrastructure", "composed_rejected"])
-def test_stall_free_stops_pending_warning_and_go_back_do_not_add(stop):
-    assert (
-        stall_count([rec(stop=stop), rec(stop="warning", choice=None), rec(stop="warning", choice="go_back")], "s") == 0
-    )
+def test_stall_free_stops_do_not_add(stop):
+    assert stall_count([rec(stop=stop)], "s") == 0
 
 
 def test_quiet_and_pressure_start_after_pressure_and_reset_on_three_events():
@@ -247,9 +231,9 @@ def test_quiet_and_pressure_start_after_pressure_and_reset_on_three_events():
     assert quiet_count([rec(pressure_event=True), rec(npc_move=True), rec(pressure_event=True)], "s") == 0
 
 
-@pytest.mark.parametrize("stop", ["piece_failure", "clarification", "warning"])
+@pytest.mark.parametrize("stop", ["piece_failure", "clarification"])
 def test_uncharged_pressure_does_not_start_or_reset_quiet(stop):
-    item = rec(stop=stop, choice="go_back" if stop == "warning" else None, pressure_event=True)
+    item = rec(stop=stop, pressure_event=True)
     assert quiet_count([item, rec()], "s") == 0
 
 
@@ -330,10 +314,9 @@ def test_must_not_count_value_reached_by_uncharged_change_earlier_in_piece():
     assert progress_kind(rec(changes=[first, second]), [], BASELINE) is None
 
 
-def test_must_not_find_npc_actor_in_uncharged_failure_or_taken_back_warning():
+def test_must_not_find_npc_actor_in_uncharged_failure():
     change = {"op": "state", "thing": "old", "by": "npc", "axis": "mood", "value": "calm"}
     assert npc_move_actor(rec(stop="piece_failure", changes=[change]), BASELINE) is None
-    assert npc_move_actor(rec(stop="warning", choice="go_back", changes=[change]), BASELINE) is None
 
 
 def test_must_not_count_more_than_one_stall_per_typed_line():
@@ -342,11 +325,9 @@ def test_must_not_count_more_than_one_stall_per_typed_line():
     assert stall_count(pieces + [rec(line_index=2, piece_index=3), rec(line_index=2, piece_index=4)], "s") == 2
 
 
-def test_must_not_reset_stall_for_uncharged_progress_warning_or_pending_record():
+def test_must_not_reset_stall_for_uncharged_progress_or_pending_record():
     stalled = rec(line_index=1)
-    warning = rec(line_index=2, stop="warning", choice="go_back", progress=True)
     pending = rec(line_index=3, stop="clarification", progress=True)
-    assert stall_count([stalled, warning], "s") == 1
     assert stall_count([stalled, pending], "s") == 1
 
 

@@ -17,10 +17,7 @@ class SceneBaseline:
 
 
 def is_charged(record: PieceRecord) -> bool:
-    return not record.line_restored and (
-        record.stop is None
-        or (record.stop == "warning" and record.warning is not None and record.warning.choice == "continue")
-    )
+    return not record.line_restored and record.stop is None
 
 
 def progress_kind(record: PieceRecord, earlier: Sequence[PieceRecord], baseline: SceneBaseline) -> str | None:

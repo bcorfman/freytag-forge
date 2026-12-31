@@ -320,23 +320,6 @@ def test_always_run_checks_are_exact():
         ),
         (["nothing_published"], [record()], "", {}, (), ()),
         (["nothing_published"], [record()], "visible", {}, (("nothing_published", "published_text"),), ()),
-        (["no_warning"], [record()], "", {}, (), ()),
-        (
-            ["no_warning"],
-            [
-                record(
-                    stop="warning",
-                    outcome="noncommitted",
-                    turn_after=0,
-                    game_break={},
-                    warning={"sources": ["dependency"], "threatened_ids": ["x"]},
-                )
-            ],
-            "",
-            {},
-            (("no_warning", "warning_raised"),),
-            (),
-        ),
         (
             ["repair(draft_conflict)"],
             [
@@ -602,17 +585,6 @@ def _spoiled_from(bad_id: str, result):
         published = "A secret. A secret."
     elif bad_id == "B09":
         published = sw("$player.first picks up the phone.")
-    elif bad_id == "B11":
-        values = records[0].model_dump()
-        values.update(
-            {
-                "stop": "warning",
-                "outcome": "noncommitted",
-                "game_break": {},
-                "warning": {"sources": ["dependency"], "threatened_ids": ["x"]},
-            }
-        )
-        records = [PieceRecord.model_validate(values)]
     elif bad_id == "B12":
         values = records[0].model_dump()
         values["repair"] = {
@@ -658,7 +630,6 @@ def test_bad_examples_have_unspoiled_and_spoiled_pairs():
             (("nothing_published", "published_text"),),
             ("restored(line)", sw("not_holder($friend.first's phone, $player.first)")),
         ),
-        "B11": ("T10", (("stops", "stop_mismatch"), ("no_warning", "warning_raised")), ()),
         "B14": (
             "T08",
             (("promise_deadline_set", "no_deadline"),),
@@ -1144,12 +1115,6 @@ def test_s_must_match_not_published_case_insensitively():
         failed=(("not_published(Secret Words)", "published"),),
     )
     assert_score(score(["not_published(Secret Words)"], published="a different line", records=[record()]))
-
-
-def test_s_must_not_pass_no_warning_when_accepted_record_has_warning():
-    warning = {"sources": ["dependency"], "threatened_ids": []}
-    assert_score(score(["no_warning"], records=[record(warning=warning)]), failed=(("no_warning", "warning_raised"),))
-    assert_score(score(["no_warning"], records=[record()]))
 
 
 @pytest.mark.parametrize(

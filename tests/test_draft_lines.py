@@ -20,7 +20,7 @@ from storygame.story_package.loader import load_story_package
 from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
-CASE_IDS = ("T14", "T15", "T17", "T21", "T22", "T23", "T27", "T28")
+CASE_IDS = ("T14", "T15", "T17", "T22", "T23", "T27", "T28")
 
 
 def _case(case_id: str) -> dict:

@@ -4,7 +4,7 @@ Part of [the world-model grounding guide](../world-model-grounding.md).
 
 ### Characters (NPCs)
 
-- A person needed later may declare a state, such as $theorist.first's `conscious`/`unconscious`, and name the unusable one with `unavailable:`. If the narrator knocks him out, the game stops and asks the player to go on or go back.
+- A person needed later may declare a state, such as $theorist.first's `conscious`/`unconscious`, and name the unusable one with `unavailable:`. If the narrator tries to knock him out, the move is stopped in the story after one repair attempt.
 
 Scene 1B's $theorist.first is the working example:
 

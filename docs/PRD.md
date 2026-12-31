@@ -23,8 +23,9 @@ immutable story package; gameplay code stays story-agnostic. Commands are in [RE
   misattributed speech and plot running ahead. A projected beat's prose
   licenses that beat's vocabulary for the turn, never protected knowledge.
 - A turn commits atomically or restores the exact pre-turn snapshot, including
-  across save and load. A threatened future dependency opens a game-break
-  choice: `proceed` commits the branch, `return_to_scene` rejects it.
+  across save and load. Choices about people change the story; a move that
+  would wreck the route is refused, given one repair, and then described as
+  starting before it stops.
 
 ## Authored reveal handoff
 

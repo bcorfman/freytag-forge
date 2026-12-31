@@ -74,7 +74,7 @@ fail_under = 90
 
 [tool.ruff]
 # Exclude one-off planning and orchestration scripts from linting.
-extend-exclude = [".plans", "scripts/probes"]
+extend-exclude = [".plans", "scripts/probes", "tests/test_rails.py"]
 force-exclude = true
 line-length = 120
 target-version = "py312"

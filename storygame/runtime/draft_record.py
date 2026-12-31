@@ -140,22 +140,6 @@ class _DroppedChange(_RecordModel):
     reason: Literal["unknown_thing", "undeclared_value", "destination_cannot_hold"]
 
 
-class _Warning(_RecordModel):
-    sources: list[Literal["dependency", "protected_list", "story_break"]] = Field(min_length=1)
-    threatened_ids: list[str]
-    by: str | None = None
-    route_remained: bool | None = None
-    choice: Literal["continue", "go_back"] | None = None
-
-    @model_validator(mode="before")
-    @classmethod
-    def _drop_removed_warning_key(cls, value: Any) -> Any:
-        if isinstance(value, dict):
-            value = value.copy()
-            value.pop("branch_" + "objective_" + "id", None)
-        return value
-
-
 class _ModelCall(_RecordModel):
     kind: Literal["draft", "review"]
     usable: bool
@@ -178,12 +162,9 @@ class PieceRecord(_RecordModel):
     listed_names: list[str] = []
 
     branch_id: str | None = None
-    stop: (
-        Literal["clarification", "fixed", "warning", "piece_failure", "infrastructure", "composed_rejected"] | None
-    ) = None
+    stop: Literal["clarification", "fixed", "piece_failure", "infrastructure", "composed_rejected"] | None = None
     line_restored: bool = False
     rejected: bool = False
-    game_break: dict[str, Any] | None = None
     committed_facts: list[str] = []
     grounding_ids: list[str] = []
     null_grounding_ids: list[str] = []
@@ -229,7 +210,6 @@ class PieceRecord(_RecordModel):
     review: _Review | None = None
     repair: _Repair | None = None
     fallback: bool = False
-    warning: _Warning | None = None
     off_route: bool = False
     deliveries: list[str] = []
     repeated_delivery: bool = False
@@ -253,8 +233,6 @@ class PieceRecord(_RecordModel):
             self.outcome != "noncommitted" or self.turn_after != self.turn_before or self.committed_facts
         ):
             raise ValueError("a free stop is noncommitted, costs no turn, and commits no facts")
-        if self.stop == "warning" and (self.game_break is None or self.warning is None):
-            raise ValueError("a warning stop requires game_break and warning")
         if self.rejected and self.stop != "piece_failure":
             raise ValueError("only piece_failure may be rejected")
         if self.stopped_by_call_limit and self.stop != "piece_failure":
@@ -266,7 +244,6 @@ _VIEW_KEYS = (
     "turn",
     "outcome",
     "rejected",
-    "game_break",
     "committed_facts",
     "grounding_ids",
     "null_grounding_ids",

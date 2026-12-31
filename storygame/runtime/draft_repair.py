@@ -13,9 +13,12 @@ from storygame.runtime.draft_cues import cue_sent
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_reply import ALLOWED_DAMAGE_VALUES, ReplyRefused, read_changes
+from storygame.runtime.draft_request import _PASSAGE_INSTRUCTION
 from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.engine_text import protagonist_name
+from storygame.runtime.validation import predicate_matches
 from storygame.runtime.world_model import world_for
+from storygame.story_package.models import FactPredicate
 
 MAX_LINE_CALLS = 4
 REPAIR_LINES = (
@@ -99,6 +102,11 @@ _REASONS = {
     "find_owns_custody": "Only a listed discovery can hand that to someone. Leave it where it is.",
     "protected_harm_not_by_player": "That harm must not happen unless the player character causes it.",
     "narration_safety": "The prose says something it may not say here.",
+    "held_story_move": (
+        "That move cannot be completed without changing the story's current situation. "
+        "Show the protagonist beginning it and stopping, with a reason the character would have; "
+        "make no world changes."
+    ),
 }
 
 
@@ -464,6 +472,11 @@ def repair_payload(
         else []
     )
     payload["instructions"] = [*payload["instructions"], *REPAIR_LINES, *near_miss, *travel]
+    if any(item.get("code") == "held_story_move" for item in refusals):
+        payload.pop("moment", None)
+        payload["instructions"] = [line for line in payload["instructions"] if line != _PASSAGE_INSTRUCTION]
+        payload["instructions"].extend(_held_story_guidance(state))
+        payload["instructions"].append(_held_next_attention(first_payload, first_reply))
     problems = []
     for refusal in refusals:
         code = refusal["code"]
@@ -597,6 +610,81 @@ def repair_payload(
         )
     payload["repair"] = {"previous_reply": previous_reply, "problems": problems}
     return payload
+
+
+def _held_next_attention(payload: Mapping, first_reply: Mapping | None) -> str:
+    scene = payload.get("scene")
+    people = scene.get("people", ()) if isinstance(scene, Mapping) else ()
+    choices = [row.get("name") for row in people if isinstance(row, Mapping) and row.get("name")]
+    if not choices:
+        opportunities = payload.get("opportunities", ())
+        choices = [row.get("earn_when") for row in opportunities if isinstance(row, Mapping) and row.get("earn_when")]
+    choice = str(choices[0]) if choices else "one listed person or opportunity"
+    stopped = None
+    changes = first_reply.get("changes") if isinstance(first_reply, Mapping) else None
+    if isinstance(changes, Sequence) and not isinstance(changes, (str, bytes)):
+        for change in changes:
+            if isinstance(change, Mapping) and isinstance(change.get("thing"), str):
+                stopped = change["thing"]
+                break
+    if stopped:
+        return (
+            f"End with the protagonist's attention on {choice}, which is still possible here. "
+            f"Do not move toward handing over or using up {stopped}."
+        )
+    return f"End with the protagonist's attention on {choice}, which is still possible here."
+
+
+def _held_story_guidance(state) -> list[str]:
+    if state is None:
+        return []
+    scene = next(item.metadata for item in state.package.scenes if item.metadata.scene_id == state.current_scene_id)
+    lines = [
+        f"The current scene objective is: {scene.objective}",
+        "Use the objective to steer the scene back toward its planned story.",
+    ]
+    facts = state.facts
+    transitions = tuple(
+        transition
+        for transition in state.package.pacing.transitions
+        if transition.source_scene_id == state.current_scene_id
+    )
+    required_entities = {dependency for transition in transitions for dependency in transition.required_dependencies}
+    missing = {
+        trigger.fact_id
+        for transition in transitions
+        if any(not predicate_matches(trigger, facts) for trigger in transition.triggers)
+        for trigger in transition.triggers
+        if not predicate_matches(trigger, facts)
+    }
+    missing.update(
+        delivery.fact_id
+        for delivery in state.package.deliveries
+        if delivery.scene_id == state.current_scene_id
+        if delivery.source_entity_id in required_entities
+        and not predicate_matches(FactPredicate(fact_id=delivery.fact_id, equals=True), facts)
+    )
+    authored = []
+    for delivery in state.package.deliveries:
+        if delivery.fact_id not in missing:
+            continue
+        claims = tuple(
+            claim
+            for claim in state.package.knowledge.knowledge
+            if any(
+                effect.op == "assert" and effect.fact_id == delivery.fact_id and str(effect.value).lower() == "true"
+                for effect in claim.establishes
+            )
+        )
+        if claims and not any(
+            all(predicate_matches(requirement, facts) for requirement in claim.requires) for claim in claims
+        ):
+            continue
+        for text in (delivery.cue_text, delivery.nudge_text):
+            if text and text not in authored:
+                authored.append(text)
+    lines.extend(f"Authored steering cue: {text}" for text in authored)
+    return lines
 
 
 def last_retry_payload(first_payload: Mapping) -> dict:

@@ -312,9 +312,7 @@ def apply_thread_effects(state: RuntimeState, record: PieceRecord, sent_ids: set
     """Apply one charged piece's thread lifecycle after its world turn completes."""
     if sent_ids is None:
         sent_ids = set()
-    if record.line_restored or not (
-        record.stop is None or record.stop == "warning" and record.warning and record.warning.choice == "continue"
-    ):
+    if record.line_restored or record.stop is not None:
         return record
     events: list[dict] = []
     newly_opened: set[str] = set()

@@ -396,7 +396,7 @@ def test_off_route_keeps_none_now_goal():
 
     payload = build_draft_payload(state, command="Inspect the room.", projection=projection)
 
-    assert payload["outline"] == {"goal": "None now. The planned story can no longer finish."}
+    assert payload["outline"] == {"goal": "None now. The planned route has no set goal."}
 
 
 def _record(

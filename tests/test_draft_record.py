@@ -48,7 +48,6 @@ def test_all_record_fields_exist_and_round_trip_strictly():
         "stop",
         "line_restored",
         "rejected",
-        "game_break",
         "committed_facts",
         "grounding_ids",
         "null_grounding_ids",
@@ -89,7 +88,6 @@ def test_all_record_fields_exist_and_round_trip_strictly():
         "review",
         "repair",
         "fallback",
-        "warning",
         "off_route",
         "deliveries",
         "repeated_delivery",
@@ -158,8 +156,6 @@ def test_engine_added_move_is_valid():
         ({"stop": "fixed", "outcome": "noncommitted", "committed_facts": ["x"]}, "fixed stop commits no facts"),
         ({"stop": "infrastructure", "outcome": "noncommitted", "turn_after": 1}, "infrastructure costs no turn"),
         ({"stop": "composed_rejected", "outcome": "noncommitted", "turn_after": 1}, "composed rejection costs no turn"),
-        ({"stop": "warning", "outcome": "noncommitted"}, "warning requires both warning and game break"),
-        ({"stop": "warning", "outcome": "noncommitted", "game_break": {}, "warning": {}}, "warning payload is typed"),
         (
             {"stop": "clarification", "outcome": "noncommitted", "stopped_by_call_limit": True},
             "call limit is a piece failure",
@@ -182,32 +178,6 @@ def test_nested_records_and_collection_items_are_strict_and_extra_forbidden():
     expect_invalid(
         model_calls=[{"kind": "draft", "usable": True, "input_tokens": "1", "output_tokens": 2, "latency_ms": 3}]
     )
-    expect_invalid(
-        warning={
-            "sources": [],
-            "threatened_ids": [],
-            "by": None,
-            "route_remained": None,
-            "choice": None,
-        }
-    )
-
-
-def test_warning_load_ignores_removed_branch_objective_id():
-    record = PieceRecord.model_validate(
-        base(
-            stop="warning",
-            outcome="noncommitted",
-            game_break={},
-            warning={
-                "sources": ["dependency"],
-                "threatened_ids": [],
-                "branch_objective_id": None,
-            },
-        )
-    )
-
-    assert not hasattr(record.warning, "branch_objective_id")
 
 
 def test_refusal_fields_are_a_strict_list_of_strings():
@@ -377,34 +347,18 @@ def test_classifier_view_is_plain_complete_and_does_not_mutate():
         PieceRecord(**base(text="published", committed_facts=["fact"], grounding_ids=["g"])),
         PieceRecord(**base(piece_index=2, stop="clarification", outcome="noncommitted", turn_before=1, turn_after=1)),
         PieceRecord(
-            **base(
-                piece_index=3,
-                stop="warning",
-                outcome="noncommitted",
-                game_break={"x": 1},
-                warning={
-                    "sources": ["dependency"],
-                    "threatened_ids": [],
-                    "by": None,
-                    "route_remained": True,
-                    "choice": "continue",
-                },
-            )
-        ),
-        PieceRecord(
             **base(piece_index=4, stop="piece_failure", outcome="rejected", rejected=True, turn_before=1, turn_after=1)
         ),
     ]
     before = deepcopy(records)
     result = classifier_run(records, entry_facts=("entry",))
     assert result["entry_facts"] == ["entry"]
-    assert [turn["turn"] for turn in result["turns"]] == [1, 2, 3]
+    assert [turn["turn"] for turn in result["turns"]] == [1, 2]
     assert all(type(turn) is dict for turn in result["turns"])
     assert set(result["turns"][0]) == {
         "turn",
         "outcome",
         "rejected",
-        "game_break",
         "committed_facts",
         "grounding_ids",
         "null_grounding_ids",
@@ -449,21 +403,6 @@ def test_classifier_view_covers_telemetry_and_interleaved_free_stops():
             **base(piece_index=4, stop="composed_rejected", outcome="noncommitted", turn_before=1, turn_after=1)
         ),
         PieceRecord(
-            **base(
-                piece_index=5,
-                stop="warning",
-                outcome="noncommitted",
-                game_break={"why": "x"},
-                warning={
-                    "sources": ["protected_list"],
-                    "threatened_ids": ["id"],
-                    "by": "actor",
-                    "route_remained": False,
-                    "choice": "go_back",
-                },
-            )
-        ),
-        PieceRecord(
             **base(piece_index=6, stop="piece_failure", outcome="rejected", rejected=True, turn_before=1, turn_after=1)
         ),
     ]
@@ -472,7 +411,6 @@ def test_classifier_view_covers_telemetry_and_interleaved_free_stops():
     assert all(turn["action_outcome"] != "unknown_telemetry" for turn in result["turns"]), (
         "free stops do not corrupt telemetry"
     )
-    assert result["turns"][0]["action_outcome"] == "game_break", "warning is a game break"
 
 
 @pytest.mark.parametrize(
@@ -567,24 +505,6 @@ def test_e0_must_not_accept_negative_counters_or_late_refusals(overrides):
             },
         ),
         (
-            {"warning": {"sources": ["other"], "threatened_ids": []}},
-            {"warning": {"sources": ["dependency"], "threatened_ids": []}},
-        ),
-        (
-            {
-                "stop": "warning",
-                "outcome": "noncommitted",
-                "game_break": {},
-                "warning": {"sources": ["dependency"], "threatened_ids": [], "choice": "other"},
-            },
-            {
-                "stop": "warning",
-                "outcome": "noncommitted",
-                "game_break": {},
-                "warning": {"sources": ["dependency"], "threatened_ids": [], "choice": "continue"},
-            },
-        ),
-        (
             {
                 "model_calls": [
                     {"kind": "other", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0}
@@ -627,14 +547,6 @@ def test_e0_must_not_accept_free_stops_with_wrong_outcome_or_facts(stop):
     assert PieceRecord(**base(stop=stop, outcome="noncommitted", turn_after=0))
 
 
-def test_e0_must_not_accept_warning_without_game_break_or_warning():
-    warning = {"sources": ["dependency"], "threatened_ids": []}
-    kwargs = {"stop": "warning", "outcome": "committed", "turn_before": 10, "turn_after": 99}
-    expect_invalid(**kwargs, warning=warning)
-    expect_invalid(**kwargs, game_break={})
-    assert PieceRecord(**base(**kwargs, game_break={}, warning=warning))
-
-
 @pytest.mark.parametrize("overrides", [{"rejected": True}, {"stopped_by_call_limit": True}])
 def test_e0_must_not_accept_failure_flags_on_non_failures(overrides):
     expect_invalid(**overrides)
@@ -646,22 +558,6 @@ def test_e0_must_not_accept_failure_flags_on_non_failures(overrides):
 def test_e0_must_not_classify_line_restored_records():
     record = PieceRecord(**base(line_restored=True))
     assert classifier_run([record])["turns"] == []
-
-
-@pytest.mark.parametrize("field", ["turn_before", "turn_after"])
-def test_e0_must_not_accept_negative_turns_on_a_warning_stop(field):
-    warning = {"sources": ["dependency"], "threatened_ids": []}
-    valid = base(stop="warning", outcome="noncommitted", turn_before=0, turn_after=0, game_break={}, warning=warning)
-    assert PieceRecord(**valid)
-    invalid = dict(valid, **{field: -1})
-    expect_invalid(**invalid)
-
-
-def test_e0_must_not_accept_an_outcome_outside_the_allowed_set_on_a_warning_stop():
-    warning = {"sources": ["dependency"], "threatened_ids": []}
-    valid = base(stop="warning", outcome="noncommitted", turn_before=0, turn_after=0, game_break={}, warning=warning)
-    assert PieceRecord(**valid)
-    expect_invalid(**dict(valid, outcome="other"))
 
 
 def test_e0_must_not_accept_a_free_stop_with_a_committing_outcome():

@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
@@ -60,7 +59,7 @@ def _review() -> dict:
     return {"answers_command": "yes", "changes_match": "yes", "discovery_met": "yes", "conflicts": []}
 
 
-def test_handing_the_card_to_the_officer_warns_then_commits_the_handover() -> None:
+def test_handing_the_card_to_the_officer_commits_immediately() -> None:
     state = _state()
     world = world_for(state.package, state.facts)
     assert world.reveal("key_evidence").ok
@@ -75,13 +74,8 @@ def test_handing_the_card_to_the_officer_warns_then_commits_the_handover() -> No
         repair_used=True,
     )
 
-    assert result.records[0].stop == "warning"
-    assert result.records[0].warning.sources == ["story_break"]
-    assert world_for(state.package, state.facts).holder("key_evidence") == "player"
-
-    continued = resolve_draft_warning(state, "continue")
-
-    assert sw("$player.first gives the memory card") in continued.published
+    assert result.records[0].stop is None
+    assert sw("$player.first gives the memory card") in result.published
     assert world_for(state.package, state.facts).holder("key_evidence") == "officer"
     assert all(
         Fact(predicate=fact_id, subject="story", value="true") in state.facts.asserted

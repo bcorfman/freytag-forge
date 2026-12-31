@@ -564,21 +564,6 @@ def create_demo_app(
     @app.post("/api/v1/game-break")
     def resolve_game_break(body: BreakResolutionRequest) -> dict[str, object]:
         state = load_state(body.session_id)
-        if draft_mode:
-            pending = state.pending_draft
-            if pending is None or pending.get("warning_id") != body.warning_id:
-                raise HTTPException(status_code=409, detail="game-break warning does not match this session")
-            try:
-                payload = draft_web.resolve_payload(state, "continue" if body.decision == "proceed" else "go_back")
-                store.save(body.session_id, state)
-                payload.update(
-                    {"state": _state_summary(state), "delivery": state.last_turn_delivery.model_dump(mode="json")}
-                )
-                if state.story_complete and state.package.pacing.ending is not None:
-                    payload["ending_marker"] = state.package.pacing.ending.marker
-                return payload
-            except RuntimeStateError as error:
-                raise HTTPException(status_code=409, detail=REJECTED_TURN_MESSAGE) from error
         if not state.pending_break or state.pending_break.warning_id != body.warning_id:
             raise HTTPException(status_code=409, detail="game-break warning does not match this session")
         try:

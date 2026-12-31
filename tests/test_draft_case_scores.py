@@ -7,7 +7,6 @@ from pathlib import Path
 import pytest
 
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_scorer import Score, score_line
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
@@ -99,13 +98,6 @@ def run_real_case(case_id: str, tmp_path: Path) -> dict:
         store.save("T03-after", state)
         reloaded = store.load("T03-after", state.package)
         snapshots["reloaded"] = RuntimeStateSqliteStore._payload(reloaded)
-    if case_id == "T20":
-        store = RuntimeStateSqliteStore(tmp_path / "draft-case-t20.sqlite")
-        store.save("T20", state)
-        loaded = store.load("T20", state.package)
-        went_back = resolve_draft_warning(loaded, "go_back")
-        snapshots["after"] = RuntimeStateSqliteStore._payload(loaded)
-        kwargs["went_back"] = {"records": went_back.records}
     return {
         "case": case,
         "state": state,

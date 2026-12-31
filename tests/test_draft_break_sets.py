@@ -5,7 +5,6 @@ from pathlib import Path
 import pytest
 
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
@@ -76,21 +75,17 @@ def test_continue_commits_also_sets_and_runs_world_effects() -> None:
     state = _state(_break(also_sets={"patrol_departed": True}))
 
     result = run_draft_line(state, _command(state), _model(state), repair_used=True)
-    assert result.records[0].stop == "warning"
-
-    resolve_draft_warning(state, "continue")
-
+    assert result.records[0].stop is None
     assert Fact(predicate="patrol_departed", subject="story", value="true") in state.facts.asserted
     assert world_for(state.package, state.facts).area("officer") == "patrol_staging"
 
 
-def test_go_back_does_not_commit_also_sets() -> None:
+def test_story_break_commits_also_sets_without_pending_state() -> None:
     state = _state(_break(also_sets={"patrol_departed": True}))
 
     run_draft_line(state, _command(state), _model(state), repair_used=True)
-    resolve_draft_warning(state, "go_back")
 
-    assert Fact(predicate="patrol_departed", subject="story", value="true") not in state.facts.asserted
+    assert Fact(predicate="patrol_departed", subject="story", value="true") in state.facts.asserted
 
 
 def test_loader_names_unknown_also_set_fact_with_break_id() -> None:

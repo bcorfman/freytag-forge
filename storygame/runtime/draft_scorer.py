@@ -94,12 +94,10 @@ def score_line(
     dropped_pattern = re.compile(r"repair_dropped\(([^()]+)\)")
     review_pattern = re.compile(r"review_required\(([^()]+)\)")
     fixed_reply_pattern = re.compile(r"fixed_reply\(([^(),]+)(?:,\s*([^()]+))?\)")
-    warning_pattern = re.compile(r"warning\(([^(),]+)(?:,\s*([^(),]+))*\)")
     piece_not_run_pattern = re.compile(r"piece_not_run\((\d+)\)")
     review_not_sent_pattern = re.compile(r"review_for\((\d+)\) not sent")
     request_custody_pattern = re.compile(r"request\((\d+)\)\.custody_includes\(([^(),]+),\s*([^()]+)\)")
     published_fixed_pattern = re.compile(r"published_once\(piece (\d+) then fixed reply\)")
-    published_warning_pattern = re.compile(r"published\(piece (\d+) with warning\)")
     go_back_turns_pattern = re.compile(r"on_go_back: turns_counted\((\d+)\)")
 
     for term in expect["terms"]:
@@ -170,45 +168,6 @@ def score_line(
             if published:
                 fail(term, "published_text")
             continue
-        if term == "no_warning":
-            if any(record.stop == "warning" or record.warning is not None for record in records):
-                fail(term, "warning_raised")
-            continue
-
-        match = warning_pattern.fullmatch(term)
-        if match:
-            parts = _split_top_level(term[len("warning(") : -1])
-            source = {"protected": "protected_list", "dependency": "dependency"}.get(parts[0])
-            ids = parts[1:]
-            if source is None or not any(
-                record.stop == "warning"
-                and record.warning is not None
-                and source in record.warning.sources
-                and all(entity_id in record.warning.threatened_ids for entity_id in ids)
-                for record in records
-            ):
-                fail(term, "warning_missing")
-            continue
-
-        if term == "pending":
-            if snapshots is None or "pending" not in snapshots:
-                unknown(term)
-                continue
-            pending_payload = json.loads(snapshots["pending"])
-            pending = pending_payload.get("pending_draft")
-            warning = pending.get("record", {}).get("warning") if isinstance(pending, Mapping) else None
-            if pending is None:
-                fail(term, "pending_missing")
-            elif not isinstance(warning, Mapping) or "choice" not in warning:
-                fail(term, "warning_missing")
-            elif warning["choice"] is not None:
-                fail(term, "choice_recorded")
-            elif not records or records[-1].stop != "warning" or records[-1].warning is None:
-                fail(term, "warning_missing")
-            elif records[-1].warning.choice is not None:
-                fail(term, "choice_recorded")
-            continue
-
         if term.startswith("on_continue:"):
             _score_on_continue(
                 term,
@@ -254,18 +213,6 @@ def score_line(
                 continue
             if not records or records[-1].stop != "fixed" or records[-1].piece_index != piece + 1:
                 fail(term, "fixed_reply_missing")
-            continue
-
-        match = published_warning_pattern.fullmatch(term)
-        if match:
-            if not _published_once(records, published):
-                unknown(term) if not records else fail(term, "published_mismatch")
-                continue
-            piece = int(match.group(1))
-            if not any(record.outcome == "committed" and record.piece_index == piece for record in records):
-                fail(term, "committed_piece_missing")
-            if not records or records[-1].stop != "warning":
-                fail(term, "warning_missing")
             continue
 
         if term == "pacing_pass_per_piece":

@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_history import record_to_log, records_from_log
-from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.draft_types import DraftTransportError
 from storygame.runtime.persistence import RuntimeStateSqliteStore
@@ -95,6 +95,27 @@ def test_a_restored_line_adds_nothing():
     assert state.model_dump(mode="json", exclude={"package"}) == before
 
 
+def test_a_saved_pending_draft_warning_loads_as_go_back(tmp_path):
+    state = _state()
+    store = RuntimeStateSqliteStore(tmp_path / "runtime.sqlite")
+    store.save("session", state)
+    before = state.snapshot().model_dump(mode="json")
+    payload = json.loads(RuntimeStateSqliteStore._payload(state))
+    payload["pending_draft"] = {"before": before, "record": {"stop": "warning"}}
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    with store._connect() as connection:
+        connection.execute(
+            "UPDATE runtime_snapshots SET payload = ?, payload_hash = ? WHERE session_id = ?",
+            (encoded, hashlib.sha256(encoded.encode()).hexdigest(), "session"),
+        )
+
+    loaded = store.load("session", PACKAGE)
+
+    assert loaded.turn_index == before["turn_index"]
+    assert loaded.current_scene_id == before["current_scene_id"]
+    assert "pending_draft" not in loaded.model_dump(mode="json", exclude={"package"})
+
+
 def _warning_state_and_result():
     state = _state()
     world = world_for(state.package, state.facts)
@@ -127,26 +148,3 @@ def _warning_state_and_result():
         ]
     )
     return state, run_draft_line(state, sw("Destroy $friend.first's $key_evidence.noun."), model, repair_used=True)
-
-
-def test_a_held_warning_replaces_its_entry(tmp_path):
-    for decision in ("go_back", "continue"):
-        state, result = _warning_state_and_result()
-        assert state.pending_draft is not None
-        store = RuntimeStateSqliteStore(tmp_path / f"{decision}.sqlite")
-        store.save("session", state)
-        loaded = store.load("session", PACKAGE)
-        resolve_draft_warning(loaded, decision)
-        assert len(loaded.draft_log) == 1
-        assert loaded.draft_log[-1]["warning"]["choice"] == decision
-        assert loaded.draft_log[-1] == json.loads(json.dumps(loaded.draft_log[-1]))
-        assert result.records[0].stop == "warning"
-
-
-def test_no_copy_of_the_log_is_held():
-    state, _result = _warning_state_and_result()
-    pending = state.pending_draft
-    assert pending is not None
-    assert "draft_log" not in pending
-    assert "draft_log" not in pending["before"]
-    assert "draft_log" not in pending["candidate"]

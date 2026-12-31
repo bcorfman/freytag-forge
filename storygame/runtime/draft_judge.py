@@ -18,12 +18,11 @@ from storygame.runtime.draft_additions import (
     validate_placements,
 )
 from storygame.runtime.draft_changes import apply_changes
-from storygame.runtime.draft_checks import review_reasons, story_break_for, warning_needed
+from storygame.runtime.draft_checks import held_story_move_fields, review_reasons, story_break_for
 from storygame.runtime.draft_commitments import apply_commitments
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_names import bind_name, extended_entity
 from storygame.runtime.draft_nudge import apply_nudges, nudge_deliveries
-from storygame.runtime.draft_pending import prepare_draft_warning
 from storygame.runtime.draft_pressure import with_pressure_moment
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
@@ -76,6 +75,19 @@ def judge_draft(
     context = _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_entity_id)
     if isinstance(context, DraftLineResult):
         return context
+    held_fields = held_story_move_fields(context.before, context.starting, context.change_result.records)
+    if held_fields:
+        record = finish_refusal(
+            context.base,
+            stop="piece_failure",
+            refusals=[refusal(9, "held_story_move", held_fields)],
+            raw_replies=[context.raw],
+            parsed=context.parsed,
+            prose=context.reply.prose,
+            model_calls=context.draft_calls,
+            usable=True,
+        )
+        return DraftLineResult("", (record,))
     owned_by_handle = {
         handle: _discovery_owned_moves(context, reveal_id) for handle, reveal_id in prepared.request.handles.items()
     }
@@ -1027,10 +1039,6 @@ def _commit(context):
         for fact_id, value in story_break.also_sets.items():
             starting.facts.assert_fact(Fact(predicate=fact_id, subject="story", value=str(value).lower()))
         apply_world_effects(starting.package, starting.facts)
-    if _warning_required(context, starting):
-        return prepare_draft_warning(
-            context, starting, proposal, canonical_event_id, staged_cue_fact_id, staged_cue_stage
-        )
     finished = engine._complete_accepted_turn(
         proposal,
         before=context.before,
@@ -1074,10 +1082,6 @@ def _new_boarding_lines(state, before):
         ):
             lines.append(item.notice_text)
     return tuple(lines)
-
-
-def _warning_required(context, starting):
-    return warning_needed(context.prepared.state, starting, context.change_result.records)
 
 
 def _record_commit(context, starting, finished):

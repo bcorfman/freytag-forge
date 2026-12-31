@@ -7,11 +7,10 @@ from pathlib import Path
 import pytest
 import yaml
 
-from storygame.runtime import draft_judge, draft_line, draft_nudge, draft_pending
+from storygame.runtime import draft_line, draft_nudge
 from storygame.runtime.contracts import NarrationSegment
 from storygame.runtime.draft_cue_wiring import build_draft_cue
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
@@ -535,24 +534,6 @@ def test_nudge_text_fact_rolls_back_on_rejected_turn(monkeypatch: pytest.MonkeyP
     result, _fake = _run_nudge(state)
 
     assert result.records[0].stop == "composed_rejected"
-    assert not _has_fact(state, "handoff_nudged", "brass_key_found")
-
-
-def test_nudge_text_fact_rolls_back_on_warning_go_back(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    state = _due_state(tmp_path)
-    monkeypatch.setattr(draft_judge, "_warning_required", lambda *_args: True)
-    monkeypatch.setattr(
-        draft_pending,
-        "_warning_parts",
-        lambda *_args: (["dependency"], [], None, ["brass_key_found"]),
-    )
-
-    result, _fake = _run_nudge(state)
-    assert result.records[0].stop == "warning"
-    assert not _has_fact(state, "handoff_nudged", "brass_key_found")
-
-    resolve_draft_warning(state, "go_back")
-
     assert not _has_fact(state, "handoff_nudged", "brass_key_found")
 
 

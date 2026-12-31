@@ -41,10 +41,7 @@ def cue_sent(record: PieceRecord, kind: str) -> bool:
     """Whether a cue on a record counts as sent for pacing and continuity."""
     if record.line_restored:
         return False
-    if record.stop is not None and not (
-        record.stop == "piece_failure"
-        or (record.stop == "warning" and record.warning is not None and record.warning.choice == "continue")
-    ):
+    if record.stop is not None and record.stop != "piece_failure":
         return False
     if kind == "pressure" and not record.pressure_moment_sent:
         return False

@@ -8,7 +8,6 @@ import pytest
 
 from storygame.runtime import draft_line
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_scorer import score_line
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
@@ -75,10 +74,6 @@ def _score(case_id: str, monkeypatch: pytest.MonkeyPatch):
             "published": answered_result.published,
             "calls": answer.log,
         }
-    if case_id == "T21":
-        went_back = resolve_draft_warning(state, "go_back")
-        snapshots["after"] = RuntimeStateSqliteStore._payload(state)
-        kwargs["went_back"] = {"records": went_back.records, "published": went_back.published}
     return score_line(
         case,
         records=result.records,
@@ -90,7 +85,7 @@ def _score(case_id: str, monkeypatch: pytest.MonkeyPatch):
     )
 
 
-@pytest.mark.parametrize("case_id", ("T14", "T15", "T17", "T18", "T21", "T22", "T23", "T27", "T28"))
+@pytest.mark.parametrize("case_id", ("T14", "T15", "T17", "T18", "T22", "T23", "T27", "T28"))
 def test_every_line_case_scores_a_clean_pass(case_id: str, monkeypatch: pytest.MonkeyPatch) -> None:
     result = _score(case_id, monkeypatch)
     assert result.failed == (), (case_id, result.failed)
