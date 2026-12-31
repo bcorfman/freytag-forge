@@ -61,7 +61,16 @@ _ENTITY_KEYS = {
     "named_by",
     "narrator_bio",
 }
-_PLACE_KEYS = _ENTITY_KEYS | {"parent", "owner", "description", "closes_when", "reached_through", "closed_text"}
+_PLACE_KEYS = _ENTITY_KEYS | {
+    "parent",
+    "owner",
+    "description",
+    "closes_when",
+    "reached_through",
+    "closed_text",
+    "room_kind",
+    "background_remove",
+}
 _CHARACTER_KEYS = _ENTITY_KEYS | {"bio", "axes", "unavailable", "blocks_passage", "blocks_passage_when"}
 _CHARACTER_KEYS = _CHARACTER_KEYS | {"nickname", "initials", "kept_promise_line"}
 _GROUP_KEYS = _ENTITY_KEYS | {"blocks_passage", "blocks_passage_when"}
@@ -602,9 +611,11 @@ def _validate_entity(
     if section == "items":
         _field(diagnostics, file, address, record, "noun", str)
         _field(diagnostics, file, address, record, "plural", str)
-    for name in ("aliases", "scoped_aliases", "fallback_ids", "contents", "positions"):
+    for name in ("aliases", "scoped_aliases", "fallback_ids", "contents", "positions", "background_remove"):
         if name in record:
             _string_list(diagnostics, file, address, name, record[name])
+    if section == "places":
+        _field(diagnostics, file, address, record, "room_kind", str)
     if isinstance(record.get("positions"), list):
         positions = record["positions"]
         if not positions:

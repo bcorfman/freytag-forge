@@ -32,6 +32,12 @@
   "world": {
     "facts": [
       {
+        "object": "open",
+        "predicate": "wk_axis",
+        "subject": "__background_kitchen_cupboard_kitchen",
+        "value": "closed"
+      },
+      {
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "antagonist",
@@ -204,6 +210,66 @@
         "predicate": "wk_hidden",
         "subject": "route_clue",
         "value": null
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_kitchen_counter_kitchen",
+        "value": "kitchen"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_kitchen_cupboard_kitchen",
+        "value": "kitchen"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_kitchen_sink_kitchen",
+        "value": "kitchen"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_kitchen_stove_kitchen",
+        "value": "kitchen"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_kitchen_table_kitchen",
+        "value": "kitchen"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_park_lamp_post_los_angeles_park",
+        "value": "los_angeles_park"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_park_lawn_los_angeles_park",
+        "value": "los_angeles_park"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_park_path_los_angeles_park",
+        "value": "los_angeles_park"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_park_trash_can_los_angeles_park",
+        "value": "los_angeles_park"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_park_trees_los_angeles_park",
+        "value": "los_angeles_park"
       },
       {
         "object": null,
@@ -630,6 +696,66 @@
         "predicate": "wk_place_text",
         "subject": "workstation_chair",
         "value": "at Josie's workstation"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_kitchen_counter_kitchen",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_kitchen_cupboard_kitchen",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_kitchen_sink_kitchen",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_kitchen_stove_kitchen",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_kitchen_table_kitchen",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_park_lamp_post_los_angeles_park",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_park_lawn_los_angeles_park",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_park_path_los_angeles_park",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_park_trash_can_los_angeles_park",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_park_trees_los_angeles_park",
+        "value": "in"
       },
       {
         "object": null,

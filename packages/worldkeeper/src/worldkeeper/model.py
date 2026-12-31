@@ -22,6 +22,23 @@ BASE_KINDS = {
     "vehicle": ("container",),
 }
 
+BACKGROUND_PRESETS = {
+    "kitchen": (
+        ("kitchen counter", "supporter", ("counter",), False, False),
+        ("kitchen sink", "container", ("sink",), False, False),
+        ("kitchen stove", "supporter", ("stove",), False, False),
+        ("kitchen cupboard", "container", ("cupboard",), True, False),
+        ("kitchen table", "supporter", ("table",), False, False),
+    ),
+    "park": (
+        ("park lawn", "thing", ("lawn", "grass"), False, False),
+        ("park path", "thing", ("path",), False, False),
+        ("park trees", "thing", ("trees",), False, False),
+        ("park lamp post", "thing", ("lamp post",), False, False),
+        ("park trash can", "container", ("trash can", "bin"), False, False),
+    ),
+}
+
 
 @dataclass(frozen=True)
 class Fact:
@@ -151,6 +168,8 @@ class _Entity:
     view: tuple[dict[str, Any], ...] = ()
     contents_complete: bool = False
     description: str | None = None
+    scoped_aliases: tuple[str, ...] = ()
+    background: bool = False
 
 
 def _slug(text):
@@ -399,6 +418,8 @@ class WorldSchema:
                 tuple(view),
                 contents_complete,
                 description,
+                tuple(entity_data.get("scoped_aliases", ())),
+                False,
             )
         for entity in list(entities.values()):
             if entity.parent and (
@@ -450,6 +471,50 @@ class WorldSchema:
                 if content_id in entities:
                     raise SchemaError("duplicate expanded content")
                 entities[content_id] = _Entity(content_id, content_name, "thing", parent=entity.id)
+        authored_forms = {
+            form.casefold()
+            for entity_data in raw_entities
+            for form in (
+                entity_data.get("name", ""),
+                *entity_data.get("aliases", ()),
+                *entity_data.get("scoped_aliases", ()),
+            )
+        }
+        for area in tuple(entities.values()):
+            if not schema.kind_is(area.kind, "area"):
+                continue
+            room_kind = next((source.get("room_kind") for source in raw_entities if source.get("id") == area.id), None)
+            if room_kind not in BACKGROUND_PRESETS:
+                continue
+            removed = {
+                str(value).casefold()
+                for value in next(
+                    (source.get("background_remove", ()) for source in raw_entities if source.get("id") == area.id),
+                    (),
+                )
+            }
+            for name, kind, aliases, openable, open in BACKGROUND_PRESETS[room_kind]:
+                if name.casefold() in authored_forms or name.casefold() in removed:
+                    continue
+                available_aliases = tuple(
+                    alias
+                    for alias in aliases
+                    if alias.casefold() not in authored_forms and alias.casefold() not in removed
+                )
+                entity_id = f"__background_{_slug(name)}_{area.id}"
+                if entity_id in entities:
+                    raise SchemaError("duplicate background entity")
+                entities[entity_id] = _Entity(
+                    entity_id,
+                    name,
+                    kind,
+                    scoped_aliases=available_aliases,
+                    parent=area.id,
+                    fixed=True,
+                    openable=openable,
+                    open=open,
+                    background=True,
+                )
         for entity in entities.values():
             for target_id in entity.opens:
                 if target_id == entity.id:
@@ -672,7 +737,18 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
     def scene_view(self, observer_id) -> tuple[ViewEntry, ...]:
         """Return the sorted, non-area scene entries available to an observer."""
         entries = []
-        for entity_id in sorted(self.perceivable_ids(observer_id)):
+        visible_ids = set(self.perceivable_ids(observer_id))
+        observer_area = self.area(observer_id)
+        if observer_area is not None:
+            visible_ids.update(
+                entity_id
+                for entity_id in self.entity_ids()
+                if self.is_a(entity_id, "thing")
+                and self.area(entity_id) == observer_area
+                and self.is_shut_away(entity_id)
+                and self.is_moved(entity_id)
+            )
+        for entity_id in sorted(visible_ids):
             if self.is_a(entity_id, "area"):
                 continue
             values = self.axis_values(entity_id)
@@ -782,6 +858,32 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
                 for other_id, other_start, other_end, _other_name_end in occurrences
             )
         )
+
+    def left_things_on_named_places(self, command, initial_world, observer_id, published_text=""):
+        """Return visible things newly left on a place named by the command."""
+        place_ids = self.named_in(
+            command,
+            (
+                entity_id
+                for entity_id in self.entity_ids()
+                if self.is_a(entity_id, "area") or self.is_a(entity_id, "furniture")
+            ),
+        )
+        named_text = str(published_text).casefold()
+        result = []
+        for place_id in sorted(place_ids):
+            for thing_id in self.contents(place_id):
+                if (
+                    not self.is_a(thing_id, "thing")
+                    or self.is_hidden(thing_id)
+                    or not self.is_visible(thing_id)
+                    or thing_id not in self.perceivable_ids(observer_id)
+                    or (initial_world.exists(thing_id) and initial_world.parent(thing_id) == place_id)
+                    or any(name.casefold() in named_text for name in self.names(thing_id))
+                ):
+                    continue
+                result.append((self.name(thing_id), self.name(place_id)))
+        return tuple(result)
 
     def people_elsewhere(self, observer_id, ids, areas) -> frozenset[str]:
         """Return visible people in the given areas other than the observer's area."""
@@ -1284,7 +1386,60 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
 
     def parent(self, entity_id):
         """Return an entity parent, or no parent."""
-        return self._entity(entity_id).parent if self._is_a(entity_id, "area") else self._value("wk_parent", entity_id)
+        entity = self._entity(entity_id)
+        if entity is None:
+            return None
+        return entity.parent if self._is_a(entity_id, "area") else self._value("wk_parent", entity_id) or entity.parent
+
+    def scoped_aliases(self, entity_id) -> tuple[str, ...]:
+        """Return aliases that require scene scope rather than global resolution."""
+        entity = self._entity(entity_id)
+        return entity.scoped_aliases if entity else ()
+
+    def scoped_alias_ids(self, alias, area_id) -> tuple[str, ...]:
+        """Return entities using a scoped alias in one containing area."""
+        if not isinstance(alias, str) or not alias.strip() or not self.exists(area_id):
+            return ()
+        wanted = self._normalize(alias)
+        return tuple(
+            entity_id
+            for entity_id in self.entity_ids()
+            if self.area(entity_id) == area_id
+            and any(self._normalize(candidate) == wanted for candidate in self.scoped_aliases(entity_id))
+        )
+
+    def is_background(self, entity_id) -> bool:
+        """Return whether an entity is a fixed room-kind preset."""
+        entity = self._entity(entity_id)
+        return bool(entity and entity.background)
+
+    def is_moved(self, entity_id) -> bool:
+        """Return whether an entity has been moved from its authored placement."""
+        return bool(self._facts("wk_moved", entity_id))
+
+    def background_ordinary(self, entity_id) -> bool:
+        """Return whether a background thing still has its untouched state."""
+        if not self.is_background(entity_id):
+            return False
+        axis_values = {
+            axis: pole
+            for axis, pole in self.axis_values(entity_id).items()
+            if not (axis == "open" and pole == "closed")
+        }
+        return not (
+            self._facts("wk_parent", entity_id)
+            and (
+                self._facts("wk_moved", entity_id)
+                or self._facts("wk_place_text", entity_id)
+                or self.contents(entity_id)
+                or self.conditions(entity_id)
+                or axis_values
+            )
+        )
+
+    def is_model_listed(self, entity_id) -> bool:
+        """Return whether an entity belongs in an unqualified model-facing listing."""
+        return not self.background_ordinary(entity_id)
 
     def holding_destination(self, entity_id, parent_id, *, under=False):
         """Where entity_id may actually be placed when asked to go to parent_id."""
@@ -1296,6 +1451,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             or entity_id == parent_id
             or entity_id in self.chain(parent_id)
             or self.is_hidden(parent_id)
+            or self.is_background(parent_id)
             or any(self._is_a(parent_id, kind) for kind in ("area", "container", "supporter", "character"))
         ):
             return parent_id
@@ -1433,17 +1589,17 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             return tuple(
                 entity_id
                 for entity_id in self.entity_ids()
-                if self.is_item(entity_id) and self.area(entity_id) == observer_area
+                if self.is_item(entity_id) and self.is_model_listed(entity_id) and self.area(entity_id) == observer_area
             )
         if self.is_a(focus_id, "area"):
             return tuple(
                 entity_id
                 for entity_id in self.entity_ids()
-                if self.is_item(entity_id) and self.area(entity_id) == focus_id
+                if self.is_item(entity_id) and self.is_model_listed(entity_id) and self.area(entity_id) == focus_id
             )
         if self.is_a(focus_id, "container") or self.is_a(focus_id, "supporter"):
-            return self.descendants(focus_id)
-        if self.is_item(focus_id):
+            return tuple(entity_id for entity_id in self.descendants(focus_id) if self.is_model_listed(entity_id))
+        if self.is_item(focus_id) and self.is_model_listed(focus_id):
             return (focus_id,)
         return ()
 
@@ -1578,6 +1734,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             item_id
             for item_id in item_ids
             if (self.schema.is_fixed(item_id) or item_id in fixed)
+            and self.is_model_listed(item_id)
             and self.is_visible(item_id)
             and not self.is_a(item_id, "area")
             and (
@@ -1593,7 +1750,12 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
     def fixed_in_view(self, entity_id, observer_id, fixed_ids: Collection[str] = ()) -> bool:
         """Return whether a fixed non-area entity is visible in the observer's area."""
         entity = self._entity(entity_id)
-        if entity is None or self.is_a(entity_id, "area") or not self.is_visible(entity_id):
+        if (
+            entity is None
+            or self.is_a(entity_id, "area")
+            or not self.is_model_listed(entity_id)
+            or not self.is_visible(entity_id)
+        ):
             return False
         if not self.exists(observer_id):
             return False
@@ -1780,7 +1942,20 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         return tuple(
             candidate
             for candidate in self.contents(area_id)
-            if not self.is_a(candidate, "area") and self.is_visible(candidate)
+            if not self.is_a(candidate, "area") and self.is_model_listed(candidate) and self.is_visible(candidate)
+        )
+
+    def listed_area_contents(self, area_id):
+        """Return direct visible contents and moved things shut away below an area."""
+        return tuple(
+            candidate
+            for candidate in self.entity_ids()
+            if not self.is_a(candidate, "area")
+            and self.is_model_listed(candidate)
+            and (
+                (self.parent(candidate) == area_id and self.is_visible(candidate))
+                or (self.area(candidate) == area_id and self.is_shut_away(candidate) and self.is_moved(candidate))
+            )
         )
 
     def contents_complete(self, entity_id):
@@ -1844,7 +2019,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         """Return whether an entity is hidden only by closed containers."""
         if (
             not self.exists(entity_id)
-            or self.is_hidden(entity_id)
+            or any(self.is_hidden(ancestor) for ancestor in (entity_id,) + self.chain(entity_id))
             or self.status(entity_id) == "missing"
             or self.is_visible(entity_id)
         ):
@@ -2145,8 +2320,12 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             self._is_a(parent_id, "area") or self.is_enterable(parent_id)
         ):
             return "characters can only be in areas or enterable things"
-        if not self._is_a(entity_id, "character") and not any(
-            self._is_a(parent_id, candidate) for candidate in ("area", "container", "supporter", "character")
+        if (
+            not self._is_a(entity_id, "character")
+            and not any(
+                self._is_a(parent_id, candidate) for candidate in ("area", "container", "supporter", "character")
+            )
+            and not self.is_background(parent_id)
         ):
             return "that parent cannot hold things"
         return None

@@ -19,6 +19,7 @@ places:
     - kitchen
     - the kitchen
     parent: friend_home
+    room_kind: kitchen
     closes_when: scene_1b_entry_known
     closed_text: The patrol marked the house. Going back now means being caught there.
   outside_house:
@@ -39,6 +40,7 @@ places:
     name: Los Angeles park
     scoped_aliases:
     - park
+    room_kind: park
     closes_when: scene_1c_entry_known
     closed_text: Checkpoints and patrols are closing in around the park now. Going back is too risky.
   theorist_hideout:

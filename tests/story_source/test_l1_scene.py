@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -125,7 +126,7 @@ def test_story_cli_sets_shown_once_and_recalled_by(tmp_path: Path) -> None:
     root = tmp_path / "source"
     shutil.copytree(source, root)
     command = [
-        str(Path.cwd() / ".venv/bin/python"),
+        sys.executable,
         "-m",
         "storygame.story_cli",
         "--story",

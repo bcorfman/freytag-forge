@@ -58,6 +58,7 @@ from storygame.runtime.engine_text import draft_name, fixed_article_name, protag
 from storygame.runtime.facts import Fact
 from storygame.runtime.reference_binding import _explicit_names
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
+from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError, unconveyed_terms
 from storygame.runtime.world_model import apply_world_effects, world_for
 
@@ -784,6 +785,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
         reveal_id is not None
         and ((not tells and _find_covers_reply(starting, reveal_id, reply, changes)) or (tells and missing))
     )
+    initial_world = world_for(starting.package, RuntimeState.bootstrap(starting.package).facts)
     try:
         proposal, projection = _validated_proposal(
             starting,
@@ -794,6 +796,9 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             listed_names=listed_text_in(prepared.request.payload),
             include_draft_prose=include_draft_prose,
             tell_prose=tells and not missing,
+            command=prepared.request.payload["command"],
+            initial_world=initial_world,
+            append_left_things=not include_draft_prose and reveal_id is not None,
         )
     except ProposalValidationError as error:
         record = finish_refusal(
@@ -817,7 +822,18 @@ def _narration_refusal(error):
 
 
 def _validated_proposal(
-    starting, reply, engine, reveal_id, delivery_text, *, listed_names=(), include_draft_prose=True, tell_prose=False
+    starting,
+    reply,
+    engine,
+    reveal_id,
+    delivery_text,
+    *,
+    listed_names=(),
+    include_draft_prose=True,
+    tell_prose=False,
+    command="",
+    initial_world=None,
+    append_left_things=False,
 ):
     segments = [NarrationSegment(kind="narration", text=reply.prose)] if include_draft_prose else []
     projection = engine.last_projection
@@ -840,6 +856,20 @@ def _validated_proposal(
     if starting.last_turn_delivery.complication_verbatim and starting.last_turn_delivery.complication_text:
         segments.append(NarrationSegment(kind="narration", text=starting.last_turn_delivery.complication_text))
         proposal = proposal.model_copy(update={"segments": (*proposal.segments, segments[-1])})
+    if append_left_things and initial_world is not None:
+        published_text = " ".join(segment.text for segment in proposal.segments)
+        lines = world_for(starting.package, starting.facts).left_things_on_named_places(
+            command,
+            initial_world,
+            starting.package.world.protagonist_id,
+            published_text,
+        )
+        if lines:
+            reminders = tuple(
+                NarrationSegment(kind="narration", text=f"{thing[:1].upper()}{thing[1:]} is still at the {place}.")
+                for thing, place in lines
+            )
+            proposal = proposal.model_copy(update={"segments": (*proposal.segments, *reminders)})
     engine.validator.validate_effects(starting, proposal)
     candidate = deepcopy(starting)
     candidate.apply_proposal(proposal, apply_world=False)

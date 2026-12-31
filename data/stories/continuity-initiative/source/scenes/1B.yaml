@@ -435,7 +435,7 @@ reveals:
       from_outline:
       - 1B.1
       claim_id: k_sl_1b_d_r1
-      says: $player finds $friend's $route_clue.noun, handwritten $coded_clue.noun and photograph under the park bench and keeps them with her.
+      says: $player found $friend's $route_clue.noun, handwritten $coded_clue.noun and photograph under the park bench.
       entities:
       - player
       - park_bench
@@ -502,7 +502,7 @@ reveals:
       from_outline:
       - 1B.1
       claim_id: k_sl_1b_d_r3
-      says: $player finds $friend's $route_clue.noun, handwritten $coded_clue.noun and photograph under the park bench while the officer watches.
+      says: $player found $friend's $route_clue.noun, handwritten $coded_clue.noun and photograph under the park bench while the officer watched.
       entities:
       - player
       - park_bench

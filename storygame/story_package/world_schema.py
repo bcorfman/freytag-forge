@@ -34,6 +34,8 @@ def world_source_schema_data(world: WorldSource) -> dict:
                 "kind": "area",
                 "parent": entity.parent,
                 "owner": entity.owner,
+                "room_kind": entity.room_kind,
+                "background_remove": list(entity.background_remove),
             }
         )
     for entity in world.npcs:

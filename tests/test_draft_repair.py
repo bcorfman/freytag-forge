@@ -42,7 +42,7 @@ def _retry_payload(command, raw):
 def test_a_thing_placed_on_an_untracked_name_gets_no_notice_about_line():
     for raw, command in (
         (M4_10_S3_RAW, "Straighten the lake photograph on the shelf."),
-        (M4_16_S1_RAW, "Rinse the mug of tea in the sink."),
+        (M4_16_S1_RAW.replace("sink", "shelf"), "Rinse the mug of tea on the shelf."),
     ):
         payload = _retry_payload(command, raw)
         assert not any("notices about" in line for line in payload["instructions"])
