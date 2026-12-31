@@ -212,6 +212,28 @@ def test_moved_shut_away_things_are_listed_but_authored_contents_are_not():
     assert "moved" in w.listed_area_contents("room")
 
 
+def test_moved_shut_away_things_are_not_listed_under_hidden_containers():
+    schema = WorldSchema.from_data(
+        {
+            "entities": [
+                {"id": "room", "name": "room", "kind": "area"},
+                {"id": "outer", "name": "outer", "kind": "container", "hidden": True},
+                {"id": "inner", "name": "inner", "kind": "container", "openable": True},
+                {"id": "moved", "name": "moved", "kind": "thing"},
+            ]
+        }
+    )
+    w = World(schema, MemoryBackend())
+    assert w.seed().ok
+    assert w.place("outer", "room").ok
+    assert w.place("inner", "outer").ok
+    assert w.place("moved", "room").ok
+    assert w.move("moved", "inner").ok
+    assert w.set_axis("inner", "closed").ok
+
+    assert "moved" not in w.listed_area_contents("room")
+
+
 def test_scoped_alias_ids_are_limited_to_one_area():
     schema = WorldSchema.from_data(
         {

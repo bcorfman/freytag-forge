@@ -2008,7 +2008,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         """Return whether an entity is hidden only by closed containers."""
         if (
             not self.exists(entity_id)
-            or self.is_hidden(entity_id)
+            or any(self.is_hidden(ancestor) for ancestor in (entity_id,) + self.chain(entity_id))
             or self.status(entity_id) == "missing"
             or self.is_visible(entity_id)
         ):

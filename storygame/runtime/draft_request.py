@@ -268,7 +268,7 @@ def _scene(
         if entry.conditions:
             row["notes"] = list(entry.conditions)
         if world.is_a(entry.entity_id, "container"):
-            row.setdefault("notes", []).append("Things can be put inside it.")
+            row.setdefault("notes", []).append("Things can be put inside it")
         in_pool = not narrowed or entry.entity_id in pool
         if in_pool:
             if description := world.description(entry.entity_id):

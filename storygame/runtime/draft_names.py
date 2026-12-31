@@ -217,7 +217,9 @@ def _short_name_ids(state, world, ids, name: str) -> set[str]:
     protagonist_area = world.area(protagonist_id)
     if protagonist_area is not None:
         matches.update(
-            entity_id for entity_id in world.scoped_alias_ids(name, protagonist_area) if world.is_background(entity_id)
+            entity_id
+            for entity_id in world.scoped_alias_ids(name, protagonist_area)
+            if entity_id in ids and world.is_background(entity_id)
         )
     return {
         entity_id
