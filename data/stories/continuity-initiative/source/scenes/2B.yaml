@@ -398,7 +398,7 @@ reveals:
       - 2B.1
       - 2B.2
       claim_id: k_sl_2b_a_r1
-      says: $player draws the clerk off the case with a false radio call and takes it.
+      says: $player drew the clerk off the case with a false radio call and got to it.
       entities: &id003
       - player
       - theorist
@@ -431,7 +431,7 @@ reveals:
       - 2B.1
       - 2B.2
       claim_id: k_sl_2b_a_r2
-      says: $theorist tips the binder cart into the aisle and $player takes the case while the clerk runs to it.
+      says: $theorist tipped the binder cart into the aisle and $player got to the case while the clerk ran to it.
       entities: &id004
       - player
       - theorist
@@ -465,7 +465,7 @@ reveals:
       - 2B.1
       - 2B.2
       claim_id: k_sl_2b_a_r3
-      says: $theorist walks the county badge past the sweep's reader so the clerk watches it, and $player takes the case.
+      says: $theorist walked the county badge past the sweep's reader so the clerk watched it, and $player got to the case.
       entities: &id005
       - player
       - theorist

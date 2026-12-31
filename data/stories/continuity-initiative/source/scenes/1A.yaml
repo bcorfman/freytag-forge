@@ -1050,7 +1050,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_b_r0
-      says: $player finds $friend's $key_evidence.noun taped beneath the drawer and pockets it.
+      says: $player found $friend's $key_evidence.noun taped beneath the drawer.
       entities:
       - player
       - friend
