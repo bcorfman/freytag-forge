@@ -528,6 +528,21 @@ beats:
   say:
   - text: The patrol car that left pulls up beside $player's truck. The officer climbs into the passenger seat and holds out $friend's $key_evidence.noun.
     verbatim: true
+  trailing: true
+- id: card_unread_returned_1a
+  at_turn: 13
+  when:
+    card_returned_1a: true
+    friend_lead_actionable: false
+  sets:
+    card_read_1a: true
+    patrol_return_pressure: true
+  say:
+  - text: $player stops searching the house. $friend's $key_evidence.noun is the only lead she has, and the only thing that can read it is the laptop in her truck. She has the files open. They name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
+    verbatim: true
+  delivers:
+  - k_card_read_1a
+  trailing: true
 - id: home_search_narrows_1a
   at_turn: 11
   sets:
