@@ -1266,7 +1266,7 @@ reveals:
         officer_waiting_1b: true
         officer_along: false
         daniel_met_1b: false
-      text: '"One look at that uniform and whoever she met is gone," $player says. The officer looks at his own sleeve, then at the path. "All right. I''ll wait in the truck. But if you learn where she is, I hear it."'
+      text: '"One look at that uniform and whoever she met is gone," $player says. The officer thinks about it. "All right. I''ll wait in the truck. But if you learn where my sister is, you tell me."'
       earn_when: tells or persuades the officer to wait, stay back or stay in the truck
       draft_exact_handoff: true
 
