@@ -6,7 +6,7 @@ import pytest
 
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_turn import run_draft_line
-from storygame.runtime.draft_wire import render_request
+from storygame.runtime.draft_live import render_request
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
