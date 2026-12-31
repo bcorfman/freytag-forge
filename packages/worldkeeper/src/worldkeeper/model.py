@@ -1437,6 +1437,10 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             )
         )
 
+    def is_model_listed(self, entity_id) -> bool:
+        """Return whether an entity belongs in an unqualified model-facing listing."""
+        return not self.background_ordinary(entity_id)
+
     def holding_destination(self, entity_id, parent_id, *, under=False):
         """Where entity_id may actually be placed when asked to go to parent_id."""
         if (
@@ -1585,17 +1589,17 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             return tuple(
                 entity_id
                 for entity_id in self.entity_ids()
-                if self.is_item(entity_id) and self.area(entity_id) == observer_area
+                if self.is_item(entity_id) and self.is_model_listed(entity_id) and self.area(entity_id) == observer_area
             )
         if self.is_a(focus_id, "area"):
             return tuple(
                 entity_id
                 for entity_id in self.entity_ids()
-                if self.is_item(entity_id) and self.area(entity_id) == focus_id
+                if self.is_item(entity_id) and self.is_model_listed(entity_id) and self.area(entity_id) == focus_id
             )
         if self.is_a(focus_id, "container") or self.is_a(focus_id, "supporter"):
-            return self.descendants(focus_id)
-        if self.is_item(focus_id):
+            return tuple(entity_id for entity_id in self.descendants(focus_id) if self.is_model_listed(entity_id))
+        if self.is_item(focus_id) and self.is_model_listed(focus_id):
             return (focus_id,)
         return ()
 
@@ -1730,6 +1734,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             item_id
             for item_id in item_ids
             if (self.schema.is_fixed(item_id) or item_id in fixed)
+            and self.is_model_listed(item_id)
             and self.is_visible(item_id)
             and not self.is_a(item_id, "area")
             and (
@@ -1745,7 +1750,12 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
     def fixed_in_view(self, entity_id, observer_id, fixed_ids: Collection[str] = ()) -> bool:
         """Return whether a fixed non-area entity is visible in the observer's area."""
         entity = self._entity(entity_id)
-        if entity is None or self.is_a(entity_id, "area") or not self.is_visible(entity_id):
+        if (
+            entity is None
+            or self.is_a(entity_id, "area")
+            or not self.is_model_listed(entity_id)
+            or not self.is_visible(entity_id)
+        ):
             return False
         if not self.exists(observer_id):
             return False
@@ -1932,7 +1942,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         return tuple(
             candidate
             for candidate in self.contents(area_id)
-            if not self.is_a(candidate, "area") and self.is_visible(candidate)
+            if not self.is_a(candidate, "area") and self.is_model_listed(candidate) and self.is_visible(candidate)
         )
 
     def listed_area_contents(self, area_id):
@@ -1941,6 +1951,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             candidate
             for candidate in self.entity_ids()
             if not self.is_a(candidate, "area")
+            and self.is_model_listed(candidate)
             and (
                 (self.parent(candidate) == area_id and self.is_visible(candidate))
                 or (self.area(candidate) == area_id and self.is_shut_away(candidate) and self.is_moved(candidate))

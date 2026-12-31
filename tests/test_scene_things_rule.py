@@ -64,6 +64,8 @@ def test_every_placed_thing_at_each_scene_entry_has_a_reason_to_be_there(scene_e
                 if world.area(entity_id) in reachable
                 else "committed"
                 if entity_id in committed
+                else "ordinary background"
+                if world.background_ordinary(entity_id)
                 else None
             )
             if reason is None:
