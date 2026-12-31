@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "passage-notes",
+   "task_type": "code-feature",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 story engine. Your current directory IS the repository; edit files here only, and never commit.\n\nGOAL: a story can attach \"passage notes\" to a moment, and the narrator request carries them only while that moment's conditions hold. Follow the pattern of the existing story breaks (StoryBreak / WorldSource.story_breaks).\n\n1. storygame/story_package/models.py: model Passage with id, scene_id, notes (tuple of 1 to 16 non-empty strings), if_command (str, default \"\"), when (mapping of fact id to bool, default empty), holding (item id the protagonist must hold, default None), present (NPC id that must be in the same area as the protagonist, default None). WorldSource.passages: tuple, default empty, excluded from dumps when empty.\n2. storygame/story_package/loader.py: refuse duplicate passage ids, unknown scene, fact, item or NPC, with the passage id in the message.\n3. storygame/runtime/draft_request.py: choose the FIRST declared passage whose scene is current, whose every `when` fact has that value (a fact not asserted as true counts as false), and whose holding/present conditions hold (use the World model methods for holder and area). If one matches, set payload[\"moment\"] = {\"if\": if_command (omit when empty), \"notes\": [...]} and insert this exact instruction line immediately before \"Return only a JSON object that follows the reply format.\":\n\"The moment list is notes, not sentences. Cover every note, in order, in sentences of your own, without copying its wording. Put speech in quotation marks. Show a feeling through what a person does.\"\nWith no match the payload must be byte-identical to today's.\n4. storygame/runtime/draft_wire.py: accept the \"moment\" key and render it in the user text directly before the blank line and \"PLAYER:\", as\nTHIS MOMENT, notes for the prose, all of them, in order:\n- note\nor, when \"if\" is present:\nIF THE COMMAND <if>, notes for the prose, all of them, in order:\n- note\nfollowed by one blank line before PLAYER:.\n5. Story source: optional catalog key \"passages\" (list of records; keys id, scene_id, notes required; if_command, when, holding, present optional) in storygame/story_source/l1_root.py, c_world.py (cast placeholders in notes and if_command substituted like other catalog prose) and convert_catalog.py (write when present, omit when empty).\n\nNo story data changes and no generated artifact may change.\nWrite tests/test_draft_passage.py (sent when conditions hold; not sent otherwise) and tests/story_source/test_passages.py (a declared passage reaches package.world.passages with cast names; a misspelled key is refused; absent key gives an empty tuple). Add new test files to tests/shard_durations.json with: python scripts/regen_shard_durations.py --missing-only\nIf docs/story-authoring.md lists catalog keys, add a passages line.\nRun ruff check --fix and ruff format on changed .py files. Edit only the files named above.\nRun tests with: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q -p no:cacheprovider <files>\nSome tests need ./.venv; that is an environment matter, do not work on it.",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/passage/check.sh",
+   "verified": "Passage notes reach the narrator only when their moment holds; with none declared nothing changes.",
+   "timeout_s": 2000,
+   "check_timeout_s": 900
+  }
+ ]
+}
