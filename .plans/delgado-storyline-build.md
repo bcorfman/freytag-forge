@@ -10,11 +10,17 @@ Outline rules: one fact per line; stage each as something said or done; give rea
 
 Task 3 progress 2026-12-30: passage notes feature built and committed (`passages` in story source, sent only while its conditions hold). On the real game prompt: full sentences as notes get copied word for word, so write short notes; hand-over warned 5 of 5 through the feature; recording (11 notes) accepted 4 of 5 and drops items, so split it. Not started: the passages and story break in story data, the other 1A changes, the second exit from 1A, stage 1.
 
-Open problems (Opus review 2026-12-30), in fix order:
-1. "hand over" is guarded wording from 2C (`2C.match.yaml`), and the whole-turn check reads discarded drafts, so turns get rejected.
-2. A claimed discovery publishes only its authored text (`draft_judge.py`), so the recording's live prose is never shown. The earlier "4 of 5 accepted" says nothing about what the player saw. Score published text.
-3. After continue: officer does not leave, turn 12 reads the card he holds, turn 13 goes to the park with it.
-4. Only the source format limits a scene to one exit; the runtime takes several.
+Built 2026-12-30: the four open problems except the second exit; 1A hand-over warning, return and reading passages in story data. Full suite passed (one pin updated afterwards, its file rerun). Stage 1 and the second exit are NOT built.
+
+Eval 2026-12-30, live 70B, partial games, scored by Opus (fun/coherence/continuity/pacing): hand-over 6/4/4/5, go-back control 6/7/7/7. Reading turn published live prose in the last run. Request count about 55, about $0.05.
+
+Open defects from the eval, worst first:
+1. Stall: if the returned card is never read, 1A never ends (confirmed offline to turn 27).
+2. Officer still demands the card after having it or returning it: return beat applies before narration (try `trailing: true`); no hand-over fact reaches the request.
+3. His reason for coming back is lost: his "tried the card" note became Claire's own screen.
+4. The reading turn runs straight into the park; hold the exit for the Stage 1 choice.
+5. Waiting in the kitchen then moves Claire into the truck at the return.
+6. He dodges questions; "the officer, Frank" fusion (before hand-over); flat go-back line.
 
 ## Order (owner, 2026-12-30: start small)
 
