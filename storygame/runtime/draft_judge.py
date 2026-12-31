@@ -18,7 +18,7 @@ from storygame.runtime.draft_additions import (
     validate_placements,
 )
 from storygame.runtime.draft_changes import apply_changes
-from storygame.runtime.draft_checks import review_reasons, warning_needed
+from storygame.runtime.draft_checks import review_reasons, story_break_for, warning_needed
 from storygame.runtime.draft_commitments import apply_commitments
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_names import bind_name, extended_entity
@@ -42,6 +42,7 @@ from storygame.runtime.draft_records import (
 )
 from storygame.runtime.draft_repair import _command_vehicle, missing_player_named_name
 from storygame.runtime.draft_reply import Change, ReplyRefused, parse_draft_reply, parse_review_reply
+from storygame.runtime.draft_request import active_passage
 from storygame.runtime.draft_review import review_payload
 from storygame.runtime.draft_route import return_to_route
 from storygame.runtime.draft_threads import apply_thread_effects, sent_closing_thread_ids, with_closing_line
@@ -55,10 +56,11 @@ from storygame.runtime.draft_types import (
 )
 from storygame.runtime.engine import NarrationSegment, RuntimeEngine
 from storygame.runtime.engine_text import draft_name, fixed_article_name, protagonist_name
+from storygame.runtime.facts import Fact
 from storygame.runtime.reference_binding import _explicit_names
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
-from storygame.runtime.validation import ProposalValidationError
-from storygame.runtime.world_model import world_for
+from storygame.runtime.validation import ProposalValidationError, unconveyed_terms
+from storygame.runtime.world_model import apply_world_effects, world_for
 
 
 def judge_draft(
@@ -244,6 +246,7 @@ def _commit_without_discovery_context(context: DraftContext, review_raw: str) ->
             review=context.review,
         )
         return DraftLineResult("", (record,))
+    context.base["_draft_prose_published"] = True
     result = _commit(context)
     record = record_update(result.records[-1], {"refusals": [denied], "discovery": context.discovery})
     return DraftLineResult(record.text, (record,))
@@ -746,6 +749,29 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             and item.draft_exact_handoff
             and not (changes.records or reply.commitments)
         )
+        passage = active_passage(prepared.state)
+        tells = passage is not None and passage.tells == reveal_id
+        missing = unconveyed_terms(item.must_convey, reply.prose) if tells else ()
+        if missing and not prepared.repair_used and "repair" not in prepared.request.payload:
+            record = finish_refusal(
+                base,
+                stop="piece_failure",
+                refusals=[
+                    refusal(10, "passage_tells_missing", ["prose"], term=" / ".join(missing)),
+                ],
+                raw_replies=[raw],
+                parsed=parsed,
+                prose=reply.prose,
+                usable=True,
+            )
+            return DraftLineResult("", (record,))
+    else:
+        tells = False
+        missing = ()
+    include_draft_prose = not use_authored_observation and not (
+        reveal_id is not None
+        and ((not tells and _find_covers_reply(starting, reveal_id, reply, changes)) or (tells and missing))
+    )
     try:
         proposal, projection = _validated_proposal(
             starting,
@@ -754,10 +780,8 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             reveal_id,
             delivery_text,
             listed_names=listed_text_in(prepared.request.payload),
-            include_draft_prose=not (
-                use_authored_observation
-                or (reveal_id is not None and _find_covers_reply(starting, reveal_id, reply, changes))
-            ),
+            include_draft_prose=include_draft_prose,
+            tell_prose=tells and not missing,
         )
     except ProposalValidationError as error:
         record = finish_refusal(
@@ -772,7 +796,8 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
         return DraftLineResult("", (record,))
     reasons = tuple(review_reasons(reply, starting, changes.records))
     review = _review_request(prepared, reply, parsed, reveal_id, projection) if reasons else None
-    return proposal, reveal_id, delivery_text, projection, discovery, review, reasons
+    base["_draft_prose_published"] = include_draft_prose
+    return proposal, reveal_id, delivery_text, projection, discovery, review, reasons, include_draft_prose
 
 
 def _narration_refusal(error):
@@ -780,14 +805,21 @@ def _narration_refusal(error):
 
 
 def _validated_proposal(
-    starting, reply, engine, reveal_id, delivery_text, *, listed_names=(), include_draft_prose=True
+    starting, reply, engine, reveal_id, delivery_text, *, listed_names=(), include_draft_prose=True, tell_prose=False
 ):
     segments = [NarrationSegment(kind="narration", text=reply.prose)] if include_draft_prose else []
     projection = engine.last_projection
     if reveal_id is not None:
         projection = projection.model_copy(update={"candidates": projection.reveal_universe})
         provider = TurnProposal(
-            segments=(*segments, NarrationSegment(kind="narration", text=delivery_text, grounding_ids=(reveal_id,))),
+            segments=(
+                *(() if tell_prose else segments),
+                NarrationSegment(
+                    kind="narration",
+                    text=reply.prose if tell_prose else delivery_text,
+                    grounding_ids=(reveal_id,),
+                ),
+            ),
             selected_knowledge_ids=(reveal_id,),
         )
         proposal, _ = engine.reveal_resolver.resolve(starting, projection, provider, engine.projector, "")
@@ -989,6 +1021,12 @@ def _commit(context):
         segments = (*proposal.segments, *boarding_segments)
         proposal = proposal.model_copy(update={"segments": segments})
     starting.apply_proposal(proposal, canonical_event_ids=(canonical_event_id,) if canonical_event_id else ())
+    story_break = story_break_for(context.before, starting, context.change_result.records)
+    if story_break is not None:
+        starting.facts.assert_fact(Fact(predicate=story_break.fact, subject="story", value="true"))
+        for fact_id, value in story_break.also_sets.items():
+            starting.facts.assert_fact(Fact(predicate=fact_id, subject="story", value=str(value).lower()))
+        apply_world_effects(starting.package, starting.facts)
     if _warning_required(context, starting):
         return prepare_draft_warning(
             context, starting, proposal, canonical_event_id, staged_cue_fact_id, staged_cue_stage
@@ -1063,6 +1101,14 @@ def _record_commit(context, starting, finished):
     values["thread_events"] = record.thread_events
     values["text"] = record.text
     values.update(pacing_fields(record, context.earlier, baseline))
+    passage = active_passage(context.prepared.state)
+    if (
+        passage is not None
+        and passage.sets is not None
+        and all(word.casefold() in record.text.casefold() for word in passage.words)
+    ):
+        starting.facts.assert_fact(Fact(predicate=passage.sets, subject="story", value="true"))
+        values.update(committed_state_fields(context.before, starting, finished))
     record = PieceRecord(**values)
     state.restore_snapshot(starting.snapshot())
     return DraftLineResult(record.text, (record,))

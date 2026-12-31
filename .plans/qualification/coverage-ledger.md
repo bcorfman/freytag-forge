@@ -52,6 +52,8 @@ Realization counts: 1A: 25, 1B: 15, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 - `card_falls_1a`: not exercised
 - `card_unread_1a`: not exercised
 - `patrol_returns_1a`: not exercised
+- `officer_returns_card_1a`: not exercised
+- `card_unread_returned_1a`: not exercised
 - `home_search_narrows_1a`: not exercised
 - `card_glimpse_1a`: not exercised
 

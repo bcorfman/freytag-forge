@@ -6,6 +6,7 @@ import hashlib
 import json
 
 from storygame.runtime.contracts import ResolvedTurnProposal
+from storygame.runtime.draft_checks import story_break_for
 from storygame.runtime.draft_history import replace_last_record
 from storygame.runtime.draft_pressure import with_pressure_moment
 from storygame.runtime.draft_record import PieceRecord
@@ -44,8 +45,9 @@ def _warning_parts(before, candidate, changes):
     old_needs = set(validator.unsatisfied_dependencies(candidate.current_scene_id, before.facts))
     new_needs = set(validator.unsatisfied_dependencies(candidate.current_scene_id, candidate.facts))
     dependency_ids = sorted(new_needs - old_needs)
-    threatened = list(dict.fromkeys([*protected_ids, *dependency_ids]))
-    sources = []
+    story_break = story_break_for(before, candidate, changes)
+    threatened = list(dict.fromkeys(([story_break.thing] if story_break else []) + protected_ids + dependency_ids))
+    sources = ["story_break"] if story_break else []
     if protected_ids:
         sources.append("protected_list")
     if dependency_ids:
@@ -54,11 +56,13 @@ def _warning_parts(before, candidate, changes):
     return sources, threatened, by, dependency_ids
 
 
-def _warning_text(candidate, threatened, by_entity, route_remained, dependency_lost):
+def _warning_text(candidate, threatened, by_entity, route_remained, dependency_lost, story_break=None):
     world = world_for(candidate.package, candidate.facts)
     protagonist = protagonist_name(candidate.package)
-    lines = []
+    lines = [story_break.warning] if story_break is not None else []
     for entity_id in threatened:
+        if story_break is not None and entity_id == story_break.thing:
+            continue
         status = world.status(entity_id)
         outcome = "badly hurt" if status == "incapacitated" else "gone for good" if status == "destroyed" else "lost"
         name = draft_name(candidate, entity_id, world)
@@ -90,9 +94,10 @@ def prepare_draft_warning(context, starting, proposal, canonical_event_id, stage
     source = context.prepared.source_state
     changes = list(context.change_result.records)
     sources, threatened, by, dependency_ids = _warning_parts(source, starting, changes)
+    story_break = story_break_for(source, starting, changes)
     by_entity = {change["thing"]: change["by"] for change in changes}
     route = route_remains(starting)
-    text = _warning_text(starting, threatened, by_entity, route, dependency_ids)
+    text = _warning_text(starting, threatened, by_entity, route, dependency_ids, story_break)
     values = {key: value for key, value in context.base.items() if not key.startswith("_")}
     values.update(
         stop="warning",

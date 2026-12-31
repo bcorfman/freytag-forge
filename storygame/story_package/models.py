@@ -579,6 +579,49 @@ class CharacterPlacement(_Model):
     text: str | None = Field(default=None, min_length=1)
 
 
+class StoryBreak(_Model):
+    id: str = Field(pattern=_ID)
+    scene_id: str = Field(pattern=_SCENE_ID)
+    thing: str = Field(pattern=_ID)
+    holder: str = Field(pattern=_ID)
+    fact: str = Field(pattern=_ID)
+    warning: str = Field(min_length=1)
+    also_sets: dict[str, StrictBool] = Field(default_factory=dict)
+
+    @field_validator("warning")
+    @classmethod
+    def non_blank_warning(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("story break warning must be non-blank")
+        return value
+
+
+class Passage(_Model):
+    id: str = Field(pattern=_ID)
+    scene_id: str = Field(pattern=_SCENE_ID)
+    notes: tuple[str, ...] = Field(min_length=1, max_length=16)
+    if_command: str = ""
+    when: Mapping[str, bool] = {}
+    holding: str | None = Field(default=None, pattern=_ID)
+    present: str | None = Field(default=None, pattern=_ID)
+    tells: str | None = Field(default=None, pattern=_ID)
+    sets: str | None = Field(default=None, pattern=_ID)
+    words: tuple[str, ...] = ()
+
+    @model_validator(mode="after")
+    def paired_set_words(self) -> Passage:
+        if (self.sets is None) != (not self.words):
+            raise ValueError("passage sets and words must be provided together")
+        return self
+
+    @field_validator("notes")
+    @classmethod
+    def non_blank_notes(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        if any(not note.strip() for note in value):
+            raise ValueError("passage notes must be non-blank")
+        return value
+
+
 def placement_text(placement: str | ItemPlacement) -> str | None:
     if isinstance(placement, str):
         return placement
@@ -632,6 +675,8 @@ class WorldSource(_Model):
     protected_entities: tuple[str, ...] = ()
     disclosure_guards: tuple[DisclosureGuard, ...] = ()
     props: tuple[PropDeclaration, ...] = ()
+    story_breaks: tuple[StoryBreak, ...] = Field(default=(), exclude_if=lambda value: not value)
+    passages: tuple[Passage, ...] = Field(default=(), exclude_if=lambda value: not value)
 
     @model_validator(mode="after")
     def validate_character_name_facts(self):

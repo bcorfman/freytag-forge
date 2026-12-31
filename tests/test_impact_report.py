@@ -25,6 +25,7 @@ from storygame.story_package.models import (
     KnowledgeDefinition,
     PacingEvent,
     PacingRealization,
+    Passage,
     SceneMetadata,
     StoryEnding,
     Storylet,
@@ -172,6 +173,7 @@ _CONDITION_FIELDS = {
     (Connection, "access_fact_id"),
     (ItemPlacement, "while_fact_false"),
     (ItemPlacement, "while_fact_true"),
+    (Passage, "when"),
 }
 
 _DELIBERATELY_NOT_READ = {

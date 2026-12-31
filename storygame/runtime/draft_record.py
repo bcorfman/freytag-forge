@@ -141,7 +141,7 @@ class _DroppedChange(_RecordModel):
 
 
 class _Warning(_RecordModel):
-    sources: list[Literal["dependency", "protected_list"]] = Field(min_length=1)
+    sources: list[Literal["dependency", "protected_list", "story_break"]] = Field(min_length=1)
     threatened_ids: list[str]
     by: str | None = None
     route_remained: bool | None = None
@@ -237,6 +237,7 @@ class PieceRecord(_RecordModel):
     tentpole_fired: str | None = None
     model_calls: list[_ModelCall] = []
     draft_prose: str | None = None
+    draft_prose_published: bool = Field(default=True, exclude=True)
 
     @model_validator(mode="after")
     def _check_consistency(self) -> PieceRecord:

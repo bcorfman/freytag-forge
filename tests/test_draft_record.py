@@ -97,6 +97,7 @@ def test_all_record_fields_exist_and_round_trip_strictly():
         "tentpole_fired",
         "model_calls",
         "draft_prose",
+        "draft_prose_published",
         "pressure_moment_sent",
         "pressure_moment_source",
     }

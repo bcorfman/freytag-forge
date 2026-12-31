@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "story-break",
+   "task_type": "code-feature",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 story engine. Your current directory IS the repository; edit files here only, and never commit.\n\nGOAL: a story package can declare a \"story break\": a particular hand-over that the player is asked to confirm before it happens (\"continue, or go back\"), because it takes the story another way. The engine stays story-agnostic: no story names or ids in engine code.\n\n1. In storygame/story_package/models.py add model StoryBreak(_Model): id, scene_id (same patterns as other ids and scene ids), thing (item id), holder (character id), fact (a declared world fact id), warning (non-blank str). Add WorldSource.story_breaks: tuple[StoryBreak, ...] defaulting to empty and excluded from dumps when empty (see how other fields use exclude_if), so no generated artifact changes.\n2. In storygame/story_package/loader.py reject, with StoryPackageError naming the break id: unknown scene, thing that is not an item, holder that is not an npc, fact not in world.facts, duplicate break id.\n3. In the draft-turn path (storygame/runtime/draft_judge.py with draft_checks.py, draft_pending.py, draft_record.py): when the current scene (before the turn) is a break's scene_id, the break's fact is not already true, and the turn's applied change records include op \"place\" of break.thing to break.holder by the protagonist, not engine_added, then assert Fact(predicate=break.fact, subject=\"story\", value=\"true\") on the candidate state and raise the existing draft warning. The warning record's sources gains the literal \"story_break\", threatened_ids includes the thing, and the text is the authored warning followed by \" Continue, or go back?\" (when other warning sources also apply, the authored warning comes first and the existing lines follow, with one \"Continue, or go back?\"). Continue commits the candidate including the fact; go back restores everything, so the fact is absent. Behaviour for packages with no story_breaks must be unchanged.\n\nRead storygame/runtime/draft_pending.py and tests/test_draft_warnings.py first. The existing warning flow already does the hold, continue and go back.\n\n4. Write tests/test_draft_story_break.py using storygame.runtime.draft_fake_model.FakeModel and package.model_copy to inject a break (holder \"friend\" moved into the kitchen, thing \"player_watch\"). Assert exactly: the hand-over stops with \"warning\" and sources == [\"story_break\"] with nothing moved and the fact absent; continue moves the thing and sets the fact; go back leaves thing and fact untouched; a break declared for another scene commits with no warning; a package without breaks commits with no warning; the loader rejects a break with an unknown thing. Player commands are imperative sentences such as \"Give the watch to her friend.\" built from world names, not invented literal names.\nAdd the new file to tests/shard_durations.json with: python scripts/regen_shard_durations.py --missing-only\n\nBefore finishing run ruff check --fix and ruff format on each .py file you changed. Edit only: storygame/story_package/models.py, storygame/story_package/loader.py, storygame/runtime/draft_checks.py, draft_judge.py, draft_pending.py, draft_record.py, tests/test_draft_story_break.py, tests/shard_durations.json.\nRun tests with: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q -p no:cacheprovider <files>",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/story-break/check.sh",
+   "timeout_s": 1500,
+   "check_timeout_s": 900,
+   "verified": "The hand-over warns, continue keeps it, go back undoes it, and the existing tests still pass."
+  }
+ ]
+}

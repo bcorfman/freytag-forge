@@ -82,6 +82,12 @@ def convert_catalog(package: StoryPackage, unplaced_facts: dict[str, Any]) -> di
     }
     if world.protected_entities:
         converted["protected_entities"] = list(world.protected_entities)
+    if world.story_breaks:
+        converted["story_breaks"] = [
+            {"id": story_break.id, **_record_fields(story_break)} for story_break in world.story_breaks
+        ]
+    if world.passages:
+        converted["passages"] = [{"id": passage.id, **_record_fields(passage)} for passage in world.passages]
     if world.names:
         converted["names"] = {identifier: {"name": name} for identifier, name in world.names.items()}
     return converted

@@ -50,10 +50,15 @@ def test_complication_text_is_accepted_on_event_firing_turn(event, realization) 
                 )
     if event.where is not None:
         assert world_for(PACKAGE, state.facts).move(PACKAGE.world.protagonist_id, event.where).ok
+    event_index = PACKAGE.pacing.events.index(event)
     state.fired_event_ids.update(
         prior.id
-        for prior in PACKAGE.pacing.events
-        if prior.scene_id == event.scene_id and prior.at_turn < event.at_turn
+        for prior_index, prior in enumerate(PACKAGE.pacing.events)
+        if prior.scene_id == event.scene_id
+        and (
+            prior.at_turn < event.at_turn
+            or (event.trailing and prior.at_turn == event.at_turn and prior_index < event_index)
+        )
     )
     state.turn_index = state.scene_entered_at_turn + event.at_turn - 1
 

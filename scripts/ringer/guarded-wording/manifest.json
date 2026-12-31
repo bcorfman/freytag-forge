@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "guarded-wording",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 story engine. Your current directory IS the repository; edit files here only, never commit, and write no notes or memories anywhere outside it.\n\nTwo fixes, test first.\n\n1. storygame/runtime/draft_line.py composed_line_rejected re-validates record.draft_prose for every committed record, even when that draft was thrown away (draft_judge.py passes include_draft_prose=False, so the player only sees authored text). A thrown-away draft then rejects the whole turn. Make the piece record say whether its draft prose was published (for example a PieceRecord field defaulting to True, set False where include_draft_prose is False, through draft_records.py), and have composed_line_rejected skip unpublished drafts (both the segments and listed_names). Published drafts must still be checked exactly as now. Do not add the authored text to this check.\n\n2. data/stories/continuity-initiative/source/scenes/2C.match.yaml: two must_convey phrasings are so ordinary that they are treated as spoilers from other scenes. In the must_convey groups only, narrow \"hand over\" (under k_sl_2c_d_r4 or whichever item lists it) to \"hand over the $evidence_case.noun\", and \"door opens\" (under k_sl_2c_i_r1) to \"stair door opens\". Do not touch action_evidence verb lists. Check that each item's authored delivery/fallback text still satisfies its must_convey groups. Then run: python -m storygame.runtime.entry_snapshots write and python -m storygame.runtime.sync_derived --check (if the check fails, run sync_derived without --check and look at what changed). After your change, \"hand over\" and \"door opens\" must not be in guarded_narration_terms(package.knowledge_indexes); if another item still adds them, narrow that one the same way.\n\nWrite tests/test_draft_published_check.py: a discarded draft containing a guarded phrase does not reject the line; a published draft containing it still does. Add it to tests/shard_durations.json with: python scripts/regen_shard_durations.py --missing-only. Run ruff check --fix and ruff format on changed .py files.\nRun tests with: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q -p no:cacheprovider <files>",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/guarded-wording/check.sh",
+   "verified": "Text the player never sees cannot reject a turn, and two ordinary phrases are no longer spoilers.",
+   "timeout_s": 2000,
+   "check_timeout_s": 900
+  }
+ ]
+}

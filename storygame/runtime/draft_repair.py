@@ -94,6 +94,7 @@ _REASONS = {
     "commitment_refused": "That promise or relationship is not possible.",
     "discovery_not_eligible": "That discovery cannot be earned after these changes.",
     "discovery_denied": "The listed discovery was not earned.",
+    "passage_tells_missing": "The discovery passage must include every required term: {term}.",
     "find_owns_move": "Only the listed discovery can move that, and it was not earned. Leave it where it is.",
     "find_owns_custody": "Only a listed discovery can hand that to someone. Leave it where it is.",
     "protected_harm_not_by_player": "That harm must not happen unless the player character causes it.",
@@ -470,6 +471,8 @@ def repair_payload(
             problem = reason_for(refusal["step"], code)
             if code == "narration_known_term_leak" and refusal.get("term"):
                 problem = f'Do not write "{refusal["term"]}".'
+            if code == "passage_tells_missing" and refusal.get("term"):
+                problem = _REASONS[code].format(term=refusal["term"])
             if code == "find_owns_custody" and refusal.get("term"):
                 problem = (
                     f"Only a listed discovery can hand that to someone. If the command does what "

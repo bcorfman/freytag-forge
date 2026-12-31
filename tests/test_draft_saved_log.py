@@ -54,7 +54,7 @@ def test_the_log_survives_save_and_load(tmp_path):
     loaded = store.load("session", PACKAGE)
     assert loaded.draft_log == (record_to_log(result.records[0]),)
     assert records_from_log(loaded.draft_log)[0] == result.records[0].model_copy(
-        update={"raw_replies": [], "parsed_reply": None, "draft_prose": None}
+        update={"raw_replies": [], "parsed_reply": None, "draft_prose": None, "draft_prose_published": True}
     )
     payload = json.dumps(loaded.draft_log)
     assert "raw_replies" not in payload and "parsed_reply" not in payload and "draft_prose" not in payload

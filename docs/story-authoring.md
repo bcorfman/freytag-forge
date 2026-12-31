@@ -10,7 +10,9 @@ guidance, never runtime truth.
 | File | Holds |
 | --- | --- |
 | `source/story.yaml` | Title, genre, protagonist, time budget, the ordered scene list, acts |
-| `source/catalog.yaml` | Places, characters, groups, items, kinds, props, connections, names, terms, protected knowledge and disclosure guards |
+| `source/catalog.yaml` | Places, characters, groups, items, kinds, props, connections, names, terms, protected knowledge, disclosure guards, story breaks, and passages |
+| `story_breaks` | Optional list of `id`, `scene_id`, `thing`, `holder`, `fact`, `warning`, and optional `also_sets` fact-to-bool records in `source/catalog.yaml` |
+| `passages` | Optional list of `id`, `scene_id`, and `notes` records, with conditional `if_command`, `when`, `holding`, and `present` fields; `tells` may name a discovery, and `sets` plus `words` may connect the passage to a fact, in `source/catalog.yaml` |
 | `source/scenes/<id>.yaml` | One scene: objective, entry text, participants, placements, facts, pacing beats, reveals, bridge events, exit |
 | `source/scenes/<id>.match.yaml` | That scene's claim and delivery matching data (aliases, action evidence, `must_convey`, `leak_terms`) |
 | `ownership.yaml` | Which parts are compiled from source; the loader dispatches on it |

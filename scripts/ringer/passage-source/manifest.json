@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "passage-source",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 story engine. Your current directory IS the repository; edit files here only, never commit, do not edit anything under data/, and write no notes or memories anywhere outside it. Test first.\n\nThe story source CLI and compiler must accept these optional records in data/stories/<story>/source/catalog.yaml, as other catalog records are accepted:\n\nstory_breaks:\n- {id: b, scene_id: 1A, thing: key_evidence, holder: officer, fact: card_handed_over, warning: \"... $player.first ...\", also_sets: {patrol_departed: true}}\npassages:\n- {id: p, scene_id: 1A, if_command: reads the card, when: {card_returned_1a: true, federal_program_known: false}, holding: key_evidence, present: officer, tells: k_sl_1a_b_r1, sets: officer_name_known, words: [$officer.last], notes: [\"name is $officer.last\"]}\n\nToday any passage with a `when` crashes: storygame/story_source/l1_root.py _validate_passages calls _field(...) with a missing argument (a stray line). Fix that. Also make sure cast placeholders such as $player.first and $officer.last are substituted in passage notes, if_command and words, and in the story break warning, the same way as other catalog prose; and that literal-name checks (python -m storygame.story_cli names --check) and formatting accept these records.\n\nWrite tests/story_source/test_passage_source.py covering a passage with `when` and `words` through validation and compilation (follow tests/story_source/test_passages.py). Add it to tests/shard_durations.json with: python scripts/regen_shard_durations.py --missing-only. Run ruff check --fix and ruff format on changed .py files.\nRun tests with: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q -p no:cacheprovider <files>",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/passage-source/check.sh",
+   "verified": "Story source can declare passages with conditions and cast names.",
+   "timeout_s": 2500,
+   "check_timeout_s": 900
+  }
+ ]
+}

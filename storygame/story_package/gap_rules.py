@@ -197,12 +197,28 @@ def _baseline(
         state.current_scene_id = transition.source_scene_id
 
     for predicate in claim.requires:
-        state.facts.assert_fact(Fact(predicate=predicate.fact_id, subject="story", value="true"))
+        if predicate.equals is False:
+            continue
+        state.facts.assert_fact(
+            Fact(
+                predicate=predicate.fact_id,
+                subject="story",
+                value=str(True if predicate.equals is None else predicate.equals).lower(),
+            )
+        )
 
     kind, item = _anchor_item(package, anchor)
     if kind == "pacing event":
         for predicate in item.when:
-            state.facts.assert_fact(Fact(predicate=predicate.fact_id, subject="story", value="true"))
+            if predicate.equals is False:
+                continue
+            state.facts.assert_fact(
+                Fact(
+                    predicate=predicate.fact_id,
+                    subject="story",
+                    value=str(True if predicate.equals is None else predicate.equals).lower(),
+                )
+            )
 
     established_facts = {effect.fact_id for effect in claim.establishes if effect.op == "assert"}
     for trigger in transition.triggers:
@@ -390,12 +406,25 @@ def _producer_records(package: StoryPackage, fact_id: str, value: object = True)
     return producers
 
 
-def _moving_effects(package: StoryPackage, item_id: str) -> list[tuple[str, object]]:
+def _moving_effects(package: StoryPackage, item_id: str, state: RuntimeState) -> list[tuple[str, object]]:
+    pacing_effect_facts = {
+        predicate.fact_id
+        for event in package.pacing.events
+        for predicate in event.effects
+        if any(effect.move == item_id for effect in package.world.fact_effects.get(predicate.fact_id, ()))
+    }
+    reachable_pacing_facts = {
+        predicate.fact_id
+        for event in package.pacing.events
+        if all(predicate_matches(predicate, state.facts) for predicate in event.when)
+        for predicate in event.effects
+        if any(effect.move == item_id for effect in package.world.fact_effects.get(predicate.fact_id, ()))
+    }
     return [
         (fact_id, effect)
         for fact_id, effects in package.world.fact_effects.items()
         for effect in effects
-        if effect.move == item_id
+        if effect.move == item_id and (fact_id not in pacing_effect_facts or fact_id in reachable_pacing_facts)
     ]
 
 
@@ -424,7 +453,7 @@ def _no_strand_results(package: StoryPackage, root: Path, anchor: str) -> list[R
                 )
                 for producer in producers
             )
-            moves = _moving_effects(package, item_id)
+            moves = _moving_effects(package, item_id, finding.state)
             returnable_moves = [
                 (fact_id, effect) for fact_id, effect in moves if not _true(finding.state.facts, fact_id)
             ]

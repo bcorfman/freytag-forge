@@ -119,6 +119,16 @@ def producers(package: StoryPackage, fact_id: str, value: object = True) -> list
                     f"connection {connection.id} consequence",
                 )
             )
+    for story_break in package.world.story_breaks:
+        if (story_break.fact == fact_id and value is True) or story_break.also_sets.get(fact_id) == value:
+            result.append(
+                Producer(
+                    "story break",
+                    story_break.id,
+                    story_break.scene_id,
+                    f"story break {story_break.id} also sets it",
+                )
+            )
     for scene in package.scenes:
         entry_fact = f"scene_{scene.metadata.scene_id.lower()}_entry_known"
         if entry_fact == fact_id and value is True:
@@ -206,6 +216,11 @@ def consumers(package: StoryPackage, fact_id: str, exclude_transition_id: str | 
                 result.append(
                     Consumer("gate", item_id, f"item {item_id} visibility depends on it", scene.metadata.scene_id)
                 )
+    for passage in package.world.passages:
+        if passage.when.get(fact_id) is not None:
+            result.append(
+                Consumer("gate", passage.id, f"passage {passage.id} availability depends on it", passage.scene_id)
+            )
     for connection in package.connections:
         if connection.access_fact_id == fact_id:
             result.append(Consumer("gate", connection.id, f"connection {connection.id} requires it"))
