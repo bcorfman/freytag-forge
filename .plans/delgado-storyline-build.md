@@ -18,7 +18,7 @@ Fixed after the eval: the stall (new late beat `card_unread_returned_1a`), the r
 
 Open defects, worst first:
 1. FIXED 2026-12-31 (passage `officer_away_1a`, outline notes only): the narrator no longer puts him in the house; control 4 of 5, fixed 0 of 5. Owner cares only about this one; 2-7 are not wanted work.
-2. The reading turn runs straight into the park; hold the exit for the Stage 1 choice.
+2. The reading turn runs straight into the park (Stage 1 puts the choice in the park instead).
 3. The late beat gives only one turn to read after the return.
 4. "Play the recording" is not covered by the passage and shows old text.
 5. Giving him the card again raises no warning, and the late beat can then say she has the files open.
@@ -26,6 +26,10 @@ Open defects, worst first:
 7. He dodges questions; "the officer, Frank" fusion; flat go-back line.
 
 Blocked on owner: Stage 1 ends by leaving for Stage 2, which does not exist. Temporary stop for testing, or build Stage 2 with it?
+
+Stage 1, 2026-12-31 (branch `feat/delgado-stage1`, not merged): built inside 1B, no new scene. In the park the player may ask the officer to come (`officer_along`); not asking is "stay". Bring him: the man leaves, the bench find, a search team lets her go, then "This route stops here for now." (temporary stop; Stage 2 not built). Normal route offline: text and requests byte-identical to before. Passage `sets` now counts as a producer in gap rules. Full suite passed.
+
+Live 70B, one run per route (44 requests, about $0.04): both park routes played. Open: in the bring run the 1A reading turn fell back (bad_json twice), so his question and name never appeared before the choice; in the stay run the narrator mentioned him waiting in the truck. The late-ask block was added after the live run.
 
 ## Order (owner, 2026-12-30: start small)
 
