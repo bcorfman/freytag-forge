@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 CHARACTER_IDS = ("player", "friend", "theorist", "antagonist", "executive", "officer", "neighbor")
+OPTIONAL_CHARACTER_IDS = ("sister",)
 _ALLOWED_FIELDS = {"name", "nickname", "initials", "narrator_bio"}
 _WORD = re.compile(r"^[A-Z][A-Za-z]+$")
 _WHOLE_WORD = re.compile(r"(?<![A-Za-z])(?P<word>[A-Za-z]+)(?![A-Za-z])", re.IGNORECASE)
@@ -44,14 +45,18 @@ def apply_story_cast(
     result = deepcopy(dict(catalog))
     result_characters = deepcopy(dict(characters))
     old_names: dict[str, str] = {}
-    for identifier in CHARACTER_IDS:
+    cast_character_ids = (
+        *CHARACTER_IDS,
+        *(identifier for identifier in OPTIONAL_CHARACTER_IDS if identifier in parsed),
+    )
+    for identifier in cast_character_ids:
         record = characters.get(identifier)
         if not isinstance(record, Mapping) or not isinstance(record.get("name"), str):
             raise StoryCastError(f"STORY_CAST cannot be applied: catalog character {identifier!r} has no name")
         old_names[identifier] = record["name"]
         _validate_name(identifier, parsed[identifier]["name"], record["name"])
 
-    first_names = [_name_parts(parsed[identifier]["name"])[0].casefold() for identifier in CHARACTER_IDS]
+    first_names = [_name_parts(parsed[identifier]["name"])[0].casefold() for identifier in cast_character_ids]
     if len(set(first_names)) != len(first_names):
         raise StoryCastError("STORY_CAST character first names must all be different")
     nickname = parsed["friend"]["nickname"]
@@ -69,10 +74,10 @@ def apply_story_cast(
             "STORY_CAST player initials must start with the new first initial and end with the new last initial"
         )
 
-    excluded = {(identifier, "name") for identifier in CHARACTER_IDS} | {("friend", "nickname")}
+    excluded = {(identifier, "name") for identifier in cast_character_ids} | {("friend", "nickname")}
     source_text = "\n".join(_source_strings(source_root, excluded))
     changed_words: set[str] = set()
-    for identifier in CHARACTER_IDS:
+    for identifier in cast_character_ids:
         old_parts = set(_name_parts(old_names[identifier]))
         new_parts = set(_name_parts(parsed[identifier]["name"]))
         changed_words.update(new_parts - old_parts)
@@ -98,13 +103,13 @@ def _validate_shape(value: object) -> dict[str, dict[str, str]]:
     if not isinstance(value, Mapping):
         raise StoryCastError("STORY_CAST must be a JSON object")
     actual = set(value)
-    expected = set(CHARACTER_IDS)
+    expected = set(CHARACTER_IDS) | set(OPTIONAL_CHARACTER_IDS)
     if unknown := actual - expected:
         raise StoryCastError(f"STORY_CAST has unknown character id(s): {sorted(unknown)}")
-    if missing := expected - actual:
+    if missing := set(CHARACTER_IDS) - actual:
         raise StoryCastError(f"STORY_CAST is missing character id(s): {sorted(missing)}")
     result: dict[str, dict[str, str]] = {}
-    for identifier in CHARACTER_IDS:
+    for identifier in (*CHARACTER_IDS, *(identifier for identifier in OPTIONAL_CHARACTER_IDS if identifier in actual)):
         record = value[identifier]
         if not isinstance(record, Mapping):
             raise StoryCastError(f"STORY_CAST character {identifier!r} must be an object")
@@ -160,7 +165,7 @@ def _source_strings(root: Path, excluded: set[tuple[str, str]]) -> list[str]:
                     if (
                         len(path_parts) == 2
                         and path_parts[0] == "characters"
-                        and path_parts[1] in CHARACTER_IDS
+                        and path_parts[1] in CHARACTER_IDS + OPTIONAL_CHARACTER_IDS
                         and (str(path_parts[1]), str(key)) in excluded
                     ):
                         continue

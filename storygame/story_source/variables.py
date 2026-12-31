@@ -174,7 +174,12 @@ def resolve_source_files(files: dict[str, object]) -> dict[str, object]:
         if isinstance(value, list):
             return [walk(child, path + (index,), local_values) for index, child in enumerate(value)]
         if isinstance(value, str):
-            if len(path) >= 3 and path[0] == "characters" and path[2] in {"name", "nickname", "initials"}:
+            if (
+                len(path) >= 3
+                and path[0] == "characters"
+                and path[2] in {"name", "nickname", "initials"}
+                and "$" not in value
+            ):
                 return value
             return _resolve_string(value, local_values)
         return value

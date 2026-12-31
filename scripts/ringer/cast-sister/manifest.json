@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "cast-sister",
+   "task_type": "code-feature",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 project. Never commit; write no notes or memories outside the repo; do not edit data/*/source. Run only focused tests, never the whole suite.\nstorygame/story_source/cast.py validates the STORY_CAST JSON. The story catalog now has a character id 'sister' (name 'Lucia $officer.last') that the cast cannot override. Make 'sister' an OPTIONAL cast entry: when absent, behaviour is unchanged (existing seven-character casts must keep working, or the hosted app will not start); when present it is validated like the others (name word count, unique first names, changed-word collision check) and applied. A catalog without a 'sister' character must still accept casts without one. Keep the change small and generic (a tuple of optional ids).\nCopy scripts/ringer/cast-sister/test_cast_sister.py to tests/test_cast_sister.py unchanged and make it pass. Update docs that list the STORY_CAST characters, and tests/shard_durations.json via: PYTHONPATH=$PWD /home/bcorfman/dev/freytag-forge/.venv/bin/python scripts/regen_shard_durations.py --missing-only\nRun: PYTHONPATH=$PWD TMPDIR=/tmp timeout 600 /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q --no-cov -p no:cacheprovider -n 16 tests/test_cast_sister.py tests/test_story_cast_draft.py tests/test_story_cast_loader.py tests/test_story_cast.py tests/test_story_cast_playthrough.py tests/test_regen_shard_durations.py",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/cast-sister/check.sh",
+   "verified": "STORY_CAST accepts an optional sister entry and existing casts keep working.",
+   "timeout_s": 1500,
+   "check_timeout_s": 700
+  }
+ ]
+}
