@@ -1,0 +1,20 @@
+{
+ "run_name": "delgado-storyline",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "stage1-telemetry",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 project. Edit only tests/test_report_telemetry.py; never commit; write no notes or memories outside the repo. The story gained an intended pacing beat daniel_met_1b in scene 1B (data/stories/continuity-initiative/source/scenes/1B.yaml), so the pinned fired_pacing_event_ids list in test_derives_seeded_snapshot_entry_state is stale. Update that list to the exact new value, keeping the equality assertion as strict as before. If any other difference looks like a defect rather than this new beat or the story's existing beats, leave the test failing and explain. Run: PYTHONPATH=$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q --no-cov -p no:cacheprovider tests/test_report_telemetry.py",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/stage1-telemetry/check.sh",
+   "verified": "The pinned list of fired events includes the new park beat.",
+   "timeout_s": 600,
+   "check_timeout_s": 300
+  }
+ ]
+}
