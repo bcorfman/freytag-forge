@@ -1044,6 +1044,13 @@ def _commit(context):
         proposal = apply_nudges(proposal, starting, deliveries)
     elif starting.staged_handoff_fact_ids:
         proposal, canonical_event_id = engine._prepare_handoff(proposal)
+    world = world_for(starting.package, starting.facts)
+    reply_sentences = re.split(r"(?<=[.!?])\s+", context.reply.prose)
+
+    def _world_names(change):
+        thing_id = change["thing"]
+        return (*world.names(thing_id), *world.scoped_aliases(thing_id))
+
     opening_segments = tuple(
         NarrationSegment(
             kind="narration",
@@ -1053,7 +1060,15 @@ def _commit(context):
             ),
         )
         for change in context.change_result.records
-        if change.get("engine_added") and change["op"] == "state"
+        if change.get("engine_added")
+        and change["op"] == "state"
+        and not any(
+            re.search(r"\b(?:opens|opening)\b", sentence, re.IGNORECASE)
+            and any(
+                re.search(rf"(?<!\w){re.escape(name)}(?!\w)", sentence, re.IGNORECASE) for name in _world_names(change)
+            )
+            for sentence in reply_sentences
+        )
     )
     if opening_segments:
         proposal = proposal.model_copy(update={"segments": opening_segments + proposal.segments})
