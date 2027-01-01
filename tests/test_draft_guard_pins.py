@@ -71,7 +71,7 @@ def test_unconnected_new_place_is_dropped():
     state = _state()
     fake = FakeModel(
         [
-            {"kind": "draft", "piece": 1, "reply": reply(additions=[place_addition(parent="los angeles park")])},
+            {"kind": "draft", "piece": 1, "reply": reply(additions=[place_addition(parent="city park")])},
             {
                 "kind": "review",
                 "piece": 1,

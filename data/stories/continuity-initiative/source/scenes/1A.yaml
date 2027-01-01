@@ -862,7 +862,7 @@ reveals:
       repeatable: false
       when:
         friend_warning_known: true
-      text: "$player turns up the truck radio. It is the emergency statement from her phone again, in the same calm voice, and it runs on a loop: a few minutes later it begins again. Two passes by $player's watch: the same ninety seconds, word for word, down to the same breath before he signs off."
+      text: "$player turns up the truck radio. It is the same emergency statement again, in the same calm voice, and it runs on a loop: a few minutes later it begins again. Two passes by $player's watch: the same ninety seconds, word for word, down to the same breath before he signs off."
       earn_when: listens to the emergency broadcast on the truck radio long enough to catch it repeating
       draft_exact_handoff: true
 - id: sl_1a_i
