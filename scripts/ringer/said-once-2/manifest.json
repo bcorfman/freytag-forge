@@ -1,0 +1,20 @@
+{
+ "run_name": "said-once",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "found-and-room",
+   "task_type": "code-feature",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 project. Never commit; write no notes or memories outside the repo. NEVER run uv sync, uv run, pip or uv pip install. Run tests only with PYTHONPATH=$PWD/packages/worldkeeper/src:$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q --no-cov -p no:cacheprovider -n 16. Never run the whole suite.\nMake three changes to what the narrator is sent:\n1. World.reveal (packages/worldkeeper/src/worldkeeper/model.py) records, only when it actually removes a hidden flag, that the thing was once hidden; add World.was_hidden(entity_id).\n2. In storygame/runtime/draft_request.py and draft_wire.py, replace the ' Earlier place: X.' text on a moved thing's THINGS row with a history sentence written BEFORE the 'Place:'/'Held by:' part. Same conditions as now decide whether it appears. If the thing was once hidden: ' <protagonist name> first found it <where>, and it was moved later.' Otherwise: ' It was first <where> and was moved later.' When a history sentence is present, 'Place: X.' reads 'Place now: X.'; 'Held by: X.' is unchanged. <where> is the preposition for the first relation (under, on, in; 'with' for a carried thing) plus the first parent's name, with 'the ' before a name that does not start with a capital letter. If that first parent is fixed (World.is_fixed) and itself sits in or on another thing (not a room), add ' of the <that thing>' (with the same article rule), e.g. 'under the drawer of the workstation'. Names come from world state; hard-code no story ids or nouns. World reads belong in World methods.\n3. The note 'Things can be put inside it' becomes 'Things can be put inside it, and it has room'.\nCopy scripts/ringer/said-once-2/test_found_and_room_accept.py to tests/test_found_and_room_accept.py unchanged and make it pass. Add worldkeeper tests for was_hidden. Update only those old expectations that follow from these changes (including tests/test_said_once_accept.py and tests/test_cupboard_tidy.py); never weaken a test otherwise. If docs/ describes the old wording, update it. Regenerate derived files if a test needs it (python -m storygame.runtime.entry_snapshots write; python -m storygame.runtime.sync_derived). Add the new test file to tests/shard_durations.json with scripts/regen_shard_durations.py --missing-only.\nRun: tests/test_found_and_room_accept.py tests/test_said_once.py tests/test_said_once_accept.py tests/test_cupboard_tidy.py tests/test_cupboard_put.py tests/test_left_things.py tests/test_background_things.py tests/test_concealment_repro.py tests/test_draft_wire.py tests/test_draft_request.py tests/test_prompt_budget.py tests/test_place_scoped_feed.py tests/test_scene_things_rule.py tests/test_bench_item_facts.py packages/worldkeeper",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/said-once-2/check.sh",
+   "verified": "History reads in time order and containers say they have room.",
+   "timeout_s": 1800,
+   "check_timeout_s": 700
+  }
+ ]
+}
