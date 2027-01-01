@@ -81,6 +81,8 @@ places:
     - maintenance tunnel
     - maintenance tunnels
     parent: purge_chamber
+    closes_when: scene_3c_entry_known
+    closed_text: The stairs down to the maintenance tunnel are taking on water, and nobody gets down them alone.
   detention_level:
     name: detention level
     parent: regional_facility
@@ -110,6 +112,8 @@ places:
   broadcast_chamber:
     name: broadcast chamber
     parent: executive_office
+    closes_when: at_barrier_3c
+    closed_text: The broadcast chamber is two levels up, and the captives are down here.
   facility_escape:
     name: Los Angeles surface
     parent: regional_facility
@@ -249,11 +253,11 @@ characters:
     narrator_bio: A young, polite federal patrol officer who works from a printed list and does not like what the list asks of him.
     unnamed_label: the officer
     named_by: officer_name_known
-  sister:
-    name: Lucia $officer.last
+  brother:
+    name: Luis $officer.last
     aliases:
-    - $sister.first
-    narrator_bio: The younger sister of the federal patrol officer. She is missing, and he was told she had gone to a safe shelter.
+    - $brother.first
+    narrator_bio: The younger brother of the federal patrol officer. He tests the county's water. He is missing, and his brother was told he had gone to a safe shelter.
   neighbor:
     name: Frank Tillman
     aliases:
@@ -483,9 +487,16 @@ items:
     aliases:
     - leash
     fixed: false
-  park_loudspeaker:
-    name: loudspeaker
+  street_loudspeaker:
+    name: street loudspeaker
     scoped_aliases:
+    - loudspeaker
+    - speaker
+    fixed: true
+  park_loudspeaker:
+    name: park loudspeaker
+    scoped_aliases:
+    - loudspeaker
     - speaker
     fixed: true
   checkpoint_barrier:
@@ -1125,13 +1136,13 @@ passages:
   - '$player.first, speaking: college dorm with $friend.first; bad cafeteria food; roommate who sang'
   - '$player.first, speaking: $friend.first chose them, a message only $player.first would recognise'
   - 'recording, $friend.first''s voice: $player.first''s name; do not trust the emergency broadcasts'
-  - 'recording: a door opens behind her; audio ends'
+  - 'recording: a van door slides open outside; audio ends'
   - 'files: the $federal_program; plan to choose who remains'
   - 'files: park bench, $friend.first''s dead drop'
   - 'officer, speaking: name is $officer.last; late in saying so'
-  - 'files: a transfer sheet; one line reads "$officer.last, $sister.first"'
-  - '$officer.last, speaking: that is his sister; they told him she was in a safe shelter'
-  - '$officer.last, speaking: he cannot open these folders without $player.first; he asks her to find out where his sister is'
+  - 'files: a transfer sheet; one line reads "$officer.last, $brother.first"'
+  - '$officer.last, speaking: that is his brother; they told him he was in a safe shelter'
+  - '$officer.last, speaking: he cannot open these folders without $player.first; he asks her to find out where his brother is'
 - id: officer_away_1a
   scene_id: 1A
   when:

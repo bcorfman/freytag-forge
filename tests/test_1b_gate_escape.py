@@ -15,7 +15,7 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
 def _turn_four_text(facts: tuple[str, ...]) -> str:
     state, engine = scene_engine(PACKAGE, "1B", true_facts=facts, turn_index=3)
-    state.fired_event_ids.add("stranger_glances_1b")
+    state.fired_event_ids.update({"statement_at_park_1b", "statement_fades_1b", "stranger_glances_1b"})
     result = engine.turn("Wait.")
     return " ".join(segment.text for segment in result.segments)
 
@@ -35,7 +35,14 @@ from storygame.runtime.draft_turn import run_draft_line  # noqa: E402
 from storygame.runtime.facts import Fact  # noqa: E402
 from tests.test_draft_turn import reply  # noqa: E402
 
-EARLIER_BEATS = {"stranger_glances_1b": 3, "pursuit_1b": 4, "stranger_mouths_hint_1b": 5, "stranger_takes_over_1b": 7}
+EARLIER_BEATS = {
+    "statement_at_park_1b": 1,
+    "statement_fades_1b": 2,
+    "stranger_glances_1b": 3,
+    "pursuit_1b": 4,
+    "stranger_mouths_hint_1b": 5,
+    "stranger_takes_over_1b": 7,
+}
 LATER_ONLY: set[str] = set()
 IGNORED = reply(sw("$player.first glances around and moves on."), attempt={"about": [], "relocates": []})
 NAMED = ("theorist_identified", "missing_may_be_alive")

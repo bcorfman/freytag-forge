@@ -20,9 +20,6 @@ claims:
     - - deadbolt
     - - outward
       - from inside
-    - - chair
-    - - tablet
-      - work bag
     leak_terms:
     - $friend.lower abduction suspicion
     not_yet_known: Whether $friend left of her own will.

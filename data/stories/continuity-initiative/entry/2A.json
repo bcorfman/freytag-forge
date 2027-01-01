@@ -44,7 +44,10 @@
       "patrol_enters_1a",
       "patrol_leaves_1a",
       "patrol_returns_1a",
-      "player_steadies_1a"
+      "player_steadies_1a",
+      "statement_at_park_1b",
+      "statement_fades_1b",
+      "statement_on_street_1a"
     ],
     "phase": "rising_action",
     "scene_entered_at_turn": 19,
@@ -203,6 +206,12 @@
     },
     {
       "object": null,
+      "predicate": "loop_voice_heard",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "missing_may_be_alive",
       "subject": "story",
       "value": "true"
@@ -275,9 +284,21 @@
     },
     {
       "object": null,
+      "predicate": "statement_background_1b",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
       "value": "1140"
+    },
+    {
+      "object": null,
+      "predicate": "stranger_knows_script",
+      "subject": "story",
+      "value": "true"
     },
     {
       "object": null,
@@ -398,6 +419,12 @@
         "value": "open"
       },
       {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "brother",
+        "value": "free"
+      },
+      {
         "object": "open",
         "predicate": "wk_axis",
         "subject": "cooling_service_archive_panel",
@@ -497,12 +524,6 @@
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "shift_supervisor",
-        "value": "free"
-      },
-      {
-        "object": "captive",
-        "predicate": "wk_axis",
-        "subject": "sister",
         "value": "free"
       },
       {

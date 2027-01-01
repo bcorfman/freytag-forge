@@ -72,7 +72,7 @@ def test_moving_the_companion_then_the_player_still_commits():
 
 def test_a_companion_sent_elsewhere_after_the_player_leaves_is_still_refused():
     state = _state()
-    result = _run(state, [_move(sw("$player.first")), _move(sw("$friend.first"), "maintenance network")])
+    result = _run(state, [_move(sw("$player.first")), _move(sw("$friend.first"), "detention level")])
 
     assert [refusal.code for refusal in result.records[0].refusals] == ["out_of_reach"]
 

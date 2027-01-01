@@ -241,6 +241,7 @@ def test_relocating_only_a_thing_needs_no_repair():
 
 def test_the_laptop_can_be_fetched_from_the_truck():
     state = _state()
+    state.fired_event_ids.add("statement_on_street_1a")  # The street broadcast prints on turn 2, after any reply.
     first = _reply(
         sw("$player.first walks outside to her truck."),
         relocates=(sw("$player.first"),),

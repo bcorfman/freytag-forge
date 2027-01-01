@@ -169,6 +169,7 @@ def test_3b_pacing_and_ladder_beats_have_the_new_turn_contract() -> None:
     scene = _source_scene("3B")
     expected = {
         "login_spent_3b_known": 0,
+        "taking_explained_3b": 1,
         "theorist_login_used_3b": 2,
         "runners_draw_fire_3b": 2,
         "office_auto_3b": 2,

@@ -254,6 +254,9 @@ claims:
     leak_terms:
     - deeper access
     not_yet_known: Whether watching from here will be enough.
+  k_scene_1c_couple:
+    aliases:
+    - the couple $theorist talked about
   k_scene_1c_entry:
     aliases:
     - facility

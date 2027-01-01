@@ -29,6 +29,7 @@ items:
 - friend_workstation
 - back_door
 - house_gate
+- street_loudspeaker
 - friend_tea_mug
 - friend_reading_glasses
 - manuscript_pages
@@ -73,7 +74,7 @@ entry_claims:
   shown_once: true
   recalled_by:
   - lake_photograph
-brief: "**Setting:** $friend’s house\n\n**Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n\n**Plot:** $player arrives at $friend's house shortly after the mass disappearance and discovers that $friend is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.\n\n**Hidden canon:** $friend hid $key_evidence.noun.a for $player, taped beneath the drawer in $friend's workstation. It stays hidden until $player finds it. The program files on the card list the designation assigned to each person taken. $friend found her own, $friend_designation, and wrote it at the end of the sequence she left under the park bench.\n\n**Established timeline:** Around midnight, once she knew she was being watched, $friend carved $player's initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted $player (\"Come to the house. Don't call.\") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as \"removable media, not recovered.\""
+brief: "**Setting:** $friend’s house\n\n**Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n\n**Plot:** $player arrives at $friend's house shortly after the mass disappearance and discovers that $friend is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.\n\n**Hidden canon:** $friend hid $key_evidence.noun.a for $player, taped beneath the drawer in $friend's workstation. It stays hidden until $player finds it. The program files on the card list the designation assigned to each person taken. $friend found her own, $friend_designation, and wrote it at the end of the sequence she left under the park bench.\n\n**Established timeline:** Around midnight, once she knew she was being watched, $friend carved $player's initials into the drawer with her letter opener. Near 3:40am, when the vans came for the neighbor's wife, she made the recording and stopped it when a van door slid open outside. She put it on the card and taped the card beneath the drawer, without leaving her chair. At 4:07am she texted $player (\"Come to the house. Don't call.\"). She could not stand by then. The tea in her kitchen had been drugged that evening while she was at the park leaving the cache, because the people who took her knew she would not drink the county's water. They walk in soon after the text, take her tablet and work bag, and miss the card. There was no struggle. They staged the overturned chair and broke the back door from inside. $friend explains the tea in 3A, and nobody explains it before then. The patrol that arrives later is a second pass for one item their inventory lists as \"removable media, not recovered.\""
 outline:
 - id: 1A.1
   anchor: scene-1a1--friend-is-gone
@@ -102,11 +103,11 @@ outline:
   - voice recording
   - government tracking
   - imminent activation event
-  - someone entering house
+  - a van door outside
   - $friend whispers
   - national catastrophe
   - radio and looping emergency broadcast
-  prose: "On the card, $player finds a damaged voice recording $friend attempted to send shortly before she disappeared. In it, $friend says government officials have been tracking her and that a planned “activation event” is imminent.\n\nBefore naming her source, $friend hears someone enter the house. The recording ends after she whispers:\n\n> $player, do not trust the emergency broadcasts.\n\nThis becomes the story’s **inciting incident**. $player realizes $friend’s disappearance may be connected to the national catastrophe.\n\n$player can test the warning with her own skills. The truck radio carries the same emergency statement every few minutes, read by a man's calm, certain voice that signs off as the $loop_voice.office. If she listens and times two passes, it is the same ninety seconds, word for word, down to the same breath before he signs off. It is a loop, not a live voice. Act 1 gives the voice a title and never a name; the name first appears on $player's record in 2B. This is optional and costs two turns."
+  prose: "On the card, $player finds a damaged voice recording $friend attempted to send shortly before she disappeared. In it, $friend says government officials have been tracking her and that a planned “activation event” is imminent.\n\nBefore naming her source, $friend hears a van door slide open outside. The recording ends after she whispers:\n\n> $player, do not trust the emergency broadcasts.\n\nThis becomes the story’s **inciting incident**. $player realizes $friend’s disappearance may be connected to the national catastrophe.\n\n$player can test the warning with her own skills. The truck radio carries the same emergency statement every few minutes, read by a man's calm, certain voice that signs off as the $loop_voice.office. If she listens and times two passes, it is the same ninety seconds, word for word, down to the same breath before he signs off. It is a loop, not a live voice. Act 1 gives the voice a title and never a name; the name first appears on $player's record in 2B. This is optional and costs two turns."
 - id: 1A.4
   anchor: scene-1a4--the-first-threat
   title: The First Threat
@@ -117,7 +118,7 @@ outline:
   - $neighbor.first at the fence
   - marked front gate
   - reflective tape
-  prose: "$neighbor.first, a retired bus driver in his seventies, stands at the fence between the yards. His wife is one of the missing. He saw county vans near 3:40 with no markings $player can read, and two men with a clipboard checking the addresses on the street. They skipped the house next door. He is not sure what he saw, and he says so. He will not repeat it to the patrol.\n\nAn emergency patrol arrives at $friend's home unusually quickly. $officer, young and polite, works from a printed list. He conducts a quick welfare check and a targeted look at $friend's work area, asking specifically about her research and findings. He studies the lake photograph on the refrigerator a beat too long. He does not open the drawer. If $player has not taken the card, or takes it out of his sight, he finds nothing. If she takes it while he is watching, he challenges her, and the patrol's suspicion follows her out of the house.\n\nAfter the patrol leaves, $player notices that one officer has quietly marked the front gate with a strip of reflective tape.\n\nShe understands that the authorities intend to return."
+  prose: "$neighbor.first, a retired bus driver in his seventies, stands at the fence between the yards. His wife is one of the missing. He saw county vans near 3:40 with no markings $player can read, and two men with a clipboard checking the addresses on the street. They skipped the empty house next door. The man across the street, who has a radio mast on his roof, has not answered his door since. He is not sure what he saw, and he says so. He will not repeat it to the patrol.\n\nAn emergency patrol arrives at $friend's home unusually quickly. $officer, young and polite, works from a printed list. He conducts a quick welfare check and a targeted look at $friend's work area, asking specifically about her research and findings. He studies the lake photograph on the refrigerator a beat too long. He does not open the drawer. If $player has not taken the card, or takes it out of his sight, he finds nothing. If she takes it while he is watching, he challenges her, and the patrol's suspicion follows her out of the house.\n\nAfter the patrol leaves, $player notices that one officer has quietly marked the front gate with a strip of reflective tape.\n\nShe understands that the authorities intend to return."
 facts:
   friend_abduction_suspicion:
     purpose: $player has enough signs of forced entry and missing work materials to reasonably suspect $friend might have been abducted.
@@ -277,6 +278,9 @@ placements:
   house_gate:
     parent: outside_house
     text: at the front of the house
+  street_loudspeaker:
+    parent: outside_house
+    text: on the corner pole
   friend_drawer:
     parent: friend_workstation
     text: in $friend's workstation
@@ -338,6 +342,17 @@ placements:
     parent: player
     text: in $player's pocket
 beats:
+- id: statement_on_street_1a
+  at_turn: 2
+  trailing: true
+  when:
+    loop_voice_heard: false
+  sets:
+    loop_voice_heard: true
+  say:
+  - text: |-
+      Out on the street the loudspeaker on the corner pole comes on, loud enough to rattle windows. A man's voice, calm and certain. "Attention, Los Angeles residents. This is a temporary disruption, and no one is in any danger. Until it is over, please do these four things. One: stay home. This keeps the roads clear for help. Vehicles you see on your street overnight are making deliveries. Two: drink bottled water only. A power failure has shut down part of the water treatment system, so do not drink from the tap. County crews are bringing bottled water to your street, free of charge, and every bottle has been tested. Three: use your phone only for emergencies. If a call does not go through, it is because so many families are checking on each other. No service has been shut off. Four: if someone is missing, give their name to a county crew and let the crew follow up. Nearly everyone reported missing has turned out to be safe with friends or family. Help is going to every household equally, and no one will be left out. Stay home, drink bottled water, keep your phone free, and report the missing. Thank you for your patience. This is the $loop_voice.office." It is a well-made notice, numbered and calm. $player has written worse.
+    verbatim: true
 - id: friend_tea_cools_1a
   at_turn: 3
   sets:
@@ -532,7 +547,7 @@ beats:
   say:
   - when:
       friend_lead_actionable: true
-    text: The patrol car that left pulls up beside $player's truck. The officer climbs into the passenger seat and holds out $friend's $key_evidence.noun. $player opens the files on her laptop and turns the screen to him. A transfer sheet among them has a line for $sister.first, under the officer's family name. "That's my sister," the officer says.
+    text: The patrol car that left pulls up beside $player's truck. The officer climbs into the passenger seat and holds out $friend's $key_evidence.noun. $player opens the files on her laptop and turns the screen to him. A transfer sheet among them has a line for $brother.first, under the officer's family name. "That's my brother," the officer says.
     verbatim: true
   - text: The patrol car that left pulls up beside $player's truck. The officer climbs into the passenger seat and holds out $friend's $key_evidence.noun.
     verbatim: true
@@ -546,7 +561,7 @@ beats:
     card_read_1a: true
     patrol_return_pressure: true
   say:
-  - text: $player stops searching the house. $friend's $key_evidence.noun is the only lead she has, and the only thing that can read it is the laptop in her truck. She has the files open and turns the screen to the officer. They name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information. A transfer sheet among the files has a line for $sister.first, under the officer's family name. "That's my sister," the officer says.
+  - text: $player stops searching the house. $friend's $key_evidence.noun is the only lead she has, and the only thing that can read it is the laptop in her truck. She has the files open and turns the screen to the officer. They name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information. A transfer sheet among the files has a line for $brother.first, under the officer's family name. "That's my brother," the officer says.
     verbatim: true
   delivers:
   - k_card_read_1a
@@ -612,7 +627,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_a_r1
-      says: The splinters at the back door point outward and the deadbolt is still thrown. The chair and manuscript pages look arranged, and the missing tablet and work bag make $player doubt $friend left on her own.
+      says: The splinters at the back door point outward and the deadbolt is still thrown. $player doubts $friend left on her own.
       entities:
       - back_door
       - back_door_splinters
@@ -632,7 +647,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $lines.door_deduction_1a
+      text: $lines.door_seen_1a
       earn_when: examines the back door, its frame or its deadbolt
       draft_exact_handoff: true
 - id: sl_1a_g
@@ -851,7 +866,7 @@ reveals:
       repeatable: false
       when:
         friend_warning_known: true
-      text: "$player turns up the truck radio. A man's voice, calm and certain, reads the emergency statement and signs off as the $loop_voice.office. It runs on a loop: a few minutes later it begins again. Two passes by $player's watch: the same ninety seconds, word for word, down to the same breath before he signs off."
+      text: "$player turns up the truck radio. It is the emergency statement from the street again, in the same calm voice, and it runs on a loop: a few minutes later it begins again. Two passes by $player's watch: the same ninety seconds, word for word, down to the same breath before he signs off."
       earn_when: listens to the emergency broadcast on the truck radio long enough to catch it repeating
       draft_exact_handoff: true
 - id: sl_1a_i
@@ -889,7 +904,7 @@ reveals:
       from_outline:
       - 1A.4
       claim_id: k_sl_1a_i_r1
-      says: $neighbor.first saw unmarked vans near 3:40 and two men with a clipboard checking the addresses on the street; they skipped the house next door, and he is not sure what he saw.
+      says: $neighbor.first saw unmarked vans near 3:40 and two men with a clipboard checking the addresses on the street; they skipped the empty house next door, the man across the street has not answered his door since, and he is not sure what he saw.
       entities:
       - player
       - neighbor
@@ -904,7 +919,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $neighbor.first stands at the fence with his hands in his jacket. His wife is one of the missing, and he has not slept. Near 3:40 he saw two vans with no markings he could read, and two men with a clipboard checking the addresses up and down the street. They skipped the house next door. He says he is not sure what he saw, and he asks $player not to tell the patrol he talked.
+      text: $neighbor.first stands at the fence with his hands in his jacket. His wife is one of the missing, and he has not slept. Near 3:40 he saw two vans with no markings he could read, and two men with a clipboard checking the addresses up and down the street. They skipped the empty house next door without slowing down, as if they already knew. The man across the street, the one with the radio mast on his roof, has not answered his door since. $neighbor.first says he is not sure what he saw, and he asks $player not to tell the patrol he talked.
       earn_when: talks to $neighbor.first or asks the neighbor
       draft_exact_handoff: true
 - id: sl_1a_j
@@ -1156,7 +1171,7 @@ reveals:
       claim_id: k_card_read_1a
       says: The files from the card have been read in the truck.
       entities:
-      - sister
+      - brother
       reach: []
       relevance:
         entity_ids: []
@@ -1353,7 +1368,7 @@ reveals:
       - key_evidence
       - player_laptop
       - park_bench
-      - sister
+      - brother
       reach:
       - player_laptop
       relevance:
@@ -1375,7 +1390,7 @@ reveals:
       text_when:
       - when:
         - card_returned_1a
-        text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the $federal_program and point to a dead drop at a bench in the park. A transfer sheet among them has a line for $sister.first, under the officer's family name. $player turns the screen to him. "That's my sister," the officer says.
+        text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the $federal_program and point to a dead drop at a bench in the park. A transfer sheet among them has a line for $brother.first, under the officer's family name. $player turns the screen to him. "That's my brother," the officer says.
     r2:
       realization_id: SL-1A-B-R2
       intent: $player plays the recovered card's damaged warning before reading the remaining files.
@@ -1679,7 +1694,7 @@ reveals:
       text_when:
       - when:
         - card_returned_1a
-        text: The rest of the files on $friend's $key_evidence.noun hold her research. They name the exchange point where she traded information. A transfer sheet among them has a line for $sister.first, under the officer's family name. $player turns the screen to him. "That's my sister," the officer says.
+        text: The rest of the files on $friend's $key_evidence.noun hold her research. They name the exchange point where she traded information. A transfer sheet among them has a line for $brother.first, under the officer's family name. $player turns the screen to him. "That's my brother," the officer says.
 - id: sl_1a_m
   storylet_id: SL-1A-M
   title: The Drawer Markings
@@ -1873,6 +1888,5 @@ lines:
   drawer_search_1a: searches the drawer, the gap in the drawer, or the space beneath it
   federal_program_boundary_1a: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
   door_seen_1a: The frame is split around the deadbolt. The bolt is still thrown. The splinters around the frame point outward. The door was broken from inside. She doubts $friend left on her own.
-  door_deduction_1a: The frame is split around the deadbolt. The bolt is still thrown. The splinters around the frame point outward. The door was broken from inside. $player thinks of the chair lying almost neatly on its side, and the pages crumpled but not torn. The tablet and work bag are gone. She doubts $friend left on her own.
   kitchen_walls_after_door_1a: On the wall calendar, Saturday is circled in her handwriting and marked $player.initial, lemon cake. It is $player's birthday. The photograph beside it shows the two of them laughing at a lake.
   kitchen_still_life_1a: Her unbroken reading glasses lie on the floor beside the manuscript pages, which are marked in red pen. She never goes anywhere without them.

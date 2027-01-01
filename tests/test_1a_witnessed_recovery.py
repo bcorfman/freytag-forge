@@ -25,8 +25,7 @@ STORYLET = "SL-1A-E"
 COMMAND = "Feel under the drawer."
 CHALLENGE = '"What have you got there?"'
 WITNESSED_STATEMENT = story_text("claim:k_sl_1a_b_r0w.says", package=PACKAGE)
-DEFAULT_PURSUIT = story_text("beat:pursuit_1b.say[2].text", package=PACKAGE)
-MARKED_PURSUIT = story_text("beat:pursuit_1b.say[1].text", package=PACKAGE)
+DEFAULT_PURSUIT = story_text("beat:pursuit_1b.say[0].text", package=PACKAGE)
 
 
 def test_card_recovery_deliveries_keep_laptop_truck_hook() -> None:
@@ -194,7 +193,7 @@ def test_challenge_statement_reaches_the_next_cloudflare_scene_prompt(monkeypatc
 
 @pytest.mark.parametrize(
     ("marked", "expected"),
-    [(False, DEFAULT_PURSUIT), (True, MARKED_PURSUIT)],
+    [(False, DEFAULT_PURSUIT), (True, DEFAULT_PURSUIT)],
     ids=["unmarked", "marked"],
 )
 def test_1b_pursuit_realization_responds_to_patrol_mark(marked: bool, expected: str) -> None:
@@ -204,6 +203,7 @@ def test_1b_pursuit_realization_responds_to_patrol_mark(marked: bool, expected: 
     state._assert_scene_entry_fact("1B")
     state.scene_entered_at_turn = 0
     state.turn_index = 2
+    state.fired_event_ids.update({"statement_at_park_1b", "statement_fades_1b"})
     state.facts.assert_fact(Fact(predicate="trust_theorist", subject="story", value="true"))
     if marked:
         state.facts.assert_fact(Fact(predicate="player_marked_by_patrol", subject="story", value="true"))

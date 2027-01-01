@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 12, 3C: 17.
+Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 15, 3B: 12, 3C: 17.
 
 ## 1A
 
@@ -39,6 +39,7 @@ Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 
 ### PRESSURE RESPONSES
 
+- `statement_on_street_1a`: not exercised
 - `friend_tea_cools_1a`: not exercised
 - `friend_tea_noticed_1a`: not exercised
 - `player_steadies_1a`: not exercised
@@ -93,6 +94,9 @@ Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 
 ### PRESSURE RESPONSES
 
+- `statement_at_park_1b`: not exercised
+- `statement_with_officer_1b`: not exercised
+- `statement_fades_1b`: not exercised
 - `pursuit_1b`: not exercised
 - `park_lockdown_1b`: not exercised
 - `officer_waits_1b`: not exercised
@@ -106,7 +110,7 @@ Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 
 ### ENTRY-STATE CLASSES
 
-- facts: bench_clues_recovered, missing_may_be_alive, officer_along, theorist_identified, transport_route_departure_ready; journeys: 0
+- facts: bench_clues_recovered, missing_may_be_alive, officer_along, stranger_knows_script, theorist_identified, transport_route_departure_ready; journeys: 0
 
 ### ACTION CLASSES
 
@@ -281,6 +285,8 @@ Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 - `k_sl_3a_o_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_o_r2`: **reachable_by_nightly_journey**
 - `k_sl_3a_p_r1`: **reachable_by_nightly_journey**
+- `k_sl_3a_r_r1`: **reachable_by_nightly_journey**
+- `k_sl_3a_t_r1`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -292,6 +298,7 @@ Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 - `friend_sees_player_3a`: not exercised
 - `auto_reunion_3a`: not exercised
 - `loop_word_3a`: not exercised
+- `taking_told_3a`: not exercised
 - `block_still_listening_3a`: not exercised
 - `lockdown_freed_3a`: not exercised
 - `lockdown_unwon_3a`: not exercised
@@ -300,7 +307,7 @@ Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 
 ### ENTRY-STATE CLASSES
 
-- facts: command_levels_assault_underway, detention_lockdown_spreading, detention_uprising_started, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, official_freed_3a, official_left_behind; journeys: 0
+- facts: brother_found, card_returned_1a, command_levels_assault_underway, detention_lockdown_spreading, detention_uprising_started, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, official_freed_3a, official_left_behind, taking_explained; journeys: 0
 
 ### ACTION CLASSES
 
@@ -329,6 +336,7 @@ Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 
 ### PRESSURE RESPONSES
 
+- `taking_explained_3b`: not exercised
 - `login_spent_3b_known`: not exercised
 - `theorist_login_used_3b`: not exercised
 - `runners_draw_fire_3b`: not exercised

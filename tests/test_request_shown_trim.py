@@ -82,7 +82,7 @@ def test_shown_lines_drop_oldest_first(monkeypatch) -> None:
                 "text": story_text(f"beat:{event_id}.say[0].text", package=PACKAGE),
             }
         )
-        for index, event_id in enumerate(("loop_word_3a", "block_still_listening_3a"), start=1)
+        for index, event_id in enumerate(("loop_word_3a", "taking_told_3a"), start=1)
     ]
     full = _payload(state, earlier)
     assert len(full["already_shown"]) >= 2

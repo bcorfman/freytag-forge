@@ -173,8 +173,12 @@ def test_scene_1a_context_uses_only_authored_physical_evidence() -> None:
 
     assert "facedown" not in frame.situation.casefold()
     assert "blood" not in reveal.statement.casefold()
-    for detail in ("splinters", "deadbolt", "chair", "missing tablet", "work bag"):
+    for detail in ("splinters", "deadbolt"):
         assert detail in reveal.statement.casefold()
+    # The player reads these on arrival, so the back door find does not list them a second time.
+    opening = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "1A").metadata.entry_text.casefold()
+    for detail in ("chair", "manuscript pages", "tablet", "work bag"):
+        assert detail in opening
 
 
 class _Response:

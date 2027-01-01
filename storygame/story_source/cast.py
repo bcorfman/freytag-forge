@@ -10,7 +10,9 @@ from pathlib import Path
 from typing import Any
 
 CHARACTER_IDS = ("player", "friend", "theorist", "antagonist", "executive", "officer", "neighbor")
-OPTIONAL_CHARACTER_IDS = ("sister",)
+OPTIONAL_CHARACTER_IDS = ("brother",)
+# Roles the story no longer has. A deployed cast may still name one; it is dropped, not refused.
+RETIRED_CHARACTER_IDS = ("sister",)
 _ALLOWED_FIELDS = {"name", "nickname", "initials", "narrator_bio"}
 _WORD = re.compile(r"^[A-Z][A-Za-z]+$")
 _WHOLE_WORD = re.compile(r"(?<![A-Za-z])(?P<word>[A-Za-z]+)(?![A-Za-z])", re.IGNORECASE)
@@ -102,6 +104,7 @@ def apply_story_cast(
 def _validate_shape(value: object) -> dict[str, dict[str, str]]:
     if not isinstance(value, Mapping):
         raise StoryCastError("STORY_CAST must be a JSON object")
+    value = {identifier: record for identifier, record in value.items() if identifier not in RETIRED_CHARACTER_IDS}
     actual = set(value)
     expected = set(CHARACTER_IDS) | set(OPTIONAL_CHARACTER_IDS)
     if unknown := actual - expected:

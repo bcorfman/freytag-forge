@@ -56,6 +56,8 @@ def test_cue_text_is_accepted_on_the_first_scene_turn(delivery: FactDelivery, st
     if delivery.fact_id == "phase_two_conflict_plan_known":
         state.facts.assert_fact(Fact(predicate=delivery.fact_id, subject="story", value="true"))
     state.turn_index = 0
+    # These beats print their own text after the reply on a scene's first turn; the cue is what is under test here.
+    state.fired_event_ids.update({"statement_at_park_1b", "statement_with_officer_1b", "taking_explained_3b"})
 
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": cue_text}]})
 

@@ -106,7 +106,6 @@ def test_1c_incident_outcome_bypasses_min_turns_floor() -> None:
     assert state.turn_index - state.scene_entered_at_turn == 0
     assert result.segments[1].text == sw(
         "The ramp door is shut, and whoever was under that hood is behind it. "
-        "Under the hum of the vents, a man's calm voice starts the emergency statement again. "
         "$player.first and $theorist.first pull back from the terminal to find a way through that door."
     )
 

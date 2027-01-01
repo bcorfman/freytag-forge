@@ -37,11 +37,11 @@ items:
 setting:
 - Dry leaves skitter across the empty paths.
 prop_pool: []
-entry: "The park is quiet enough for $player to hear the loudspeaker clearly. A bicycle stands on its kickstand. At the fence, an empty leash pulls tight in the wind. The bench where $friend met her source is just off the service path. Across the path a man looks up when $player stops at it. There is nobody else left for him to be watching.\n\n"
+entry: "The park is quiet enough for $player to hear the loudspeaker clearly. \"Two: drink bottled water only,\" the calm voice is saying. It is the message from $friend's street, with the same patience in the same places. \"County crews are bringing bottled water to your street, free of charge, and every bottle has been tested.\" A bicycle stands on its kickstand. At the fence, an empty leash pulls tight in the wind. The bench where $friend met her source is just off the service path. Across the path a man looks up when $player stops at it. There is nobody else left for him to be watching.\n\n"
 entry_additions:
 - when:
   - card_returned_1a
-  text: 'The officer stays in the truck. "If whoever she met sees this uniform, they''re gone," he says. "I''ll wait here. If you learn where my sister is, you tell me."'
+  text: 'The officer stays in the truck. "If whoever she met sees this uniform, they''re gone," he says. "I''ll wait here. If you learn where my brother is, you tell me."'
 entry_claims:
 - claim_id: k_scene_1b_entry
   says: The park is an immediate place of pursuit and uncertainty.
@@ -208,6 +208,8 @@ facts:
       nudge_text: The tactical team is still sweeping the park. The storm drain at its edge is the one spot $player doesn't see anyone watching.
   park_left_behind_read:
     purpose: $player has read the abandoned park as a moment cut short.
+  statement_background_1b:
+    purpose: The repeating emergency statement has become background noise to $player.
   stranger_knows_script:
     purpose: $player has seen the stranger mouth the emergency statement ahead of the loudspeaker.
   emergency_water_label_read:
@@ -277,6 +279,49 @@ placements:
   truck_center_console:
     parent: player_truck
 beats:
+- id: statement_at_park_1b
+  at_turn: 1
+  when:
+    officer_along: false
+    stranger_knows_script: false
+  sets:
+    stranger_knows_script: true
+    loop_voice_heard: true
+  say:
+  - when:
+      theorist_identified: true
+    text: |-
+      The loudspeaker on its pole starts the emergency statement again. $theorist says it along with the speaker, under his breath, a half-beat ahead. "Nearly everyone reported missing has turned out to be safe with friends or family," he says, and then the calm voice says it. "Help is going to every household equally, and no one will be left out." His mouth goes flat on that one, but he does not drop a word. He has the end, too, down to the breath before the sign-off. "Thank you for your patience." The speaker thanks everyone after him. He sees $player watching and stops. He shrugs. "Same breath, same place, every pass. Everybody says that proves it's a tape. I say he's that disciplined."
+    told_by:
+    - stranger_knows_script
+    verbatim: true
+  - text: |-
+      The loudspeaker on its pole starts the emergency statement again. Across the way the man by the service path says it along with the speaker, under his breath, a half-beat ahead. "Nearly everyone reported missing has turned out to be safe with friends or family," he says, and then the calm voice says it. "Help is going to every household equally, and no one will be left out." His mouth goes flat on that one, but he does not drop a word. He has the end, too, down to the breath before the sign-off. "Thank you for your patience." The speaker thanks everyone after him. He sees $player watching and stops. He shrugs. "Same breath, same place, every pass. Everybody says that proves it's a tape. I say he's that disciplined."
+    told_by:
+    - stranger_knows_script
+    verbatim: true
+- id: statement_with_officer_1b
+  at_turn: 1
+  when:
+    officer_along: true
+    stranger_knows_script: false
+  sets:
+    loop_voice_heard: true
+  say:
+  - text: |-
+      The loudspeaker on its pole starts the emergency statement again. "Nearly everyone reported missing has turned out to be safe with friends or family," says the calm voice. "Help is going to every household equally, and no one will be left out. Thank you for your patience."
+    verbatim: true
+- id: statement_fades_1b
+  at_turn: 2
+  trailing: true
+  when:
+    statement_background_1b: false
+  sets:
+    statement_background_1b: true
+  say:
+  - text: |-
+      The loudspeaker thanks $player for her patience again. She ran out of it a few passes ago. From here on it is only a noise the park makes, like a neighbor's car alarm: irritating, and nothing anyone looks up for.
+    verbatim: true
 - id: pursuit_1b
   at_turn: 4
   when:
@@ -285,15 +330,6 @@ beats:
   sets:
     pursuit_closing_in: true
   say:
-  - when:
-      player_marked_by_patrol: true
-      theorist_identified: true
-    text: The pursuers already have a description of $player.
-    verbatim: true
-  - when:
-      player_marked_by_patrol: true
-    text: The pursuers already have a description of $player. They are closing in through the park.
-    verbatim: true
   - text: The pursuers are closing in through the park. The pursuit is not over.
     told_by:
     - theorist_identified
@@ -378,32 +414,32 @@ beats:
     stranger_took_over_1b: true
     player_marked_by_patrol: true
   say:
-  - text: Boots pound up the service path. $theorist gives up waiting. He strides back to the bench, reaches under it without looking, and comes up with what $friend left there, which he presses into $player's hands. "When I say not yet, I mean hurry." He punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
+  - text: Boots pound up the service path. $theorist gives up waiting. He strides back to the bench, reaches under it without looking, and comes up with what $friend left there, which he presses into $player's hands. "When I say not yet, I mean hurry." He punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face.
     verbatim: true
     when:
       gate_held_for_bench_1b: true
       bench_clues_recovered: false
-  - text: Boots pound up the service path. The man is suddenly at $player's elbow, reaching under the bench without looking and coming up with what $friend left there, which he presses into her hands. "You walked right past it," he says. "$lines.theorist_introduction_1b Whatever you think of me, the missing are alive." He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
+  - text: Boots pound up the service path. The man is suddenly at $player's elbow, reaching under the bench without looking and coming up with what $friend left there, which he presses into her hands. "You walked right past it," he says. "$lines.theorist_introduction_1b Whatever you think of me, the missing are alive." He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face.
     verbatim: true
     when:
       theorist_identified: false
       bench_clues_recovered: false
-  - text: Boots pound up the service path. The man is suddenly at $player's elbow, reaching under the bench without looking and coming up with what $friend left there, which he presses into her hands. "You walked right past it," he says. He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
+  - text: Boots pound up the service path. The man is suddenly at $player's elbow, reaching under the bench without looking and coming up with what $friend left there, which he presses into her hands. "You walked right past it," he says. He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face.
     verbatim: true
     when:
       theorist_identified: true
       bench_clues_recovered: false
-  - text: Boots pound up the service path. The man is suddenly at $player's elbow. "$lines.theorist_introduction_1b Whatever you think of me, the missing are alive." He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
+  - text: Boots pound up the service path. The man is suddenly at $player's elbow. "$lines.theorist_introduction_1b Whatever you think of me, the missing are alive." He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face.
     verbatim: true
     when:
       theorist_identified: false
       bench_clues_recovered: true
-  - text: Boots pound up the service path. $theorist is already at the secured service gate, punching in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
+  - text: Boots pound up the service path. $theorist is already at the secured service gate, punching in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face.
     verbatim: true
     when:
       theorist_identified: true
       bench_clues_recovered: true
-  - text: Boots pound up the service path. The man is suddenly at $player's elbow, nodding at the bench and then at the gate. He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
+  - text: Boots pound up the service path. The man is suddenly at $player's elbow, nodding at the bench and then at the gate. He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face.
     verbatim: true
   delivers:
   - k_stranger_took_over_1b
@@ -790,6 +826,10 @@ reveals:
         officer_along: false
         bench_clues_recovered: true
       text: The man looks from the photograph to $player. "$lines.theorist_introduction_1b The missing people are being moved alive." $lines.tactical_team_closing_1b $lines.theorist_gate_access_1b He tells $player to follow him.
+      text_when:
+      - when:
+        - pursuit_closing_in
+        text: The man looks from the photograph to $player. "$lines.theorist_introduction_1b The missing people are being moved alive." $lines.theorist_gate_access_1b He tells $player to follow him.
       earn_when: shows, holds up, hands, asks, questions, approaches, or confronts the man, watcher, or stranger with $friend's photograph
       draft_exact_handoff: true
     r2:
@@ -818,6 +858,10 @@ reveals:
       voiceable: true
       repeatable: false
       text: The stranger lowers his voice. "I knew $friend. $lines.theorist_introduction_1b Some of the missing may have survived." He glances past $player toward the service path. $lines.tactical_team_closing_1b $lines.theorist_gate_access_1b He tells $player to follow him.
+      text_when:
+      - when:
+        - pursuit_closing_in
+        text: The stranger lowers his voice. "I knew $friend. $lines.theorist_introduction_1b Some of the missing may have survived." He glances past $player toward the service path. $lines.theorist_gate_access_1b He tells $player to follow him.
       earn_when: asks, questions, or presses the man, watcher, or stranger about $friend
       draft_exact_handoff: true
 - id: sl_1b_c
@@ -1064,6 +1108,7 @@ reveals:
       latest_turn: 8
     available_while:
       theorist_identified: false
+      stranger_knows_script: false
     boundaries:
     - secret_system_selection_system
     - theorist_history
@@ -1114,7 +1159,8 @@ reveals:
       when:
         officer_along: false
         theorist_identified: false
-      text: "The loudspeaker on its pole starts the emergency statement again: a man's calm voice that signs off as the $loop_voice.office. The man by the service path mouths the words a half-beat ahead of it. He even takes the breath before the sign-off. When he sees $player watching, he stops. He shrugs. \"Same breath, same place, every pass. Everybody says that proves it's a tape. I say he's that disciplined.\""
+      text: |-
+        The loudspeaker on its pole starts the emergency statement again. Across the way the man by the service path says it along with the speaker, under his breath, a half-beat ahead. "Nearly everyone reported missing has turned out to be safe with friends or family," he says, and then the calm voice says it. "Help is going to every household equally, and no one will be left out." His mouth goes flat on that one, but he does not drop a word. He has the end, too, down to the breath before the sign-off. "Thank you for your patience." The speaker thanks everyone after him. He sees $player watching and stops. He shrugs. "Same breath, same place, every pass. Everybody says that proves it's a tape. I say he's that disciplined."
       earn_when: listens to the loudspeaker or watches the stranger while the broadcast plays
       draft_exact_handoff: true
 - id: sl_1b_h
@@ -1294,7 +1340,24 @@ exit:
     relation: exists
   - item: theorist
     relation: exists
-  bridge: The park pursuit is behind them. $player and $theorist head for the freight terminal along the transport route.
+  bridge: |-
+    The storm drain is just tall enough to stoop in. $theorist goes ahead with a penlight in his teeth, which slows his talking down but does not stop it.
+
+    "$antagonist.first and $executive.first," he says around it. "Now there's a marriage. Twenty-nine years. Two bathrooms, three lawyers."
+
+    "Who are $antagonist.first and $executive.first?" $player says.
+
+    "He thinks the country needs running. She thinks it needs billing. You can stay married a long time on that." He steps over something $player decides not to identify. "He forgot their anniversary once. She had him audited. He sent flowers. To the auditor."
+
+    "$theorist. What do they have to do with $friend?"
+
+    "If I wanted to know whose idea tonight was, I'd start at their breakfast table. Bring your own toast. She'll promise you some, and I have never seen her keep a promise after it stopped paying."
+
+    "How do you know these people?"
+
+    For a dozen steps there is only the sound of the water. "Mind the pipe," he says.
+
+    There is no pipe. He puts his shoulder to a grate, and they come up two streets from the freight terminal.
 order:
   storylets:
   - SL-1B-D

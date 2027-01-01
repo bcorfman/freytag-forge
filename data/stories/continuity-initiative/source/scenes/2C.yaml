@@ -28,7 +28,7 @@ items:
 - route_ticket
 setting: []
 prop_pool: []
-entry: "Guards close the command corridor at both ends, and behind them a line of transfer carts waits, captives strapped into every one. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. $theorist goes very still. \"$executive.first $executive.last,\" he breathes. \"$antagonist.first's wife. Her company built this place, and paid me to build $secret_system. I have never seen her keep a promise after it stopped paying.\"\n\nShe looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first. \"$antagonist.first means to kill everyone below us, my people too. He has decided I am a loose end.\" Her eyes drop to the $evidence_case.noun in $player's arms. \"That is everything he did, and everything I did for him, and every place a prisoner is held. On my desk, it keeps me alive. Give it to me, and the carts behind me go back down to the blocks instead of out those doors. Help me finish him, $theorist, and you get $friend.\""
+entry: "Guards close the command corridor at both ends, and behind them a line of transfer carts waits, captives strapped into every one, men and women both. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. $theorist goes very still. \"$executive.first,\" he breathes. \"The wife. The billing half. I left a part out, in the drain. Her company built this place, and it paid me to build $secret_system.\"\n\nShe looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first. \"$antagonist.first means to kill everyone below us, my people too. He has decided I am a loose end.\" Her eyes drop to the $evidence_case.noun in $player's arms. \"That is everything he did, and everything I did for him, and every place a prisoner is held. On my desk, it keeps me alive. Give it to me, and the carts behind me go back down to the blocks instead of out those doors. Help me finish him, $theorist, and you get $friend.\""
 entry_additions:
 - when:
   - tech_found
@@ -105,7 +105,7 @@ outline:
   - emergency broadcast system
   - $executive’s secured office
   - combined mission
-  prose: "$friend's second message arrives through the maintenance people she has recruited: a folded ticket pressed into $player's palm by a maintenance worker, in $friend's hand. It marks a route into her partly unsecured holding block. It explains that the broadcast mast can carry the case's contents to the whole country and open the sealed detention sectors at the same time.\n\nThe broadcast can only be started by hand from $executive's secured office.\n\n$friend does not undo $player's choice. She makes the next move bigger than it."
+  prose: "$friend's second message arrives through the maintenance people she has won over since she was brought in: a folded ticket pressed into $player's palm by a maintenance worker, in $friend's hand. It marks a route into her partly unsecured holding block. It explains that the broadcast mast can carry the case's contents to the whole country and open the sealed detention sectors at the same time.\n\nThe broadcast can only be started by hand from $executive's secured office.\n\n$friend does not undo $player's choice. She makes the next move bigger than it."
 facts:
   purge_clock_started:
     purpose: $antagonist.first has ordered valuable captives transferred and the rest destroyed within hours after $friend corrupts the records.
@@ -850,7 +850,7 @@ reveals:
       when:
         purge_window_missed: false
         carts_gone: false
-      text: "A woman in the nearest cart whispers through the strap: they were held below for a week and told tonight's transfer is a release. Nobody believes it. The tag on the rail carries a date that has already passed."
+      text: "A young man in the nearest cart whispers through the strap: they were held below for a week and told tonight's transfer is a release. Nobody believes it. The tag on the rail carries a date that has already passed."
       earn_when: asks the captives in the carts what they were told, or talks to the people in the transfer carts
 - id: sl_2c_j
   storylet_id: SL-2C-J

@@ -251,7 +251,7 @@ The outline fixes what must change in each stage, never how.
 1. **Do you approve the four changes to 1A?** They touch only the hand-over path.
 2. **Would the guard let her off?** It's the moment the whole climax rests on.
 3. **May a storyline end with only Josie saved?** A and B do. The alternative is for every path to return to the planned story.
-4. **Which is right about Josie's time inside?** She is taken in 1A, but in 3A she says she has had the captives ready for six weeks. Here she never goes in, so nobody leads that uprising.
+4. **Which is right about Josie's time inside?** She is taken in 1A, but in 3A she says she has had the captives ready for six weeks. Here she never goes in, so nobody leads that uprising. **Settled 2027-01-01:** the six weeks are gone. She organizes only after she is taken, in about a day. In endings A and B she is never inside, so there is no uprising; both endings already stop early and say that the facility stands.
 
 ## Owner decisions
 

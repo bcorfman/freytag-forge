@@ -27,7 +27,7 @@ UNREACHED_ORDER = [
     "friend_sees_player_3a",
     "auto_reunion_3a",
     "loop_word_3a",
-    "block_still_listening_3a",
+    "taking_told_3a",
     "lockdown_unwon_3a",
     "signal_recovery_3a",
 ]

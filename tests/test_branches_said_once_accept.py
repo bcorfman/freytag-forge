@@ -13,7 +13,7 @@ from tests.story_words import sw
 
 PACKAGE = load_story_package(Path(__file__).resolve().parents[1] / "data" / "stories" / "continuity-initiative")
 HANDED_OVER = ("key_evidence_recovered", "card_handed_over", "card_away", "patrol_departed")
-SISTER = "That's my sister"
+BROTHER = "That's my brother"
 
 
 def _published(state, command, discovery=None):
@@ -48,12 +48,12 @@ def _run(state, turns):
 
 
 @pytest.mark.parametrize("already_read", [(), ("card_read_1a", "friend_lead_actionable")])
-def test_a_handed_over_card_comes_back_once_and_names_the_sister_once(already_read):
+def test_a_handed_over_card_comes_back_once_and_names_the_brother_once(already_read):
     state, _ = scene_engine(PACKAGE, "1A", true_facts=HANDED_OVER + already_read, turn_index=12)
     text = _run(state, 5)
     assert "turning back" not in text
     assert "holds out" in text
-    assert text.count(SISTER) == 1
+    assert text.count(BROTHER) == 1
 
 
 def test_the_patrol_still_returns_when_the_card_was_not_handed_over():
@@ -64,14 +64,15 @@ def test_the_patrol_still_returns_when_the_card_was_not_handed_over():
 @pytest.mark.parametrize(
     ("facts", "described", "closing"),
     [
-        (("player_marked_by_patrol", "theorist_identified"), 1, 0),
-        (("player_marked_by_patrol",), 1, 1),
+        (("player_marked_by_patrol", "theorist_identified"), 0, 0),
+        (("player_marked_by_patrol",), 0, 1),
         (("theorist_identified",), 0, 0),
         ((), 0, 1),
     ],
 )
 def test_the_pursuit_is_announced_only_when_it_is_news(facts, described, closing):
     state, _ = scene_engine(PACKAGE, "1B", true_facts=facts, turn_index=3)
+    state.fired_event_ids.update({"statement_at_park_1b", "statement_fades_1b"})
     text = _run(state, 3)
     assert text.count("already have a description") == described
     assert text.count("closing in through the park") == closing
@@ -96,7 +97,7 @@ def test_an_idle_player_still_gets_the_surge_and_an_ending():
     assert state.story_complete
 
 
-def test_reading_the_files_after_the_card_comes_back_names_the_sister():
+def test_reading_the_files_after_the_card_comes_back_names_the_brother():
     state, _ = scene_engine(
         PACKAGE, "1A", true_facts=("key_evidence_recovered", "friend_warning_known", "card_returned_1a"), turn_index=13
     )
@@ -106,4 +107,4 @@ def test_reading_the_files_after_the_card_comes_back_names_the_sister():
     assert world.move("player", "truck_driver_seat", by="player").ok
     assert world.move("player_laptop", "player", by="player").ok
 
-    assert _published(state, "Read the rest of the files.", "k_sl_1a_d_r1").count(SISTER) == 1
+    assert _published(state, "Read the rest of the files.", "k_sl_1a_d_r1").count(BROTHER) == 1

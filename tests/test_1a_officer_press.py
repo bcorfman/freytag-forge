@@ -48,6 +48,7 @@ def _state(
         if value:
             state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
     if patrol_on_scene:
+        state.fired_event_ids.add("statement_on_street_1a")
         state.fired_event_ids.add("patrol_arrives_1a")
     if patrol_in_house:
         state.fired_event_ids.add("patrol_enters_1a")

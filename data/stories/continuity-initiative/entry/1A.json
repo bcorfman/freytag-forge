@@ -56,6 +56,12 @@
         "value": "open"
       },
       {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "brother",
+        "value": "free"
+      },
+      {
         "object": "open",
         "predicate": "wk_axis",
         "subject": "cooling_service_archive_panel",
@@ -155,12 +161,6 @@
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "shift_supervisor",
-        "value": "free"
-      },
-      {
-        "object": "captive",
-        "predicate": "wk_axis",
-        "subject": "sister",
         "value": "free"
       },
       {
@@ -580,6 +580,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "street_loudspeaker",
+        "value": "outside_house"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "truck_center_console",
         "value": "player_truck"
       },
@@ -714,6 +720,12 @@
         "predicate": "wk_place_text",
         "subject": "refrigerator_magnet",
         "value": "holding the lake photograph to the refrigerator"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "street_loudspeaker",
+        "value": "on the corner pole"
       },
       {
         "object": null,
@@ -1085,6 +1097,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "side_yard",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "street_loudspeaker",
         "value": "in"
       },
       {

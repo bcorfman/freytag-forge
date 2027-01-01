@@ -241,6 +241,20 @@ def test_no_producer_seeded_defect_loads_and_clean_variant(tmp_path: Path) -> No
         )
     _edit_source(package_root, "scenes/1C.yaml", _drop_patrol_mark_readers)
 
+    declaration = {}
+
+    def drop_declaration(data: dict) -> None:
+        declaration.update(data["facts"].pop("player_marked_by_patrol"))
+
+    def read_the_mark(data: dict) -> None:
+        data["facts"]["player_marked_by_patrol"] = declaration
+        event = next(item for item in data["beats"] if item["id"] == "pursuit_1b")
+        event["when"]["player_marked_by_patrol"] = True
+
+    _edit_source(package_root, "scenes/1A.yaml", drop_declaration)
+
+    _edit_source(package_root, "scenes/1B.yaml", read_the_mark)
+
     assert load_compiled_copy(package_root)
     results = run_gap_rules(package_root, "pursuit_1b", ["no_producer"])
     assert any(result.subject == "player_marked_by_patrol" for result in results)
