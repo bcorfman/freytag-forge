@@ -339,7 +339,6 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "workstation_chair": ItemPlacement(parent="kitchen", text=sw("at $friend.first's workstation")),
         "back_door": ItemPlacement(parent="back_hall"),
         "house_gate": ItemPlacement(parent="outside_house", text="at the front of the house"),
-        "street_loudspeaker": ItemPlacement(parent="outside_house", text="on the corner pole"),
         "friend_tea_mug": ItemPlacement(parent="friend_workstation", text=sw("on $friend.first's workstation")),
         "friend_reading_glasses": ItemPlacement(
             parent="kitchen", text="unbroken on the floor beside the manuscript pages"

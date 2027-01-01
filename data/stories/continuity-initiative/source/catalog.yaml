@@ -487,16 +487,9 @@ items:
     aliases:
     - leash
     fixed: false
-  street_loudspeaker:
-    name: street loudspeaker
-    scoped_aliases:
-    - loudspeaker
-    - speaker
-    fixed: true
   park_loudspeaker:
-    name: park loudspeaker
+    name: loudspeaker
     scoped_aliases:
-    - loudspeaker
     - speaker
     fixed: true
   checkpoint_barrier:

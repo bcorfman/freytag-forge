@@ -96,8 +96,6 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "chair": "workstation_chair",
         "front gate": "house_gate",
         "gate": "house_gate",
-        "loudspeaker": "street_loudspeaker",
-        "speaker": "street_loudspeaker",
         "mug": "friend_tea_mug",
         "tea": "friend_tea_mug",
         "glasses": "friend_reading_glasses",
@@ -388,7 +386,6 @@ def test_late_scene_place_and_scoped_alias_declarations_are_characterized() -> N
                 **expected,
                 "bike": "park_bicycle",
                 "fence": "park_fence",
-                "loudspeaker": "park_loudspeaker",
                 "speaker": "park_loudspeaker",
                 "barrier": "checkpoint_barrier",
             }

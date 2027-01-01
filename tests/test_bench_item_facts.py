@@ -2420,7 +2420,6 @@ def test_package_seed_scene_1a_matches_authored_things():
         "drawer markings": {"place": "scratched into the drawer front", "condition": []},
         "back door": {"place": "back hall", "condition": ["open"]},
         "house gate": {"place": "at the front of the house", "condition": []},
-        "street loudspeaker": {"place": "on the corner pole", "condition": []},
         "mug of tea": {"place": sw("on $friend.first's workstation"), "condition": ["steaming"]},
         "reading glasses": {"place": "unbroken on the floor beside the manuscript pages", "condition": []},
         "manuscript pages": {

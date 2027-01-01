@@ -13,8 +13,6 @@ import pytest
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
-from storygame.runtime.state import RuntimeState
-from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
 from tests.story_words import sw
@@ -67,15 +65,3 @@ def test_earning_the_recital_on_the_first_turn_replaces_the_timed_one() -> None:
     state, result = _run("Listen to the loudspeaker.", turn=0)
     assert result.published.count("starts the emergency statement again") == 1
     assert "statement_at_park_1b" not in state.fired_event_ids
-
-
-@pytest.mark.parametrize("prose", ["listens to the loudspeaker", "looks out at the loudspeaker on the corner pole"])
-def test_the_narrator_may_name_the_street_loudspeaker_after_the_broadcast(prose: str) -> None:
-    state = RuntimeState.bootstrap(PACKAGE)
-    state.turn_index = 2
-    state.fired_event_ids.add("statement_on_street_1a")
-    told = reply(sw(f"$player.first {prose}."), attempt={"about": [], "relocates": []})
-    model = FakeModel([{"kind": "draft", "piece": 1, "reply": told}])
-    result = run_draft_line(state, "Listen to the loudspeaker.", model, earlier=[], line_index=1)
-    assert told["prose"] in result.published
-    assert world_for(PACKAGE, state.facts).parent("street_loudspeaker") == "outside_house"
