@@ -138,8 +138,6 @@ def _prepare_held_use(state: RuntimeState, command: str) -> str:
     bare_command = command.strip().casefold()
     if bare_command.startswith("please "):
         bare_command = bare_command[7:].lstrip()
-    if bare_command.startswith("where "):
-        return command
     if any(bare_command == verb or bare_command.startswith(f"{verb} ") for verb in _TAKE_VERBS):
         return command
 

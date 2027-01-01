@@ -1260,6 +1260,12 @@
         "predicate": "wk_seeded",
         "subject": "__world__",
         "value": "true"
+      },
+      {
+        "object": null,
+        "predicate": "wk_was_hidden",
+        "subject": "key_evidence",
+        "value": "true"
       }
     ],
     "schema": 1

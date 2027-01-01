@@ -1,5 +1,6 @@
 """Acceptance: a moved thing's history reads in time order, and containers say they have room."""
 
+import contextlib
 import copy
 import json
 from pathlib import Path
@@ -8,7 +9,7 @@ from storygame.runtime.draft_live import render_request
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.world_model import world_for
+from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
 
 STORY = Path(__file__).resolve().parents[1] / "data" / "stories" / "continuity-initiative"
@@ -18,6 +19,7 @@ def _kitchen():
     state = RuntimeState.bootstrap(load_story_package(STORY))
     for fact in ("key_evidence_recovered", "friend_warning_known"):
         state.facts.assert_fact(Fact(predicate=fact, subject="story", value="true"))
+    apply_world_effects(state.package, state.facts)
     world = world_for(state.package, state.facts)
     assert world.reveal("key_evidence").ok
     assert world.move("player", "kitchen", by="player").ok
@@ -32,10 +34,8 @@ def _request(state, command):
         seen.append(render_request(request)[1])
         raise SystemExit
 
-    try:
+    with contextlib.suppress(SystemExit):
         run_draft_line(copy.deepcopy(state), command, model)
-    except SystemExit:
-        pass
     return seen[0]
 
 

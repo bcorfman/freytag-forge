@@ -1347,6 +1347,30 @@
         "predicate": "wk_seeded",
         "subject": "__world__",
         "value": "true"
+      },
+      {
+        "object": null,
+        "predicate": "wk_was_hidden",
+        "subject": "coded_clue",
+        "value": "true"
+      },
+      {
+        "object": null,
+        "predicate": "wk_was_hidden",
+        "subject": "friend_photograph",
+        "value": "true"
+      },
+      {
+        "object": null,
+        "predicate": "wk_was_hidden",
+        "subject": "key_evidence",
+        "value": "true"
+      },
+      {
+        "object": null,
+        "predicate": "wk_was_hidden",
+        "subject": "route_clue",
+        "value": "true"
       }
     ],
     "schema": 1
