@@ -48,9 +48,9 @@ def test_flag_on_marks_openings_but_not_drawer_or_plain_thing() -> None:
     park_things = _narrator_things(park, ["storm drain", "service gate", "park bench"])
 
     assert park_things.count(OPENING_FACT) == 2
-    assert "- storm drain. Place: Los Angeles park. " + OPENING_FACT in park_things
-    assert "- service gate. Place: Los Angeles park. " + OPENING_FACT in park_things
-    assert "- park bench. Place: Los Angeles park. " + OPENING_FACT not in park_things
+    assert "- storm drain. Place: city park. " + OPENING_FACT in park_things
+    assert "- service gate. Place: city park. " + OPENING_FACT in park_things
+    assert "- park bench. Place: city park. " + OPENING_FACT not in park_things
 
     house = _provider("1A", opening_things_fact=True)
     assert world_for(PACKAGE, house.state.facts).move("player", "back_hall").ok

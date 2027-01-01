@@ -37,7 +37,7 @@ places:
   patrol_staging:
     name: patrol staging area
   los_angeles_park:
-    name: Los Angeles park
+    name: city park
     scoped_aliases:
     - park
     room_kind: park
@@ -115,7 +115,7 @@ places:
     closes_when: at_barrier_3c
     closed_text: The broadcast chamber is two levels up, and the captives are down here.
   facility_escape:
-    name: Los Angeles surface
+    name: city surface
     parent: regional_facility
   infrastructure_corridors:
     name: infrastructure corridors
@@ -969,7 +969,7 @@ connections:
   evacuation_to_facility_escape:
     from: regional_facility
     to: facility_escape
-    arrival: $player makes it out along the evacuation path to the Los Angeles surface.
+    arrival: $player makes it out along the evacuation path to the city surface.
     access_fact: evacuation_route_open
   evacuation_to_facility_perimeter:
     from: regional_facility
@@ -1040,7 +1040,7 @@ unplaced_facts:
     - move: player
       parent: facility_perimeter
   national_detention_network_known:
-    purpose: $player knows the Los Angeles site is part of a national detention network.
+    purpose: $player knows the city site is part of a national detention network.
   architects_strategy_known:
     purpose: $player knows $antagonist.first and $executive intend to leverage the manufactured catastrophe for political reconstruction/control.
   theorist_prepared_before_event:

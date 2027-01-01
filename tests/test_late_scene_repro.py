@@ -46,7 +46,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "the hallway",
         "front hall",
     ),
-    "1B": ("Los Angeles park",),
+    "1B": ("city park",),
     "1C": ("dock ramp", "loading docks", "freight terminal", "abandoned freight terminal", "service level"),
     "2A": (
         "Facility perimeter",
@@ -66,14 +66,14 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "infrastructure corridor",
     ),
     "2C": ("command levels", "command level", "upper command corridors"),
-    "3A": ("detention level", "Los Angeles surface"),
+    "3A": ("detention level", "city surface"),
     "3B": (
         "Broadcast relay",
         "relay",
         "broadcast chamber",
         "security corridors",
         "executive office",
-        "Los Angeles surface",
+        "city surface",
     ),
     "3C": (
         "Broadcast relay",
@@ -85,7 +85,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "maintenance tunnel",
         "maintenance tunnels",
         "broadcast chamber",
-        "Los Angeles surface",
+        "city surface",
     ),
 }
 

@@ -2449,7 +2449,7 @@ def test_package_seed_tracks_protagonist_at_each_scene_location():
     things_1b, _ = package_seed(PACKAGE, state, "1B")
 
     assert things_1a[sw("$player.first")] == {"place": sw("$friend.first's kitchen"), "condition": []}
-    assert things_1b[sw("$player.first")] == {"place": "Los Angeles park", "condition": []}
+    assert things_1b[sw("$player.first")] == {"place": "city park", "condition": []}
 
 
 def test_two_scene_variation_package_seed_includes_laptop_and_chair_state():
@@ -3701,7 +3701,7 @@ def test_scene_exit_reply_does_not_override_next_scene_placements(monkeypatch):
 
     first_1b_turn = result["turns"][13]
     assert first_1b_turn["item_facts_before"][sw("$player.first")] == {
-        "place": "Los Angeles park",
+        "place": "city park",
         "condition": [],
     }
     assert first_1b_turn["item_facts_raw"][sw("$friend.first's phone")]["place"] == sw("$player.first")
