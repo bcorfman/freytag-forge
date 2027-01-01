@@ -290,6 +290,8 @@ beats:
     text: The pursuers already have a description of $player. They are closing in through the park.
     verbatim: true
   - text: The pursuers are closing in through the park. The pursuit is not over.
+    told_by:
+    - theorist_identified
     verbatim: true
 - id: park_lockdown_1b
   at_turn: 8
@@ -346,6 +348,8 @@ beats:
     theorist_identified: false
   say:
   - text: The man across the path keeps glancing at the bench, not at $player.
+    told_by:
+    - waiting_man_answered_with_glance
     verbatim: true
   sets:
     stranger_glanced_at_bench: true

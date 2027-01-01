@@ -71,7 +71,9 @@ from storygame.runtime.validation import (
     ProgressionValidator,
     ProposalValidationError,
     SelectedRevealResolver,
+    beat_passage,
     predicate_matches,
+    told_facts,
     unconveyed_terms,
 )
 from storygame.runtime.world_model import apply_world_effects, world_for
@@ -1595,7 +1597,7 @@ class RuntimeEngine(CanonicalEventMixin):
                     )
                 ):
                     continue
-                realization = None
+                told = told_facts(event, self.state.facts)
                 if event.where is not None:
                     if not realize_complications or defer_guarded_events:
                         continue
@@ -1617,15 +1619,7 @@ class RuntimeEngine(CanonicalEventMixin):
                     )
                 self.state.fired_event_ids.add(event.id)
                 if realize_complications and self.state.last_turn_delivery.complication_text is None:
-                    if realization is None:
-                        realization = next(
-                            (
-                                candidate
-                                for candidate in event.realizations
-                                if all(self._predicate_matches(predicate) for predicate in candidate.when)
-                            ),
-                            None,
-                        )
+                    realization = beat_passage(event, self.state.facts, told)
                     if realization is not None:
                         self.state.last_turn_delivery = self.state.last_turn_delivery.model_copy(
                             update={
@@ -1703,9 +1697,7 @@ class RuntimeEngine(CanonicalEventMixin):
             self.state.staged_handoff_fact_ids = ()
 
     def _beat_has_text_now(self, event) -> bool:
-        return event.where is None and any(
-            all(self._predicate_matches(p) for p in candidate.when) for candidate in event.realizations
-        )
+        return event.where is None and beat_passage(event, self.state.facts) is not None
 
     def _pacing_event_is_due(self, event, turns_since_entry: int) -> bool:
         return (

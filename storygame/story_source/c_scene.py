@@ -272,6 +272,7 @@ def _realization(record: Mapping[str, Any], default_verbatim: bool) -> PacingRea
         text=record["text"],
         verbatim=record.get("verbatim", default_verbatim),
         elsewhere=record.get("elsewhere"),
+        told_by=tuple(record.get("told_by", ())),
     )
 
 

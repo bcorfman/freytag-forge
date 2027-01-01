@@ -19,6 +19,8 @@ WORLD_PREDICATES = (
     "wk_connection",
     "wk_description",
     "wk_facet",
+    "wk_first_parent",
+    "wk_first_relation",
     "wk_fixed",
     "wk_hidden",
     "wk_incidental",

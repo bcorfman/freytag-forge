@@ -29,8 +29,8 @@ def known_ids(state: RuntimeState) -> frozenset[str]:
         ids.update((protagonist_area, *world.chain(protagonist_area)))
         ids.update(
             entity_id
-            for entity_id in world.listed_area_contents(protagonist_area)
-            if world.is_moved(entity_id) and world.is_shut_away(entity_id)
+            for entity_id in world.entity_ids()
+            if world.area(entity_id) == protagonist_area and world.is_known_shut_away(entity_id)
         )
         ids.update(
             connection.to_place_id

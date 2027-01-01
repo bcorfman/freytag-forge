@@ -64,6 +64,8 @@ def test_export_lists_every_known_world_fact_and_drift_is_visible():
         "wk_connection",
         "wk_description",
         "wk_facet",
+        "wk_first_parent",
+        "wk_first_relation",
         "wk_fixed",
         "wk_hidden",
         "wk_incidental",
@@ -155,6 +157,8 @@ def test_export_order_is_deterministic():
     second = World(first.schema, MemoryBackend())
     assert second.seed().ok
     assert second.reveal("coin").ok
+    for entity_id in ("coin", "box", "friend", "hero"):
+        assert second.place(entity_id, "room").ok
     for entity_id, parent_id in (("coin", "room"), ("box", "hero"), ("friend", "room"), ("hero", "room")):
         assert second.move(entity_id, parent_id).ok
     assert first.move("coin", "room").ok

@@ -285,7 +285,7 @@ beats:
   sets:
     theorist_urges_retreat: true
   say:
-  - text: A siren sounds somewhere below. The sweep is coming closer. $theorist grabs $player's arm. "We are almost out of time," he says. "The service entrance is still open. Follow me through it, or we leave with nothing."
+  - text: A siren sounds somewhere below. $theorist grabs $player's arm. "We are almost out of time," he says.
     verbatim: true
   when:
     transfer_window_missed: true

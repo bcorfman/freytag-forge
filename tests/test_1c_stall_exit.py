@@ -24,11 +24,7 @@ def _story_sentence(address: str, index: int) -> str:
 
 
 WITHDRAWAL = story_text("beat:transfer_withdrawal_1c.say[0].text")
-NUDGE = (
-    sw("A siren sounds somewhere below. The sweep is coming closer. $theorist.first grabs $player.first's arm. ")
-    + '"We are almost out of time," he says. "The service entrance is still open. '
-    f"{_story_sentence('beat:transfer_nudge_1c.say[0].text', 5)}"
-)
+NUDGE = story_text("beat:transfer_nudge_1c.say[0].text")
 MISS = (
     sw(f'{_story_sentence("beat:transfer_window_1c.say[0].text", 0)} $theorist.first says, "That chance is gone. ')
     + 'We can still try the service entrance. Follow me through it if you want to try. We will have to risk the sweep."'

@@ -25,7 +25,7 @@ from storygame.runtime.draft_types import DraftRequestTooLarge
 from storygame.runtime.engine_text import draft_name, protagonist_name
 from storygame.runtime.knowledge import KnowledgeProjector, TurnKnowledgeContext
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.validation import predicate_matches
+from storygame.runtime.validation import beat_passage, predicate_matches
 from storygame.runtime.world_model import display_name, world_for
 from storygame.story_package.models import scene_entry_texts
 
@@ -92,14 +92,7 @@ def due_verbatim_beat(state: RuntimeState) -> str | None:
         )
         if not in_where and (not event.realizations or event.realizations[0].elsewhere is None):
             continue
-        realization = next(
-            (
-                candidate
-                for candidate in event.realizations
-                if all(predicate_matches(predicate, state.facts) for predicate in candidate.when)
-            ),
-            None,
-        )
+        realization = beat_passage(event, state.facts)
         if realization is None or not realization.verbatim:
             continue
         text = realization.text if in_where else realization.elsewhere
@@ -234,7 +227,7 @@ def _scene(
     for entry in world.scene_view(protagonist_id):
         if entry.entity_id in excluded_ids:
             continue
-        if world.background_ordinary(entry.entity_id) and entry.entity_id not in named:
+        if world.background_ordinary(entry.entity_id) and not named & {entry.entity_id, entry.parent_id}:
             continue
         row = {"name": _name(state, world, entry.entity_id)}
         is_thing = not (world.is_a(entry.entity_id, "character") or world.is_a(entry.entity_id, "group"))
@@ -249,6 +242,9 @@ def _scene(
             row["place"] = _name(state, world, entry.parent_id)
         if entry.relation == "under" and held_by is None:
             row["under"] = True
+        first = world.first_place(entry.entity_id) if is_thing and entry.entity_id in named else None
+        if first is not None and first != (entry.parent_id, entry.relation) and not world.is_hidden(first[0]):
+            row["earlier"] = f"{'under ' if first[1] == 'under' else ''}{_name(state, world, first[0])}"
         if is_thing:
             placed = world.place_text(entry.entity_id)
             if (

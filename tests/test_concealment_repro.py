@@ -81,6 +81,8 @@ def test_discovery_removes_hidden_fact_and_carries_card(monkeypatch: pytest.Monk
 
     assert _card_facts(state) == (
         ("key_evidence_recovered", "story", None, "true"),
+        ("wk_first_parent", "key_evidence", None, "friend_drawer"),
+        ("wk_first_relation", "key_evidence", None, "under"),
         ("wk_parent", "key_evidence", None, "player"),
         ("wk_place_text", "key_evidence", None, sw("with $player.first")),
         ("wk_relation", "key_evidence", None, "carried_by"),

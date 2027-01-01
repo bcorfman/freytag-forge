@@ -295,6 +295,7 @@ def _passage_entries(value: object, address: str, field: str, issue: Issue) -> N
                 "text": _rule("str", True),
                 "verbatim": _rule("bool"),
                 "elsewhere": _rule("str"),
+                "told_by": _rule("list"),
             },
             issue,
         )

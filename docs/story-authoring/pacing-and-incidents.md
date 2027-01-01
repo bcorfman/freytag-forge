@@ -28,6 +28,10 @@ its facts make deliverable, checked against the facts the beat sets), and
 - `waits_for_quiet_turn: true` (where beats only) holds the beat on a turn that
   delivered a find; it fires on the next turn that did not, if its conditions
   still hold.
+- A `say` passage may include `told_by`, a list of declared fact IDs. Its effects
+  still apply, but its text is omitted when any listed fact is already true. Use
+  this for timed reminders whose information may have arrived through another
+  route; every ID in `told_by` must be a declared story fact.
 
 `pressure_moments` maps a present NPC's id, or `clock`, to a list of short
 story-text lines. Each line shows at most once after a quiet pressure turn;

@@ -249,7 +249,6 @@ Realization counts: 1A: 25, 1B: 17, 1C: 11, 2A: 14, 2B: 9, 2C: 11, 3A: 13, 3B: 1
 ### PRESSURE RESPONSES
 
 - `decision_case_2c`: not exercised
-- `carts_rolling_2c`: not exercised
 - `purge_window_2c`: not exercised
 - `purge_alarm_decided_2c`: not exercised
 - `door_cue_decided_2c`: not exercised

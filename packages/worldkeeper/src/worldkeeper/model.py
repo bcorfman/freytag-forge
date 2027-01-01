@@ -39,6 +39,12 @@ BACKGROUND_PRESETS = {
     ),
 }
 
+BACKGROUND_CONTENTS = {
+    "kitchen sink": (("sponge", ()),),
+    "kitchen cupboard": (("dishes", ("plates", "bowls")), ("cooking pots", ("pots", "pans"))),
+    "park trash can": (("litter", ("trash", "garbage")),),
+}
+
 
 @dataclass(frozen=True)
 class Fact:
@@ -515,6 +521,20 @@ class WorldSchema:
                     open=open,
                     background=True,
                 )
+                for content_name, content_aliases in BACKGROUND_CONTENTS.get(name, ()):
+                    if content_name.casefold() in authored_forms or content_name.casefold() in removed:
+                        continue
+                    content_id = f"{entity_id}_{_slug(content_name)}"
+                    entities[content_id] = _Entity(
+                        content_id,
+                        content_name,
+                        "thing",
+                        scoped_aliases=tuple(
+                            alias for alias in content_aliases if alias.casefold() not in authored_forms | removed
+                        ),
+                        parent=entity_id,
+                        background=True,
+                    )
         for entity in entities.values():
             for target_id in entity.opens:
                 if target_id == entity.id:
@@ -745,8 +765,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
                 for entity_id in self.entity_ids()
                 if self.is_a(entity_id, "thing")
                 and self.area(entity_id) == observer_area
-                and self.is_shut_away(entity_id)
-                and self.is_moved(entity_id)
+                and self.is_known_shut_away(entity_id)
             )
         for entity_id in sorted(visible_ids):
             if self.is_a(entity_id, "area"):
@@ -1431,7 +1450,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             and (
                 self._facts("wk_moved", entity_id)
                 or self._facts("wk_place_text", entity_id)
-                or self.contents(entity_id)
+                or any(not self.background_ordinary(content_id) for content_id in self.contents(entity_id))
                 or self.conditions(entity_id)
                 or axis_values
             )
@@ -1451,7 +1470,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             or entity_id == parent_id
             or entity_id in self.chain(parent_id)
             or self.is_hidden(parent_id)
-            or self.is_background(parent_id)
+            or (self.is_background(parent_id) and self.schema.is_fixed(parent_id))
             or any(self._is_a(parent_id, kind) for kind in ("area", "container", "supporter", "character"))
         ):
             return parent_id
@@ -2015,6 +2034,10 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             return False
         return not any(self._closed_in(entity) for entity in (entity_id,) + self.chain(entity_id))
 
+    def is_known_shut_away(self, entity_id) -> bool:
+        """Return whether a shut-away thing is one the player put there or would expect there."""
+        return self.is_shut_away(entity_id) and (self.is_moved(entity_id) or self.is_background(entity_id))
+
     def is_shut_away(self, entity_id):
         """Return whether an entity is hidden only by closed containers."""
         if (
@@ -2325,7 +2348,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             and not any(
                 self._is_a(parent_id, candidate) for candidate in ("area", "container", "supporter", "character")
             )
-            and not self.is_background(parent_id)
+            and not (self.is_background(parent_id) and self.schema.is_fixed(parent_id))
         ):
             return "that parent cannot hold things"
         return None
@@ -2359,6 +2382,16 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         if self._is_a(parent_id, "supporter"):
             return "on"
         return "in"
+
+    def first_place(self, entity_id):
+        """Return the parent and relation a thing had before it was first moved in play."""
+        parent_id = self._value("wk_first_parent", entity_id)
+        return (parent_id, self._value("wk_first_relation", entity_id)) if parent_id else None
+
+    def _keep_first_place(self, entity_id):
+        if self._is_a(entity_id, "thing") and self.parent(entity_id) and not self._facts("wk_first_parent", entity_id):
+            self._replace("wk_first_parent", entity_id, value=self.parent(entity_id))
+            self._replace("wk_first_relation", entity_id, value=self.relation(entity_id))
 
     def _write_placement(self, entity_id, parent_id, relation, side=None):
         old_parent = self.parent(entity_id)
@@ -2430,6 +2463,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
                 for companion_id in self.companions(entity_id)
                 if companion_id not in excluded and self.alongside(companion_id, entity_id)
             )
+        self._keep_first_place(entity_id)
         self._write_placement(entity_id, parent_id, new_relation, side)
         if followers:
             self._move_companions(entity_id, old_parent, parent_id, leave, followers)
@@ -2819,6 +2853,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             followers = tuple(
                 companion_id for companion_id in self.companions(entity_id) if self.alongside(companion_id, entity_id)
             )
+        self._keep_first_place(entity_id)
         self._write_placement(entity_id, parent_id, new_relation, side)
         if followers:
             self._move_companions(entity_id, old_parent, parent_id, followers=followers)

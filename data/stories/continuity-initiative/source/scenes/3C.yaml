@@ -340,6 +340,8 @@ beats:
     text: Water seeps under the outer doors. With $theorist's name scraped off the case, nothing in it says whose hands built any of this.
     verbatim: true
   - text: Water seeps under the outer doors. $antagonist.first's emergency deluge is becoming real.
+    told_by:
+    - barrier_out_of_reach_noted_3c
     verbatim: true
   when:
     at_barrier_3c: false
@@ -349,6 +351,9 @@ beats:
     choice_called_3c: true
   say:
   - text: $friend's voice comes over $player's radio, with water loud behind it. "$player, barrier or gates. I need you now."
+    told_by:
+    - gate_authorization_with_friend
+    - gates_not_yet_told_3c
     verbatim: true
   when:
     at_barrier_3c: true
@@ -360,6 +365,8 @@ beats:
     evacuation_window_missed: true
   say:
   - text: The surge is on them.
+    told_by:
+    - evacuation_complete
     verbatim: true
   delivers:
   - k_sl_3c_h_route_effects
@@ -382,6 +389,8 @@ beats:
     evacuation_recovery_ready: true
   say:
   - text: The surge is building at the barrier and the pumps.
+    told_by:
+    - evacuation_window_missed
     verbatim: true
   when:
     evacuation_window_missed: true

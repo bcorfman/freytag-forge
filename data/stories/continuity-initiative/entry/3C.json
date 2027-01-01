@@ -1068,6 +1068,138 @@
         "value": null
       },
       {
+        "object": null,
+        "predicate": "wk_first_parent",
+        "subject": "case_plate",
+        "value": "evidence_case"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_parent",
+        "subject": "coded_clue",
+        "value": "park_bench"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_parent",
+        "subject": "decoy_case",
+        "value": "theorist"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_parent",
+        "subject": "evidence_case",
+        "value": "audit_desk"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_parent",
+        "subject": "friend_photograph",
+        "value": "park_bench"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_parent",
+        "subject": "key_evidence",
+        "value": "friend_drawer"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_parent",
+        "subject": "override_codes",
+        "value": "senior_official"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_parent",
+        "subject": "player_watch",
+        "value": "player"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_parent",
+        "subject": "route_clue",
+        "value": "park_bench"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_parent",
+        "subject": "secret_channel",
+        "value": "detention_level"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_parent",
+        "subject": "tech_badge",
+        "value": "pump_tech"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_relation",
+        "subject": "case_plate",
+        "value": "on"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_relation",
+        "subject": "coded_clue",
+        "value": "under"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_relation",
+        "subject": "decoy_case",
+        "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_relation",
+        "subject": "evidence_case",
+        "value": "on"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_relation",
+        "subject": "friend_photograph",
+        "value": "under"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_relation",
+        "subject": "key_evidence",
+        "value": "under"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_relation",
+        "subject": "override_codes",
+        "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_relation",
+        "subject": "player_watch",
+        "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_relation",
+        "subject": "route_clue",
+        "value": "under"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_relation",
+        "subject": "secret_channel",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_first_relation",
+        "subject": "tech_badge",
+        "value": "carried_by"
+      },
+      {
         "object": "true",
         "predicate": "wk_moved",
         "subject": "officer",
@@ -1094,8 +1226,26 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "__background_kitchen_cupboard_kitchen_cooking_pots",
+        "value": "__background_kitchen_cupboard_kitchen"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_kitchen_cupboard_kitchen_dishes",
+        "value": "__background_kitchen_cupboard_kitchen"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "__background_kitchen_sink_kitchen",
         "value": "kitchen"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_kitchen_sink_kitchen_sponge",
+        "value": "__background_kitchen_sink_kitchen"
       },
       {
         "object": null,
@@ -1132,6 +1282,12 @@
         "predicate": "wk_parent",
         "subject": "__background_park_trash_can_los_angeles_park",
         "value": "los_angeles_park"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "__background_park_trash_can_los_angeles_park_litter",
+        "value": "__background_park_trash_can_los_angeles_park"
       },
       {
         "object": null,
@@ -1730,7 +1886,25 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "__background_kitchen_cupboard_kitchen_cooking_pots",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_kitchen_cupboard_kitchen_dishes",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "__background_kitchen_sink_kitchen",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_kitchen_sink_kitchen_sponge",
         "value": "in"
       },
       {
@@ -1767,6 +1941,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "__background_park_trash_can_los_angeles_park",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "__background_park_trash_can_los_angeles_park_litter",
         "value": "in"
       },
       {

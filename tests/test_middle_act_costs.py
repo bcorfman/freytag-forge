@@ -50,22 +50,11 @@ def _say_text(beat: Mapping[str, Any]) -> str:
     ).casefold()
 
 
-def test_2c_carts_clock_waits_for_a_case_choice() -> None:
-    """2C shows the carts rolling at turn 3 only while all three case choices remain false."""
+def test_2c_carts_clock_was_removed() -> None:
+    """2C no longer spends a timed beat on the carts before the case choice."""
     beat = next((beat for beat in _source_scene("2C").get("beats", []) if beat.get("id") == "carts_rolling_2c"), None)
 
-    assert beat is not None
-    if beat is None:
-        return
-    assert beat.get("at_turn") == 3
-    say = beat.get("say", []) or []
-    assert say
-    assert any(line.get("verbatim") is True for line in say if isinstance(line, Mapping))
-    text = _say_text(beat)
-    assert "carts" in text and "latch" in text
-    when = beat.get("when", {}) or {}
-    assert all(when.get(fact_id) is False for fact_id in ("case_kept", "case_handed_over", "case_swapped"))
-    assert beat.get("sets", {}).get("carts_rolling_seen") is True
+    assert beat is None
 
 
 def test_2c_cart_recovery_commits_carts_gone_in_source_and_routes() -> None:
@@ -296,7 +285,6 @@ def test_3a_and_3b_storylet_class_guards(scene_id: str, storylet_id: str) -> Non
 @pytest.mark.parametrize(
     ("scene_id", "fact_id"),
     (
-        ("2C", "carts_rolling_seen"),
         ("3A", "blocks_sealed_late"),
         ("3B", "theorist_hurt_at_relay"),
     ),
