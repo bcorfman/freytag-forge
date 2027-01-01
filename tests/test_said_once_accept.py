@@ -84,8 +84,9 @@ def test_a_moved_card_shows_where_it_is_and_where_it_was_once() -> None:
     request = _request(state, "Where is the memory card?")
     line = next(line for line in request.split("\n") if line.startswith("- Josie's memory card."))
 
-    assert "Place: kitchen sink." in line
-    assert "Earlier place:" in line
+    assert "Place now: kitchen sink." in line
+    assert "Claire first found it under the drawer of the workstation, and it was moved later." in line
+    assert "Earlier place:" not in line
     assert "taped beneath the drawer" not in request
 
 

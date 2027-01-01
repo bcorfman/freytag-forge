@@ -2020,6 +2020,10 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         """Return whether an entity is hidden."""
         return bool(self._facts("wk_hidden", entity_id))
 
+    def was_hidden(self, entity_id):
+        """Return whether an entity was revealed after being hidden."""
+        return bool(self._facts("wk_was_hidden", entity_id))
+
     def status(self, entity_id):
         """Return an entity status, if set."""
         return self._value("wk_status", entity_id)
@@ -2387,6 +2391,15 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         """Return the parent and relation a thing had before it was first moved in play."""
         parent_id = self._value("wk_first_parent", entity_id)
         return (parent_id, self._value("wk_first_relation", entity_id)) if parent_id else None
+
+    def first_place_container(self, entity_id):
+        """Return the fixed thing that first held an entity's original parent, if any."""
+        first = self.first_place(entity_id)
+        if first is None:
+            return None
+        parent_id = first[0]
+        container_id = self.parent(parent_id)
+        return container_id if self.is_fixed(parent_id) and container_id and self.is_a(container_id, "thing") else None
 
     def _keep_first_place(self, entity_id):
         if self._is_a(entity_id, "thing") and self.parent(entity_id) and not self._facts("wk_first_parent", entity_id):
@@ -2789,8 +2802,11 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         """Reveal an entity, refusing unknown IDs."""
         if not self.exists(entity_id):
             return self._bad("unknown entity")
-        for fact in self._facts("wk_hidden", entity_id):
+        hidden_facts = self._facts("wk_hidden", entity_id)
+        for fact in hidden_facts:
             self.backend.retract_fact(fact)
+        if hidden_facts:
+            self._replace("wk_was_hidden", entity_id, value="true")
         return OpResult(True, id=entity_id)
 
     def set_companion(self, companion_id, leader_id):

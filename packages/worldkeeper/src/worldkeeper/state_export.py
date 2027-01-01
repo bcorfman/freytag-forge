@@ -23,6 +23,7 @@ WORLD_PREDICATES = (
     "wk_first_relation",
     "wk_fixed",
     "wk_hidden",
+    "wk_was_hidden",
     "wk_incidental",
     "wk_kind",
     "wk_moved",

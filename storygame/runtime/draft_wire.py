@@ -52,6 +52,7 @@ def _row(row: Mapping[str, Any]) -> str:
             "place",
             "under",
             "earlier",
+            "history",
             "placed",
             "conditions",
             "damage",
@@ -63,10 +64,14 @@ def _row(row: Mapping[str, Any]) -> str:
         "row",
     )
     line = f"- {_value(row['name'])}."
+    if "history" in row:
+        line += f" {_value(row['history'])}"
     if "held_by" in row:
         line += f" Held by: {_value(row['held_by'])}."
     if "place" in row:
-        line += f" Place: {'under ' if row.get('under') else ''}{_value(row['place'])}."
+        place_label = "Place now" if "history" in row else "Place"
+        place_prefix = "under " if row.get("under") else ""
+        line += f" {place_label}: {place_prefix}{_value(row['place'])}."
     elif "under" in row:
         raise ValueError("under requires place")
     if "earlier" in row:

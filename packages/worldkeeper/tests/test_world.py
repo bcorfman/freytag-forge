@@ -44,6 +44,11 @@ def test_queries_and_state():
     assert w.is_a("chest", "thing")
     assert w.parent("chest_quills") == "chest"
     assert w.is_hidden("key")
+    assert not w.was_hidden("key")
+    assert w.reveal("key").ok
+    assert w.was_hidden("key")
+    assert w.reveal("key").ok
+    assert w.was_hidden("key")
     assert w.set_axis("lamp", "burning").ok and w.axis_values("lamp")["lit"] == "lit"
     assert w.move("ada", "parlour").ok
     assert w.apply_effects([{"move": "chest", "parent": "parlour"}])[0].ok

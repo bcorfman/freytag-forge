@@ -68,6 +68,7 @@ def test_export_lists_every_known_world_fact_and_drift_is_visible():
         "wk_first_relation",
         "wk_fixed",
         "wk_hidden",
+        "wk_was_hidden",
         "wk_incidental",
         "wk_kind",
         "wk_moved",

@@ -212,6 +212,25 @@ def _name(state: RuntimeState, world, entity_id: str) -> str:
     return draft_name(state, entity_id, world)
 
 
+def _article(name: str) -> str:
+    return name if name[:1].isupper() else f"the {name}"
+
+
+def _first_place_where(state: RuntimeState, world, entity_id: str) -> str | None:
+    first = world.first_place(entity_id)
+    if first is None:
+        return None
+    parent_id, relation = first
+    preposition = {"under": "under", "on": "on", "in": "in", "carried_by": "with"}.get(relation)
+    if preposition is None:
+        return None
+    where = f"{preposition} {_article(_name(state, world, parent_id))}"
+    container_id = world.first_place_container(entity_id)
+    if container_id is not None:
+        where += f" of {_article(_name(state, world, container_id))}"
+    return where
+
+
 def _outline_words(text: str) -> list[str]:
     return re.sub(r"[^A-Za-z0-9\s]", "", text.casefold()).split()
 
@@ -244,7 +263,14 @@ def _scene(
             row["under"] = True
         first = world.first_place(entry.entity_id) if is_thing and entry.entity_id in named else None
         if first is not None and first != (entry.parent_id, entry.relation) and not world.is_hidden(first[0]):
-            row["earlier"] = f"{'under ' if first[1] == 'under' else ''}{_name(state, world, first[0])}"
+            where = _first_place_where(state, world, entry.entity_id)
+            if where is not None:
+                protagonist = _name(state, world, protagonist_id)
+                row["history"] = (
+                    f"{protagonist} first found it {where}, and it was moved later."
+                    if world.was_hidden(entry.entity_id)
+                    else f"It was first {where} and was moved later."
+                )
         if is_thing:
             placed = world.place_text(entry.entity_id)
             if (
@@ -264,7 +290,7 @@ def _scene(
         if entry.conditions:
             row["notes"] = list(entry.conditions)
         if world.is_a(entry.entity_id, "container"):
-            row.setdefault("notes", []).append("Things can be put inside it")
+            row.setdefault("notes", []).append("Things can be put inside it, and it has room")
         in_pool = not narrowed or entry.entity_id in pool
         if in_pool:
             if description := world.description(entry.entity_id):
