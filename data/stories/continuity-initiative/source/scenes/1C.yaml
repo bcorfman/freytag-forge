@@ -449,6 +449,10 @@ reveals:
         facility_proof: true
         transfer_window_missed: false
       text: "$player searches the ramp for $friend. The captives come down it in long grey sleeves and grey blankets, hoods up, groggy but alive, every face turned to the concrete. Each number sits $number_carrier.cover. Near the top one captive stumbles. For a moment $number_carrier.reveal under the floodlight. The number is half worn away; only $stumbler_number_legible is left. The woman right behind her keeps her hood up and her head down. $lines.warning_1c"
+      text_when:
+      - when:
+        - captives_confirmed_alive
+        text: $player searches the line for $friend, one hood at a time. Nobody lifts her head. From behind the pallets, $player can't tell whether any of them is $friend.
       earn_when: searches the ramp or the captives for $friend
 - id: sl_1c_c
   storylet_id: SL-1C-C

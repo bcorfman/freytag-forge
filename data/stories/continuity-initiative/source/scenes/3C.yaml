@@ -218,6 +218,8 @@ facts:
   at_barrier_3c:
     purpose: $player and $friend have left the broadcast chamber for the flooding maintenance tunnel, where the pumps and the barrier are.
     on_assert:
+    - move: floodwater
+      parent: maintenance_network
     - move: player
       parent: maintenance_network
     - move: friend
@@ -249,7 +251,7 @@ placements:
     parent: broadcast_chamber
     text: on the roof above the broadcast chamber
   floodwater:
-    parent: maintenance_network
+    parent: broadcast_chamber
   corridor_guards:
     parent: executive_office
   override_codes:
@@ -279,10 +281,6 @@ beats:
     executive_captured: false
     exposure_answered_by_friend_3c: false
   say:
-  - when:
-      executive_expects_decoy: true
-    text: $executive reaches the broadcast controls with two guards at her back, and her hand closes on the handle of the $evidence_case.noun. "You gave me an empty box," she says. "Give me the real one. Everything $antagonist.first did is in there, and so is every place a prisoner is held. Break it and they stay lost." Behind $player, $friend is ready to copy it the moment $player says so.
-    verbatim: true
   - text: $executive reaches the broadcast controls with two guards at her back, and her hand closes on the handle of the $evidence_case.noun. "Everything $antagonist.first did is in there," she says, "and so is every place a prisoner is held. Break it and they stay lost." Behind $player, $friend is ready to copy it the moment $player says so.
     verbatim: true
 - id: executive_reaches_case_late_3c
@@ -295,10 +293,6 @@ beats:
     executive_captured: false
     exposure_answered_by_friend_3c: true
   say:
-  - when:
-      executive_expects_decoy: true
-    text: $executive reaches the broadcast controls with two guards at her back, and her hand closes on the handle of the $evidence_case.noun. "You gave me an empty box," she says. "Give me the real one. Everything $antagonist.first did is in there, and so is every place a prisoner is held. Break it and they stay lost." Behind $player, $friend is ready to copy it the moment $player says so.
-    verbatim: true
   - text: $executive reaches the broadcast controls with two guards at her back, and her hand closes on the handle of the $evidence_case.noun. "Everything $antagonist.first did is in there," she says, "and so is every place a prisoner is held. Break it and they stay lost." Behind $player, $friend is ready to copy it the moment $player says so.
     verbatim: true
 - id: prisoners_take_executive_3c
@@ -920,7 +914,9 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: true
-      text: The pumps and the watertight barrier are two levels down in the maintenance network. From the broadcast chamber, all $player can do is watch the water seep under the outer doors.
+      text: The pumps and the watertight barrier are two levels down, in the maintenance tunnel. $player can't work them from up here.
+      when:
+        at_barrier_3c: false
       earn_when: restores power to the drainage pumps, starts them, or holds the watertight barrier from the broadcast chamber
       draft_exact_handoff: true
       authored_only: true
@@ -943,7 +939,9 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: true
-      text: The pumps and the watertight barrier are two levels down in the maintenance network. From the broadcast chamber, all $player can do is watch the water seep under the outer doors.
+      text: The pumps and the watertight barrier are two levels down, in the maintenance tunnel. $player can't work them from up here.
+      when:
+        at_barrier_3c: false
       earn_when: gives up or seals off the lower levels from the broadcast chamber
       draft_exact_handoff: true
       authored_only: true

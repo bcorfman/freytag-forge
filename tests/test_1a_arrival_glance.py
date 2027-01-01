@@ -129,9 +129,7 @@ def test_player_steadies_event_is_declared() -> None:
         ("friend_abduction_suspicion", True),
     }
     assert event.realizations[0].verbatim is True
-    # The timed passage leaves out the chair, pages and bag the opening already told.
-    seen = DEDUCTION.split(sw(" $player thinks"))[0]
-    assert STEADY.startswith(f"{sw('$player')}'s eyes go to the back door. {seen} She doubts ")
+    assert f"{sw('$player')}'s eyes go to the back door. {DEDUCTION}" == STEADY
     assert "almost neatly" not in STEADY and "work bag" not in STEADY
 
 

@@ -64,8 +64,8 @@ def test_the_patrol_still_returns_when_the_card_was_not_handed_over():
 @pytest.mark.parametrize(
     ("facts", "described", "closing"),
     [
-        (("player_marked_by_patrol", "theorist_identified"), 1, 0),
-        (("player_marked_by_patrol",), 1, 1),
+        (("player_marked_by_patrol", "theorist_identified"), 0, 0),
+        (("player_marked_by_patrol",), 0, 1),
         (("theorist_identified",), 0, 0),
         ((), 0, 1),
     ],

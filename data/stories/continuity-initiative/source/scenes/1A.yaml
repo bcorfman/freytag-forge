@@ -612,7 +612,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_a_r1
-      says: The splinters at the back door point outward and the deadbolt is still thrown. The chair and manuscript pages look arranged, and the missing tablet and work bag make $player doubt $friend left on her own.
+      says: The splinters at the back door point outward and the deadbolt is still thrown. $player doubts $friend left on her own.
       entities:
       - back_door
       - back_door_splinters
@@ -632,7 +632,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $lines.door_deduction_1a
+      text: $lines.door_seen_1a
       earn_when: examines the back door, its frame or its deadbolt
       draft_exact_handoff: true
 - id: sl_1a_g
@@ -1873,6 +1873,5 @@ lines:
   drawer_search_1a: searches the drawer, the gap in the drawer, or the space beneath it
   federal_program_boundary_1a: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
   door_seen_1a: The frame is split around the deadbolt. The bolt is still thrown. The splinters around the frame point outward. The door was broken from inside. She doubts $friend left on her own.
-  door_deduction_1a: The frame is split around the deadbolt. The bolt is still thrown. The splinters around the frame point outward. The door was broken from inside. $player thinks of the chair lying almost neatly on its side, and the pages crumpled but not torn. The tablet and work bag are gone. She doubts $friend left on her own.
   kitchen_walls_after_door_1a: On the wall calendar, Saturday is circled in her handwriting and marked $player.initial, lemon cake. It is $player's birthday. The photograph beside it shows the two of them laughing at a lake.
   kitchen_still_life_1a: Her unbroken reading glasses lie on the floor beside the manuscript pages, which are marked in red pen. She never goes anywhere without them.

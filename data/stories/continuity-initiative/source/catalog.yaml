@@ -81,6 +81,8 @@ places:
     - maintenance tunnel
     - maintenance tunnels
     parent: purge_chamber
+    closes_when: scene_3c_entry_known
+    closed_text: The stairs down to the maintenance tunnel are taking on water, and nobody gets down them alone.
   detention_level:
     name: detention level
     parent: regional_facility
@@ -110,6 +112,8 @@ places:
   broadcast_chamber:
     name: broadcast chamber
     parent: executive_office
+    closes_when: at_barrier_3c
+    closed_text: The broadcast chamber is two levels up, and the captives are down here.
   facility_escape:
     name: Los Angeles surface
     parent: regional_facility
