@@ -1,0 +1,20 @@
+{
+ "run_name": "take-once",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "take-once",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 project. Never commit; write no notes or memories outside the repo. NEVER run uv sync, uv run, pip or uv pip install. Run tests only with PYTHONPATH=$PWD/packages/worldkeeper/src:$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q --no-cov -p no:cacheprovider -n 16. Never run the whole suite.\nBug: in storygame/runtime/draft_judge.py (_commit, opening_segments) the game adds '<Protagonist> opens <the thing>.' when it opens a closed container for the player, even when the narrator's reply already says so, so the reader sees it twice.\nFix: leave out that sentence only when one sentence of the reply's narration both uses the word 'opens' or 'opening' (whole word, never the adjective 'open') and names that thing by any of its world names (World.names, which includes short names such as 'cupboard'). Decide separately for each opened thing. Hard-code no story nouns. Keep the change small; change nothing else in behaviour.\nCopy scripts/ringer/take-once/test_take_once_accept.py to tests/test_take_once_accept.py unchanged and make it pass. Update an old expectation only if it follows from this change. Add the new test file to tests/shard_durations.json with scripts/regen_shard_durations.py --missing-only.\nRun: tests/test_take_once_accept.py tests/test_cupboard_put.py tests/test_cupboard_opens.py tests/test_cupboard_tidy.py tests/test_draft_opens.py tests/test_draft_opens_offer.py tests/test_draft_turn.py tests/test_left_things.py tests/test_said_once.py",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/take-once/check.sh",
+   "verified": "The opening sentence is said once.",
+   "timeout_s": 1200,
+   "check_timeout_s": 400
+  }
+ ]
+}
