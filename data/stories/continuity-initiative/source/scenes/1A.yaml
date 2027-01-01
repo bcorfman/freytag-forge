@@ -369,7 +369,7 @@ beats:
     patrol_on_scene: false
   trailing: true
   say:
-  - text: $player's eyes go to the back door. $lines.door_deduction_1a
+  - text: $player's eyes go to the back door. $lines.door_seen_1a
     verbatim: true
 - id: door_from_side_yard_1a
   where: side_yard
@@ -383,7 +383,7 @@ beats:
     patrol_on_scene: false
   trailing: true
   say:
-  - text: From the side yard, $player studies the open back door. $lines.door_deduction_1a
+  - text: From the side yard, $player studies the open back door. $lines.door_seen_1a
     verbatim: true
 - id: kitchen_walls_after_door_1a
   where: kitchen
@@ -1862,6 +1862,7 @@ lines:
   laptop_out_truck_1a: Her laptop is still out in her truck.
   drawer_search_1a: searches the drawer, the gap in the drawer, or the space beneath it
   federal_program_boundary_1a: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
+  door_seen_1a: The frame is split around the deadbolt. The bolt is still thrown. The splinters around the frame point outward. The door was broken from inside. She doubts $friend left on her own.
   door_deduction_1a: The frame is split around the deadbolt. The bolt is still thrown. The splinters around the frame point outward. The door was broken from inside. $player thinks of the chair lying almost neatly on its side, and the pages crumpled but not torn. The tablet and work bag are gone. She doubts $friend left on her own.
   kitchen_walls_after_door_1a: On the wall calendar, Saturday is circled in her handwriting and marked $player.initial, lemon cake. It is $player's birthday. The photograph beside it shows the two of them laughing at a lake.
   kitchen_still_life_1a: Her unbroken reading glasses lie on the floor beside the manuscript pages, which are marked in red pen. She never goes anywhere without them.
