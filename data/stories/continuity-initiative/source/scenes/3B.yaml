@@ -246,6 +246,7 @@ placements:
 beats:
 - id: taking_explained_3b
   at_turn: 1
+  trailing: true
   when:
     taking_explained: false
   sets:

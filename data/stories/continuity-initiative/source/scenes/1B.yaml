@@ -283,6 +283,7 @@ beats:
   at_turn: 1
   when:
     officer_along: false
+    stranger_knows_script: false
   sets:
     stranger_knows_script: true
     loop_voice_heard: true
@@ -303,6 +304,7 @@ beats:
   at_turn: 1
   when:
     officer_along: true
+    stranger_knows_script: false
   sets:
     loop_voice_heard: true
   say:
@@ -311,6 +313,7 @@ beats:
     verbatim: true
 - id: statement_fades_1b
   at_turn: 2
+  trailing: true
   when:
     statement_background_1b: false
   sets:

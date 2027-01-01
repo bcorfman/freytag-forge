@@ -1007,6 +1007,7 @@ order:
   - k_sl_1c_g_r1
   - k_bridge_1c_infiltration
   - k_scene_1c_entry
+  - k_scene_1c_couple
   - k_sl_1c_h_r1
   - k_sl_1c_i_r1
 wants:

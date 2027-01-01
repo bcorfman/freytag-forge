@@ -264,6 +264,7 @@ beats:
     verbatim: true
 - id: taking_told_3a
   at_turn: 4
+  trailing: true
   when:
     friend_reached: true
     taking_explained: false

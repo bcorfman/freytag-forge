@@ -29,6 +29,7 @@ items:
 - friend_workstation
 - back_door
 - house_gate
+- street_loudspeaker
 - friend_tea_mug
 - friend_reading_glasses
 - manuscript_pages
@@ -277,6 +278,9 @@ placements:
   house_gate:
     parent: outside_house
     text: at the front of the house
+  street_loudspeaker:
+    parent: outside_house
+    text: on the corner pole
   friend_drawer:
     parent: friend_workstation
     text: in $friend's workstation
@@ -340,6 +344,7 @@ placements:
 beats:
 - id: statement_on_street_1a
   at_turn: 2
+  trailing: true
   when:
     loop_voice_heard: false
   sets:
