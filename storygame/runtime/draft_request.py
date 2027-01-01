@@ -25,7 +25,7 @@ from storygame.runtime.draft_types import DraftRequestTooLarge
 from storygame.runtime.engine_text import draft_name, protagonist_name
 from storygame.runtime.knowledge import KnowledgeProjector, TurnKnowledgeContext
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.validation import beat_passage, predicate_matches
+from storygame.runtime.validation import beat_passage, pacing_event_blocked_by_unless, predicate_matches
 from storygame.runtime.world_model import display_name, world_for
 from storygame.story_package.models import scene_entry_texts
 
@@ -82,6 +82,7 @@ def due_verbatim_beat(state: RuntimeState) -> str | None:
             or event.where is None
             or event.id in state.fired_event_ids
             or turns_since_entry != event.at_turn
+            or pacing_event_blocked_by_unless(event, state.facts)
             or not all(predicate_matches(predicate, state.facts) for predicate in event.when)
         ):
             continue

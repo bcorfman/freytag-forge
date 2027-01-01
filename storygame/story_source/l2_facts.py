@@ -298,6 +298,7 @@ def _collect_scene_fact_uses(file: str, data: dict[Any, Any]) -> list[_FactUse]:
         if isinstance(beat, dict):
             address = f"beat:{beat.get('id', 'unknown')}"
             _add_facts(uses, file, scene, address, "when", beat.get("when"), "condition")
+            _add_facts(uses, file, scene, address, "unless", beat.get("unless"), "condition")
             _add_facts(uses, file, scene, address, "sets", beat.get("sets"), "effect")
     for _, reveal in _enumerate(data.get("reveals")):
         uses.extend(_reveal_fact_uses(file, scene, reveal))

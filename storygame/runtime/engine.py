@@ -72,6 +72,7 @@ from storygame.runtime.validation import (
     ProposalValidationError,
     SelectedRevealResolver,
     beat_passage,
+    pacing_event_blocked_by_unless,
     predicate_matches,
     told_facts,
     unconveyed_terms,
@@ -1704,6 +1705,7 @@ class RuntimeEngine(CanonicalEventMixin):
             event.scene_id == self.state.current_scene_id
             and event.id not in self.state.fired_event_ids
             and turns_since_entry >= event.at_turn
+            and not pacing_event_blocked_by_unless(event, self.state.facts)
             and all(self._predicate_matches(predicate) for predicate in event.when)
         )
 
@@ -1725,6 +1727,7 @@ class RuntimeEngine(CanonicalEventMixin):
             and other.id not in self.state.fired_event_ids
             and turns_since_entry >= other.at_turn
             and (other.at_turn, order[other.id]) < rank
+            and not pacing_event_blocked_by_unless(other, self.state.facts)
             and all(self._predicate_matches(p) for p in other.when)
             and self._beat_has_text_now(other)
             for other in events

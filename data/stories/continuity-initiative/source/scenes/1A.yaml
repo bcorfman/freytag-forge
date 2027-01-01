@@ -505,8 +505,6 @@ beats:
   - k_card_read_1a
 - id: patrol_returns_1a
   at_turn: 13
-  when:
-    card_handed_over: false
   sets:
     patrol_return_pressure: true
   say:
@@ -520,6 +518,8 @@ beats:
       patrol_in_house: true
   - text: A federal emergency patrol turns onto $friend's street.
     verbatim: true
+  unless:
+  - card_handed_over
 - id: officer_returns_card_1a
   at_turn: 13
   when:

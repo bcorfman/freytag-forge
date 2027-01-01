@@ -85,6 +85,8 @@ def _pacing_beat(event: Any) -> dict[str, Any]:
     }
     if event.when:
         record["when"] = _predicates(event.when)
+    if event.unless:
+        record["unless"] = list(event.unless)
     if event.trailing:
         record["trailing"] = True
     if event.waits_for_quiet_turn:

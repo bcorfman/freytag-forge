@@ -577,6 +577,7 @@ def _check_beats(value: object, address: str, issue: Issue) -> None:
         "id": _rule("str", True),
         "at_turn": _rule("int", True),
         "when": _rule("any"),
+        "unless": _rule("list"),
         "sets": _rule("mapping", True),
         "trailing": _rule("bool"),
         "waits_for_quiet_turn": _rule("bool"),
@@ -598,6 +599,8 @@ def _check_beats(value: object, address: str, issue: Issue) -> None:
             _id(record["where"], event_address, "where", _SNAKE, issue)
         if "when" in record:
             _condition(record["when"], event_address, "when", issue)
+        if "unless" in record:
+            _strings(record["unless"], event_address, "unless", issue)
         if "sets" in record:
             _effects(record["sets"], event_address, "sets", issue, pacing=True)
         if "delivers" in record:

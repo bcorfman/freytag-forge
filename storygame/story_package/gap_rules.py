@@ -12,7 +12,7 @@ from typing import Literal
 from storygame.runtime.facts import Fact
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.validation import predicate_matches
+from storygame.runtime.validation import pacing_event_blocked_by_unless, predicate_matches
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
 from storygame.story_package.dependencies import consumers, producers
 from storygame.story_package.loader import load_story_package
@@ -420,7 +420,8 @@ def _moving_effects(package: StoryPackage, item_id: str, state: RuntimeState) ->
     reachable_pacing_facts = {
         predicate.fact_id
         for event in package.pacing.events
-        if all(predicate_matches(predicate, state.facts) for predicate in event.when)
+        if not pacing_event_blocked_by_unless(event, state.facts)
+        and all(predicate_matches(predicate, state.facts) for predicate in event.when)
         for predicate in event.effects
         if any(effect.move == item_id for effect in package.world.fact_effects.get(predicate.fact_id, ()))
     }

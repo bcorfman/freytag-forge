@@ -59,6 +59,7 @@ def _fact_uses(package: StoryPackage, scenes: tuple[tuple[str, Any], ...]) -> tu
             _add_value(conditions, scene_id, getattr(placement, "while_fact_false", None))
     for event in package.pacing.events:
         _add_predicates(conditions, event.scene_id, event.when)
+        _add_conditions(conditions, event.scene_id, (event.unless,))
         _add_predicates(effects, event.scene_id, event.effects)
     for route in package.storylet_routes.storylets:
         _add_conditions(conditions, route.scene_id, (route.activation_conditions,))

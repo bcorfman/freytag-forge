@@ -986,7 +986,7 @@ def _validate(package: StoryPackage) -> None:
     asserted_true_facts.update(
         effect.fact_id
         for event in package.pacing.events
-        if not event.when
+        if not event.when and not event.unless
         for effect in event.effects
         if effect.equals is True
     )
@@ -1029,6 +1029,8 @@ def _validate(package: StoryPackage) -> None:
             raise StoryPackageError(f"pacing event '{event.id}' has an unknown effect predicate")
         if {predicate.fact_id for predicate in event.when} - set(package.world.facts):
             raise StoryPackageError(f"pacing event '{event.id}' has an unknown event guard predicate")
+        if set(event.unless) - set(package.world.facts):
+            raise StoryPackageError(f"pacing event '{event.id}' has an unknown unless fact")
         if event.realizations and event.realizations[-1].when:
             raise StoryPackageError(f"pacing event '{event.id}' must end with an unguarded default realization")
         if {predicate.fact_id for realization in event.realizations for predicate in realization.when} - set(
