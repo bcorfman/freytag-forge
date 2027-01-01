@@ -48,7 +48,7 @@ railway config apply --project "$RAILWAY_PROJECT_ID" --environment staging
 The story source holds default character names. Set `STORY_CAST` on a Railway
 service to show different ones; staging sets it. Unset or empty means the names in the story source.
 An invalid value stops the app from starting; no partial cast is applied. The
-value is JSON with the seven required ids and may include the optional `sister`
+value is JSON with the seven required ids and may include the optional `brother`
 entry (replace every `…`):
 
 ```json
@@ -59,14 +59,15 @@ entry (replace every `…`):
  "executive": {"name": "… …"},
  "officer": {"name": "Officer …"},
  "neighbor": {"name": "… …"},
- "sister": {"name": "… …"}}
+ "brother": {"name": "… …"}}
 ```
 
 Names use plain letters only (no hyphens, apostrophes, accents or inner
 spaces). Each keeps the default's word count and titles, first names and the
 nickname all differ, initials are exactly 3 capitals matching the player's new
 name, and no new name may already be a word in the story. Any character may also
-set `narrator_bio`. Keep each character's gender: pronouns are written into the
+set `narrator_bio`. An entry for `sister`, a role the story no longer has, is ignored, so a value set
+before the change still loads; replace it with `brother`. Keep each character's gender: pronouns are written into the
 text. Games already in progress keep old names in their past turns. To undo,
 unset the variable and redeploy.
 

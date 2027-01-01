@@ -112,12 +112,12 @@ def test_the_cut_beats_facts_items_and_storylets_are_gone() -> None:
 def test_the_best_path_is_reunion_then_the_paper_then_the_word() -> None:
     state = _start()
     reunion = _say(state, sw("Go to $friend.first."))
-    assert "Six weeks I've had them ready, and six weeks of nowhere to go." in reunion
+    assert "I've had one day." in reunion
     assert "Get us that paper, and I'll get them moving." in reunion
     assert _has(state, "friend_reached")
     paper = _say(state, "Ask the official for the gate authorization.")
     assert "folded paper" in paper
-    assert "Six weeks I couldn't get that paper out of him. You did it in a minute." in paper
+    assert "All day I couldn't get that paper out of him. You did it in a minute." in paper
     assert _has(state, "military_override_codes_available") and _has(state, "official_believes")
     word = _say(state, "Give the signal.")
     assert "Still three" in word
@@ -168,7 +168,7 @@ def test_an_idle_player_gets_one_line_a_turn_and_friend_gives_the_word_herself_o
     state = _start()
     texts = [_say(state, "Wait.") for _ in range(6)]
     assert "staring" in texts[0]
-    assert "Six weeks I've had them ready" in texts[1]
+    assert "One word from me now" in texts[1]
     assert "somewhere to go" in texts[2]
     assert "Do not start being late now." in texts[3]
     assert "boom shut" in texts[4] and "Now. Before they take another." in texts[4]

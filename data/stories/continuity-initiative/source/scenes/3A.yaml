@@ -31,8 +31,11 @@ items:
 - treatment_wing_reader
 setting: []
 prop_pool: []
-entry: "The stairs end on a long detention floor. Rows of captives sit in grey intake clothes under the floodlights, awake and watching. Armored teams hold the far doors. Halfway down the row a woman crouches among them with a radio to her mouth, and $player knows the set of her shoulders before she knows anything else. $friend.\n\nOverhead, the calm voice on the speakers says, \"Lockdown of the lower blocks begins at the next count.\" \"Roll call,\" $theorist murmurs. \"Except they are calling the doors, not the people. That is never good news for the people.\"\n\n"
+entry: "The stairs end on a long detention floor. Rows of captives, men and women, sit in grey intake clothes under the floodlights, awake and watching. Armored teams hold the far doors. Halfway down the row a woman crouches among them with a radio to her mouth, and $player knows the set of her shoulders before she knows anything else. $friend.\n\nOverhead, the calm voice on the speakers says, \"Lockdown of the lower blocks begins at the next count.\" \"Roll call,\" $theorist murmurs. \"Except they are calling the doors, not the people. That is never good news for the people.\"\n\n"
 entry_additions:
+- when:
+  - card_returned_1a
+  text: "In the second row a young man sits up very straight. He has Officer $officer.last's jaw, and the same careful way of looking at people."
 - when:
   - detention_sectors_sealed
   text: Every other detention sector locked down above. This is the one sector still open, and the captives here heard it happen.
@@ -44,10 +47,10 @@ entry_additions:
   text: The siren that started on the stairs is still sounding somewhere above. The captives have heard it too, and they are already looking toward the stairs.
 - when:
   - case_handed_over
-  text: The captives from the corridor carts are in the front row. One of them lifts a hand to $player.
+  text: The captives from the corridor carts are in the front row. One of them, an old man, lifts a hand to $player.
 - when:
   - case_swapped
-  text: The captives from the corridor carts are in the front row. One of them lifts a hand to $player.
+  text: The captives from the corridor carts are in the front row. One of them, an old man, lifts a hand to $player.
 entry_claims:
 - claim_id: k_scene_3a_entry
   says: Supporting the uprising is the immediate priority.
@@ -76,7 +79,7 @@ outline:
   - the reunion
   - the count
   - the gate paper
-  prose: "The stairs end on a long detention floor. $friend coordinates the captives from a crouch, a radio at her mouth, and $player knows the set of her shoulders before she knows anything else.\n\nThe captives are awake. The dose they were given is for the trip, and it wears off in the detention block. They rise on $friend's word, and they have waited weeks for it: six weeks of being ready, and nowhere to go.\n\nThe reunion gets one unhurried moment before the count takes over again. $player's watch is on $friend's wrist.\n\n$player's choice in 2C shows here. If she handed over or swapped the case, the captives from the corridor carts are in the front row. If she freed a cart, they came down with her.\n\n$friend tells $player the surface gates need an authorization, and the one man who has it, the senior official behind the treatment-wing window, thinks she is another of their tests. He has never seen $player. If $player gets that paper, $friend gets the prisoners moving, before the count."
+  prose: "The stairs end on a long detention floor. $friend coordinates the captives from a crouch, a radio at her mouth, and $player knows the set of her shoulders before she knows anything else.\n\nThe captives are awake. The dose they were given is for the trip, and it wears off in the detention block. They rise on $friend's word. She has been inside for about a day. $executive.first's people put her at a terminal to read intake files, because she could, and she used it to misfile prisoners, delay transfers and win over the night crew. She organized nobody before she was taken.\n\n$friend tells $player once how she was taken. The Initiative knew she would not touch the county's water, so it drugged the tea in her own kitchen while she was at the park hiding the cache. She drank it all night, took it for tiredness, and could not stand when they walked in. They tipped her chair and broke the back door from inside so that it would look like a fight. She is angry with herself for missing it.\n\nIf the officer asked $player to find his brother, $brother.first is in the second row. He tested the county's water and refused to sign for a delivery, and he is also a hold over an officer who carries the list.\n\nThe reunion gets one unhurried moment before the count takes over again. $player's watch is on $friend's wrist.\n\n$player's choice in 2C shows here. If she handed over or swapped the case, the captives from the corridor carts are in the front row. If she freed a cart, they came down with her.\n\n$friend tells $player the surface gates need an authorization, and the one man who has it, the senior official behind the treatment-wing window, thinks she is another of their tests. He has never seen $player. If $player gets that paper, $friend gets the prisoners moving, before the count."
 - id: 3A.2
   anchor: scene-3a2--the-unexpected-prisoner
   title: The Unexpected Prisoner
@@ -179,9 +182,16 @@ facts:
     purpose: $theorist spent his one old login opening the treatment-wing door, and the system now knows his name.
   friend_sighted:
     purpose: $friend has seen $player across the detention floor before they reached each other.
+  taking_explained:
+    purpose: $friend has told $player how she was drugged and taken.
+  brother_found:
+    purpose: $player has found the officer's brother alive among the captives.
   block_still_listening_shown:
     purpose: The scene has already shown $friend checking the time on $player's watch.
 placements:
+  brother:
+    parent: detention_level
+    text: in the second row of the captives
   override_codes:
     parent: senior_official
   secret_channel:
@@ -252,16 +262,30 @@ beats:
   say:
   - text: Every captive in the row lifts their eyes at the same spot in the facility's message, just for a second, then looks down again. $theorist saw it too. "They all moved on one word," he whispers. "Either that is a signal, or I have finally been right about something. I honestly do not know which one scares me more." $friend has not taken her eyes off $player. "That's my word," she says. "It just needs somewhere to go."
     verbatim: true
+- id: taking_told_3a
+  at_turn: 4
+  when:
+    friend_reached: true
+    taking_explained: false
+    loop_word_noticed: true
+    detention_uprising_started: false
+  sets:
+    taking_explained: true
+    block_still_listening_shown: true
+  say:
+  - text: "\"It was the tea,\" $friend says, with her eyes on the stairs. \"I wouldn't touch their water. They knew I wouldn't, so they went into my kitchen while I was at the park hiding things for you, and they did it to my own tea.\" Her voice is low and furious, and none of it is for $player. \"I drank it all night. I thought I was tired, so I made another cup. I'd packed a bag, I'd left you a trail, I'd checked everything in that house except the cup in my hand. By the time they walked in, I couldn't stand up. Then they tipped my chair over and broke my own door, so it would look as if I'd put up a fight.\" She breathes out. \"I'd have liked to.\" She turns her wrist to read the time on $player's watch and leaves her thumb over the face. \"Right on time,\" she says quietly. \"You always were. Do not start being late now.\""
+    verbatim: true
 - id: block_still_listening_3a
   at_turn: 4
   when:
     friend_reached: true
+    block_still_listening_shown: false
     detention_uprising_started: false
-  say:
-  - text: $friend turns her wrist to read the time on $player's watch and leaves her thumb over the face. "Right on time," she says quietly. "You always were. Do not start being late now."
-    verbatim: true
   sets:
     block_still_listening_shown: true
+  say:
+  - text: "$friend turns her wrist to read the time on $player's watch and leaves her thumb over the face. \"Right on time,\" she says quietly. \"You always were. Do not start being late now.\""
+    verbatim: true
 - id: lockdown_freed_3a
   at_turn: 5
   when:
@@ -405,7 +429,7 @@ reveals:
   variants:
     r1:
       realization_id: SL-3A-C-R1
-      intent: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
+      intent: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have been listening for all night. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
       commits:
         detention_uprising_started: true
         signal_given_by_player: true
@@ -413,7 +437,7 @@ reveals:
       helps_exit:
       - t_3a_3b
       claim_id: k_sl_3a_c_r1
-      says: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
+      says: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have been listening for all night. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
       entities: []
       reach: []
       relevance:
@@ -430,7 +454,7 @@ reveals:
         military_override_codes_available: true
         official_freed_3a: true
         blocks_sealed_late: false
-      text: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
+      text: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have been listening for all night. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
       speaker_text:
         friend: Your signal worked. $lines.prisoners_fighting_3a
         theorist: The signal worked. $lines.prisoners_fighting_3a
@@ -440,7 +464,7 @@ reveals:
       authored_only: true
     r2:
       realization_id: SL-3A-C-R2
-      intent: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
+      intent: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have been listening for all night. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
       commits:
         detention_uprising_started: true
         signal_given_by_player: true
@@ -448,7 +472,7 @@ reveals:
       helps_exit:
       - t_3a_3b
       claim_id: k_sl_3a_c_r2
-      says: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
+      says: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have been listening for all night. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
       entities: []
       reach: []
       relevance:
@@ -465,7 +489,7 @@ reveals:
         military_override_codes_available: true
         official_freed_3a: false
         blocks_sealed_late: false
-      text: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
+      text: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have been listening for all night. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
       speaker_text:
         friend: Your signal worked. $lines.prisoners_fighting_3a
         theorist: The signal worked. $lines.prisoners_fighting_3a
@@ -475,7 +499,7 @@ reveals:
       authored_only: true
     r3:
       realization_id: SL-3A-C-R3
-      intent: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
+      intent: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have been listening for all night. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
       commits:
         detention_uprising_started: true
         signal_given_by_player: true
@@ -483,7 +507,7 @@ reveals:
       helps_exit:
       - t_3a_3b
       claim_id: k_sl_3a_c_r3
-      says: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
+      says: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have been listening for all night. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
       entities: []
       reach: []
       relevance:
@@ -500,7 +524,7 @@ reveals:
         military_override_codes_available: true
         official_freed_3a: false
         blocks_sealed_late: true
-      text: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
+      text: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have been listening for all night. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. Behind the wired window the official lifts one hand.
       speaker_text:
         friend: Your signal worked. $lines.prisoners_fighting_3a
         theorist: The signal worked. $lines.prisoners_fighting_3a
@@ -510,7 +534,7 @@ reveals:
       authored_only: true
     r4:
       realization_id: SL-3A-C-R4
-      intent: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
+      intent: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have been listening for all night. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
       commits:
         detention_uprising_started: true
         signal_given_by_player: true
@@ -518,7 +542,7 @@ reveals:
       helps_exit:
       - t_3a_3b
       claim_id: k_sl_3a_c_r4
-      says: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
+      says: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have been listening for all night. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
       entities: []
       reach: []
       relevance:
@@ -535,12 +559,124 @@ reveals:
         military_override_codes_available: true
         official_freed_3a: true
         blocks_sealed_late: true
-      text: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have trusted for weeks. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
+      text: $player nods. $friend keys the $secret_channel.noun and says the word, once, in the voice they have been listening for all night. Every captive on the floor stands, the block doors swing open, and the crowd surges up the row and piles against the checkpoint door at the top of the block. It does not open. $theorist pushes through, runs a card through the reader, and it opens on the first pass. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." $friend's people watch him instead of the door. "One word," he whispers, as they pour through. "I spent years shouting on the internet. I have been doing this wrong." Two blocks stay shut behind the lockdown. $friend does not look at $player while she counts the doors that stayed shut. $friend presses a spare radio into $player's hand. "So I can find you," she says, and goes to the front of her people. The official falls in beside $friend.
       speaker_text:
         friend: Your signal worked. $lines.prisoners_fighting_3a
         theorist: The signal worked. $lines.prisoners_fighting_3a
         senior_official: The signal worked. $lines.prisoners_fighting_3a
       earn_when: gives the signal on the radio, says the word, or tells $friend to start it, once $player holds the authorization
+      draft_exact_handoff: true
+      authored_only: true
+- id: sl_3a_t
+  storylet_id: SL-3A-T
+  title: The Tea
+  guidance:
+    pressure_role: Let $player ask $friend how she was taken.
+    window:
+      earliest_turn: 0
+      target_turn: 4
+      latest_turn: 7
+    available_while:
+      friend_reached: true
+      taking_explained: false
+    boundaries:
+    - secret_system_phase_two
+  from_outline:
+  - 3A.1
+  notes:
+    available_when: "- Let $player ask $friend how she was taken."
+    participants: "- $player.first $player.last"
+    dramatic_purpose: "- Let $player ask $friend how she was taken."
+    possible_realizations: "- $friend explains how she was drugged and taken."
+    effects: '- Sets `taking_explained`.'
+    completion: "- $friend explains how she was drugged and taken."
+    abort: '$lines.scene_abort_3a'
+    protected_boundary: "- $secret_system's later phase remains undisclosed."
+  variants:
+    r1:
+      realization_id: SL-3A-T-R1
+      intent: $friend explains how she was drugged and taken.
+      commits:
+        taking_explained: true
+      helps_exit: []
+      from_outline:
+      - 3A.1
+      claim_id: k_sl_3a_t_r1
+      says: $friend explains how she was drugged and taken.
+      entities:
+      - player
+      - friend
+      reach: []
+      relevance:
+        entity_ids:
+        - friend
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        friend_reached: true
+      text: "\"It was the tea,\" $friend says, with her eyes on the stairs. \"I wouldn't touch their water. They knew I wouldn't, so they went into my kitchen while I was at the park hiding things for you, and they did it to my own tea.\" Her voice is low and furious, and none of it is for $player. \"I drank it all night. I thought I was tired, so I made another cup. I'd packed a bag, I'd left you a trail, I'd checked everything in that house except the cup in my hand. By the time they walked in, I couldn't stand up. Then they tipped my chair over and broke my own door, so it would look as if I'd put up a fight.\" She breathes out. \"I'd have liked to.\""
+      earn_when: asks $friend how she was taken, drugged or caught
+      draft_exact_handoff: true
+      authored_only: true
+- id: sl_3a_r
+  storylet_id: SL-3A-R
+  title: The Officer's Brother
+  guidance:
+    pressure_role: Let $player keep her word to the officer.
+    window:
+      earliest_turn: 0
+      target_turn: 4
+      latest_turn: 7
+    available_while:
+      card_returned_1a: true
+      brother_found: false
+    boundaries:
+    - secret_system_phase_two
+  from_outline:
+  - 3A.1
+  notes:
+    available_when: "- Let $player keep her word to the officer."
+    participants: "- $player.first $player.last"
+    dramatic_purpose: "- Let $player keep her word to the officer."
+    possible_realizations: "- $player finds the officer's brother among the captives."
+    effects: '- Sets `brother_found`.'
+    completion: "- $player finds the officer's brother among the captives."
+    abort: '$lines.scene_abort_3a'
+    protected_boundary: "- $secret_system's later phase remains undisclosed."
+  variants:
+    r1:
+      realization_id: SL-3A-R-R1
+      intent: $player finds the officer's brother among the captives.
+      commits:
+        brother_found: true
+      helps_exit: []
+      from_outline:
+      - 3A.1
+      claim_id: k_sl_3a_r_r1
+      says: $player finds the officer's brother among the captives.
+      entities:
+      - player
+      - brother
+      reach: []
+      relevance:
+        entity_ids:
+        - brother
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        card_returned_1a: true
+      text: "\"$brother.first,\" $player says, and the young man's head comes up. \"Your brother asked me to find you.\"\n\n\"They told him I was somewhere safe,\" he says. He does not make it a question. \"He'd have wanted to believe that.\" He tests the county's water, or he did until he failed a delivery and would not sign for it. \"Two very polite men drove me to a meeting about it. My brother carries a badge, and he'd do anything to get me back. I suppose that made me worth two.\""
+      earn_when: goes to the young man in the second row, or asks the captives for the officer's brother
       draft_exact_handoff: true
       authored_only: true
 - id: sl_3a_h
@@ -994,7 +1130,7 @@ lines:
   friend_embrace_then_3a: $friend looks up, goes completely still, and then pulls $player into a tight embrace.
   friend_greeting_3a: "\"You're here,\" she says, her voice breaking."
   friend_wipes_3a: Then $friend wipes her eyes, and she is in charge again.
-  prisoners_ready_3a: "\"They move on my word. They've waited weeks for it. Six weeks I've had them ready, and six weeks of nowhere to go.\""
+  prisoners_ready_3a: "\"They move on my word. I've had one day. $executive.first's people needed somebody who could read the intake files, so they sat me down at a terminal. I filed a great many things wrong, and I made friends with the night crew. One word from me now, and everybody on this floor stands up.\""
   friend_points_3a: She tips her head toward the treatment-wing door at the far end of the floor. "But not into a sealed building. The surface gates need an authorization, and the man behind that window has it. He thinks I'm another of their tests. He has never seen you. Get us that paper, and I'll get them moving. Before that count."
   network_speech_3a: $friend.last's been organizing everyone with secret announcements over the $secret_channel.plural.
   watch_above_tag_3a: $player's watch is on her wrist, above an intake tag stamped $friend_designation.
@@ -1007,5 +1143,5 @@ lines:
   lockdown_in_order_3a: $theorist is counting too. "In order," he says under his breath. "Nobody does anything in order unless somebody wrote it down first."
   count_urgency_3a: $friend's eyes find $player. "Now. Before they take another."
   official_offer_3a: $theorist looks at the reader beside the door. "Nice reader. Good bones," he says. "I built the system that's holding him. Least I can do is unbuild one door." He taps the reader once. "But it'll log my old login, and I only get to use that once."
-  friend_paper_tail_3a: $friend's thumb is already on the radio key. "Six weeks I couldn't get that paper out of him. You did it in a minute. That's our way out. Say when."
+  friend_paper_tail_3a: $friend's thumb is already on the radio key. "All day I couldn't get that paper out of him. You did it in a minute. That's our way out. Say when."
   theorist_trust_3a: $theorist follows $player's look to the window. "He doesn't trust you," he whispers. "He doesn't trust me either, which shows excellent judgment. So who down here has he been watching all night?"

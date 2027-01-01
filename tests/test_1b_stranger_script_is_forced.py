@@ -47,13 +47,15 @@ def _run(command: str, facts: tuple[str, ...] = (), turn: int = 1):
 def test_listening_or_watching_lands_the_stranger_mouthing_the_words(command: str) -> None:
     state, result = _run(command)
     assert "glances around" not in result.published
-    assert "mouths the words a half-beat ahead" in result.published
+    assert "says it along with the speaker, under his breath, a half-beat ahead" in result.published
     assert _has(state, "stranger_knows_script")
     assert _has(state, "loop_voice_heard")
 
 
 @pytest.mark.parametrize("command", ["Listen to the loudspeaker.", "Watch the man."])
-def test_it_does_not_fire_once_the_stranger_is_identified(command: str) -> None:
+def test_once_he_is_identified_the_recital_uses_his_name_and_prints_once(command: str) -> None:
     state, result = _run(command, ("theorist_identified",))
-    assert "mouths the words a half-beat ahead" not in result.published
-    assert not _has(state, "stranger_knows_script")
+    assert result.published.count("says it along with the speaker, under his breath, a half-beat ahead") == 1
+    assert sw("$theorist.first says it along") in result.published
+    assert "the man by the service path" not in result.published
+    assert _has(state, "stranger_knows_script")

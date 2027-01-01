@@ -56,6 +56,12 @@
         "value": "open"
       },
       {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "brother",
+        "value": "free"
+      },
+      {
         "object": "open",
         "predicate": "wk_axis",
         "subject": "cooling_service_archive_panel",
@@ -155,12 +161,6 @@
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "shift_supervisor",
-        "value": "free"
-      },
-      {
-        "object": "captive",
-        "predicate": "wk_axis",
-        "subject": "sister",
         "value": "free"
       },
       {

@@ -35,7 +35,7 @@ def _variant_with(scene: str, needle: str) -> dict:
 
 
 def test_1b_stranger_shrugs_that_the_voice_is_disciplined_not_a_tape() -> None:
-    text = _variant_with("1B", "mouths the words a half-beat ahead")["text"]
+    text = _variant_with("1B", "says it along with the speaker")["text"]
     assert 'He shrugs. "Same breath, same place, every pass.' in text
     assert "I say he's that disciplined." in text
     assert "signs it" not in text

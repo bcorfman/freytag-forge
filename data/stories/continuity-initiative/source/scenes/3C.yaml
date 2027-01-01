@@ -312,17 +312,17 @@ beats:
   - when:
       bargain_fallback_given_3b: true
       blocks_sealed_late: true
-    text: $executive's guards look past her at the screens, where the revolts are still running, and lower their weapons. Prisoners in grey intake clothes come through the chamber door. The people $executive signed into her experiments take her by the arms, and her hand comes off the $evidence_case.noun. $executive looks at $friend. "We had a deal." "You gave us a list," $friend says. "That was the deal." $friend copies it to every independent network she can reach. $lines.tunnel_run_sealed_3c
+    text: $executive's guards look past her at the screens, where the revolts are still running, and lower their weapons. Prisoners in grey intake clothes come through the chamber door. The men and women $executive signed into her experiments take her by the arms, and her hand comes off the $evidence_case.noun. $executive looks at $friend. "We had a deal." "You gave us a list," $friend says. "That was the deal." $friend copies it to every independent network she can reach. $lines.tunnel_run_sealed_3c
     verbatim: true
   - when:
       bargain_fallback_given_3b: true
-    text: $executive's guards look past her at the screens, where the revolts are still running, and lower their weapons. Prisoners in grey intake clothes come through the chamber door. The people $executive signed into her experiments take her by the arms, and her hand comes off the $evidence_case.noun. $executive looks at $friend. "We had a deal." "You gave us a list," $friend says. "That was the deal." $friend copies it to every independent network she can reach. $lines.tunnel_run_3c
+    text: $executive's guards look past her at the screens, where the revolts are still running, and lower their weapons. Prisoners in grey intake clothes come through the chamber door. The men and women $executive signed into her experiments take her by the arms, and her hand comes off the $evidence_case.noun. $executive looks at $friend. "We had a deal." "You gave us a list," $friend says. "That was the deal." $friend copies it to every independent network she can reach. $lines.tunnel_run_3c
     verbatim: true
   - when:
       blocks_sealed_late: true
-    text: $executive's guards look past her at the screens, where the revolts are still running, and lower their weapons. Prisoners in grey intake clothes come through the chamber door. The people $executive signed into her experiments take her by the arms, and her hand comes off the $evidence_case.noun. $friend copies it to every independent network she can reach. $lines.tunnel_run_sealed_3c
+    text: $executive's guards look past her at the screens, where the revolts are still running, and lower their weapons. Prisoners in grey intake clothes come through the chamber door. The men and women $executive signed into her experiments take her by the arms, and her hand comes off the $evidence_case.noun. $friend copies it to every independent network she can reach. $lines.tunnel_run_sealed_3c
     verbatim: true
-  - text: $executive's guards look past her at the screens, where the revolts are still running, and lower their weapons. Prisoners in grey intake clothes come through the chamber door. The people $executive signed into her experiments take her by the arms, and her hand comes off the $evidence_case.noun. $friend copies it to every independent network she can reach. $lines.tunnel_run_3c
+  - text: $executive's guards look past her at the screens, where the revolts are still running, and lower their weapons. Prisoners in grey intake clothes come through the chamber door. The men and women $executive signed into her experiments take her by the arms, and her hand comes off the $evidence_case.noun. $friend copies it to every independent network she can reach. $lines.tunnel_run_3c
     verbatim: true
 - id: collapse_3c
   at_turn: 4
@@ -572,12 +572,12 @@ reveals:
       repeatable: false
       when:
         truth_no_longer_containable: true
-      text: $executive lunges for the $evidence_case.noun. $player pulls it out of her grip and keeps it whole, because it holds the prisoner locations. On her word $friend sends copies to independent networks. Prisoners in grey intake clothes come through the chamber door behind the guards, and the guards lower their weapons. The people $executive signed into her experiments take her by the arms. $lines.tunnel_run_3c
+      text: $executive lunges for the $evidence_case.noun. $player pulls it out of her grip and keeps it whole, because it holds the prisoner locations. On her word $friend sends copies to independent networks. Prisoners in grey intake clothes come through the chamber door behind the guards, and the guards lower their weapons. The men and women $executive signed into her experiments take her by the arms. $lines.tunnel_run_3c
       earn_when: keeps the $evidence_case.noun from $executive, refuses her, confronts her or her guards, or stops her taking it
       text_when:
       - when:
         - blocks_sealed_late
-        text: $executive lunges for the $evidence_case.noun. $player pulls it out of her grip and keeps it whole, because it holds the prisoner locations. On her word $friend sends copies to independent networks. Prisoners in grey intake clothes come through the chamber door behind the guards, and the guards lower their weapons. The people $executive signed into her experiments take her by the arms. $lines.tunnel_run_sealed_3c
+        text: $executive lunges for the $evidence_case.noun. $player pulls it out of her grip and keeps it whole, because it holds the prisoner locations. On her word $friend sends copies to independent networks. Prisoners in grey intake clothes come through the chamber door behind the guards, and the guards lower their weapons. The men and women $executive signed into her experiments take her by the arms. $lines.tunnel_run_sealed_3c
       draft_exact_handoff: true
       authored_only: true
     r2:
@@ -606,12 +606,12 @@ reveals:
       repeatable: false
       when:
         truth_no_longer_containable: true
-      text: On $player's word $friend copies the archive to independent networks before $executive can pull the case free. Prisoners in grey intake clothes come through the chamber door, and the people $executive signed into her experiments take her by the arms. On the national feed $antagonist.first's channel goes dark. $lines.tunnel_run_3c
+      text: On $player's word $friend copies the archive to independent networks before $executive can pull the case free. Prisoners in grey intake clothes come through the chamber door, and the men and women $executive signed into her experiments take her by the arms. On the national feed $antagonist.first's channel goes dark. $lines.tunnel_run_3c
       earn_when: copies the archive, or tells $friend to send copies to independent networks
       text_when:
       - when:
         - blocks_sealed_late
-        text: On $player's word $friend copies the archive to independent networks before $executive can pull the case free. Prisoners in grey intake clothes come through the chamber door, and the people $executive signed into her experiments take her by the arms. On the national feed $antagonist.first's channel goes dark. $lines.tunnel_run_sealed_3c
+        text: On $player's word $friend copies the archive to independent networks before $executive can pull the case free. Prisoners in grey intake clothes come through the chamber door, and the men and women $executive signed into her experiments take her by the arms. On the national feed $antagonist.first's channel goes dark. $lines.tunnel_run_sealed_3c
       draft_exact_handoff: true
       authored_only: true
 - id: sl_3c_i
@@ -1416,6 +1416,9 @@ ending:
   - when:
     - case_handed_over
     text: $executive had held the carts until she held the case, and $player remembers what she paid for them.
+  - when:
+    - card_returned_1a
+    text: "$brother.first came up through the surface gates with the others. He borrowed the first phone anyone offered and called a number he knew by heart."
   - when:
     - lower_levels_lost
     text: The lower levels went under. Everyone who reached the surface lived.

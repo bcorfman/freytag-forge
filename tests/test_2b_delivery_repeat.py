@@ -60,7 +60,7 @@ def _probe_copy(selected: str) -> str:
 
 def test_the_two_deliveries_say_only_what_is_new() -> None:
     entries = _entries(LIVE_PACKAGE)
-    expected_delivery_sentence_count = {"k_sl_2b_b_r4": 11, "k_sl_2b_b_r5": 12}
+    expected_delivery_sentence_count = {"k_sl_2b_b_r4": 19, "k_sl_2b_b_r5": 20}
     expected_must_convey = {
         "k_sl_2b_b_r4": [
             [

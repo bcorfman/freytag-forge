@@ -71,12 +71,17 @@
       "friend_tea_noticed_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
+      "loop_voice_signed_2b",
       "patrol_arrives_1a",
       "patrol_enters_1a",
       "patrol_leaves_1a",
       "patrol_returns_1a",
       "player_steadies_1a",
+      "statement_at_park_1b",
+      "statement_fades_1b",
+      "statement_on_street_1a",
       "swap_site_list_lost_3b",
+      "taking_explained_3b",
       "tech_found_hidden_2b",
       "watch_with_friend_3a"
     ],
@@ -477,6 +482,18 @@
     },
     {
       "object": null,
+      "predicate": "loop_voice_heard",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "loop_voice_named",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "military_override_codes_available",
       "subject": "story",
       "value": "true"
@@ -669,9 +686,27 @@
     },
     {
       "object": null,
+      "predicate": "statement_background_1b",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
       "value": "1920"
+    },
+    {
+      "object": null,
+      "predicate": "stranger_knows_script",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "taking_explained",
+      "subject": "story",
+      "value": "true"
     },
     {
       "object": null,
@@ -936,6 +971,12 @@
         "value": "open"
       },
       {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "brother",
+        "value": "free"
+      },
+      {
         "object": "open",
         "predicate": "wk_axis",
         "subject": "cooling_service_archive_panel",
@@ -1035,12 +1076,6 @@
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "shift_supervisor",
-        "value": "free"
-      },
-      {
-        "object": "captive",
-        "predicate": "wk_axis",
-        "subject": "sister",
         "value": "free"
       },
       {
@@ -1324,6 +1359,12 @@
         "predicate": "wk_parent",
         "subject": "broadcast_relay",
         "value": "regional_facility"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "brother",
+        "value": "detention_level"
       },
       {
         "object": null,
@@ -1706,6 +1747,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "brother",
+        "value": "in the second row of the captives"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "case_plate",
         "value": "scraped loose and pocketed"
       },
@@ -1983,6 +2030,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "broadcast_relay",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "brother",
         "value": "in"
       },
       {

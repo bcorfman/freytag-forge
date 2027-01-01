@@ -429,6 +429,29 @@ claims:
       - go
     must_convey: []
     leak_terms: []
+  k_sl_3a_t_r1:
+    aliases:
+    - how she was taken
+    action_evidence:
+    - - ask
+    - - taken
+      - drugged
+      - caught
+      - tea
+    must_convey:
+    - - tea
+  k_sl_3a_r_r1:
+    aliases:
+    - officer's brother
+    action_evidence:
+    - - ask
+      - talk to
+      - go to
+      - find
+    - - brother
+      - young man
+    must_convey:
+    - - brother
   k_sl_3a_h_r1:
     aliases:
     - $friend private proof

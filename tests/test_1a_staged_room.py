@@ -159,7 +159,8 @@ def test_the_timed_kitchen_route_gets_both_followup_clues_before_the_patrol(stat
     ),
 )
 def test_the_kitchen_followup_skips_an_already_found_clue(state, earlier_fact, earlier_text, remaining_text):
-    state.facts.assert_fact(Fact(predicate=earlier_fact, subject="story", value="true"))
+    for predicate in (earlier_fact, "loop_voice_heard"):  # the statement in the street has already played
+        state.facts.assert_fact(Fact(predicate=predicate, subject="story", value="true"))
     world_for(state.package, state.facts).move("player", "back_hall")
     _turn(state, "Inspect the back door.")
     world_for(state.package, state.facts).move("player", "kitchen")
@@ -263,7 +264,7 @@ def test_investigation_does_not_preempt_a_patrol_already_at_the_house(state, pla
     state.turn_index = 6
     assert world_for(state.package, state.facts).move("player", place).ok
     state.facts.assert_fact(Fact(predicate="patrol_on_scene", subject="story", value="true"))
-    state.fired_event_ids.add("patrol_arrives_1a")
+    state.fired_event_ids.update({"statement_on_street_1a", "patrol_arrives_1a"})
     text, _ = _turn(state, command)
 
     assert "The front door opens." in text

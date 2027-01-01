@@ -244,6 +244,15 @@ placements:
     parent: security_corridors
     text: at the corridor's end, its badge reader dark
 beats:
+- id: taking_explained_3b
+  at_turn: 1
+  when:
+    taking_explained: false
+  sets:
+    taking_explained: true
+  say:
+  - text: "\"It was the tea,\" $friend says, suddenly, as if $player had asked. \"I wouldn't touch their water. They knew I wouldn't, so they went into my kitchen while I was at the park hiding things for you, and they did it to my own tea.\" Her voice is low and furious, and none of it is for $player. \"I drank it all night. I thought I was tired, so I made another cup. I'd packed a bag, I'd left you a trail, I'd checked everything in that house except the cup in my hand. By the time they walked in, I couldn't stand up. Then they tipped my chair over and broke my own door, so it would look as if I'd put up a fight.\" She breathes out. \"I'd have liked to.\""
+    verbatim: true
 - id: login_spent_3b_known
   at_turn: 0
   when:

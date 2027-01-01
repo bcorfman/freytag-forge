@@ -26,6 +26,8 @@ These are the main story's goals, taken from the repo.
 
 **Names:** Marian, Frank's wife, is the only new name. No new people are added.
 
+**Who Marian is, and why she was taken (owner, 2027-01-01):** She is in her early fifties, about twenty years younger than Frank, and still working. She runs dispatch at the bus yard, and she wrote the county's evacuation plan. One call from her would put hundreds of buses on the road while everyone is being told to stay home. She is one of the people others would listen to. Frank was left behind because he does as he is asked. Claire learns only her job in Act 1. The reason comes from Daniel in 2B, and from Marian herself on the detention floor.
+
 ---
 
 ## Frank: The Step
@@ -39,10 +41,10 @@ These are the main story's goals, taken from the repo.
 **Steps**
 
 1. **Act 1, Josie's house: something is missing from his story.** *(1 turn, his existing scene at the fence)* He tells Claire about the vans, the clipboard and the house the men skipped. He never says that they came to his own door. If she asks, he goes back to the vans.
-2. **Act 1, after the patrol leaves: he tells her.** *(1 or 2 turns)* He has just watched the officer go in and out, and he kept quiet about her. If she goes back to the fence, he tells her the rest. The men had vests and good manners. Marian was dizzy, and they said they would take her to a clinic. She did not want to go. He told her not to make a fuss, and he gave her his hand up the step. He said he would lock the house and be right behind her. The van left while he was finding his keys. He asks Claire to find her.
+2. **Act 1, after the patrol leaves: he tells her.** *(1 or 2 turns)* He has just watched the officer go in and out, and he kept quiet about her. If she goes back to the fence, he tells her the rest. The men had vests and good manners. Marian runs dispatch at the bus yard, he says. "She wrote the plan for getting everybody out of the county. It was buses. There weren't any vans in it." Marian was dizzy, and they said they would take her to a clinic. She did not want to go. He told her not to make a fuss, and he gave her his hand up the step. He said he would lock the house and be right behind her. The van left while he was finding his keys. He asks Claire to find her.
 3. **Act 1, the ramp: the hand.** *(no added turn)* The captive who stumbles puts one hand out to the side, as if someone always takes it. Nobody does. The hooded woman is one step behind her. There is time for one crossing, and Claire has to think about Josie.
 4. **Act 2, the carts: the crisis.** *(no added turn)* This is the existing choice between the case and the carts. In the first cart, a hand comes out from under the strap, held out to the side. Claire knows that hand. If she gives up the case or swaps it, Marian goes back down to the blocks, half carrying the drugged man who was strapped in beside her. If she refuses, or waits too long, Marian's cart rolls with the rest.
-5. **Act 3, the detention floor: the climax and the end.** *(2 turns: Marian's refusal, then what Claire does about it. After the reunion with Josie, and before the word that starts the uprising)* Josie is ready: "Say when." Everyone is getting up except Marian. The man from the cart cannot stand yet. The dose is wearing off, and he needs a minute. Marian will not leave him. Claire holds out a hand to help her up, and Marian looks at it and does not take it. "The last hand I took put me in that van. He said he'd be right behind me."
+5. **Act 3, the detention floor: the climax and the end.** *(2 turns: Marian's refusal, then what Claire does about it. After the reunion with Josie, and before the word that starts the uprising)* Josie is ready: "Say when." Everyone is getting up except Marian. The man from the cart cannot stand yet. The dose is wearing off, and he needs a minute. Marian will not leave him. Claire holds out a hand to help her up, and Marian looks at it and does not take it. "The last hand I took put me in that van. He said he'd be right behind me." If Claire asks why they wanted her, she says it once: "I wrote the evacuation plan. One call from me and every bus in the county rolls. So they came to my house first."
 
 **The choice:** Claire can wait for the man, get Marian moving without him, or go without them both. She has to choose while the count is coming. Waiting takes one turn. If the count arrives in that turn, two holding blocks seal with people inside, as they do today when the word comes late.
 
@@ -55,9 +57,9 @@ These are the main story's goals, taken from the repo.
 - **Claire goes without them, or lets the moment pass.** The word is given and the crowd goes around them. Marian sits down again beside the man and takes his hand. "Go on," she tells Claire. "Somebody should wait." That is the last Claire sees of her.
 - **The carts rolled (step 4).** The thread ended there, with the hand going out through the far doors. Nothing is added on the detention floor.
 
-The thread ends in this scene. Nothing is added at dawn, and the closing text belongs to Josie and Claire.
+The thread ends in this scene. Nothing is added at dawn (no bus, and Frank does not drive one), and the closing text belongs to Josie and Claire.
 
-**Why this choice:** Claire is in a hurry, she means well, and an old woman is making a fuss. That is exactly where Frank stood. The player finds out what she would have done.
+**Why this choice:** Claire is in a hurry, she means well, and a woman is making a fuss. That is exactly where Frank stood. The player finds out what she would have done.
 
 **If the player skips a step**
 
@@ -77,7 +79,7 @@ The thread ends in this scene. Nothing is added at dawn, and the closing text be
 - Frank: careful, tired; looks at his own front door, then away
 - Frank, speaking: "I told her not to make a fuss."
 - he does not cry, and he does not ask to be forgiven
-- Marian: sharp, dry, not frail; wide awake, because she stopped drinking their water
+- Marian: early fifties, still working, sharp, dry, not frail; wide awake, because she stopped drinking their water
 - the man from the cart: no name, does not speak
 - the sign is always the same: one hand, held out to the side
 - no one says that it was not his fault, unless Claire does
@@ -94,7 +96,7 @@ Delgado's storyline is in [delgado-break-outline.md](delgado-break-outline.md). 
 
 **1. The fence, Act 1 (either route, no added turn).** On his way out, Delgado asks Frank whether he saw anything. "No," says Frank. If Claire has already talked to Frank, she knows that it is a lie, and Frank sees that she knows. He tells her the rest once the patrol has gone.
 
-**2. Frank's kitchen (Delgado's route, stage 2).** The outline sends Claire and Delgado to a house where a husband sits at the table, waiting for a call. That husband becomes Frank. "You asked me if I saw anything," he says to Delgado. Then he tells him about the vests, the clinic and the step. Delgado has been telling himself that Lucia is somewhere safe. He hears Frank say the same thing about Marian, and he stops believing it.
+**2. Frank's kitchen (Delgado's route, stage 2).** The outline sends Claire and Delgado to a house where a husband sits at the table, waiting for a call. That husband becomes Frank. "You asked me if I saw anything," he says to Delgado. Then he tells him about the vests, the clinic and the step. Delgado has been telling himself that Luis is somewhere safe. He hears Frank say the same thing about Marian, and he stops believing it.
 - *What it costs:* Frank asked Claire not to tell the patrol, and she has brought the patrol to his table.
 - *Later:* at the checkpoint, Delgado lifts the bar for a van. He knows now what Frank's hand on the step felt like.
 
@@ -110,7 +112,7 @@ Delgado's storyline is in [delgado-break-outline.md](delgado-break-outline.md). 
 - **The house is closed.** The game closes Josie's house and yard once Claire leaves, and Frank's fence with them. Point 2 needs his house to be open when Claire comes back with Delgado.
 - **The broken door.** In the outline, the husband slept through it, and his own back door was broken from the inside. Frank was awake, and Marian walked out of the front. The broken door Claire shows Delgado has to be Josie's, next door.
 - **Hiding next door to Josie's.** The outline ends in a house the patrol has finished with. Frank's has no tape, but Josie's does, and it is next door. That adds danger, and the story has to admit it.
-- **The outline is older than Lucia.** Stage 2 has Delgado sure that the vans carry only water. He has now seen his sister on a transfer sheet, so his hope has to change to "she is being looked after". The later stages also still use the memory card, which no longer has a job there.
+- **The outline is older than Luis.** Stage 2 has Delgado sure that the vans carry only water. He has now seen his brother on a transfer sheet, so his hope has to change to "he is being looked after". The later stages also still use the memory card, which no longer has a job there.
 
 **People:** using Frank and Marian removes two people the outline would have added, the husband and his wife. Nobody new is needed.
 

@@ -27,9 +27,9 @@ Open defects, worst first:
 
 Blocked on owner: Stage 1 ends by leaving for Stage 2, which does not exist. Temporary stop for testing, or build Stage 2 with it?
 
-Stage 1, 2026-12-31 (branch `feat/delgado-stage1`, not merged): built inside 1B. Reading the card with him beside her shows his sister Lucia on a transfer sheet. In the park he stays in the truck, says why, and asks her to tell him what she learns; going on without him is the planned story. Asking him along starts his route: the contact leaves, the bench find (or, after scene turn 8, the team takes it first), he lies to the search team, "The story for this choice is only written up to here." When replies are unreadable on a command that earns a discovery, the written text is published and recorded. Later stages with Lucia are not written (owner: later).
+Stage 1, 2026-12-31 (branch `feat/delgado-stage1`, not merged): built inside 1B. Reading the card with him beside her shows his brother Luis (first built as a sister) on a transfer sheet. In the park he stays in the truck, says why, and asks her to tell him what she learns; going on without him is the planned story. Asking him along starts his route: the contact leaves, the bench find (or, after scene turn 8, the team takes it first), he lies to the search team, "The story for this choice is only written up to here." When replies are unreadable on a command that earns a discovery, the written text is published and recorded. Later stages with Luis are not written (owner: later).
 
-Checks: focused tests 457 passed; normal route offline identical. Live, one run per choice after the Lucia change (39 requests, about $0.04; replies in `.plans/delgado-stage1-live.md`). The "Your call." change has not run live.
+Checks: focused tests 457 passed; normal route offline identical. Live, one run per choice after the sibling change (39 requests, about $0.04; replies in `.plans/delgado-stage1-live.md`). The "Your call." change has not run live.
 
 Owner, 2026-12-31: the card has no further purpose once the dead drop is found, so who holds it after reading does not matter. The unwritten later stages of the outline still use it (he is ordered to hand it to the van); revise that when they are written.
 

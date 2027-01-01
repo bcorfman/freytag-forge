@@ -33,7 +33,7 @@ def _scene(package, scene_id: str = "2C"):
 def test_the_cart_captives_delivery_says_only_what_is_new() -> None:
     entry = _entries()["k_sl_2c_g_r1"]
     assert _collapse(entry.delivery_text) == (
-        "A woman in the nearest cart whispers through the strap: they were held below for a week and told "
+        "An old man in the nearest cart whispers through the strap: they were held below for a week and told "
         "tonight's transfer is a release. Nobody believes it. The tag on the rail carries a date that has "
         "already passed."
     )
