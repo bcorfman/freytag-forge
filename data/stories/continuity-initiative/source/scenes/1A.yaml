@@ -369,7 +369,7 @@ beats:
     patrol_on_scene: false
   trailing: true
   say:
-  - text: $player's eyes go to the back door. $lines.door_deduction_1a
+  - text: $player's eyes go to the back door. $lines.door_seen_1a
     verbatim: true
 - id: door_from_side_yard_1a
   where: side_yard
@@ -383,7 +383,7 @@ beats:
     patrol_on_scene: false
   trailing: true
   say:
-  - text: From the side yard, $player studies the open back door. $lines.door_deduction_1a
+  - text: From the side yard, $player studies the open back door. $lines.door_seen_1a
     verbatim: true
 - id: kitchen_walls_after_door_1a
   where: kitchen
@@ -518,6 +518,8 @@ beats:
       patrol_in_house: true
   - text: A federal emergency patrol turns onto $friend's street.
     verbatim: true
+  unless:
+  - card_handed_over
 - id: officer_returns_card_1a
   at_turn: 13
   when:
@@ -528,6 +530,10 @@ beats:
     card_returned_1a: true
     patrol_return_pressure: true
   say:
+  - when:
+      friend_lead_actionable: true
+    text: The patrol car that left pulls up beside $player's truck. The officer climbs into the passenger seat and holds out $friend's $key_evidence.noun. "There's a transfer sheet on here with a line for $sister.first, under my family name," he says. "That's my sister."
+    verbatim: true
   - text: The patrol car that left pulls up beside $player's truck. The officer climbs into the passenger seat and holds out $friend's $key_evidence.noun.
     verbatim: true
   trailing: true
@@ -1670,6 +1676,10 @@ reveals:
         friend_warning_known: true
       text: The rest of the files on $friend's $key_evidence.noun hold her research. They name the exchange point where she traded information.
       earn_when: reads the rest of the files on the $key_evidence.noun
+      text_when:
+      - when:
+        - card_returned_1a
+        text: The rest of the files on $friend's $key_evidence.noun hold her research. They name the exchange point where she traded information. A transfer sheet among them has a line for $sister.first, under the officer's family name. "That's my sister," the officer says.
 - id: sl_1a_m
   storylet_id: SL-1A-M
   title: The Drawer Markings
@@ -1862,6 +1872,7 @@ lines:
   laptop_out_truck_1a: Her laptop is still out in her truck.
   drawer_search_1a: searches the drawer, the gap in the drawer, or the space beneath it
   federal_program_boundary_1a: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
+  door_seen_1a: The frame is split around the deadbolt. The bolt is still thrown. The splinters around the frame point outward. The door was broken from inside. She doubts $friend left on her own.
   door_deduction_1a: The frame is split around the deadbolt. The bolt is still thrown. The splinters around the frame point outward. The door was broken from inside. $player thinks of the chair lying almost neatly on its side, and the pages crumpled but not torn. The tablet and work bag are gone. She doubts $friend left on her own.
   kitchen_walls_after_door_1a: On the wall calendar, Saturday is circled in her handwriting and marked $player.initial, lemon cake. It is $player's birthday. The photograph beside it shows the two of them laughing at a lake.
   kitchen_still_life_1a: Her unbroken reading glasses lie on the floor beside the manuscript pages, which are marked in red pen. She never goes anywhere without them.

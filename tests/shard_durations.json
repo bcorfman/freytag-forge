@@ -622,6 +622,8 @@
     "tests/test_world_model.py": 2.93,
     "tests/test_world_placements.py": 5.29,
     "tests/test_world_seats.py": 2.06,
-    "tests/test_world_second_package.py": 1.1
+    "tests/test_world_second_package.py": 1.1,
+    "tests/test_branches_said_once_accept.py": 8.67,
+    "tests/test_pacing_unless.py": 0.39
   }
 }

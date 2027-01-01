@@ -208,6 +208,17 @@ def predicate_matches(predicate: FactPredicate, facts: FactStore) -> bool:
     return any((fact.value if fact.value is not None else fact.object) == expected for fact in present)
 
 
+def pacing_event_blocked_by_unless(event, facts: FactStore) -> bool:
+    """Return whether any fact that suppresses a pacing event is true."""
+    return any(
+        any(
+            str(fact.value if fact.value is not None else fact.object).lower() == "true"
+            for fact in facts.matching(fact_id, "story")
+        )
+        for fact_id in event.unless
+    )
+
+
 def told_facts(event, facts: FactStore) -> frozenset[str]:
     """Return the facts that say the player already knows something this beat would tell."""
     return frozenset(

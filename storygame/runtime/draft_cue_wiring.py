@@ -11,7 +11,7 @@ from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_request import offered_opportunities
 from storygame.runtime.draft_route import is_off_route
 from storygame.runtime.draft_threads import pending_closing_cue
-from storygame.runtime.validation import beat_passage, predicate_matches
+from storygame.runtime.validation import beat_passage, pacing_event_blocked_by_unless, predicate_matches
 from storygame.runtime.world_model import world_for
 
 
@@ -63,6 +63,7 @@ def build_draft_cue(state, earlier: tuple[PieceRecord, ...], projection):
         if event.scene_id == scene
         and event.id not in state.fired_event_ids
         and beat_passage(event, state.facts) is not None
+        and not pacing_event_blocked_by_unless(event, state.facts)
         and all(predicate_matches(predicate, state.facts) for predicate in event.when)
         and (
             event.where is None

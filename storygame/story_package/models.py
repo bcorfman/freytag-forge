@@ -863,6 +863,7 @@ class PacingEvent(_Model):
     when: tuple[FactPredicate, ...] = Field(
         default=(), description="Conditions that must also hold before the event fires."
     )
+    unless: tuple[str, ...] = Field(default=(), description="Fact IDs that prevent the event while true.")
     effects: tuple[FactPredicate, ...] = Field(min_length=1)
     transition_id: str | None = Field(default=None, pattern=_ID)
     where: str | None = Field(default=None, pattern=_ID, exclude_if=lambda value: value is None)

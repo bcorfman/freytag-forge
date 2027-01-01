@@ -9,10 +9,15 @@ the runtime hands off. Handoff only fires on an accepted turn.
 ## Beats
 
 A scene's `beats` are ordered pacing events. Each has an `id`, `at_turn`, `sets`
-(facts it asserts), optional `when` conditions, optional `exit` (a transition
+(facts it asserts), optional `when` conditions and `unless` fact IDs, optional `exit` (a transition
 id) and `where` (a place the player must be in), optional `delivers` (claim ids
 its facts make deliverable, checked against the facts the beat sets), and
 `say`: either one passage or an ordered list of realizations.
+
+An event with `unless: [fact_id, ...]` is not due while any listed fact is
+true. The fact IDs must be declared story facts. Unlike a false `when`
+predicate, `unless` does not defer an event from the pre-narration pass; it
+removes the event from the due set entirely.
 
 - The first realization whose `when` matches the current facts wins. The last
   must have no `when`; it is the default.

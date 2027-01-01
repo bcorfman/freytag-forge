@@ -148,6 +148,8 @@ def consumers(package: StoryPackage, fact_id: str, exclude_transition_id: str | 
     for event in package.pacing.events:
         if any(condition.fact_id == fact_id for condition in event.when):
             result.append(Consumer("gate", event.id, f"pacing event {event.id} waits on it", event.scene_id))
+        if fact_id in event.unless:
+            result.append(Consumer("gate", event.id, f"pacing event {event.id} is suppressed by it", event.scene_id))
         for realization in event.realizations:
             if any(condition.fact_id == fact_id for condition in realization.when):
                 result.append(

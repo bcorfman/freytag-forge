@@ -238,6 +238,7 @@ def build_events(scene: Mapping[str, Any]) -> tuple[PacingEvent, ...]:
                 scene_id=scene["scene"],
                 at_turn=record["at_turn"],
                 when=predicates(record.get("when")),
+                unless=tuple(record.get("unless", ())),
                 effects=predicates(record["sets"]),
                 transition_id=record.get("exit"),
                 where=record.get("where"),
