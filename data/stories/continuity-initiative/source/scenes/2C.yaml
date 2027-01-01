@@ -850,7 +850,7 @@ reveals:
       when:
         purge_window_missed: false
         carts_gone: false
-      text: "An old man in the nearest cart whispers through the strap: they were held below for a week and told tonight's transfer is a release. Nobody believes it. The tag on the rail carries a date that has already passed."
+      text: "A young man in the nearest cart whispers through the strap: they were held below for a week and told tonight's transfer is a release. Nobody believes it. The tag on the rail carries a date that has already passed."
       earn_when: asks the captives in the carts what they were told, or talks to the people in the transfer carts
 - id: sl_2c_j
   storylet_id: SL-2C-J
