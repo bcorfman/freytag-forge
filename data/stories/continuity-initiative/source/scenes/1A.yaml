@@ -532,7 +532,7 @@ beats:
   say:
   - when:
       friend_lead_actionable: true
-    text: The patrol car that left pulls up beside $player's truck. The officer climbs into the passenger seat and holds out $friend's $key_evidence.noun. "There's a transfer sheet on here with a line for $sister.first, under my family name," he says. "That's my sister."
+    text: The patrol car that left pulls up beside $player's truck. The officer climbs into the passenger seat and holds out $friend's $key_evidence.noun. $player opens the files on her laptop and turns the screen to him. A transfer sheet among them has a line for $sister.first, under the officer's family name. "That's my sister," the officer says.
     verbatim: true
   - text: The patrol car that left pulls up beside $player's truck. The officer climbs into the passenger seat and holds out $friend's $key_evidence.noun.
     verbatim: true
@@ -546,7 +546,7 @@ beats:
     card_read_1a: true
     patrol_return_pressure: true
   say:
-  - text: $player stops searching the house. $friend's $key_evidence.noun is the only lead she has, and the only thing that can read it is the laptop in her truck. She has the files open. They name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information. A transfer sheet among the files has a line for $sister.first, under the officer's family name. "That's my sister," the officer says.
+  - text: $player stops searching the house. $friend's $key_evidence.noun is the only lead she has, and the only thing that can read it is the laptop in her truck. She has the files open and turns the screen to the officer. They name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information. A transfer sheet among the files has a line for $sister.first, under the officer's family name. "That's my sister," the officer says.
     verbatim: true
   delivers:
   - k_card_read_1a
@@ -1375,7 +1375,7 @@ reveals:
       text_when:
       - when:
         - card_returned_1a
-        text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the $federal_program and point to a dead drop at a bench in the park. A transfer sheet among them has a line for $sister.first, under the officer's family name. "That's my sister," the officer says.
+        text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the $federal_program and point to a dead drop at a bench in the park. A transfer sheet among them has a line for $sister.first, under the officer's family name. $player turns the screen to him. "That's my sister," the officer says.
     r2:
       realization_id: SL-1A-B-R2
       intent: $player plays the recovered card's damaged warning before reading the remaining files.
@@ -1679,7 +1679,7 @@ reveals:
       text_when:
       - when:
         - card_returned_1a
-        text: The rest of the files on $friend's $key_evidence.noun hold her research. They name the exchange point where she traded information. A transfer sheet among them has a line for $sister.first, under the officer's family name. "That's my sister," the officer says.
+        text: The rest of the files on $friend's $key_evidence.noun hold her research. They name the exchange point where she traded information. A transfer sheet among them has a line for $sister.first, under the officer's family name. $player turns the screen to him. "That's my sister," the officer says.
 - id: sl_1a_m
   storylet_id: SL-1A-M
   title: The Drawer Markings
