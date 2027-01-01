@@ -1,0 +1,20 @@
+{
+ "run_name": "unless",
+ "workdir": "/tmp/claude-1000/s/515514090142/scratchpad/ringer",
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "worktrees": true,
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "unless",
+   "task_type": "code-feature",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "spec": "You are editing a git worktree of a Python 3.12 project. Never commit; write no notes or memories outside the repo. NEVER run uv sync, uv run, pip or uv pip install. Run tests only with PYTHONPATH=$PWD/packages/worldkeeper/src:$PWD TMPDIR=/tmp /home/bcorfman/dev/freytag-forge/.venv/bin/python -m pytest -q --no-cov -p no:cacheprovider -n 16. Never run the whole suite.\nProblem: in data/stories/continuity-initiative/source/scenes/1A.yaml the timed event patrol_returns_1a must not happen at all (no text, no effects) once the fact card_handed_over is true. It currently uses 'when: card_handed_over: false', but storygame/runtime/engine.py defers any event with a false 'when' predicate to after narration, which delays the scene exit by a turn (tests/test_repeatable_hold_window.py and tests/test_complication_text_safety.py fail).\nDo: add an optional 'unless: [fact ids]' list to pacing events (story_package/models.py PacingEvent and wherever pacing events are read, converted, linted and validated in story_source and the loader, the same places the passage field 'told_by' was added; unknown fact ids are refused). An event is not due while any listed fact is true; 'unless' must NOT affect the before/after-narration deferral. Check every place that decides whether an event is due (including _earlier_text_beat_due). Then in 1A.yaml replace the 'when' on patrol_returns_1a with 'unless: [card_handed_over]'. Change no other story text.\nAdd tests/test_pacing_unless.py (event skipped with effects when the fact is true, fires at the same time as without 'unless' when false, unknown fact refused). Update docs/story-authoring/pacing-and-incidents.md. Regenerate derived files: python -m storygame.runtime.entry_snapshots write and python -m storygame.runtime.sync_derived. Add the new test file to tests/shard_durations.json with scripts/regen_shard_durations.py --missing-only. Do not edit tests/test_branches_said_once_accept.py, test_complication_text_safety.py or test_repeatable_hold_window.py unless an expectation follows directly from 'unless'; say so if you do.\nRun: tests/test_pacing_unless.py tests/test_branches_said_once_accept.py tests/test_complication_text_safety.py tests/test_repeatable_hold_window.py tests/test_said_once.py tests/test_handover_route.py tests/test_1a_*.py tests/test_1b_*.py tests/test_3c_*.py tests/story_source tests/test_story_golden.py tests/test_markdown_story_package.py tests/test_loader_pacing_producers.py tests/test_pacing_*.py tests/test_prompt_budget.py",
+   "check": "bash /home/bcorfman/dev/freytag-forge/scripts/ringer/unless/check.sh",
+   "verified": "The patrol line is skipped after a handover without changing timing.",
+   "timeout_s": 1800,
+   "check_timeout_s": 700
+  }
+ ]
+}
