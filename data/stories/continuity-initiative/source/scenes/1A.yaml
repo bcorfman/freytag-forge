@@ -505,6 +505,8 @@ beats:
   - k_card_read_1a
 - id: patrol_returns_1a
   at_turn: 13
+  when:
+    card_handed_over: false
   sets:
     patrol_return_pressure: true
   say:
@@ -528,6 +530,10 @@ beats:
     card_returned_1a: true
     patrol_return_pressure: true
   say:
+  - when:
+      friend_lead_actionable: true
+    text: The patrol car that left pulls up beside $player's truck. The officer climbs into the passenger seat and holds out $friend's $key_evidence.noun. "There's a transfer sheet on here with a line for $sister.first, under my family name," he says. "That's my sister."
+    verbatim: true
   - text: The patrol car that left pulls up beside $player's truck. The officer climbs into the passenger seat and holds out $friend's $key_evidence.noun.
     verbatim: true
   trailing: true

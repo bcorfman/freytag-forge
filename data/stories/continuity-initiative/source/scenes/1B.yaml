@@ -287,6 +287,11 @@ beats:
   say:
   - when:
       player_marked_by_patrol: true
+      theorist_identified: true
+    text: The pursuers already have a description of $player.
+    verbatim: true
+  - when:
+      player_marked_by_patrol: true
     text: The pursuers already have a description of $player. They are closing in through the park.
     verbatim: true
   - text: The pursuers are closing in through the park. The pursuit is not over.

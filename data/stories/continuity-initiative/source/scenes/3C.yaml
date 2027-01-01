@@ -361,6 +361,8 @@ beats:
     evacuation_window_missed: false
 - id: evacuation_window_3c
   at_turn: 6
+  when:
+    evacuation_complete: false
   sets:
     evacuation_window_missed: true
   say:
@@ -813,6 +815,7 @@ reveals:
       latest_turn: 9
     available_while:
       evacuation_window_missed: true
+      evacuation_complete: false
     boundaries:
     - secret_system_phase_two
   from_outline:
