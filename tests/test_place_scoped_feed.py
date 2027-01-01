@@ -78,7 +78,7 @@ def _updated_baseline_order(text: str) -> str:
         return "".join(remaining)
 
     text = "\n\n".join(reorder_home_chunk(chunk) for chunk in text.split("\n\n"))
-    park_truck = sw("- $player.first's truck. Place: Los Angeles park.\n")
+    park_truck = sw("- $player.first's truck. Place: city park.\n")
     text = text.replace(park_truck, "")
     park_anchor = "- picnic blanket. Place: spread on the grass.\n"
     text = text.replace(park_anchor, park_anchor + park_truck)

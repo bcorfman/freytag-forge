@@ -23,8 +23,8 @@ def _wait(state, turns: int) -> list[str]:
 
 def test_the_whole_statement_plays_once_on_the_street() -> None:
     texts = _wait(RuntimeState.bootstrap(PACKAGE), 4)
-    assert "Attention, Los Angeles residents." in texts[1]
-    assert sum("Attention, Los Angeles residents." in text for text in texts) == 1
+    assert "Attention, city residents." in texts[1]
+    assert sum("Attention, city residents." in text for text in texts) == 1
 
 
 @pytest.mark.parametrize("facts", [(), ("theorist_identified",), ("card_returned_1a", "officer_along")])

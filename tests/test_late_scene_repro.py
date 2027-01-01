@@ -46,7 +46,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "the hallway",
         "front hall",
     ),
-    "1B": ("Los Angeles park",),
+    "1B": ("city park",),
     "1C": ("dock ramp", "loading docks", "freight terminal", "abandoned freight terminal", "service level"),
     "2A": (
         "Facility perimeter",
@@ -66,14 +66,14 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "infrastructure corridor",
     ),
     "2C": ("command levels", "command level", "upper command corridors"),
-    "3A": ("detention level", "Los Angeles surface"),
+    "3A": ("detention level", "city surface"),
     "3B": (
         "Broadcast relay",
         "relay",
         "broadcast chamber",
         "security corridors",
         "executive office",
-        "Los Angeles surface",
+        "city surface",
     ),
     "3C": (
         "Broadcast relay",
@@ -85,7 +85,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "maintenance tunnel",
         "maintenance tunnels",
         "broadcast chamber",
-        "Los Angeles surface",
+        "city surface",
     ),
 }
 
@@ -96,8 +96,6 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "chair": "workstation_chair",
         "front gate": "house_gate",
         "gate": "house_gate",
-        "loudspeaker": "street_loudspeaker",
-        "speaker": "street_loudspeaker",
         "mug": "friend_tea_mug",
         "tea": "friend_tea_mug",
         "glasses": "friend_reading_glasses",
@@ -388,7 +386,6 @@ def test_late_scene_place_and_scoped_alias_declarations_are_characterized() -> N
                 **expected,
                 "bike": "park_bicycle",
                 "fence": "park_fence",
-                "loudspeaker": "park_loudspeaker",
                 "speaker": "park_loudspeaker",
                 "barrier": "checkpoint_barrier",
             }

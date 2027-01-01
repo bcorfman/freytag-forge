@@ -15,7 +15,7 @@ from tests.story_words import sw
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_ROOT = ROOT / "data/stories/continuity-initiative"
 DELIVERY_TEXT = (
-    "The captives have emerged into Los Angeles. News drones, civilians, and local responders begin arriving. "
+    "The captives have emerged into the city. News drones, civilians, and local responders begin arriving. "
     + sw(
         "$theorist.first’s voice comes through the emergency speakers. “Reports from other detention sites are reaching the "  # noqa: E501
     )

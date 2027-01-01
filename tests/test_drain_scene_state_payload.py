@@ -79,8 +79,8 @@ _PAYLOAD_CASES = (
         {"narration": "The storm drain is visible beneath the path."},
         {
             "narration": "The storm drain is visible beneath the path.",
-            "scene": "Los Angeles park",
-            "starting_places": {"storm drain": "Los Angeles park"},
+            "scene": "city park",
+            "starting_places": {"storm drain": "city park"},
         },
         1.0,
     ),
@@ -123,8 +123,8 @@ _PAYLOAD_CASES = (
         {"narration": "The storm drain is visible, and Ari holds the lens."},
         {
             "narration": "The storm drain is visible, and Ari holds the lens.",
-            "scene": "Los Angeles park",
-            "starting_places": {"storm drain": "Los Angeles park"},
+            "scene": "city park",
+            "starting_places": {"storm drain": "city park"},
         },
         1.0,
     ),
@@ -136,8 +136,8 @@ _PAYLOAD_CASES = (
         {"narration": "The storm drain has been moved to the alley."},
         {
             "narration": "The storm drain has been moved to the alley.",
-            "scene": "Los Angeles park",
-            "starting_places": {"storm drain": "Los Angeles park"},
+            "scene": "city park",
+            "starting_places": {"storm drain": "city park"},
         },
         0.0,
     ),

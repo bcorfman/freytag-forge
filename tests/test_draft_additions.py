@@ -706,7 +706,7 @@ def test_a_place_never_opens_the_way_out_of_the_ground():
     result = run_draft_line(
         state,
         "Find a room.",
-        JsonModel([reply(additions=[place_addition(parent="Facility perimeter", connects_to=("Los Angeles park",))])]),
+        JsonModel([reply(additions=[place_addition(parent="Facility perimeter", connects_to=("city park",))])]),
         repair_used=True,
     )
     assert result.records[0].refusals[0].code == "bad_connection"

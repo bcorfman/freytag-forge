@@ -29,7 +29,6 @@ items:
 - friend_workstation
 - back_door
 - house_gate
-- street_loudspeaker
 - friend_tea_mug
 - friend_reading_glasses
 - manuscript_pages
@@ -278,9 +277,6 @@ placements:
   house_gate:
     parent: outside_house
     text: at the front of the house
-  street_loudspeaker:
-    parent: outside_house
-    text: on the corner pole
   friend_drawer:
     parent: friend_workstation
     text: in $friend's workstation
@@ -351,7 +347,7 @@ beats:
     loop_voice_heard: true
   say:
   - text: |-
-      Out on the street the loudspeaker on the corner pole comes on, loud enough to rattle windows. A man's voice, calm and certain. "Attention, Los Angeles residents. This is a temporary disruption, and no one is in any danger. Until it is over, please do these four things. One: stay home. This keeps the roads clear for help. Vehicles you see on your street overnight are making deliveries. Two: drink bottled water only. A power failure has shut down part of the water treatment system, so do not drink from the tap. County crews are bringing bottled water to your street, free of charge, and every bottle has been tested. Three: use your phone only for emergencies. If a call does not go through, it is because so many families are checking on each other. No service has been shut off. Four: if someone is missing, give their name to a county crew and let the crew follow up. Nearly everyone reported missing has turned out to be safe with friends or family. Help is going to every household equally, and no one will be left out. Stay home, drink bottled water, keep your phone free, and report the missing. Thank you for your patience. This is the $loop_voice.office." It is a well-made notice, numbered and calm. $player has written worse.
+      $player's phone sounds an emergency alert and starts to play it aloud. A man's voice, calm and certain. "Attention, city residents. This is a temporary disruption, and no one is in any danger. Until it is over, please do these four things. One: stay home. This keeps the roads clear for help. Vehicles you see on your street overnight are making deliveries. Two: drink bottled water only. A power failure has shut down part of the water treatment system, so do not drink from the tap. County crews are bringing bottled water to your street, free of charge, and every bottle has been tested. Three: use your phone only for emergencies. If a call does not go through, it is because so many families are checking on each other. No service has been shut off. Four: if someone is missing, give their name to a county crew and let the crew follow up. Nearly everyone reported missing has turned out to be safe with friends or family. Help is going to every household equally, and no one will be left out. Stay home, drink bottled water, keep your phone free, and report the missing. Thank you for your patience. This is the $loop_voice.office." It is a well-made notice, numbered and calm. $player has written worse.
     verbatim: true
 - id: friend_tea_cools_1a
   at_turn: 3
@@ -866,7 +862,7 @@ reveals:
       repeatable: false
       when:
         friend_warning_known: true
-      text: "$player turns up the truck radio. It is the emergency statement from the street again, in the same calm voice, and it runs on a loop: a few minutes later it begins again. Two passes by $player's watch: the same ninety seconds, word for word, down to the same breath before he signs off."
+      text: "$player turns up the truck radio. It is the same emergency statement again, in the same calm voice, and it runs on a loop: a few minutes later it begins again. Two passes by $player's watch: the same ninety seconds, word for word, down to the same breath before he signs off."
       earn_when: listens to the emergency broadcast on the truck radio long enough to catch it repeating
       draft_exact_handoff: true
 - id: sl_1a_i

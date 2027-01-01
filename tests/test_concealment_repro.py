@@ -220,7 +220,7 @@ def test_1b_narrator_request_omits_carried_card_and_npc_card_knowledge(
     provider(sw("Talk to $theorist.first."))
     narrator_request = requests[-1]
     user_prompt = narrator_request["user"]
-    assert sw("- $player.first. Place: Los Angeles park.") in user_prompt
+    assert sw("- $player.first. Place: city park.") in user_prompt
     for clue_name in (sw("$route_clue.noun.cap"), sw("handwritten $coded_clue.noun"), sw("$friend.first's photograph")):
         assert clue_name.casefold() not in user_prompt.casefold()
     assert CARD_NAME.casefold() not in user_prompt.casefold()
