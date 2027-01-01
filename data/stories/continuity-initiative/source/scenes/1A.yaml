@@ -348,6 +348,8 @@ beats:
     friend_tea_noticed: true
   say:
   - text: The steam has stopped rising from the mug of tea on $friend's workstation. It was still steaming when $player walked in.
+    told_by:
+    - kitchen_last_hour_read
     verbatim: true
   when:
     friend_tea_cooled: true
@@ -1050,7 +1052,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_b_r0
-      says: $player found $friend's $key_evidence.noun taped beneath the drawer in $friend's workstation.
+      says: $player found $friend's $key_evidence.noun.
       entities:
       - player
       - friend

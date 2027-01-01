@@ -46,16 +46,36 @@ def _check(mapping: Mapping[str, Any], allowed: set[str], where: str) -> None:
 def _row(row: Mapping[str, Any]) -> str:
     _check(
         row,
-        {"name", "held_by", "place", "under", "placed", "conditions", "damage", "notes", "seats", "description", "bio"},
+        {
+            "name",
+            "held_by",
+            "place",
+            "under",
+            "earlier",
+            "history",
+            "placed",
+            "conditions",
+            "damage",
+            "notes",
+            "seats",
+            "description",
+            "bio",
+        },
         "row",
     )
     line = f"- {_value(row['name'])}."
+    if "history" in row:
+        line += f" {_value(row['history'])}"
     if "held_by" in row:
         line += f" Held by: {_value(row['held_by'])}."
     if "place" in row:
-        line += f" Place: {'under ' if row.get('under') else ''}{_value(row['place'])}."
+        place_label = "Place now" if "history" in row else "Place"
+        place_prefix = "under " if row.get("under") else ""
+        line += f" {place_label}: {place_prefix}{_value(row['place'])}."
     elif "under" in row:
         raise ValueError("under requires place")
+    if "earlier" in row:
+        line += f" Earlier place: {_value(row['earlier'])}."
     if "placed" in row:
         line += f" It is {_value(row['placed'])}."
     for condition in row.get("conditions", []):

@@ -35,5 +35,5 @@ def test_the_holding_note_ends_with_one_period() -> None:
     with pytest.raises(SystemExit):
         run_draft_line(_state(), "Open the cupboard.", model)
 
-    assert "Things can be put inside it." in seen[0]
+    assert "Things can be put inside it, and it has room." in seen[0]
     assert "inside it.." not in seen[0]

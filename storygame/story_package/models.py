@@ -837,6 +837,7 @@ class PacingRealization(_Model):
     text: str = Field(min_length=1)
     verbatim: StrictBool = False
     elsewhere: str | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
+    told_by: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
 
     @field_validator("text")
     @classmethod

@@ -25,7 +25,7 @@ from storygame.runtime.draft_types import DraftRequestTooLarge
 from storygame.runtime.engine_text import draft_name, protagonist_name
 from storygame.runtime.knowledge import KnowledgeProjector, TurnKnowledgeContext
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.validation import predicate_matches
+from storygame.runtime.validation import beat_passage, predicate_matches
 from storygame.runtime.world_model import display_name, world_for
 from storygame.story_package.models import scene_entry_texts
 
@@ -92,14 +92,7 @@ def due_verbatim_beat(state: RuntimeState) -> str | None:
         )
         if not in_where and (not event.realizations or event.realizations[0].elsewhere is None):
             continue
-        realization = next(
-            (
-                candidate
-                for candidate in event.realizations
-                if all(predicate_matches(predicate, state.facts) for predicate in candidate.when)
-            ),
-            None,
-        )
+        realization = beat_passage(event, state.facts)
         if realization is None or not realization.verbatim:
             continue
         text = realization.text if in_where else realization.elsewhere
@@ -219,6 +212,25 @@ def _name(state: RuntimeState, world, entity_id: str) -> str:
     return draft_name(state, entity_id, world)
 
 
+def _article(name: str) -> str:
+    return name if name[:1].isupper() else f"the {name}"
+
+
+def _first_place_where(state: RuntimeState, world, entity_id: str) -> str | None:
+    first = world.first_place(entity_id)
+    if first is None:
+        return None
+    parent_id, relation = first
+    preposition = {"under": "under", "on": "on", "in": "in", "carried_by": "with"}.get(relation)
+    if preposition is None:
+        return None
+    where = f"{preposition} {_article(_name(state, world, parent_id))}"
+    container_id = world.first_place_container(entity_id)
+    if container_id is not None:
+        where += f" of {_article(_name(state, world, container_id))}"
+    return where
+
+
 def _outline_words(text: str) -> list[str]:
     return re.sub(r"[^A-Za-z0-9\s]", "", text.casefold()).split()
 
@@ -234,7 +246,7 @@ def _scene(
     for entry in world.scene_view(protagonist_id):
         if entry.entity_id in excluded_ids:
             continue
-        if world.background_ordinary(entry.entity_id) and entry.entity_id not in named:
+        if world.background_ordinary(entry.entity_id) and not named & {entry.entity_id, entry.parent_id}:
             continue
         row = {"name": _name(state, world, entry.entity_id)}
         is_thing = not (world.is_a(entry.entity_id, "character") or world.is_a(entry.entity_id, "group"))
@@ -249,6 +261,16 @@ def _scene(
             row["place"] = _name(state, world, entry.parent_id)
         if entry.relation == "under" and held_by is None:
             row["under"] = True
+        first = world.first_place(entry.entity_id) if is_thing and entry.entity_id in named else None
+        if first is not None and first != (entry.parent_id, entry.relation) and not world.is_hidden(first[0]):
+            where = _first_place_where(state, world, entry.entity_id)
+            if where is not None:
+                protagonist = _name(state, world, protagonist_id)
+                row["history"] = (
+                    f"{protagonist} first found it {where}, and it was moved later."
+                    if world.was_hidden(entry.entity_id)
+                    else f"It was first {where} and was moved later."
+                )
         if is_thing:
             placed = world.place_text(entry.entity_id)
             if (
@@ -268,7 +290,7 @@ def _scene(
         if entry.conditions:
             row["notes"] = list(entry.conditions)
         if world.is_a(entry.entity_id, "container"):
-            row.setdefault("notes", []).append("Things can be put inside it")
+            row.setdefault("notes", []).append("Things can be put inside it, and it has room")
         in_pool = not narrowed or entry.entity_id in pool
         if in_pool:
             if description := world.description(entry.entity_id):

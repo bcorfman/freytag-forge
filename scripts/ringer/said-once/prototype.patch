@@ -1,0 +1,541 @@
+diff -ruN -x __pycache__ -x artifacts -x entry base/data/stories/continuity-initiative/source/scenes/1A.yaml v3/data/stories/continuity-initiative/source/scenes/1A.yaml
+--- base/data/stories/continuity-initiative/source/scenes/1A.yaml	2026-12-31 18:17:30.000000000 -0500
++++ v3/data/stories/continuity-initiative/source/scenes/1A.yaml	2026-12-31 20:20:56.977234001 -0500
+@@ -348,6 +348,8 @@
+     friend_tea_noticed: true
+   say:
+   - text: The steam has stopped rising from the mug of tea on $friend's workstation. It was still steaming when $player walked in.
++    told_by:
++    - kitchen_last_hour_read
+     verbatim: true
+   when:
+     friend_tea_cooled: true
+@@ -1050,7 +1052,7 @@
+       from_outline:
+       - 1A.1
+       claim_id: k_sl_1a_b_r0
+-      says: $player found $friend's $key_evidence.noun taped beneath the drawer in $friend's workstation.
++      says: $player found $friend's $key_evidence.noun.
+       entities:
+       - player
+       - friend
+diff -ruN -x __pycache__ -x artifacts -x entry base/data/stories/continuity-initiative/source/scenes/1B.yaml v3/data/stories/continuity-initiative/source/scenes/1B.yaml
+--- base/data/stories/continuity-initiative/source/scenes/1B.yaml	2026-12-31 18:17:30.000000000 -0500
++++ v3/data/stories/continuity-initiative/source/scenes/1B.yaml	2026-12-31 20:20:56.977406494 -0500
+@@ -290,6 +290,8 @@
+     text: The pursuers already have a description of $player. They are closing in through the park.
+     verbatim: true
+   - text: The pursuers are closing in through the park. The pursuit is not over.
++    told_by:
++    - theorist_identified
+     verbatim: true
+ - id: park_lockdown_1b
+   at_turn: 8
+@@ -346,6 +348,8 @@
+     theorist_identified: false
+   say:
+   - text: The man across the path keeps glancing at the bench, not at $player.
++    told_by:
++    - waiting_man_answered_with_glance
+     verbatim: true
+   sets:
+     stranger_glanced_at_bench: true
+diff -ruN -x __pycache__ -x artifacts -x entry base/data/stories/continuity-initiative/source/scenes/1C.yaml v3/data/stories/continuity-initiative/source/scenes/1C.yaml
+--- base/data/stories/continuity-initiative/source/scenes/1C.yaml	2026-12-31 18:17:30.000000000 -0500
++++ v3/data/stories/continuity-initiative/source/scenes/1C.yaml	2026-12-31 20:20:56.977527231 -0500
+@@ -285,7 +285,7 @@
+   sets:
+     theorist_urges_retreat: true
+   say:
+-  - text: A siren sounds somewhere below. The sweep is coming closer. $theorist grabs $player's arm. "We are almost out of time," he says. "The service entrance is still open. Follow me through it, or we leave with nothing."
++  - text: A siren sounds somewhere below. $theorist grabs $player's arm. "We are almost out of time," he says.
+     verbatim: true
+   when:
+     transfer_window_missed: true
+diff -ruN -x __pycache__ -x artifacts -x entry base/data/stories/continuity-initiative/source/scenes/2A.yaml v3/data/stories/continuity-initiative/source/scenes/2A.yaml
+--- base/data/stories/continuity-initiative/source/scenes/2A.yaml	2026-12-31 18:17:30.000000000 -0500
++++ v3/data/stories/continuity-initiative/source/scenes/2A.yaml	2026-12-31 20:20:56.977640463 -0500
+@@ -281,6 +281,8 @@
+     supervisor_escorting: true
+   say:
+   - text: The shift supervisor stays close. He tells $player to prove what is wrong with the cooling water.
++    told_by:
++    - manifold_fault_found
+     verbatim: true
+   when:
+     inspection_window_missed: true
+diff -ruN -x __pycache__ -x artifacts -x entry base/data/stories/continuity-initiative/source/scenes/2B.yaml v3/data/stories/continuity-initiative/source/scenes/2B.yaml
+--- base/data/stories/continuity-initiative/source/scenes/2B.yaml	2026-12-31 18:17:30.000000000 -0500
++++ v3/data/stories/continuity-initiative/source/scenes/2B.yaml	2026-12-31 20:20:56.977727837 -0500
+@@ -303,7 +303,7 @@
+       case_taken: true
+       theorist_name_kept: false
+       theorist_name_erased: false
+-    text: The shift supervisor is one aisle over. Every word has to stay a whisper, and $theorist's thumbnail has not left the edge of the plate.
++    text: The shift supervisor is one aisle over. Every word has to stay a whisper.
+     verbatim: true
+   - text: The shift supervisor is close to the archive stacks. Every word between $player and $theorist has to stay a whisper.
+     verbatim: true
+diff -ruN -x __pycache__ -x artifacts -x entry base/data/stories/continuity-initiative/source/scenes/2C.yaml v3/data/stories/continuity-initiative/source/scenes/2C.yaml
+--- base/data/stories/continuity-initiative/source/scenes/2C.yaml	2026-12-31 18:17:30.000000000 -0500
++++ v3/data/stories/continuity-initiative/source/scenes/2C.yaml	2026-12-31 20:20:56.977883949 -0500
+@@ -232,8 +232,6 @@
+       text: in $player's palm
+   case_options_seen_2c:
+     purpose: $player has weighed handing over, swapping or refusing to give up the $evidence_case.noun.
+-  carts_rolling_seen:
+-    purpose: The guard at the first cart has been seen with his hand on the latch while $player has not yet chosen.
+   case_decided:
+     purpose: '$player has made a choice about the $evidence_case.noun: kept it, handed it over, or swapped it.'
+   alarm_decided_seen_2c:
+@@ -279,17 +277,6 @@
+     case_kept: false
+     case_handed_over: false
+     case_swapped: false
+-- id: carts_rolling_2c
+-  at_turn: 3
+-  sets:
+-    carts_rolling_seen: true
+-  say:
+-  - text: The guard at the first cart looks to $executive. His hand has not left the latch, and the carts will not wait for ever.
+-    verbatim: true
+-  when:
+-    case_kept: false
+-    case_handed_over: false
+-    case_swapped: false
+ - id: purge_window_2c
+   at_turn: 5
+   sets:
+@@ -309,6 +296,8 @@
+     case_decided: true
+   say:
+   - text: The purge alarm starts up along the command corridor.
++    told_by:
++    - purge_window_missed
+     verbatim: true
+   sets:
+     alarm_decided_seen_2c: true
+diff -ruN -x __pycache__ -x artifacts -x entry base/data/stories/continuity-initiative/source/scenes/3C.yaml v3/data/stories/continuity-initiative/source/scenes/3C.yaml
+--- base/data/stories/continuity-initiative/source/scenes/3C.yaml	2026-12-31 18:17:30.000000000 -0500
++++ v3/data/stories/continuity-initiative/source/scenes/3C.yaml	2026-12-31 20:20:56.978428711 -0500
+@@ -340,6 +340,8 @@
+     text: Water seeps under the outer doors. With $theorist's name scraped off the case, nothing in it says whose hands built any of this.
+     verbatim: true
+   - text: Water seeps under the outer doors. $antagonist.first's emergency deluge is becoming real.
++    told_by:
++    - barrier_out_of_reach_noted_3c
+     verbatim: true
+   when:
+     at_barrier_3c: false
+@@ -349,6 +351,9 @@
+     choice_called_3c: true
+   say:
+   - text: $friend's voice comes over $player's radio, with water loud behind it. "$player, barrier or gates. I need you now."
++    told_by:
++    - gate_authorization_with_friend
++    - gates_not_yet_told_3c
+     verbatim: true
+   when:
+     at_barrier_3c: true
+@@ -360,6 +365,8 @@
+     evacuation_window_missed: true
+   say:
+   - text: The surge is on them.
++    told_by:
++    - evacuation_complete
+     verbatim: true
+   delivers:
+   - k_sl_3c_h_route_effects
+@@ -382,6 +389,8 @@
+     evacuation_recovery_ready: true
+   say:
+   - text: The surge is building at the barrier and the pumps.
++    told_by:
++    - evacuation_window_missed
+     verbatim: true
+   when:
+     evacuation_window_missed: true
+diff -ruN -x __pycache__ -x artifacts -x entry base/packages/worldkeeper/src/worldkeeper/model.py v3/packages/worldkeeper/src/worldkeeper/model.py
+--- base/packages/worldkeeper/src/worldkeeper/model.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/packages/worldkeeper/src/worldkeeper/model.py	2026-12-31 20:20:57.112280567 -0500
+@@ -39,6 +39,12 @@
+     ),
+ }
+ 
++BACKGROUND_CONTENTS = {
++    "kitchen sink": (("sponge", ()),),
++    "kitchen cupboard": (("dishes", ("plates", "bowls")), ("cooking pots", ("pots", "pans"))),
++    "park trash can": (("litter", ("trash", "garbage")),),
++}
++
+ 
+ @dataclass(frozen=True)
+ class Fact:
+@@ -515,6 +521,20 @@
+                     open=open,
+                     background=True,
+                 )
++                for content_name, content_aliases in BACKGROUND_CONTENTS.get(name, ()):
++                    if content_name.casefold() in authored_forms or content_name.casefold() in removed:
++                        continue
++                    content_id = f"{entity_id}_{_slug(content_name)}"
++                    entities[content_id] = _Entity(
++                        content_id,
++                        content_name,
++                        "thing",
++                        scoped_aliases=tuple(
++                            alias for alias in content_aliases if alias.casefold() not in authored_forms | removed
++                        ),
++                        parent=entity_id,
++                        background=True,
++                    )
+         for entity in entities.values():
+             for target_id in entity.opens:
+                 if target_id == entity.id:
+@@ -745,8 +765,7 @@
+                 for entity_id in self.entity_ids()
+                 if self.is_a(entity_id, "thing")
+                 and self.area(entity_id) == observer_area
+-                and self.is_shut_away(entity_id)
+-                and self.is_moved(entity_id)
++                and self.is_known_shut_away(entity_id)
+             )
+         for entity_id in sorted(visible_ids):
+             if self.is_a(entity_id, "area"):
+@@ -1431,7 +1450,7 @@
+             and (
+                 self._facts("wk_moved", entity_id)
+                 or self._facts("wk_place_text", entity_id)
+-                or self.contents(entity_id)
++                or any(not self.background_ordinary(content_id) for content_id in self.contents(entity_id))
+                 or self.conditions(entity_id)
+                 or axis_values
+             )
+@@ -1451,7 +1470,7 @@
+             or entity_id == parent_id
+             or entity_id in self.chain(parent_id)
+             or self.is_hidden(parent_id)
+-            or self.is_background(parent_id)
++            or (self.is_background(parent_id) and self.schema.is_fixed(parent_id))
+             or any(self._is_a(parent_id, kind) for kind in ("area", "container", "supporter", "character"))
+         ):
+             return parent_id
+@@ -2015,6 +2034,10 @@
+             return False
+         return not any(self._closed_in(entity) for entity in (entity_id,) + self.chain(entity_id))
+ 
++    def is_known_shut_away(self, entity_id) -> bool:
++        """Return whether a shut-away thing is one the player put there or would expect there."""
++        return self.is_shut_away(entity_id) and (self.is_moved(entity_id) or self.is_background(entity_id))
++
+     def is_shut_away(self, entity_id):
+         """Return whether an entity is hidden only by closed containers."""
+         if (
+@@ -2325,7 +2348,7 @@
+             and not any(
+                 self._is_a(parent_id, candidate) for candidate in ("area", "container", "supporter", "character")
+             )
+-            and not self.is_background(parent_id)
++            and not (self.is_background(parent_id) and self.schema.is_fixed(parent_id))
+         ):
+             return "that parent cannot hold things"
+         return None
+@@ -2360,6 +2383,16 @@
+             return "on"
+         return "in"
+ 
++    def first_place(self, entity_id):
++        """Return the parent and relation a thing had before it was first moved in play."""
++        parent_id = self._value("wk_first_parent", entity_id)
++        return (parent_id, self._value("wk_first_relation", entity_id)) if parent_id else None
++
++    def _keep_first_place(self, entity_id):
++        if self._is_a(entity_id, "thing") and self.parent(entity_id) and not self._facts("wk_first_parent", entity_id):
++            self._replace("wk_first_parent", entity_id, value=self.parent(entity_id))
++            self._replace("wk_first_relation", entity_id, value=self.relation(entity_id))
++
+     def _write_placement(self, entity_id, parent_id, relation, side=None):
+         old_parent = self.parent(entity_id)
+         old_side = self.seat_side(entity_id)
+@@ -2430,6 +2463,7 @@
+                 for companion_id in self.companions(entity_id)
+                 if companion_id not in excluded and self.alongside(companion_id, entity_id)
+             )
++        self._keep_first_place(entity_id)
+         self._write_placement(entity_id, parent_id, new_relation, side)
+         if followers:
+             self._move_companions(entity_id, old_parent, parent_id, leave, followers)
+@@ -2819,6 +2853,7 @@
+             followers = tuple(
+                 companion_id for companion_id in self.companions(entity_id) if self.alongside(companion_id, entity_id)
+             )
++        self._keep_first_place(entity_id)
+         self._write_placement(entity_id, parent_id, new_relation, side)
+         if followers:
+             self._move_companions(entity_id, old_parent, parent_id, followers=followers)
+diff -ruN -x __pycache__ -x artifacts -x entry base/packages/worldkeeper/src/worldkeeper/state_export.py v3/packages/worldkeeper/src/worldkeeper/state_export.py
+--- base/packages/worldkeeper/src/worldkeeper/state_export.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/packages/worldkeeper/src/worldkeeper/state_export.py	2026-12-31 20:20:56.983364263 -0500
+@@ -19,6 +19,8 @@
+     "wk_connection",
+     "wk_description",
+     "wk_facet",
++    "wk_first_parent",
++    "wk_first_relation",
+     "wk_fixed",
+     "wk_hidden",
+     "wk_incidental",
+diff -ruN -x __pycache__ -x artifacts -x entry base/storygame/runtime/draft_cue_wiring.py v3/storygame/runtime/draft_cue_wiring.py
+--- base/storygame/runtime/draft_cue_wiring.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/storygame/runtime/draft_cue_wiring.py	2026-12-31 20:20:57.000510103 -0500
+@@ -11,7 +11,7 @@
+ from storygame.runtime.draft_request import offered_opportunities
+ from storygame.runtime.draft_route import is_off_route
+ from storygame.runtime.draft_threads import pending_closing_cue
+-from storygame.runtime.validation import predicate_matches
++from storygame.runtime.validation import beat_passage, predicate_matches
+ from storygame.runtime.world_model import world_for
+ 
+ 
+@@ -62,7 +62,7 @@
+         for event in state.package.pacing.events
+         if event.scene_id == scene
+         and event.id not in state.fired_event_ids
+-        and event.realizations
++        and beat_passage(event, state.facts) is not None
+         and all(predicate_matches(predicate, state.facts) for predicate in event.when)
+         and (
+             event.where is None
+diff -ruN -x __pycache__ -x artifacts -x entry base/storygame/runtime/draft_names.py v3/storygame/runtime/draft_names.py
+--- base/storygame/runtime/draft_names.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/storygame/runtime/draft_names.py	2026-12-31 20:20:57.112596479 -0500
+@@ -29,8 +29,8 @@
+         ids.update((protagonist_area, *world.chain(protagonist_area)))
+         ids.update(
+             entity_id
+-            for entity_id in world.listed_area_contents(protagonist_area)
+-            if world.is_moved(entity_id) and world.is_shut_away(entity_id)
++            for entity_id in world.entity_ids()
++            if world.area(entity_id) == protagonist_area and world.is_known_shut_away(entity_id)
+         )
+         ids.update(
+             connection.to_place_id
+diff -ruN -x __pycache__ -x artifacts -x entry base/storygame/runtime/draft_request.py v3/storygame/runtime/draft_request.py
+--- base/storygame/runtime/draft_request.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/storygame/runtime/draft_request.py	2026-12-31 20:20:57.001547037 -0500
+@@ -25,7 +25,7 @@
+ from storygame.runtime.engine_text import draft_name, protagonist_name
+ from storygame.runtime.knowledge import KnowledgeProjector, TurnKnowledgeContext
+ from storygame.runtime.state import RuntimeState
+-from storygame.runtime.validation import predicate_matches
++from storygame.runtime.validation import beat_passage, predicate_matches
+ from storygame.runtime.world_model import display_name, world_for
+ from storygame.story_package.models import scene_entry_texts
+ 
+@@ -92,14 +92,7 @@
+         )
+         if not in_where and (not event.realizations or event.realizations[0].elsewhere is None):
+             continue
+-        realization = next(
+-            (
+-                candidate
+-                for candidate in event.realizations
+-                if all(predicate_matches(predicate, state.facts) for predicate in candidate.when)
+-            ),
+-            None,
+-        )
++        realization = beat_passage(event, state.facts)
+         if realization is None or not realization.verbatim:
+             continue
+         text = realization.text if in_where else realization.elsewhere
+@@ -234,7 +227,7 @@
+     for entry in world.scene_view(protagonist_id):
+         if entry.entity_id in excluded_ids:
+             continue
+-        if world.background_ordinary(entry.entity_id) and entry.entity_id not in named:
++        if world.background_ordinary(entry.entity_id) and not named & {entry.entity_id, entry.parent_id}:
+             continue
+         row = {"name": _name(state, world, entry.entity_id)}
+         is_thing = not (world.is_a(entry.entity_id, "character") or world.is_a(entry.entity_id, "group"))
+@@ -249,6 +242,9 @@
+             row["place"] = _name(state, world, entry.parent_id)
+         if entry.relation == "under" and held_by is None:
+             row["under"] = True
++        first = world.first_place(entry.entity_id) if is_thing and entry.entity_id in named else None
++        if first is not None and first != (entry.parent_id, entry.relation) and not world.is_hidden(first[0]):
++            row["earlier"] = f"{'under ' if first[1] == 'under' else ''}{_name(state, world, first[0])}"
+         if is_thing:
+             placed = world.place_text(entry.entity_id)
+             if (
+diff -ruN -x __pycache__ -x artifacts -x entry base/storygame/runtime/draft_wire.py v3/storygame/runtime/draft_wire.py
+--- base/storygame/runtime/draft_wire.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/storygame/runtime/draft_wire.py	2026-12-31 20:29:38.018258866 -0500
+@@ -46,7 +46,20 @@
+ def _row(row: Mapping[str, Any]) -> str:
+     _check(
+         row,
+-        {"name", "held_by", "place", "under", "placed", "conditions", "damage", "notes", "seats", "description", "bio"},
++        {
++            "name",
++            "held_by",
++            "place",
++            "under",
++            "earlier",
++            "placed",
++            "conditions",
++            "damage",
++            "notes",
++            "seats",
++            "description",
++            "bio",
++        },
+         "row",
+     )
+     line = f"- {_value(row['name'])}."
+@@ -56,6 +69,8 @@
+         line += f" Place: {'under ' if row.get('under') else ''}{_value(row['place'])}."
+     elif "under" in row:
+         raise ValueError("under requires place")
++    if "earlier" in row:
++        line += f" Earlier place: {_value(row['earlier'])}."
+     if "placed" in row:
+         line += f" It is {_value(row['placed'])}."
+     for condition in row.get("conditions", []):
+diff -ruN -x __pycache__ -x artifacts -x entry base/storygame/runtime/engine.py v3/storygame/runtime/engine.py
+--- base/storygame/runtime/engine.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/storygame/runtime/engine.py	2026-12-31 20:27:49.906485265 -0500
+@@ -71,7 +71,9 @@
+     ProgressionValidator,
+     ProposalValidationError,
+     SelectedRevealResolver,
++    beat_passage,
+     predicate_matches,
++    told_facts,
+     unconveyed_terms,
+ )
+ from storygame.runtime.world_model import apply_world_effects, world_for
+@@ -1595,7 +1597,7 @@
+                     )
+                 ):
+                     continue
+-                realization = None
++                told = told_facts(event, self.state.facts)
+                 if event.where is not None:
+                     if not realize_complications or defer_guarded_events:
+                         continue
+@@ -1617,15 +1619,7 @@
+                     )
+                 self.state.fired_event_ids.add(event.id)
+                 if realize_complications and self.state.last_turn_delivery.complication_text is None:
+-                    if realization is None:
+-                        realization = next(
+-                            (
+-                                candidate
+-                                for candidate in event.realizations
+-                                if all(self._predicate_matches(predicate) for predicate in candidate.when)
+-                            ),
+-                            None,
+-                        )
++                    realization = beat_passage(event, self.state.facts, told)
+                     if realization is not None:
+                         self.state.last_turn_delivery = self.state.last_turn_delivery.model_copy(
+                             update={
+@@ -1703,9 +1697,7 @@
+             self.state.staged_handoff_fact_ids = ()
+ 
+     def _beat_has_text_now(self, event) -> bool:
+-        return event.where is None and any(
+-            all(self._predicate_matches(p) for p in candidate.when) for candidate in event.realizations
+-        )
++        return event.where is None and beat_passage(event, self.state.facts) is not None
+ 
+     def _pacing_event_is_due(self, event, turns_since_entry: int) -> bool:
+         return (
+diff -ruN -x __pycache__ -x artifacts -x entry base/storygame/runtime/validation.py v3/storygame/runtime/validation.py
+--- base/storygame/runtime/validation.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/storygame/runtime/validation.py	2026-12-31 20:27:49.905579026 -0500
+@@ -208,6 +208,26 @@
+     return any((fact.value if fact.value is not None else fact.object) == expected for fact in present)
+ 
+ 
++def told_facts(event, facts: FactStore) -> frozenset[str]:
++    """Return the facts that say the player already knows something this beat would tell."""
++    return frozenset(
++        fact_id
++        for passage in event.realizations
++        for fact_id in passage.told_by
++        if predicate_matches(FactPredicate(fact_id=fact_id, equals=True), facts)
++    )
++
++
++def beat_passage(event, facts: FactStore, told: frozenset[str] | None = None):
++    """Return the passage a beat would say now, or none when the player was already told it."""
++    told = told_facts(event, facts) if told is None else told
++    passage = next(
++        (item for item in event.realizations if all(predicate_matches(predicate, facts) for predicate in item.when)),
++        None,
++    )
++    return None if passage is None or told.intersection(passage.told_by) else passage
++
++
+ class SelectedRevealResolver:
+     """Resolve a provider knowledge ID into one immutable package route."""
+ 
+diff -ruN -x __pycache__ -x artifacts -x entry base/storygame/story_package/loader.py v3/storygame/story_package/loader.py
+--- base/storygame/story_package/loader.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/storygame/story_package/loader.py	2026-12-31 20:20:57.010243378 -0500
+@@ -1035,6 +1035,10 @@
+             package.world.facts
+         ):
+             raise StoryPackageError(f"pacing event '{event.id}' has an unknown realization predicate")
++        if {fact_id for realization in event.realizations for fact_id in realization.told_by} - set(
++            package.world.facts
++        ):
++            raise StoryPackageError(f"pacing event '{event.id}' has an unknown told_by fact")
+         if event.where is not None:
+             location_ids = {location.id for location in package.world.locations}
+             if event.where not in location_ids:
+diff -ruN -x __pycache__ -x artifacts -x entry base/storygame/story_package/models.py v3/storygame/story_package/models.py
+--- base/storygame/story_package/models.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/storygame/story_package/models.py	2026-12-31 20:20:57.010389752 -0500
+@@ -837,6 +837,7 @@
+     text: str = Field(min_length=1)
+     verbatim: StrictBool = False
+     elsewhere: str | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
++    told_by: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
+ 
+     @field_validator("text")
+     @classmethod
+diff -ruN -x __pycache__ -x artifacts -x entry base/storygame/story_source/c_scene.py v3/storygame/story_source/c_scene.py
+--- base/storygame/story_source/c_scene.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/storygame/story_source/c_scene.py	2026-12-31 20:20:57.011880737 -0500
+@@ -272,6 +272,7 @@
+         text=record["text"],
+         verbatim=record.get("verbatim", default_verbatim),
+         elsewhere=record.get("elsewhere"),
++        told_by=tuple(record.get("told_by", ())),
+     )
+ 
+ 
+diff -ruN -x __pycache__ -x artifacts -x entry base/storygame/story_source/convert_scene.py v3/storygame/story_source/convert_scene.py
+--- base/storygame/story_source/convert_scene.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/storygame/story_source/convert_scene.py	2026-12-31 20:20:57.012324389 -0500
+@@ -78,6 +78,7 @@
+                 "text": realization.text,
+                 "verbatim": realization.verbatim,
+                 **({"elsewhere": realization.elsewhere} if realization.elsewhere is not None else {}),
++                **({"told_by": list(realization.told_by)} if realization.told_by else {}),
+             }
+             for realization in event.realizations
+         ],
+diff -ruN -x __pycache__ -x artifacts -x entry base/storygame/story_source/l1_scene.py v3/storygame/story_source/l1_scene.py
+--- base/storygame/story_source/l1_scene.py	2026-12-31 18:17:30.000000000 -0500
++++ v3/storygame/story_source/l1_scene.py	2026-12-31 20:20:57.012595477 -0500
+@@ -295,6 +295,7 @@
+                 "text": _rule("str", True),
+                 "verbatim": _rule("bool"),
+                 "elsewhere": _rule("str"),
++                "told_by": _rule("list"),
+             },
+             issue,
+         )

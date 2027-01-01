@@ -78,6 +78,7 @@ def _pacing_beat(event: Any) -> dict[str, Any]:
                 "text": realization.text,
                 "verbatim": realization.verbatim,
                 **({"elsewhere": realization.elsewhere} if realization.elsewhere is not None else {}),
+                **({"told_by": list(realization.told_by)} if realization.told_by else {}),
             }
             for realization in event.realizations
         ],

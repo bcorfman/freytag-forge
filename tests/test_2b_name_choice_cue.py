@@ -119,7 +119,8 @@ def test_turn_six_after_the_heist_keeps_the_question_alive() -> None:
     state, engine = scene_engine(PACKAGE, "2B", true_facts=("case_taken",), turn_index=4)
     engine.turn("Wait.")
     engine.turn("Wait.")
-    assert "thumbnail has not left the edge of the plate" in (state.last_turn_delivery.complication_text or "")
+    assert "thumbnail has not left the edge of the plate" not in (state.last_turn_delivery.complication_text or "")
+    assert "Every word has to stay a whisper" in (state.last_turn_delivery.complication_text or "")
 
 
 def test_unanswered_choice_still_closes_at_turn_eight_with_the_name_kept() -> None:

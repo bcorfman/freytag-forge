@@ -1035,6 +1035,10 @@ def _validate(package: StoryPackage) -> None:
             package.world.facts
         ):
             raise StoryPackageError(f"pacing event '{event.id}' has an unknown realization predicate")
+        if {fact_id for realization in event.realizations for fact_id in realization.told_by} - set(
+            package.world.facts
+        ):
+            raise StoryPackageError(f"pacing event '{event.id}' has an unknown told_by fact")
         if event.where is not None:
             location_ids = {location.id for location in package.world.locations}
             if event.where not in location_ids:

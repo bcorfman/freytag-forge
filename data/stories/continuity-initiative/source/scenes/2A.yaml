@@ -281,6 +281,8 @@ beats:
     supervisor_escorting: true
   say:
   - text: The shift supervisor stays close. He tells $player to prove what is wrong with the cooling water.
+    told_by:
+    - manifold_fault_found
     verbatim: true
   when:
     inspection_window_missed: true

@@ -208,6 +208,26 @@ def predicate_matches(predicate: FactPredicate, facts: FactStore) -> bool:
     return any((fact.value if fact.value is not None else fact.object) == expected for fact in present)
 
 
+def told_facts(event, facts: FactStore) -> frozenset[str]:
+    """Return the facts that say the player already knows something this beat would tell."""
+    return frozenset(
+        fact_id
+        for passage in event.realizations
+        for fact_id in passage.told_by
+        if predicate_matches(FactPredicate(fact_id=fact_id, equals=True), facts)
+    )
+
+
+def beat_passage(event, facts: FactStore, told: frozenset[str] | None = None):
+    """Return the passage a beat would say now, or none when the player was already told it."""
+    told = told_facts(event, facts) if told is None else told
+    passage = next(
+        (item for item in event.realizations if all(predicate_matches(predicate, facts) for predicate in item.when)),
+        None,
+    )
+    return None if passage is None or told.intersection(passage.told_by) else passage
+
+
 class SelectedRevealResolver:
     """Resolve a provider knowledge ID into one immutable package route."""
 

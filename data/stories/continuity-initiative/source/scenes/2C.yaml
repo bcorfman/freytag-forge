@@ -232,8 +232,6 @@ facts:
       text: in $player's palm
   case_options_seen_2c:
     purpose: $player has weighed handing over, swapping or refusing to give up the $evidence_case.noun.
-  carts_rolling_seen:
-    purpose: The guard at the first cart has been seen with his hand on the latch while $player has not yet chosen.
   case_decided:
     purpose: '$player has made a choice about the $evidence_case.noun: kept it, handed it over, or swapped it.'
   alarm_decided_seen_2c:
@@ -279,17 +277,6 @@ beats:
     case_kept: false
     case_handed_over: false
     case_swapped: false
-- id: carts_rolling_2c
-  at_turn: 3
-  sets:
-    carts_rolling_seen: true
-  say:
-  - text: The guard at the first cart looks to $executive. His hand has not left the latch, and the carts will not wait for ever.
-    verbatim: true
-  when:
-    case_kept: false
-    case_handed_over: false
-    case_swapped: false
 - id: purge_window_2c
   at_turn: 5
   sets:
@@ -309,6 +296,8 @@ beats:
     case_decided: true
   say:
   - text: The purge alarm starts up along the command corridor.
+    told_by:
+    - purge_window_missed
     verbatim: true
   sets:
     alarm_decided_seen_2c: true
