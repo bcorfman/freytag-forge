@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
 from tests.story_words import sw
@@ -93,3 +94,16 @@ def test_an_idle_player_still_gets_the_surge_and_an_ending():
     state, _ = scene_engine(PACKAGE, "3C", true_facts=("broadcast_started",))
     assert "The surge is on them" in _run(state, 8)
     assert state.story_complete
+
+
+def test_reading_the_files_after_the_card_comes_back_names_the_sister():
+    state, _ = scene_engine(
+        PACKAGE, "1A", true_facts=("key_evidence_recovered", "friend_warning_known", "card_returned_1a"), turn_index=13
+    )
+    world = world_for(state.package, state.facts)
+    assert world.reveal("key_evidence").ok
+    assert world.move("key_evidence", "player", by="player").ok
+    assert world.move("player", "truck_driver_seat", by="player").ok
+    assert world.move("player_laptop", "player", by="player").ok
+
+    assert _published(state, "Read the rest of the files.", "k_sl_1a_d_r1").count(SISTER) == 1

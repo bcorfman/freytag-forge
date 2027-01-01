@@ -1676,6 +1676,10 @@ reveals:
         friend_warning_known: true
       text: The rest of the files on $friend's $key_evidence.noun hold her research. They name the exchange point where she traded information.
       earn_when: reads the rest of the files on the $key_evidence.noun
+      text_when:
+      - when:
+        - card_returned_1a
+        text: The rest of the files on $friend's $key_evidence.noun hold her research. They name the exchange point where she traded information. A transfer sheet among them has a line for $sister.first, under the officer's family name. "That's my sister," the officer says.
 - id: sl_1a_m
   storylet_id: SL-1A-M
   title: The Drawer Markings
