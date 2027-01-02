@@ -7,32 +7,28 @@
       name="description"
       content="Freytag Forge is a hosted interactive-fiction demo where freeform choices have lasting consequences."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap"
+      rel="stylesheet"
+    />
     <title>Freytag Forge Demo</title>
     <script type="module" src="./src/main.js"></script>
   </head>
   <body>
     <main class="app-shell">
-      <section class="hero">
-        <p id="non-production-badge" class="non-production-badge" hidden>Staging — non-production</p>
-        <p class="eyebrow">Hosted Demo</p>
-        <h1>Freytag Forge</h1>
-        <p class="lede">
-          Freeform roleplay with consequences that hold.
-        </p>
-      </section>
-
       <section class="panel">
         <header class="panel-header">
-          <div>
-            <h2>Story Feed</h2>
-            <p id="status-line" class="status-line">Connecting...</p>
-          </div>
+          <p class="brand"><span id="non-production-badge" class="non-production-badge" hidden>Staging · </span>Freytag Forge</p>
+          <p id="status-line" class="status-line">Connecting...</p>
           <div class="panel-actions">
             <button id="new-game-button" type="button">New Session</button>
           </div>
         </header>
 
         <section id="transcript" class="transcript" aria-live="polite"></section>
+        <button id="more" type="button" hidden>[MORE]</button>
 
         <section id="game-break-panel" class="game-break-panel" hidden aria-live="assertive">
           <p id="game-break-reason"></p>

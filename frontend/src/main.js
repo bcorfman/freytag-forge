@@ -1,5 +1,6 @@
 import "./styles.css";
 import { nextPending, turnRequestBody } from "./clarification.js";
+import { createCommandHistory, nextPageScroll } from "./interaction.js";
 import { inputAllowed, turnBlocks } from "./turn_rendering.js";
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/+$/, "");
@@ -17,6 +18,8 @@ const gameBreakPanelElement = document.querySelector("#game-break-panel");
 const gameBreakReasonElement = document.querySelector("#game-break-reason");
 const proceedButtonElement = document.querySelector("#proceed-button");
 const returnToSceneButtonElement = document.querySelector("#return-to-scene-button");
+const moreButtonElement = document.querySelector("#more");
+const commandHistory = createCommandHistory();
 
 let sessionId = "";
 let busy = false;
@@ -45,6 +48,36 @@ function setGameBreak(gameBreak) {
   setBusy(busy);
 }
 
+function hasUnreadTranscript() {
+  return transcriptElement.scrollHeight - transcriptElement.scrollTop - transcriptElement.clientHeight > 5;
+}
+
+function updateMoreButton() {
+  moreButtonElement.hidden = !hasUnreadTranscript();
+}
+
+function positionAtEntry(entry) {
+  if (!entry) {
+    updateMoreButton();
+    return;
+  }
+  const entryTop = entry.getBoundingClientRect().top - transcriptElement.getBoundingClientRect().top + transcriptElement.scrollTop;
+  const maxScroll = Math.max(0, transcriptElement.scrollHeight - transcriptElement.clientHeight);
+  transcriptElement.scrollTop = Math.min(entryTop, maxScroll);
+  updateMoreButton();
+}
+
+function advancePage() {
+  const lineHeight = Number.parseFloat(getComputedStyle(transcriptElement).lineHeight) || 0;
+  transcriptElement.scrollTop = nextPageScroll({
+    scrollTop: transcriptElement.scrollTop,
+    clientHeight: transcriptElement.clientHeight,
+    scrollHeight: transcriptElement.scrollHeight,
+    lineHeight,
+  });
+  updateMoreButton();
+}
+
 function setStatus(text, kind = "normal") {
   statusLineElement.textContent = text;
   statusLineElement.dataset.kind = kind;
@@ -55,12 +88,15 @@ function appendEntry(text, kind = "output") {
   entry.className = `entry entry-${kind}`;
   entry.textContent = text;
   transcriptElement.append(entry);
-  transcriptElement.scrollTop = transcriptElement.scrollHeight;
+  return entry;
 }
 
 function appendSegment(segment) {
   if (!segment || typeof segment !== "object" || typeof segment.text !== "string") {
     return;
+  }
+  if (segment.kind === "narration") {
+    return appendEntry(segment.text, "output");
   }
   const entry = document.createElement("article");
   entry.className = `entry entry-${segment.kind}`;
@@ -82,15 +118,18 @@ function appendSegment(segment) {
   }
 
   transcriptElement.append(entry);
-  transcriptElement.scrollTop = transcriptElement.scrollHeight;
+  return entry;
 }
 
 function renderTurn(payload) {
+  let firstEntry = null;
   turnBlocks(payload).forEach((block) => {
     if (block.kind === "narration") {
-      appendEntry(block.text, "output");
+      const entry = appendEntry(block.text, "output");
+      if (!firstEntry) firstEntry = entry;
     } else {
-      appendSegment(block);
+      const entry = appendSegment(block);
+      if (!firstEntry) firstEntry = entry;
     }
   });
   const complete = Boolean(payload?.story_complete || payload?.state?.story_complete);
@@ -101,10 +140,14 @@ function renderTurn(payload) {
     setStatus(marker);
   }
   setGameBreak(payload.game_break);
+  updateMoreButton();
+  return firstEntry;
 }
 
 function resetTranscript() {
   transcriptElement.replaceChildren();
+  transcriptElement.scrollTop = 0;
+  updateMoreButton();
 }
 
 async function apiRequest(path, payload) {
@@ -140,7 +183,9 @@ async function apiGet(path) {
 }
 
 async function createSession() {
+  commandHistory.clear();
   pendingClarification = null;
+  commandInputElement.value = "";
   setBusy(true);
   setStatus("Creating session...");
   try {
@@ -153,7 +198,7 @@ async function createSession() {
     storyComplete = Boolean(payload.state?.story_complete || payload.story_complete);
     setStatus(`Scene ${payload.state.scene_id} • ${payload.state.phase.replaceAll("_", " ")}`);
     resetTranscript();
-    renderOpening(payload.opening);
+    const openingEntry = renderOpening(payload.opening);
     if (storyComplete) {
       const marker = payload.state?.ending_marker || payload.ending_marker;
       if (typeof marker === "string" && marker.length > 0) {
@@ -162,6 +207,7 @@ async function createSession() {
       }
     }
     setGameBreak(null);
+    positionAtEntry(openingEntry);
   } catch (error) {
     sessionId = "";
     setStatus(error instanceof Error ? error.message : "Session creation failed.", "error");
@@ -173,9 +219,9 @@ async function createSession() {
 
 function renderOpening(opening) {
   if (!opening || typeof opening !== "object") {
-    return;
+    return null;
   }
-  appendEntry(opening.text, "output");
+  return appendEntry(opening.text, "output");
 }
 
 async function runCommand(command, echoInput = true) {
@@ -183,8 +229,10 @@ async function runCommand(command, echoInput = true) {
     throw new Error("No session available.");
   }
 
+  let commandEntry = null;
   if (echoInput) {
-    appendEntry(command, "input");
+    commandEntry = appendEntry(command, "input");
+    positionAtEntry(commandEntry);
   }
   setBusy(true);
   setStatus("Awaiting reply...");
@@ -192,10 +240,12 @@ async function runCommand(command, echoInput = true) {
     const payload = await apiRequest("/api/v1/turn", turnRequestBody(sessionId, command, pendingClarification));
     pendingClarification = nextPending(payload);
     renderTurn(payload);
+    positionAtEntry(commandEntry);
     setStatus(`Scene ${payload.state.scene_id} • ${payload.state.phase.replaceAll("_", " ")}`);
   } catch (error) {
     pendingClarification = null;
     appendEntry(error instanceof Error ? error.message : "Command failed.", "system");
+    positionAtEntry(commandEntry);
     setStatus(error instanceof Error ? error.message : "Command failed.", "error");
   } finally {
     setBusy(false);
@@ -214,7 +264,8 @@ async function resolveGameBreak(decision) {
       warning_id: pendingGameBreak.warning_id,
       decision,
     });
-    renderTurn(payload);
+    const firstEntry = renderTurn(payload);
+    positionAtEntry(firstEntry);
     setStatus(`Scene ${payload.state.scene_id} • ${payload.state.phase.replaceAll("_", " ")}`);
   } catch (error) {
     pendingClarification = null;
@@ -237,6 +288,7 @@ commandFormElement.addEventListener("submit", async (event) => {
   }
 
   commandInputElement.value = "";
+  commandHistory.record(command);
   await runCommand(command);
 });
 
@@ -249,5 +301,33 @@ newGameButtonElement.addEventListener("click", async () => {
 
 proceedButtonElement.addEventListener("click", () => resolveGameBreak("proceed"));
 returnToSceneButtonElement.addEventListener("click", () => resolveGameBreak("return_to_scene"));
+
+transcriptElement.addEventListener("scroll", updateMoreButton);
+moreButtonElement.addEventListener("click", () => {
+  advancePage();
+  commandInputElement.focus();
+});
+
+window.addEventListener("resize", updateMoreButton);
+window.addEventListener("keydown", (event) => {
+  const focusedButton = event.target instanceof Element ? event.target.closest("button") : null;
+  if (focusedButton && focusedButton !== moreButtonElement) {
+    return;
+  }
+  if (moreButtonElement.hidden) {
+    if (event.target !== commandInputElement || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) {
+      return;
+    }
+    event.preventDefault();
+    commandInputElement.value = commandHistory.navigate(event.key === "ArrowUp" ? -1 : 1, commandInputElement.value);
+    commandInputElement.setSelectionRange(commandInputElement.value.length, commandInputElement.value.length);
+    return;
+  }
+  if (event.ctrlKey || event.altKey || event.metaKey || event.key === "Shift" || event.key === "Tab") {
+    return;
+  }
+  event.preventDefault();
+  advancePage();
+});
 
 createSession();
